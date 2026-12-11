@@ -717,6 +717,26 @@ a.ip-eb-chip:hover { background: color-mix(in srgb, var(--sc) 26%, var(--card));
 .ip-goals button:hover .ip-goal-i { background: var(--sc-fill, var(--sc)); color: var(--sc-on, #fff); transform: rotate(-6deg) }
 .ip-goals button:hover .arr { transform: translateX(3px); color: var(--ink) }
 html:not(.js) .ip-make-grid { display: none }
+/* JustEdit, our sister product (also powered by Evergrow; brand tokens --je-* in chrome.css): a card under the goals */
+.ip-je { --je-link: #6D28D9; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 14px; margin-top: 14px; padding: 14px 16px 14px 14px;
+  border: 1.5px solid transparent; border-radius: 20px; color: var(--ink); text-decoration: none;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--je-violet) 7%, var(--card)), color-mix(in srgb, var(--je-pink) 6%, var(--card)) 60%, color-mix(in srgb, var(--je-teal) 6%, var(--card))) padding-box, var(--je-grad) border-box;
+  transition: transform .3s var(--ip-spring), box-shadow .3s }
+:root[data-theme="dark"] .ip-je { --je-link: #C9B5FF }
+.ip-je-mark { display: block; width: 44px; height: 44px; border-radius: 13px; box-shadow: 0 8px 18px -10px rgba(124, 58, 237, .8) }
+.ip-je-t { min-width: 0 }
+.ip-je-t b { display: block; font: 740 15.5px/1.25 var(--font-display); letter-spacing: -.01em }
+.ip-je-t small { display: block; margin-top: 4px; font: 500 13px/1.45 var(--font-sans); color: var(--muted) }
+.ip-je-go { display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; font: 700 14px/1 var(--font-sans); color: var(--je-link) }
+.ip-je-ext { width: 16px; height: 16px; transition: transform .3s var(--ip-spring) }
+.ip-je:hover { transform: translateY(-2px); box-shadow: 0 18px 34px -22px rgba(124, 58, 237, .7) }
+.ip-je:hover .ip-je-ext { transform: translate(2px, -2px) }
+.ip-je:hover .ip-je-go { text-decoration: underline; text-underline-offset: 3px }
+.ip-je:focus-visible { outline: 2.5px solid var(--focus-ring); outline-offset: 2px; box-shadow: 0 0 0 6px var(--focus-halo) }
+@media (hover: none) { .ip-je:hover { transform: none } }
+@media (prefers-reduced-motion: reduce) { .ip-je, .ip-je-ext { transition: none } .ip-je:hover, .ip-je:hover .ip-je-ext { transform: none } }
+html.reduced .ip-je:hover, html.reduced .ip-je:hover .ip-je-ext { transform: none }
+@media (forced-colors: active) { .ip-je { border-color: LinkText } }
 
 /* ─────────── the studio sheet ─────────── */
 html.ip-locked { overflow: hidden }

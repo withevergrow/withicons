@@ -614,6 +614,42 @@ html.search-open { overflow: hidden; }
   .foot-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 
+/* ─────────── JustEdit, our sister product (also powered by Evergrow) ───────────
+   Brand accents from justedit.io, shared by the footer card (here), the home band (home.css .je-band) and the icon
+   page card (icon-page.css .ip-je). Text never sits on the raw accents: light tints on navy, or ink on paper. */
+:root { --je-violet: #7C3AED; --je-pink: #EC4899; --je-teal: #14B8A6; --je-amber: #F59E0B; --je-navy: #1D2040;
+  --je-grad: linear-gradient(100deg, var(--je-violet), var(--je-pink) 40%, var(--je-amber) 72%, var(--je-teal));
+  --je-grad-text: linear-gradient(100deg, #C9B5FF, #FFA8D5 45%, #FFD08A 75%, #7EE8D8); }
+
+/* footer card (site.js initSister injects it into every .foot-inner) */
+.je-foot { position: relative; isolation: isolate; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 14px 22px;
+  margin-top: clamp(40px, 6vw, 72px); padding: 18px 18px 18px 18px; border-radius: 26px; overflow: hidden;
+  background: radial-gradient(120% 160% at 0% 0%, rgba(124,58,237,.30), transparent 55%), radial-gradient(90% 140% at 100% 100%, rgba(20,184,166,.16), transparent 60%), #171A2E;
+  border: 1px solid rgba(201,181,255,.16); }
+.foot-inner > .je-foot:first-child { margin: 0 0 28px; }   /* slim footers (404, fallbacks): the card leads */
+.je-foot::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--je-grad); opacity: .9; }
+.je-foot-mark { display: block; width: 52px; height: 52px; border-radius: 15px; box-shadow: 0 10px 24px -10px rgba(124,58,237,.7), 0 0 0 1px rgba(255,255,255,.1); }
+.je-foot-t { min-width: 0; }
+.je-foot-t p { margin: 0; }
+.je-foot-k { font: 600 12.5px/1 var(--font-sans); letter-spacing: .02em; color: var(--on-dark-2); }
+.je-foot-h { margin-top: 7px !important; font: 760 clamp(18px, 1.2rem + .3vw, 21px)/1.2 var(--font-display); letter-spacing: -.02em; color: var(--on-dark); }
+.je-foot-h b { font-weight: 800; background: var(--je-grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.je-foot-p { margin-top: 4px !important; font-size: 14px; line-height: 1.45; color: var(--on-dark-2); }
+.site-footer a.je-foot-go { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: var(--pill); white-space: nowrap;
+  background: #fff; color: var(--je-navy); font: 700 15px/1 var(--font-sans); box-shadow: 0 10px 24px -12px rgba(236,72,153,.7); transition: transform .3s var(--e-out), box-shadow .3s; }
+.je-ext { width: 16px; height: 16px; flex: none; transition: transform .3s var(--e-out); }
+.site-footer a.je-foot-go:hover { transform: translateY(-2px); box-shadow: 0 16px 30px -12px rgba(236,72,153,.85); }
+.je-foot-go:hover .je-ext { transform: translate(2px, -2px); }
+.site-footer a.je-foot-go:focus-visible { outline: 2.5px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 7px rgba(201,181,255,.45); }
+@media (max-width: 640px) {
+  .je-foot { grid-template-columns: auto minmax(0, 1fr); padding: 18px 16px 16px; }
+  .je-foot-mark { width: 44px; height: 44px; border-radius: 13px; align-self: start; }
+  .site-footer a.je-foot-go { grid-column: 1 / -1; justify-content: center; }
+}
+html.reduced .je-foot-go, html.reduced .je-ext { transition: none; }
+@media (prefers-reduced-motion: reduce) { .site-footer a.je-foot-go:hover, .je-foot-go:hover .je-ext { transform: none; } }
+@media (forced-colors: active) { .je-foot { border-color: CanvasText; } .je-foot-h b { color: LinkText; background: none; } }
+
 /* "Pause animations" (injected by site.js into every footer and the mobile menu) */
 .still-toggle { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 14px 0 10px; border-radius: var(--pill); cursor: pointer;
   border: 1px solid var(--on-dark-rule); background: transparent; color: var(--on-dark-2); font: 600 13.5px/1 var(--font-sans); transition: color .2s, border-color .2s, background-color .2s; }

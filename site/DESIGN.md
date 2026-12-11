@@ -80,6 +80,11 @@ on every page (uses the search engine below).
 Big, generous, colourful. Columns: Icons (browse, styles, categories) · Use them (guides) · Developers (packages,
 docs, GitHub — "coming soon" until launched) · AI (MCP, skill, llms.txt) · About (about, license, FAQ).
 Base line: `© 2026 with icons · MIT License` and **Powered by Evergrow** (Evergrow gold mark + link).
+**Also from Evergrow (JustEdit):** `js/site.js` `initSister()` injects one compact JustEdit card (`.je-foot`, chrome.css) into
+every `.foot-inner` (before `.foot-word`, or before `.foot-base` in slim footers), so no footer markup carries it. Copy must
+keep both points: these icons can be used in JustEdit, and JustEdit is free forever. Link https://justedit.io (no tracking
+params, new tab, rel="noopener"); mark `brand/justedit-icon.svg`; brand tokens `--je-*` in chrome.css. The home page has a
+full band (`#justedit`, home.css `.je-band`) and every icon page a small card under the download goals (`.ip-je`, site-seo.mjs).
 
 ## Search engine (shared by every page, the MCP server and the CLI) — implemented by the search agent
 ```html

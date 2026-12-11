@@ -458,6 +458,9 @@ async function main() {
   }
   // every UI glyph carries a default size, so a missing CSS rule can never render it page-wide
   for (const k in I) I[k] = I[k].replace('<svg ', '<svg width="20" height="20" ')
+  // JustEdit, our sister product (also powered by Evergrow): a small card under the download goals (icon-page.css .ip-je)
+  const JE_EXT = '<svg class="ip-je-ext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>'
+  const jeCard = T => `<a class="ip-je" href="https://justedit.io" target="_blank" rel="noopener"><img class="ip-je-mark" src="../brand/justedit-icon.svg" width="44" height="44" alt="" decoding="async" loading="lazy"><span class="ip-je-t"><b>Use the ${esc(T)} icon in JustEdit, free forever</b><small>Put it on posters, invitations, posts and PDFs in the free photo, design and PDF editor. No sign-up, no watermark.</small><span class="ip-je-go">Open JustEdit${JE_EXT}<span class="visually-hidden"> (opens in a new tab)</span></span></span></a>`
   function codeBlock(id, code, { lang = '', highlight = true } = {}) {
     return `<div class="ip-code"><div class="ip-code-bar"><span>${esc(lang || 'code')}</span><button class="ip-copy" type="button" data-ip-copy="#${id}">${I.copy}<span>Copy</span></button></div><pre tabindex="0"><code id="${id}">${highlight ? hl(code) : esc(code)}</code></pre></div>`
   }
@@ -944,6 +947,7 @@ ${quickBar(i, first)}
       <h3>Download <small>in any format</small></h3>
       <p>Pick what it’s for. We suggest the right file, already in your style and colours.</p>
       <ul class="ip-goals">${GOALS.map(([id, t, say, ic]) => `<li><button type="button" data-open="download" data-goal="${id}" aria-haspopup="dialog"><span class="ip-goal-i" aria-hidden="true">${ic}</span><span class="ip-goal-t"><b>${esc(t)}</b><small>${esc(say)}</small></span>${I.arr}</button></li>`).join('')}</ul>
+      ${jeCard(T)}
     </div>
   </div>
   <noscript><div class="ip-studio-static">

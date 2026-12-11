@@ -1294,6 +1294,13 @@
       if (!reduced) loop(mock, function () { mk++; paintMock('is-new') }, 2600)
     }
 
+    /* ───────── JustEdit band: a few real icons in the editor mock (each in a style the home pack carries) ───────── */
+    $$('[data-je-ic]').forEach(function (m) {
+      var n = m.getAttribute('data-je-ic'), s = m.getAttribute('data-je-style') || 'line'
+      if (!hasIc(n, s)) s = 'line'
+      if (hasIc(n, s)) m.innerHTML = ic(n, s, 48)
+    })
+
     /* ───────── try: copy, download, drag ─────────
        Colour is meaningful in every style. Single-colour styles (line, solid, duo, gloss…) draw in currentColor, so a
        swatch recolours the whole icon. Multi-colour styles (kawaii, retro, luxe, plush…) recolour their colour roles

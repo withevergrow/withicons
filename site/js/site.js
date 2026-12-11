@@ -1218,6 +1218,34 @@
       }, '400px')
     })
     $$('[data-year]').forEach(function (y) { y.textContent = String(new Date().getFullYear()) })
+    initSister()
+  }
+
+  /* "Also from Evergrow": a compact JustEdit card in every footer (the static footers, DESIGN.md's snippet and the
+     generated pages' slim footers alike), so the markup lives in one place. A promo is extra, so it is injected:
+     without JS the footer reads exactly as before. Styled in chrome.css (.je-foot). */
+  var JE_URL = 'https://justedit.io'
+  var EXT_ICON = '<svg class="je-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>'
+  function initSister() {
+    $$('.site-footer .foot-inner').forEach(function (fi) {
+      if ($('[data-je-promo]', fi)) return
+      var at = $('.foot-word', fi) || $('.foot-base', fi)
+      if (!at || at.parentNode !== fi) return
+      var card = doc.createElement('aside')
+      card.className = 'je-foot'
+      card.setAttribute('data-je-promo', '')
+      card.setAttribute('aria-label', 'Also from Evergrow: JustEdit')
+      card.innerHTML =
+        '<img class="je-foot-mark" src="' + esc(scriptBase + 'brand/justedit-icon.svg') + '" width="52" height="52" alt="" decoding="async" loading="lazy">' +
+        '<div class="je-foot-t">' +
+          '<p class="je-foot-k">Also from Evergrow</p>' +
+          '<p class="je-foot-h">Use these icons in <b>JustEdit</b>, free forever.</p>' +
+          '<p class="je-foot-p">The free photo, design and PDF editor. No sign-up, no watermark, nothing uploaded.</p>' +
+        '</div>' +
+        '<a class="je-foot-go" href="' + JE_URL + '" target="_blank" rel="noopener">Open JustEdit' + EXT_ICON +
+          '<span class="visually-hidden"> (opens in a new tab)</span></a>'
+      fi.insertBefore(card, at)
+    })
   }
 
   /* ═════════════════════ SEARCH OVERLAY ═════════════════════
