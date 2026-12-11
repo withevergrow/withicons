@@ -17,23 +17,30 @@ const second = ['linearGradient', { id: id(1), x1: 4, y1: 3, x2: 20, y2: 21, gra
 const LIP = { fill: col('shadow'), 'fill-opacity': 0.45, class: 'wm-shadow' }
 const SHINE = { 'stroke-opacity': 0.7 }
 
-const shell = 'M2.4 10.2C4.8 12 8.2 12.9 12 12.9C15.8 12.9 19.2 12 21.6 10.2C21.6 16 17.4 20.4 12 20.4C6.6 20.4 2.4 16 2.4 10.2Z'
-const filling = 'M3.2 11.2C2.6 9.2 3.4 8 5 8.2C5.6 6.6 7 6.2 8.2 6.8C9 5.2 10.6 5 11.6 5.8C12.6 4.8 14.2 5 14.8 6.4C16.2 5.8 17.6 6.4 18 7.8C19.8 7.8 21 9.2 20.8 11.2Z'
+// drawn level, then leaned back about 12 13.5 so the half-moon reads as a folded shell (not a bowl or a pie)
+const shell = 'M2.4 10.8L21.6 10.8C21.6 16.6 17.4 20.8 12 20.8C6.6 20.8 2.4 16.6 2.4 10.8Z'
+const filling = 'M3.2 11.4C2.6 9.6 3.8 8.4 5.4 8.8C6 7.2 7.8 6.8 8.8 8C9.6 6.6 11.6 6.4 12.4 7.8C13.4 6.6 15.4 6.8 15.8 8.2C17 7.2 18.8 7.8 18.8 9.2C20.4 9 21.4 10.2 20.8 11.4Z'
+const A = -16 * Math.PI / 180, CA = Math.cos(A), SA = Math.sin(A), Z = 0.96
+const rp = (x, y) => [r2(12 + Z * ((x - 12) * CA - (y - 13.5) * SA)), r2(13.2 + Z * ((x - 12) * SA + (y - 13.5) * CA))]
+const rot = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => rp(+x, +y).join(' '))
+const dot = (x, y, r, fill, cls, more = {}) => { const [cx, cy] = rp(x, y); return ['circle', { cx, cy, r, fill, class: cls, ...more }] }
 
 export default function render() {
   return [
-    ['defs', {}, [glow(8, 11, 13), second]],
-    ['path', { d: sh(shell), ...LIP }],
-    ['path', { d: filling, fill: url(1), class: 'wm-a' }],
-    ['circle', { cx: 7.6, cy: 9.4, r: 1.05, fill: col('c2'), class: 'wm-a' }],
-    ['circle', { cx: 15.6, cy: 9, r: 1.05, fill: col('c2'), class: 'wm-a' }],
-    ln('M10.4 8.4L11.6 9.8M13 8.2L12.6 9.8M5 10.2L5.8 9.6M18.2 9.6L19 10.2', col('accent'), 0.75, 'wm-a'),
-    ['path', { d: shell, fill: url(0), class: 'wm-k' }],
-    // the fold running along the round bottom, and tortilla spots
-    ln('M5.2 15.4C7 17.4 9.4 18.4 12 18.4C14.6 18.4 17 17.4 18.8 15.4', col('shadow'), 0.7, 'wm-k', { 'stroke-opacity': 0.35 }),
-    ['circle', { cx: 9, cy: 15.4, r: 0.42, fill: col('c2'), 'fill-opacity': 0.7, class: 'wm-k' }],
-    ['circle', { cx: 15.2, cy: 15.6, r: 0.42, fill: col('c2'), 'fill-opacity': 0.7, class: 'wm-k' }],
-    ['circle', { cx: 12.2, cy: 16.2, r: 0.42, fill: col('c2'), 'fill-opacity': 0.7, class: 'wm-k' }],
-    ln('M4.4 13.2C5.6 14 7 14.5 8.4 14.8', col('shine'), 0.55, 'wm-shine', SHINE),
+    ['defs', {}, [glow(8, 12, 13), second]],
+    ['path', { d: sh(rot(shell)), ...LIP }],
+    // lettuce, tomato and cheese spilling over the shell's rim
+    ['path', { d: rot(filling), fill: url(1), class: 'wm-a' }],
+    dot(7.2, 9.4, 1.1, col('c2'), 'wm-a'),
+    dot(14.6, 9.2, 1.1, col('c2'), 'wm-a'),
+    ln(rot('M10.4 8.6L11.2 10.2M17.2 9.6L17.8 10.6M4.8 10.4L5.6 9.8'), col('accent'), 0.8, 'wm-a'),
+    ['path', { d: rot(shell), fill: url(0), class: 'wm-k' }],
+    // the rim edge, the fold running round the bottom, and tortilla spots
+    ln(rot('M2.8 10.8L21.2 10.8'), col('edge'), 0.7, 'wm-k', { 'stroke-opacity': 0.8 }),
+    ln(rot('M5 15.4C6.8 17.6 9.2 18.6 12 18.6C14.8 18.6 17.2 17.6 19 15.4'), col('shadow'), 0.7, 'wm-k', { 'stroke-opacity': 0.35 }),
+    dot(8.6, 14, 0.45, col('c2'), 'wm-k', { 'fill-opacity': 0.7 }),
+    dot(15.6, 13.8, 0.45, col('c2'), 'wm-k', { 'fill-opacity': 0.7 }),
+    dot(12.2, 15.6, 0.45, col('c2'), 'wm-k', { 'fill-opacity': 0.7 }),
+    ln(rot('M4 12.6C4.4 14.2 5.4 15.6 6.8 16.4'), col('shine'), 0.6, 'wm-shine', SHINE),
   ]
 }

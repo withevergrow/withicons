@@ -30,9 +30,9 @@ export default function render() {
   // six-armed snowflake with a V on every arm
   let flake = ''
   for (let k = 0; k < 6; k++) {
-    const a = k * Math.PI / 3 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a), R = 3.9
+    const a = k * Math.PI / 3 - Math.PI / 2, c = Math.cos(a), s = Math.sin(a), R = 4.3
     const P = (u, v) => `${r2(SC + u * c - v * s)} ${r2(SCY + u * s + v * c)}`
-    flake += `M${P(0, 0)}L${P(R, 0)}M${P(R - 1.9, -1.15)}L${P(R - 0.85, 0)}L${P(R - 1.9, 1.15)}`
+    flake += `M${P(0, 0)}L${P(R, 0)}M${P(R - 0.6, -1.1)}L${P(R - 1.6, 0)}L${P(R - 0.6, 1.1)}`
   }
   return [
     ['defs', {}, [glow(6.8, 6.8, 4.6), second]],
@@ -40,6 +40,6 @@ export default function render() {
     ln(rays, url(0), 1.7, 'wm-k'),
     ['path', { d: disc(SX, SY, 3.4), fill: url(0), class: 'wm-k' }],
     ln('M5.9 7.4C6.1 6.6 6.7 6 7.5 5.8', col('shine'), 0.6, 'wm-shine', SHINE),
-    ln(flake, url(1), 1.55, 'wm-a'),
+    ln(flake, url(1), 1.25, 'wm-a'),
   ]
 }
