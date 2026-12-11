@@ -34,6 +34,8 @@ Planned as 0.6.0.
   `data/soft3d.js` and `icons/soft3d/`) and `dist/static/` (was `@withicons/static-plus/dist/`: `sprite-soft3d.svg`,
   `svg/soft3d/`). `<with-icon>`, `with-icons.js` and bundled apps find them by themselves (`@withicons/web` now depends on
   `@withicons/soft3d`); direct links change, e.g. `@withicons/soft3d@<v>/dist/static/sprite-soft3d.svg`.
+- `@withicons/soft3d` has `@withicons/core` as an optional peer dependency (was a dependency): nothing in it imports core at
+  runtime, so installing `@withicons/web` no longer pulls in core. Using soft3d's IconNode typings? Install core too.
 - `@withicons/mcp` ships its icon data gzip-compressed (`dist/data/*.json.gz`, read with `node:zlib`); the
   `@withicons/mcp/data/<file>.json` subpaths are now `@withicons/mcp/data/<file>.json.gz`.
 - The framework packages (react, vue, svelte, angular, solid) declare their icon exports once (`dist/style-icons.d.ts`,

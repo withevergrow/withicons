@@ -81,8 +81,13 @@
     "README.md",
     "LICENSE"
   ],
-  "dependencies": {
+  "peerDependencies": {
     "@withicons/core": "0.6.0"
+  },
+  "peerDependenciesMeta": {
+    "@withicons/core": {
+      "optional": true
+    }
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"

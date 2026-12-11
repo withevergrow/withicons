@@ -732,7 +732,12 @@ export declare function toSvg(iconNode: IconNode, style?: StyleName, options?: T
       jsdelivr: './package.json', unpkg: './package.json',
       exports: pex, typesVersions: { '*': ptv },
       files: ['dist', 'README.md', 'LICENSE'],
-      dependencies: { '@withicons/core': ctx.version },
+      // a package that also carries web/static files (soft3d) is a dependency of @withicons/web, so core is an OPTIONAL peer:
+      // its files never import core at runtime (only the IconNode typings do, and those users install core anyway),
+      // and `npm i @withicons/web` should not pull in core's ~146 MB. The other companions keep core as a dependency.
+      ...(webStatic
+        ? { peerDependencies: { '@withicons/core': ctx.version }, peerDependenciesMeta: { '@withicons/core': { optional: true } } }
+        : { dependencies: { '@withicons/core': ctx.version } }),
     }
     await writers[p].flush()
     writePkg(ctx, p, ppkg, companionReadme(ctx, p, list))
