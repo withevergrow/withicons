@@ -1,15 +1,15 @@
-// forge/hand/brutal/avatar-person-wheelchair.mjs — a seated person in a manual wheelchair, built from separate fat ink
-// tubes with coloured cores (head, torso + thigh + shin, big wheel, footrest, pink caster) so every part reads on its own
-// with a thin ink rim and a small hard offset shadow. Replaces the generated drawing, where the heavy outline and shadow
-// fused wheel, torso and head into one black blob.
-// Roles: skin c1, hair c2, clothing c4, wheel core tint, caster accent, outline + shadow ink.
-// Motion: the spec breathes the whole icon, so the figure is wm-k and the shadow wm-shadow.
-const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
-const SKIN = 'var(--with-brutal-c1, #F7D7BE)', HAIR = 'var(--with-brutal-c2, #714B35)'
-const CLOTH = 'var(--with-brutal-c4, #4D7CFE)', TINT = 'var(--with-brutal-tint, #FFF0E4)', CAST = 'var(--with-brutal-accent, #FF6BA8)'
-const S = -0.6, O = 1.25, IN = 1.4
+// forge/hand/brutal/avatar-person-wheelchair.mjs — a person seated in a chunky wheelchair, drawn like the brutal avatars:
+// a filled skin head with a hair cap and a solid blue body (torso, thigh and shin in one flat shape), over a big
+// tint wheel with an ink hub (the ISO wheelchair pose), a backrest bar and a footplate; 2.2 ink, hard shadow, paper
+// keyline. Replaces the earlier tube figure (hollow wheel, thin limb, pink dot) that was off-style next to the filled
+// avatar siblings and ambiguous at 24px. Roles: skin c1, hair c2, clothing c4, wheel tint, ink.
+// Motion: the spec breathes the whole icon; figure + chair wm-k, shadow wm-shadow.
+const INK = 'var(--with-brutal-ink, #16130F)'
+const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
+const W = 2.2, S = -0.6, O = 1.25, HALO = 1.6
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
+// move an absolute path by dx dy
 function sh(d, dx, dy) {
   let out = ''
   for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
@@ -27,30 +27,40 @@ function sh(d, dx, dy) {
   }
   return out
 }
-const at = d => sh(d, S, S), sd = d => sh(d, S + O, S + O)
-const ell = (cx, cy, rx, ry) => `M${cx - rx} ${cy} A${rx} ${ry} 0 1 1 ${cx + rx} ${cy} A${rx} ${ry} 0 1 1 ${cx - rx} ${cy} Z`
-const LINE = w => ({ stroke: INK, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })
-const CORE = (c, w) => ({ stroke: c, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', fill: 'none' })
-
-const HEADP = ell(11, 4, 2.4, 2.4)
-const HAIRP = 'M8.7 4.1 C8.8 2.4 9.8 1.6 11.1 1.6 C12.5 1.6 13.4 2.5 13.3 4.1 C12.2 3.3 10.3 3.3 8.7 4.1 Z'
-const BODY = 'M11 7.6 V12.5 H14.5 L18.6 16.6'
-const WHEEL = ell(9, 16.6, 4.6, 4.6)
-const FOOT = 'M13.3 19.6 H16.8'
-const CASTER = ell(19.4, 19.6, 1.6, 1.6)
-
+const disc = (cx, cy, r) => `M${f(cx - r)} ${f(cy)}A${r} ${r} 0 1 1 ${f(cx + r)} ${f(cy)}A${r} ${r} 0 1 1 ${f(cx - r)} ${f(cy)}Z`
+const line = (c, w) => ({ stroke: c, 'stroke-width': f(w), 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })
+// one layer of parts: paper keyline (reads on dark) -> hard ink shadow -> colour + ink outline
+// part: { d, fill = 'none', w = W, shadow = true, off = O, cls = 'wm-k' }
+function layer(parts) {
+  const halo = [], shad = [], main = []
+  for (const { d, fill = 'none', w = W, shadow = true, off = O, cls = 'wm-k', ink = true } of parts) {
+    const base = sh(d, S, S), moved = sh(d, S + off, S + off)
+    const back = cls === 'wm-k' ? 'wm-shadow' : cls
+    const open = fill === 'none'
+    halo.push(['path', { d: base, fill: open ? 'none' : PAPER, ...line(PAPER, (ink ? w : 0) + HALO), class: back }])
+    if (shadow) {
+      halo.push(['path', { d: moved, fill: open ? 'none' : PAPER, ...line(PAPER, (ink ? w : 0) + HALO), class: back }])
+      shad.push(['path', { d: moved, fill: open ? 'none' : INK, ...(ink ? line(INK, w) : {}), class: back }])
+    }
+    main.push(['path', { d: base, fill, ...(ink ? line(INK, w) : {}), class: cls }])
+  }
+  return [...halo, ...shad, ...main]
+}
+const SKIN = 'var(--with-brutal-c1, #F7D7BE)', HAIR = 'var(--with-brutal-c2, #714B35)'
+const CLOTH = 'var(--with-brutal-c4, #4D7CFE)', TINT = 'var(--with-brutal-tint, #FFF0E4)'
+const HEAD = disc(10, 5, 2.9)
+const HAIRCAP = 'M7.4 4.6 C7.5 2.95 8.6 2.1 10 2.1 C11.4 2.1 12.5 2.95 12.6 4.6 C11.25 3.75 8.75 3.75 7.4 4.6 Z'
+const BODY = 'M7 11 C7 9.6 8.25 8.75 9.75 8.75 C11.25 8.75 12.5 9.6 12.5 11 H16 C17 11 17.75 11.75 17.75 12.75 V19 H14.25 V14.5 ' +
+  'H9.25 C8 14.5 7 13.5 7 12.25 Z'
+const BACK = 'M4.25 8.25 V13.5'
+const WHEEL = disc(8.25, 17, 4.75)
+const FOOT = 'M13.75 20.75 H19.25'
+const P = 1.7 // the person's ink, as on the brutal avatars
 export default function render() {
   return [
-    ['path', { d: sd(WHEEL), ...LINE(3.2), fill: 'none', class: 'wm-shadow' }],
-    ['path', { d: sd(BODY), ...LINE(3.6), fill: 'none', class: 'wm-shadow' }],
-    ['path', { d: sd(HEADP), fill: INK, ...LINE(IN), class: 'wm-shadow' }],
-    ['path', { d: at(WHEEL), ...LINE(3.2), fill: 'none', class: 'wm-k' }],
-    ['path', { d: at(WHEEL), ...CORE(TINT, 1.2), class: 'wm-k' }],
-    ['path', { d: at(FOOT), ...LINE(2.2), fill: 'none', class: 'wm-k' }],
-    ['path', { d: at(CASTER), fill: CAST, ...LINE(IN), class: 'wm-k' }],
-    ['path', { d: at(BODY), ...LINE(3.6), fill: 'none', class: 'wm-k' }],
-    ['path', { d: at(BODY), ...CORE(CLOTH, 2), class: 'wm-k' }],
-    ['path', { d: at(HEADP), fill: SKIN, ...LINE(IN), class: 'wm-k' }],
-    ['path', { d: at(HAIRP), fill: HAIR, class: 'wm-k' }],
+    ...layer([{ d: BACK }, { d: WHEEL, fill: TINT }]),
+    ['path', { d: sh(disc(8.25, 17.75, 1.2), S, S), fill: INK, class: 'wm-k' }],
+    ...layer([{ d: BODY, fill: CLOTH, w: P }, { d: HEAD, fill: SKIN, w: P }, { d: FOOT, w: 2 }]),
+    ['path', { d: sh(HAIRCAP, S, S), fill: HAIR, ...line(INK, 1), class: 'wm-k' }],
   ]
 }

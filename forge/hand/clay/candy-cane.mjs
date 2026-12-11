@@ -1,4 +1,4 @@
-// forge/hand/clay/candy-cane.mjs: a clay candy cane: a white hooked cane with bold red diagonal stripes pressed on
+// forge/hand/clay/candy-cane.mjs: a clay candy cane: a white hooked cane with bold red diagonal stripes painted
 // all the way round the hook and down the shaft, with deep red shading at its edges so it reads on white (the generated
 // cane was pale with dark dashes). Same model and light (_clay-core.mjs); the stripes are the cane cut by diagonal bands.
 import { parsePath } from '../../kernel/geom.mjs'
@@ -32,8 +32,8 @@ const CANE = 'M16.1 20.4V8A5.6 5.6 0 0 0 4.9 8V10.4A1.6 1.6 0 0 0 8.1 10.4V8A2.4
 function stripes() {
   const cane = parsePath(CANE).map(s => s.pts)
   const out = []
-  for (let c = 9.6; c < 38; c += 3.4) {
-    const band = [[c - 30, 30], [c + 30, -30], [c + 1.6 + 30, -30], [c + 1.6 - 30, 30]]
+  for (let c = 9.4; c < 38; c += 3.6) {
+    const band = [[c - 30, 30], [c + 30, -30], [c + 1.9 + 30, -30], [c + 1.9 - 30, 30]]
     const set = intersectSets(setOf(cane), [band])
     if (set.length) out.push(set)
   }
@@ -44,7 +44,13 @@ export default function render(icon) {
   const name = (icon && icon.name) || 'candy-cane'
   const nodes = build(skeleton(name, [
     { d: CANE, plate: 'K', fill: true },
-    ...stripes().map(set => ({ d: 'M0 0', set, plate: 'A', fill: true })),
   ]))
+  // the stripes lie on the cane's lit face: after its shading, under its highlights
+  const d = stripes().flat().map(r => 'M' + r.map(p => tf(p[0], p[1]).join(' ')).join('L') + 'Z').join('')
+  let at = -1
+  nodes.forEach((n, i) => { if (n[0] !== 'defs' && n[1].class === 'wm-k') at = i })
+  nodes.splice(at + 1, 0,
+    ['path', { d, fill: 'var(--with-clay-c2, #F0384E)', class: 'wm-k' }],
+    ['path', { d, fill: 'var(--with-clay-shadow, #7A1026)', 'fill-opacity': 0.12, stroke: 'var(--with-clay-c3, #B81F35)', 'stroke-width': 0.2, 'stroke-linejoin': 'round', class: 'wm-k' }])
   return nodes.map(n => recolor(n, CANDY))
 }

@@ -23,7 +23,7 @@
 import { area, simplify, fmt, arclen, circle, pointInRing, distToPolyline } from '../kernel/geom.mjs'
 import { model, U, D_, I_, cleanSet, ringArea, bboxOf, depths, mapSet, insideFrac } from './_soft3d-model.mjs'
 import { pathD } from './_soft3d-path.mjs'
-import { modeOf, depthOf, paletteFor, capOf, isLens, tuneOf } from './_soft3d-tune.mjs'
+import { modeOf, depthOf, paletteFor, capOf, isLens, tuneOf, PUFFY_OBJECTS } from './_soft3d-tune.mjs'
 import { dilate, erode } from '../kernel/bool.mjs'
 import { classify, paintMods, modExtents, isModName, heal, modAccent } from './_soft3d-mods.mjs'
 import { pathSet, N_ } from './_soft3d-model.mjs'
@@ -115,6 +115,11 @@ function thickOf(M) {
   M.__thick = t
   return t
 }
+// which icons get inflated, pillowy volume (the rest keep crisp box volume)
+function puffyOf(icon, mode) {
+  if (mode === 'front') return true
+  return false
+}
 const centroid = set => { const b = bboxOf([set]); return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : [12, 12] }
 const roundness = ring => { const a = Math.abs(area(ring)), p = arclen(ring, true); return p > 0 ? 4 * Math.PI * a / (p * p) : 0 }
 
@@ -126,7 +131,10 @@ export function build(icon, lite = 0, opts = {}) {
   LITE = lite
   // a modifier drawn on its whole base (_soft3d-mods.mjs wholeIcon): mode, depth and colours follow the base
   const as = icon.__as ? { ...icon, name: icon.__as } : icon
-  const mode = modeOf(as) === 'object' ? 'object' : 'front'
+  let mode = modeOf(as) === 'object' ? 'object' : 'front'
+  const pmode = mode // the palette keeps the object's natural colours
+  // an organic object (fruit, a balloon, a flower) is a soft inflated form seen face-on, not an extruded slab
+  if (mode === 'object' && (opts.mods || opts.puffy) && PUFFY_OBJECTS.has(as.name)) mode = 'front'
   const T = tuneOf(as)
   let M0 = MODELS.get(icon)
   if (!M0) {
@@ -140,10 +148,12 @@ export function build(icon, lite = 0, opts = {}) {
   }
   const M = { ...M0 }
   if (!M.mass.length && !M.S.length && !M.ground.length && !M.parts.length) return null
-  const pal = paletteFor(as, mode)
+  const pal = paletteFor(as, pmode)
   const mods = M0.mods || []
   if (mods.length) { const ma = modAccent(icon.name, pal.c1); if (ma && mods.some(m => m.kind !== 'object')) pal.accent = ma }
   const lens = isLens(as)
+  // soft, inflated forms: front-facing symbols and living things, and organic objects (fruit, balls, bells, plants)
+  const puffy = opts.puffy !== false && (opts.mods || opts.puffy) && puffyOf(as, mode)
   const col = r => `var(--with-soft3d-${r}, ${pal[r]})`
   const id = n => `wg-soft3d-${icon.name || 'icon'}-${n}`
 
@@ -364,9 +374,12 @@ export function build(icon, lite = 0, opts = {}) {
     // the face
     const fd = dOf(face)
     P_(fd, { fill: col(role), 'fill-rule': 'evenodd' }, cls)
-    if (!so.text) P_(fd, { fill: faceShade(), 'fill-rule': 'evenodd' }, cls)
-    // the bevel: a band just inside the face's rim, shaded with the halfway normal
-    if (!so.text && (LITE < 2 || so.body)) bevel(set, dep, so, cls)
+    if (puffy && !so.text && !so.wheel) inflate(face, cls, so)
+    else {
+      if (!so.text) P_(fd, { fill: faceShade(), 'fill-rule': 'evenodd' }, cls)
+      // the bevel: a band just inside the face's rim, shaded with the halfway normal
+      if (!so.text && (LITE < 2 || so.body)) bevel(set, dep, so, cls)
+    }
     // a round raised part: a dish (speaker, dial, button) or, on a camera, a glass lens
     if (so.round) {
       const r0 = set[0], a = ringArea(r0), bx = bboxOf([[r0]])
@@ -406,6 +419,38 @@ export function build(icon, lite = 0, opts = {}) {
         }
       }
     }
+  }
+
+  // INFLATED volume (soft, pillowy forms): the face is a dome, not a flat plate. Light layers are the face eroded
+  // inward and pushed toward the light (brighter toward the upper-left middle, a soft specular spot), dark layers are
+  // the crescents left when the face is shifted away from its lower-right rim, a thin rim light runs along the upper left.
+  function inflate(face0, cls, so) {
+    const face = cleanSet(face0.map(r => simplify(r, 0.04 + LITE * 0.03, true)).filter(r => r.length > 2))
+    if (!face.length) return
+    const A = face.reduce((a, r, i) => a + (depths(face)[i] % 2 ? -1 : 1) * ringArea(r), 0), Pm = face.reduce((a, r) => a + arclen(r, true), 0)
+    const h = Math.min(6.5, Math.max(0.5, 2 * A / Math.max(Pm, 0.01))) // ~ half the form's thickness (screen u)
+    const sh = (set, dx, dy) => set.map(r => r.map(p => [p[0] + dx, p[1] + dy]))
+    const lay = (set, paint) => { if (set && set.length) P_(dRaw(set), paint, cls) }
+    const op = so.body ? 1 : 0.8
+    // soft-edged paints (bounding-box gradients fade each layer out toward its own edge, so no layer shows a hard rim)
+    const glow = grad('pg', i => ['radialGradient', { id: i, cx: 0.5, cy: 0.5, r: 0.5 }, [stop(0, 'shine', 0.7), stop(0.55, 'shine', 0.28), stop(1, 'shine', 0)]])
+    const dome = grad('pd', i => ['radialGradient', { id: i, cx: 0.42, cy: 0.4, r: 0.6 }, [stop(0, 'shine', 0.3), stop(0.6, 'shine', 0.12), stop(1, 'shine', 0)]])
+    const turn = grad('pt', i => ['linearGradient', { id: i, x1: 0.15, y1: 0.1, x2: 0.85, y2: 0.95 }, [stop(0, 'shadow', 0), stop(0.55, 'shadow', 0.08), stop(1, 'shadow', 0.36)]])
+    P_(dOf(face), { fill: faceShade(), 'fill-rule': 'evenodd' }, cls)
+    try {
+      // the turned-away lower right: the crescent left when the face slides toward the light, darker toward its rim
+      lay(D_(face, sh(face, -0.3 * h - 0.1, -0.38 * h - 0.12)), { fill: turn })
+      // the dome: the face eroded and pushed toward the light, glowing softly
+      const er1 = erode(face, 0.3 * h)
+      if (er1.length) lay(I_(face, sh(er1, -0.1 * h, -0.13 * h)), { fill: dome })
+      // the soft specular spot high on the upper left
+      if (LITE < 3) {
+        const er = erode(face, 0.62 * h)
+        if (er.length) lay(I_(face, sh(er, -0.3 * h, -0.4 * h)), { fill: glow, 'fill-opacity': fmt(op) })
+      }
+      // a thin rim light along the upper-left edge
+      lay(D_(face, sh(face, 0.06 * h + 0.14, 0.08 * h + 0.17)), { fill: col('shine'), 'fill-opacity': fmt(0.26 * op) })
+    } catch { /* the gradient alone */ }
   }
 
   function bevel(set, dep, so, cls) {

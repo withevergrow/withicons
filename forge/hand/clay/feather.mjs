@@ -1,5 +1,5 @@
 // forge/hand/clay/feather.mjs — a violet clay feather: a long curved vane sweeping up to a fine tip at the upper right,
-// the quill pressed along its centre as a crease, one split notch cut into the lower edge, and a short cream quill tip
+// the quill pressed along its centre as a crease, a split notch cut into each edge, and a short cream quill tip
 // out of the base. The generated feather was a leaf-like blob beside a loose orange stick; here vane, quill and notch
 // read as one feather. Same model and light as the generator (_clay-core.mjs).
 import { parsePath } from '../../kernel/geom.mjs'
@@ -26,6 +26,7 @@ const VANE = 'M6.75 18C4.5 12 9.5 4.5 21 2.5C20 12 14 17.5 6.75 18Z'
 const RACHIS = 'M8 16.6C11.25 12.9 15.25 8.3 19.6 3.9'
 // the split: a narrow wedge cut in from the lower edge toward the quill
 const NOTCH = 'M18.9 15.1L14.7 11.9L16.5 16.6Z'
+const NOTCH_TOP = 'M10.3 5.7L12.7 8.6L12.2 5.1Z'
 const TIP = 'M3.5 20.5L7.75 16.25'
 
 export default function render(icon) {
@@ -34,7 +35,7 @@ export default function render(icon) {
     { d: 'M13.5 10A0.5 0.5 0 1 0 13.5 9.99Z', f: VANE, plate: 'K' },
     { d: RACHIS, plate: 'K' },
     { d: TIP, plate: 'A' },
-  ], [NOTCH]))
+  ], [NOTCH, NOTCH_TOP]))
   recolor(nodes)
   return nodes
 }

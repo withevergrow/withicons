@@ -49,7 +49,7 @@ function build(groups) {
 const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
 const ROPE = 'M2.5 3.5Q12 10 21.5 3.5'
 // a cracker hung at (cx, top), leaning by a (radians), w wide and h long; band = middle third in c1
-function cracker(cx, top, a, w = 4.4, h = 8.5) {
+function cracker(cx, top, a, w = 4.2, h = 8.5) {
   const u = [Math.sin(-a), Math.cos(a)], n = [Math.cos(a), Math.sin(a)]
   const P = (t, v) => [cx + u[0] * t + n[0] * v, top + u[1] * t + n[1] * v]
   return [
@@ -63,10 +63,10 @@ const star = (cx, cy, r, k) => {
   return poly(pts)
 }
 export default function render() {
-  const L = cracker(5.5, 5.25, 0.3), M = cracker(12, 6.75, 0), Rr = cracker(18.5, 5.25, -0.3)
+  const L = cracker(5.75, 5.25, 0.17), M = cracker(12, 6.75, 0), Rr = cracker(18.25, 5.25, -0.17)
   return build([
     [{ d: ROPE, line: W, flat: true }],
     [L[0], M[0], Rr[0]], [L[1], M[1], Rr[1]],
-    [{ d: star(12, 19.5, 2.5, 0.45), fill: C1, w: 1.6, flat: true, cls: 'wm-s' }],
+    [{ d: star(12, 19.4, 2.7, 0.6), fill: C1, w: 1.5, flat: true, cls: 'wm-s' }],
   ])
 }

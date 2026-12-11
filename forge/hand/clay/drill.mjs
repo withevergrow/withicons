@@ -39,7 +39,7 @@ export default function render(icon) {
   if (!nodes) return nodes
   const { col } = colorsFor(sk)
   // the twist bit: a pale steel rod tapering to a point, with dark spiral flutes and a lit top edge
-  const [x0, y0] = tf(17.6, 8), [x1] = tf(22.6, 8), w = 0.72
+  const [x0, y0] = tf(17.6, 8), [x1] = tf(23.2, 8), w = 0.85
   const rod = `M${x0} ${r2(y0 - w)}H${r2(x1 - 1)}L${x1} ${y0}L${r2(x1 - 1)} ${r2(y0 + w)}H${x0}Z`
   const drop = rod.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${r2(+x + 0.08)} ${r2(+y + 0.32)}`)
   nodes.push(['path', { d: drop, fill: col('shadow'), 'fill-opacity': 0.35, class: 'wm-a' }])

@@ -56,8 +56,8 @@ function star(cx, cy, r, k) {
 export default function render() {
   return build([
     [{ d: poly([[10.5, 18], [13.5, 18], [13.5, 21.25], [10.5, 21.25]]), fill: ACC }],
-    [{ d: tier(11.5, 19, 8.25), fill: C4 }, { d: tier(8.5, 14.5, 6.25), fill: C4 }, { d: tier(6.25, 10.5, 4.25), fill: C4 },
+    [{ d: tier(12, 19.25, 8.5), fill: C4 }, { d: tier(9, 15, 6.5), fill: C4 }, { d: tier(6.5, 10.75, 4.5), fill: C4 },
       { c: [14.75, 10.75, 1.6], fill: C2, w: 1.5, flat: true }, { c: [7.75, 14.75, 1.6], fill: C1, w: 1.5, flat: true }, { c: [16.25, 19, 1.6], fill: C3, w: 1.5, flat: true }],
-    [{ d: star(12, 5, 2.4, 0.45), fill: C1, cls: 'wm-a' }],
+    [{ d: star(12, 4.9, 2.9, 0.5), fill: C1, w: 1.8, flat: true, cls: 'wm-a' }],
   ])
 }

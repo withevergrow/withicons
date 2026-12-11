@@ -1,5 +1,5 @@
 // forge/hand/brutal/sky-lantern.mjs — a sky lantern: a pink paper body, broad and domed at the top and tapering to its open base,
-// a yellow base ring, one ink seam and a yellow flame hanging under the opening; thick ink with the paper keyline so it stays on dark pages
+// and a yellow flame glowing inside just above the open base; thick ink with the paper keyline so it stays on dark pages
 // (the generated drawing was a floating gem-like hexagon on dark). Motion: whole lantern sways from 12 2 (wm-k), the
 // flame is parts.A (wm-a, sways about 12 14).
 
@@ -47,13 +47,10 @@ function build(groups) {
   return out
 }
 const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
-const BODY = 'M4.75 5.5C4.75 3 8 1.75 12 1.75C16 1.75 19.25 3 19.25 5.5L16.25 15.25H7.75Z'
-const RING = 'M7.25 14.75H16.75V16.75H7.25Z'
-const SEAMS = 'M12 2.5V14'
-const FLAME = 'M12 16.25C13.9 17.9 14.2 19 14.2 19.9A2.2 2.2 0 0 1 9.8 19.9C9.8 19 10.1 17.9 12 16.25Z'
+const BODY = 'M5 6C5 3 8.25 1.75 12 1.75C15.75 1.75 19 3 19 6L16.5 18.75H7.5Z'
+const FLAME = 'M12 11.25C14 13 14.3 14.1 14.3 15A2.3 2.3 0 0 1 9.7 15C9.7 14.1 10 13 12 11.25Z'
 export default function render() {
   return build([
-    [{ d: FLAME, fill: C1, cls: 'wm-a' }],
-    [{ d: BODY, fill: C2 }, { d: RING, fill: C1 }, { d: SEAMS, line: 1.5, inner: true }],
+    [{ d: BODY, fill: C2 }, { d: FLAME, fill: C1, w: 1.6, inner: true, cls: 'wm-a' }],
   ])
 }

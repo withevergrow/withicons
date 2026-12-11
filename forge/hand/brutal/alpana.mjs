@@ -1,4 +1,4 @@
-// forge/hand/brutal/alpana.mjs — a kolam / alpana: four pink petals on the axes around a yellow centre, with four ink dots between them,
+// forge/hand/brutal/alpana.mjs — a kolam / alpana: one pink four-lobed flower around a yellow centre, with four ink dots between them,
 // one clean symmetric flower so it reads as rangoli at 16px (the generated drawing was a tangled swirl whose ink vanished
 // on dark). House recipe with the paper keyline. Motion: whole spins (wm-k), the dots twinkle (parts.A, wm-a).
 
@@ -46,14 +46,25 @@ function build(groups) {
   return out
 }
 const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
-const PETAL = [[12, 9.5], [9.1, 8.25], [8.9, 4.75], [12, 2.75], [15.1, 4.75], [14.9, 8.25], [12, 9.5]]
-const rot = (p, k) => { let x = p[0] - 12, y = p[1] - 12; for (let i = 0; i < k; i++) [x, y] = [-y, x]; return [12 + x, 12 + y] }
-const petal = k => { const q = PETAL.map(p => rot(p, k)).map(p => f(p[0]) + ' ' + f(p[1])); return 'M' + q[0] + 'C' + q[1] + ' ' + q[2] + ' ' + q[3] + 'C' + q[4] + ' ' + q[5] + ' ' + q[6] + 'Z' }
-const R = 8.1 / Math.SQRT2
+// the flower as one silhouette: four round lobes (radius LR, LD out on the axes) joined by soft valleys on the diagonals
+const LR = 3.5, LD = 5.5, VR = 4.6, SPAN = 118 * Math.PI / 180
+function flower() {
+  const q = p => f(p[0]) + ' ' + f(p[1]), at = (c, r, a) => [c[0] + r * Math.cos(a), c[1] + r * Math.sin(a)]
+  let d = ''
+  for (let k = 0; k < 4; k++) {
+    const th = -Math.PI / 2 + k * Math.PI / 2, C = at([12, 12], LD, th)
+    const e1 = at(C, LR, th - SPAN), e2 = at(C, LR, th + SPAN), v = at([12, 12], VR, th + Math.PI / 4)
+    const n1 = at(C, LR, th + Math.PI / 2 + SPAN)
+    d += (k ? 'L' : 'M') + q(e1) + 'A' + LR + ' ' + LR + ' 0 1 1 ' + q(e2) + 'Q' + q(v) + ' '
+    const C2 = at([12, 12], LD, th + Math.PI / 2)
+    d += q(at(C2, LR, th + Math.PI / 2 - SPAN))
+  }
+  return d + 'Z'
+}
+const R = 8.75 / Math.SQRT2
 export default function render() {
   return build([
-    [0, 1, 2, 3].map(k => ({ d: petal(k), fill: C2 })),
-    [{ c: [12, 12, 2.6], fill: C1 }],
+    [{ d: flower(), fill: C2 }, { c: [12, 12, 2.3], fill: C1, w: 1.5, inner: true }],
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ c: [12 + a * R, 12 + b * R], fill: INK, w: 0, flat: true, cls: 'wm-a' })).map(s => ({ ...s, c: [...s.c, 1.25] })),
   ])
 }

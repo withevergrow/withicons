@@ -1,5 +1,5 @@
 // forge/hand/clay/shrimp.mjs — an orange clay shrimp curled into one C: a plump head at the upper right with a pointed
-// rostrum, a glossy eye and two long feelers sweeping back over the top, a body of pressed segment bands that narrows
+// rostrum, a glossy eye and two long feelers reaching forward over the rostrum, a body of pressed segment bands that narrows
 // round the left and tucks under into a three-lobed tail fan at the lower right, small legs along the inner curve.
 // The generated drawing broke into fragments; here one tapering ribbon carries the whole body for the clay model
 // (_clay-core build), same light as the family.
@@ -67,7 +67,7 @@ export default function render(icon) {
   const legs = [0.12, 0.22, 0.32, 0.42, 0.52].map(t => { const [ax, ay] = at(t, R - W(t) * 0.42), [bx, by] = at(t + 0.03, R - W(t) * 0.42 - 1.6); return `M${ax} ${ay}L${bx} ${by}` }).join('')
   const back = nodes.findIndex(nd => nd[1] && nd[1].class === 'wm-k')
   nodes.splice(back, 0, ['path', { d: T(legs), stroke: col('shadow'), 'stroke-opacity': 0.55, 'stroke-width': 0.55, 'stroke-linecap': 'round', class: 'wm-k' }])
-  // two long feelers sweeping back over the top
-  nodes.push(['path', { d: T(`M${hx + 1.4} ${hy - 1.9}C${hx} ${hy - 6.4} ${hx - 6} ${hy - 7.2} ${hx - 11.2} ${hy - 3.4}M${hx + 0.4} ${hy - 2.4}C${hx - 1.6} ${hy - 5.4} ${hx - 5} ${hy - 6} ${hx - 8.6} ${hy - 4.8}`), stroke: col('shadow'), 'stroke-opacity': 0.75, 'stroke-width': 0.42, 'stroke-linecap': 'round', class: 'wm-k' }])
+  // two long feelers reaching forward and up past the rostrum
+  nodes.push(['path', { d: T(`M${hx + 1.2} ${hy - 2.2}C${hx + 1.6} ${hy - 5.4} ${hx + 3.4} ${hy - 7} ${hx + 5.8} ${hy - 7.4}M${hx + 2} ${hy - 1.9}C${hx + 3} ${hy - 3.9} ${hx + 4.6} ${hy - 4.9} ${hx + 6.6} ${hy - 5}`), stroke: col('c1'), 'stroke-width': 0.48, 'stroke-linecap': 'round', class: 'wm-k' }])
   return nodes.map(nd => recolor(nd, ORANGE))
 }

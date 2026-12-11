@@ -38,7 +38,7 @@ function shadow(out, fills, lines = '', sw = T.SW) {
 }
 
 // a cracker: a rounded tube from the cord (12, y) hanging down and out at ANG below the horizontal, LEN long, W thick
-const ANG = 48 * Math.PI / 180, LEN = 7.5, W = 4.2, R = 1.1
+const ANG = 24 * Math.PI / 180, LEN = 8.25, W = 4.75, R = 1.25
 function cracker(y, side) {
   const ux = side * Math.cos(ANG), uy = Math.sin(ANG), px = -uy * side, py = ux * side
   const P = (u, v) => `${r2(12 + u * ux + v * px)} ${r2(y + u * uy + v * py)}`
@@ -50,12 +50,12 @@ function cracker(y, side) {
     lit: `M${P(1.9, -h + 1)}L${P(LEN - 3.5, -h + 1)}`,
   }
 }
-const CR = [[4, -1], [8.25, 1], [12.5, -1]].map(([y, s]) => cracker(y, s))
+const CR = [[4.25, -1], [9.25, 1], [14.25, -1]].map(([y, s]) => cracker(y, s))
 const BODIES = CR.map(c => c.body).join('')
-const CORD = 'M12 3V16.5'
-const LOOP = dot(12, 2.25, 0.9)
-const FUSE = 'M12 16.5C12 18.25 14.5 17.75 15 19'
-const SPARK = 'M15.25 17L15.9 18.35L17.25 19L15.9 19.65L15.25 21L14.6 19.65L13.25 19L14.6 18.35Z'
+const CORD = 'M12 2.75V16.5'
+const LOOP = dot(12, 2, 0.85)
+const FUSE = 'M12 16.5C12 18.25 14 17.75 14.75 18.75'
+const SPARK = 'M15 16.5L15.8 18.2L17.5 19L15.8 19.8L15 21.5L14.2 19.8L12.5 19L14.2 18.2Z'
 
 export default function render() {
   const out = tile(undefined, 0, [lin(3, 0, Y(4), 0, Y(19), [stop(0, 'c1', 0.45), stop(1, 'c1', 0.72)])])
@@ -72,7 +72,7 @@ export default function render() {
     out.push(['path', { d: M(c.body), stroke: col('shadow'), 'stroke-width': 0.95 }])
   }
   // the cord again over the tied ends
-  out.push(['path', { d: M('M12 4V15'), stroke: col('shadow'), 'stroke-width': T.SW }])
+  out.push(['path', { d: M('M12 3.5V16.5'), stroke: col('shadow'), 'stroke-width': T.SW }])
   // one spark at the end of the fuse (the S part: it crackles)
   out.push(['path', { d: M(SPARK), fill: col('accent'), stroke: col('shadow'), 'stroke-width': 0.6, class: 'wm-s' }])
   return out

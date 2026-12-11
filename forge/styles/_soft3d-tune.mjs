@@ -350,3 +350,8 @@ const TUNE = { tent: { onlyFill: true }, 'dragon-head': { roles: ['c2'] }, ship:
   // one colour for every raised part: a loaf's scoring, a croissant's folds, a face's features
   bread: { roles: ['c2'] }, baguette: { roles: ['c2'] }, croissant: { roles: ['c3'] }, wheat: { roles: ['c3'] }, worried: { roles: ['c2'] } }
 export const tuneOf = icon => TUNE[icon.name] || {}
+
+// organic objects drawn as soft, inflated forms seen face-on (no extruded side walls): fruit, food, balloons, flowers
+export const PUFFY_OBJECTS = new Set(words(`avocado balloon banana boxing-glove carrot cherry chili choco-strawberry dumpling ear
+  flower grape jack-o-lantern jalebi mandarin-orange peach poinsettia red-lantern rose rugby virus tooth lightbulb lightbulb-off
+  mouse heart-balloon water-balloon bell-concierge`))

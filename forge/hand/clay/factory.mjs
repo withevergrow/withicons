@@ -22,7 +22,7 @@ const rr = (x0, y0, x1, y1, r) => `M${x0 + r} ${y0}H${x1 - r}Q${x1} ${y0} ${x1} 
 
 // hall with a sawtooth roof (each tooth rises steeply on its right) and the chimney, as one outline
 const BODY = 'M2.5 20.5V12.25L7 9.25V12.25L11.5 9.25V12.25L16 9.25V6.5Q16 5.5 17 5.5H19.5Q20.5 5.5 20.5 6.5V20.5Q20.5 21.5 19.5 21.5H3.5Q2.5 21.5 2.5 20.5Z'
-const WINDOWS = [5, 9.25, 13.5].map(x => [x, 14.5])
+const WINDOWS = [5.25, 9.5, 13.75].map(x => [x, 14.5])
 
 export default function render(icon) {
   const name = (icon && icon.name) || 'factory'
@@ -30,17 +30,17 @@ export default function render(icon) {
     { d: ring(7, 18.5, 0.3), f: BODY, plate: 'K' },
     { d: ring(18.25, 9, 0.3), plate: 'K' },
     { d: ring(13, 18.5, 0.3), plate: 'K' },
-    ...WINDOWS.map(([x, y]) => ({ d: ring(x, y + 0.6, 0.2), f: rr(x - 1.35, y - 1, x + 1.35, y + 2.25, 0.45), plate: 'A' })),
+    ...WINDOWS.map(([x, y]) => ({ d: `M${x} ${y - 0.4}V${y + 1.1}`, f: rr(x - 1.15, y - 1.6, x + 1.15, y + 2.3, 0.35), plate: 'A' })),
   ])
   const nodes = build(sk)
   if (!nodes) return nodes
   const { col } = colorsFor(sk)
   // smoke: two soft cream puffs over the chimney (shadowed underneath, lit at the top left)
-  for (const [x, y, r] of [[17.6, 3.4, 1.35], [20.6, 2.2, 1.0]]) {
+  for (const [x, y, r] of [[18.1, 3.5, 1.55], [20.9, 1.95, 1.1]]) {
     const [cx, cy] = tf(x, y)
-    nodes.push(['path', { d: ellD(cx + 0.06, cy + 0.22, r, r * 0.9), fill: col('shadow'), 'fill-opacity': 0.18, class: 'wm-deco' }])
+    nodes.push(['path', { d: ellD(cx + 0.06, cy + 0.22, r, r * 0.9), fill: col('shadow'), 'fill-opacity': 0.25, class: 'wm-deco' }])
     nodes.push(['path', { d: ellD(cx, cy, r, r * 0.9), fill: col('tint'), class: 'wm-deco' }])
-    nodes.push(['path', { d: ellD(cx + r * 0.12, cy + r * 0.25, r * 0.8, r * 0.55), fill: col('c1'), 'fill-opacity': 0.18, class: 'wm-deco' }])
+    nodes.push(['path', { d: ellD(cx + r * 0.12, cy + r * 0.25, r * 0.8, r * 0.55), fill: col('c1'), 'fill-opacity': 0.3, class: 'wm-deco' }])
     nodes.push(['path', { d: ellD(cx - r * 0.35, cy - r * 0.35, r * 0.32, r * 0.2, -40), fill: col('shine'), 'fill-opacity': 0.9, class: 'wm-shine' }])
   }
   return nodes

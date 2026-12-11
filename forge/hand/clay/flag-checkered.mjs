@@ -25,7 +25,7 @@ const r2 = n => Math.round(n * 100) / 100
 const tf = (x, y) => [r2((x - 12) * K.SCALE + 12 + K.TX), r2((y - 12) * K.SCALE + 12 + K.TY)]
 const circ = (x, y, r) => `M${x + r} ${y}A${r} ${r} 0 1 1 ${x - r} ${y}A${r} ${r} 0 1 1 ${x + r} ${y}Z`
 
-const FLAG = { c1: '#F6F4FF', tint: '#FFFFFF', shadow: '#2E2A55', c2: '#4A4470', c3: '#2E2A55', ink: '#262140' }
+const FLAG = { c1: '#F6F4FF', tint: '#FFFFFF', shadow: '#2E2A55', c2: '#8E88B8', c3: '#5E5890', ink: '#262140' }
 const CLOTH = 'M6.4 3.4H19.4A1 1 0 0 1 20.4 4.4V14.6A1 1 0 0 1 19.4 15.6H6.4Z'
 // checker: 6 by 5 squares over the flag face, dark where (row + col) is even (drawing coordinates)
 function checker() {

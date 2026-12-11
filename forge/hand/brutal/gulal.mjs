@@ -52,6 +52,6 @@ export default function render() {
   return build([
     [{ d: HEAP, fill: C2, cls: 'wm-a' }],
     [{ d: BOWL, fill: C1 }],
-    [{ c: [18.75, 6, 1.6], fill: C2, w: 1.6, flat: true, cls: 'wm-s' }, { c: [20.5, 2.75, 1.1], fill: C2, w: 1.6, flat: true, cls: 'wm-s' }],
+    [{ c: [17.75, 4.5, 1.2], fill: C2, w: 0, inner: true, cls: 'wm-s' }, { c: [20, 7, 0.85], fill: C2, w: 0, inner: true, cls: 'wm-s' }, { c: [6.25, 5.75, 0.85], fill: C2, w: 0, inner: true, cls: 'wm-s' }],
   ])
 }

@@ -49,7 +49,7 @@ function build(groups) {
 const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
 const FLAME = 'M12 2.75C13.5 4.25 14.1 5.25 14.1 6.1A2.1 2.1 0 0 1 9.9 6.1C9.9 5.25 10.5 4.25 12 2.75Z'
 const CANDLE = 'M9.25 10H14.75A0.75 0.75 0 0 1 15.5 10.75V18.5H8.5V10.75A0.75 0.75 0 0 1 9.25 10Z'
-const PROFILE = [[0.3, 3], [0.55, 2.2], [0.78, 2.4]]
+const PROFILE = [[0.25, 2.6], [0.5, 3.2], [0.75, 2.4]]
 function leaf(B, T) {
   const L = Math.hypot(T[0] - B[0], T[1] - B[1]), u = [(T[0] - B[0]) / L, (T[1] - B[1]) / L], n = [-u[1], u[0]]
   const P = (a, v) => [B[0] + u[0] * a * L + n[0] * v, B[1] + u[1] * a * L + n[1] * v]
@@ -57,8 +57,9 @@ function leaf(B, T) {
 }
 export default function render() {
   return build([
-    [{ d: leaf([11, 18.5], [2.75, 19]), fill: C4 }, { d: leaf([13, 18.5], [21.25, 19]), fill: C4 }],
-    [{ d: CANDLE, fill: C2 }, { c: [12, 19.25, 2], fill: ACC }],
+    [{ d: leaf([11.5, 19], [2.5, 17.5]), fill: C4 }, { d: leaf([12.5, 19], [21.5, 17.5]), fill: C4 }],
+    [{ d: CANDLE, fill: C2 }],
+    [{ c: [12, 19.4, 2.2], fill: ACC }],
     [{ d: FLAME, fill: C1, cls: 'wm-a' }],
   ])
 }

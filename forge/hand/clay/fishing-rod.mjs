@@ -67,7 +67,7 @@ export default function render(icon) {
   const [bx, by, br] = BOB
   const line = `M${TIP[0]} ${TIP[1]}Q${bx + 0.6} ${TIP[1] + 3} ${bx} ${by - br + 0.2}M${bx} ${by + br - 0.2}V${by + br + 2.4}Q${bx} ${by + br + 4} ${bx - 1.1} ${by + br + 4}Q${bx - 2} ${by + br + 4} ${bx - 2.1} ${by + br + 3.1}`
   const back = nodes.findIndex(nd => nd[1] && /wm-a/.test(nd[1].class || ''))
-  nodes.splice(back, 0, ['path', { d: T(line), stroke: col('ink'), 'stroke-opacity': 0.85, 'stroke-width': 0.5, 'stroke-linecap': 'round', class: 'wm-a' }])
+  nodes.splice(back, 0, ['path', { d: T(line), stroke: col('c1'), 'stroke-width': 0.5, 'stroke-linecap': 'round', class: 'wm-a' }])
   // white cap on the bobber's top half, a stem on top
   const [cx, cy] = tf(bx, by), r = br * K.SCALE
   nodes.push(['path', { d: `M${r2(cx - r + 0.12)} ${r2(cy - 0.1)}A${r2(r - 0.12)} ${r2(r - 0.12)} 0 0 1 ${r2(cx + r - 0.12)} ${r2(cy - 0.1)}Z`, fill: col('shine'), 'fill-opacity': 0.88, class: 'wm-a' }])
