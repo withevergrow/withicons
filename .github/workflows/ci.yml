@@ -111,9 +111,7 @@ jobs:
       - name: Lint palettes (forge/palettes/*.json)
         if: matrix.extra
         run: node forge/tools/check-palettes.mjs --quiet
-      - name: Search engine tests (packages/search)
-        if: matrix.extra && hashFiles('packages/search/package.json') != ''
-        run: npm test --workspace packages/search
+      # search tests need packages/search/dist, so they run in the build job (npm test --workspaces)
   infra:
     name: Lint CloudFormation
     runs-on: ubuntu-latest
