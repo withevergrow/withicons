@@ -1,4 +1,4 @@
-// forge/hand/sticker/rat.mjs — a die-cut rat in side view: one lilac body with a pointed snout to the right, a round ear with a pink inside, a beady eye, a pink nose and a long curled pink tail; replaces the generated drawing, a purple dome with a green tail that read as a shoe or a hat.
+// forge/hand/sticker/rat.mjs — a die-cut rat in side view: one arched lilac body (the new egg-shaped skeleton) with a pointed snout to the right, a round ear with a pink inside, a beady eye, a pink nose and a long curled pink tail; replaces the generated drawing, a purple dome with a green tail that read as a shoe or a hat.
 import { sparkleD, heartD } from '../../styles/_sticker-path.mjs'
 import { VAR, EDGE, INK, SHINE, SHADOW } from '../../styles/_sticker-tune.mjs'
 
@@ -41,10 +41,10 @@ const R = (role, hex) => `var(--with-sticker-${role}, ${hex})`
 const W = 1.5
 const gloss = (d, attrs = {}) => ['path', { d, stroke: SHINE, 'stroke-width': 1, 'stroke-opacity': 0.92, class: 'wm-shine', ...attrs }]
 
-const BODY = 'M5 16.1C5 12.3 8.2 9.8 12 9.8C15.1 9.8 17.4 11.4 19.4 13.6L20.9 15.2C21.4 15.8 21 16.6 20.2 16.7L18.6 17H6.3C5.5 17 5 16.7 5 16.1Z'
-const EAR = circ(14.2, 9.6, 2.3)
-const TAIL = 'M5.4 15.8C2.8 15.8 2.2 18.6 3.6 19.8C5 21 8 20.8 11 20'
-const FEET = 'M8.6 17V18.2M15 17V18.2'
+const BODY = 'M8.75 17.25C5.75 17.25 4.5 15.25 4.5 13C4.5 9.5 7.25 7.25 10.75 7.25C13.5 7.25 15.25 8.5 16.75 10.25L19.75 13.5C20.5 14.25 20.25 15.25 19.25 15.5L17.5 15.9C16.75 16.9 15.75 17.25 14.5 17.25H8.75Z'
+const EAR = circ(13.6, 7.4, 2.1)
+const TAIL = 'M5 15.5C2.75 15.75 2.25 18.25 3.5 19.25C4.75 20.25 6.75 20.1 8.5 19.75'
+const FEET = 'M10 17.25V18.4M14.75 17.25V18.4'
 export default function render() {
   const fur = R('c1', '#B9A6E8'), pink = R('c2', '#FF9FC6')
   return [
@@ -53,12 +53,12 @@ export default function render() {
     ...tube(FEET, pink, 1.2),
     ['path', { d: BODY, fill: fur, stroke: INK, 'stroke-width': W }],
     ['path', { d: EAR, fill: fur, stroke: INK, 'stroke-width': W }],
-    ['path', { d: circ(14.2, 9.6, 1.05), fill: pink }],
-    ['path', { d: circ(17.3, 12.9, 0.75), fill: INK }],
-    ['path', { d: circ(20.6, 15.8, 0.75), fill: pink, stroke: INK, 'stroke-width': 0.8 }],
-    ['path', { d: 'M18.6 15.2L20.2 14M18.8 16.2H21.2', stroke: INK, 'stroke-width': 0.6, 'stroke-opacity': 0.5 }],
-    gloss('M7.4 13.4Q8.6 11.8 10.6 11.4'),
-    ['path', { d: sparkleD(21, 4.8, 1.6), fill: VAR('lemon'), class: 'wm-deco' }],
-    ['path', { d: sparkleD(4.2, 6.6, 1.1), fill: VAR('sky'), class: 'wm-deco' }],
+    ['path', { d: circ(13.6, 7.4, 1), fill: pink }],
+    ['path', { d: circ(15.4, 11.7, 0.8), fill: INK }],
+    ['path', { d: circ(19.85, 14.4, 0.7), fill: pink, stroke: INK, 'stroke-width': 0.8 }],
+    ['path', { d: 'M18.2 14.5L16.6 14.1M18.2 15.4L16.7 15.9', stroke: INK, 'stroke-width': 0.6, 'stroke-opacity': 0.5 }],
+    gloss('M6.6 12.4Q7.3 10.1 9.6 9.3'),
+    ['path', { d: sparkleD(20.4, 5.2, 1.6), fill: VAR('lemon'), class: 'wm-deco' }],
+    ['path', { d: sparkleD(4.4, 5.6, 1.1), fill: VAR('sky'), class: 'wm-deco' }],
   ]
 }

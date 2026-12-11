@@ -1,5 +1,6 @@
-// forge/hand/retro/rat.mjs — a rat in side view walking right: a long sunset-banded body with a pointed snout and red
-// nose, a round ear with a red inner set back on the head, an ink eye, two small feet and a long thin tail.
+// forge/hand/retro/rat.mjs — a rat in side view walking right (the arched egg-body skeleton): a sunset-banded body with
+// a pointed snout and ink nose, a round red ear tucked behind the head, an ink eye, two small feet and a
+// long curled tail; the earlier drawing was a flat wedge whose huge ear ring read as a second eye.
 import * as F from '../../styles/_retro-field.mjs'
 import { loopsD, K } from '../../styles/_retro-core.mjs'
 import { parsePath } from '../../kernel/geom.mjs'
@@ -65,14 +66,12 @@ const HEX0 = { 1: '#F4B53F', 2: '#EF7D2D', 3: '#DE4B3A', 4: '#178A86', shadow: '
 const HEX = HEX0
 export default function render() {
   F.setClip(null)
-  const body = R('M5.6 17.4 C4 17.4 3.6 16 4 14.2 C5 10.6 8.4 9 12 9 C15.4 9 17.4 10.4 19.6 12.8 L21.6 14.8 Q22.4 15.8 21.4 16.4 Q20 17.4 18 17.4 Z')
-  const ear = D(13.6, 9.4, 2.4)
-  const earIn = D(13.6, 9.4, 0.9)
-  const tail = S('M4.2 15.8 C1.6 16 0.8 18.6 2.2 19.8 C3.4 20.8 5.2 20.2 6.6 19.6', 1.5)
-  const feet = S('M9.2 17.4 V19.6 H10.8 M15.6 17.4 V19.6 H17.2', 1.6)
+  const body = R('M8.5 18 C5.5 18 4 16 4 13.25 C4 9.5 7 6.75 11 6.75 C14 6.75 16 8.25 17.75 10.25 L20.75 13.75 C21.5 14.75 21 15.75 20 16 L18.25 16.4 C17.5 17.5 16.25 18 15 18 Z')
+  const ear = D(13.5, 5.4, 2.6)
+  const tail = S('M5 16.5 C2.5 16.75 1.75 19 3 20.25 C4.25 21.25 6.5 21 8.5 20.25', 1.5)
+  const feet = S('M10.5 18 V20 H12 M15.25 18 V20 H16.75', 1.6)
   return draw([
-    { f: body, c: [1, 2, 3], cut: [12, 14.8] },
-    { f: ear, c: 2 },
-    { f: earIn, c: 3, w: 0 },
-  ], [{ f: tail, at: 0 }, { f: feet, at: 0 }, { f: D(17.4, 12.6, 0.85) }, { f: D(21.6, 15.4, 0.9) }])
+    { f: ear, c: 3 },
+    { f: body, c: [1, 2, 3], cut: [11.75, 14.75] },
+  ], [{ f: tail, at: -1 }, { f: feet, at: -1 }, { f: D(15.6, 11.9, 0.9) }, { f: D(20.5, 14.6, 0.85) }])
 }
