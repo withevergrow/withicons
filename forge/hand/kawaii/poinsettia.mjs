@@ -25,12 +25,12 @@ const LEAVES = [18, 90, 162]
 
 export default function render() {
   const out = []
-  for (const a of LEAVES) out.push(['path', { d: leaf(a, 10.2, 3.5), fill: LEAF, 'fill-opacity': 0.9, 'stroke-width': 1.4, class: 'wm-a' }])
+  for (const a of LEAVES) out.push(['path', { d: leaf(a, 10.2, 3.5), fill: LEAF, 'fill-opacity': 0.9, 'stroke-width': 1.1, class: 'wm-a' }])
   for (const a of BRACTS) {
-    out.push(['path', { d: leaf(a, 9.6, 2.8), fill: BRACT, 'fill-opacity': 0.95, 'stroke-width': 1.4, class: 'wm-k' }])
+    out.push(['path', { d: leaf(a, 9.6, 2.8), fill: BRACT, 'fill-opacity': 0.95, 'stroke-width': 1.1, class: 'wm-k' }])
   }
   out.push(['path', { d: BRACTS.map(a => vein(a, 9.6)).join(''), stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.85, class: 'wm-shine' }])
-  out.push(['path', { d: disc(12, 12.2, 2.3), fill: CENTRE, 'stroke-width': 1.4, class: 'wm-s' }])
+  out.push(['path', { d: disc(12, 12.2, 2.3), fill: CENTRE, 'stroke-width': 1.1, class: 'wm-s' }])
   out.push(['path', { d: disc(11.2, 11.5, 0.5) + disc(12.9, 11.7, 0.5) + disc(12, 13.1, 0.5), fill: 'var(--with-kawaii-accent, #FF5C9A)', stroke: 'none', class: 'wm-s' }])
   out.push(['path', { d: sparkleD(20.8, 3.4, 1.6), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }])
   return out

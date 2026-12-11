@@ -72,7 +72,8 @@ const F = [[4, 7.75, 6.25], [7.75, 11.5, 5], [11.5, 15.25, 5.5], [15.25, 19, 7]]
 const fing = ([a, b, t]) => { const r = r2((b - a) / 2); return `M${a} 13V${r2(t + r)}A${r} ${r} 0 0 1 ${b} ${r2(t + r)}V13Z` }
 const FIST = F.map(fing).join('') + rr(4, 10, 19, 20, 3.25)
 const CREASES = 'M7.75 8.25V11.5M11.5 7.25V11.5M15.25 8.5V11.5'
-const THUMB = 'M5.5 11.5H13.75A1.75 1.75 0 0 1 15.5 13.25V13.5A1.75 1.75 0 0 1 13.75 15.25H8.5C6.5 15.25 5 14.25 4.6 12.6A.9 .9 0 0 1 5.5 11.5Z'
+const THUMB = 'M4.6 12.2C6.5 11.6 10 11.4 13.6 11.6A1.9 1.9 0 0 1 15.4 13.5A1.9 1.9 0 0 1 13.5 15.4H8.75C6.6 15.4 5 14.5 4.25 13.1A.65 .65 0 0 1 4.6 12.2Z'
+const NAIL = 'M12.6 12.35H13.55A1.15 1.15 0 0 1 13.55 14.65H12.6Z'
 
 export default function render(icon) {
   const X = ctx(NAME, 'actions', icon, 0.76, 11.5, 12.5)
@@ -83,8 +84,8 @@ export default function render(icon) {
     ...X.raised(FIST, url(3), 'wm-k'),
     X.line(CREASES, 0.75, v('shadow'), 'wm-k', { 'stroke-opacity': 0.55 }),
     // the thumb across the front, set off by a soft dark edge
-    ['path', { d: M(THUMB, D.LIP + 0.1), fill: v('shadow'), 'fill-opacity': 0.4, class: 'wm-k' }],
-    ['path', { d: M(THUMB), fill: url(3), stroke: v('shadow'), 'stroke-opacity': 0.35, 'stroke-width': 0.35, class: 'wm-k' }],
-    X.line('M7.75 17.6H15', 0.7, v('shadow'), 'wm-k', { 'stroke-opacity': 0.3 }),
+    ['path', { d: M(THUMB, D.LIP + 0.1), fill: v('shadow'), 'fill-opacity': 0.5, class: 'wm-k' }],
+    ['path', { d: M(THUMB), fill: url(3), stroke: v('shadow'), 'stroke-opacity': 0.5, 'stroke-width': 0.4, class: 'wm-k' }],
+    ['path', { d: M(NAIL), fill: v('shadow'), 'fill-opacity': 0.18, class: 'wm-k' }],
   ]
 }

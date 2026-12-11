@@ -54,9 +54,7 @@ export default function render() {
   return [
     ...paper(HULL + BLADES, [[SHAFT, 1.4]]),
     ['path', { d: HULL, fill: C(1, '#FF9563') }],
-    ['path', { d: 'M3.6 14Q12 17.8 20.4 14Q12 19 3.6 14Z', fill: C(4, '#B8243A'), opacity: 0.3 }],
     ['path', { d: HULL, stroke: INK, 'stroke-width': 1.5 }],
-    ['path', { d: 'M4.2 14H8.6M15.4 14H19.8', stroke: INK, 'stroke-width': 0.9, 'stroke-opacity': 0.45 }],
     ['path', { d: COCKPIT, fill: INK }],
     ['path', { d: 'M6 12.6Q7.6 12 9 11.7', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.92, class: 'wm-shine' }],
     // paddle (motion parts.A rocks it)

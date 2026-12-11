@@ -25,11 +25,11 @@ export default function render() {
     ['path', { d: BAND_D, fill: BAND, stroke: 'none' }],
     ['path', { d: BEARD_D, fill: BEARD, stroke: 'none' }],
     ['path', { d: 'M10.1 5.4V4.9Q10.1 4.5 10.5 4.5', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: COAT_D + HAT_D + HEAD_D + 'M9.4 20.6V21.6M14.6 20.6V21.6', 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: disc(12, 2, 1.05), fill: BAND, 'stroke-width': 1.2, class: 'wm-k' }],
-    ['path', { d: 'M8.6 11H15.4M10.6 12.6H13.4', 'stroke-width': 1, class: 'wm-k' }],
+    ['path', { d: COAT_D + HAT_D + HEAD_D + 'M9.4 20.6V21.6M14.6 20.6V21.6', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: disc(12, 2, 1.05), fill: BAND, 'stroke-width': 0.9, class: 'wm-k' }],
+    ['path', { d: 'M8.6 11H15.4M10.6 12.6H13.4', 'stroke-width': 0.75, class: 'wm-k' }],
     ['path', { d: disc(10.7, 9.2, 0.6) + disc(13.3, 9.2, 0.6), fill: FACE, stroke: 'none' }],
     ['path', { d: ell(9.7, 10.3, 0.5, 0.3) + ell(14.3, 10.3, 0.5, 0.3), fill: BLUSH, 'fill-opacity': 0.7, stroke: 'none' }],
-    ['path', { d: disc(12, 16.5, 0.7) + disc(12, 18.7, 0.7), fill: BAND, 'stroke-width': 0.9, class: 'wm-k' }],
+    ['path', { d: disc(12, 16.5, 0.7) + disc(12, 18.7, 0.7), fill: BAND, 'stroke-width': 0.7, class: 'wm-k' }],
   ]
 }

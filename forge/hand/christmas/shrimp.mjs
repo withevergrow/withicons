@@ -76,6 +76,7 @@ function ribbon(pts, hw, cap0 = false, cap1 = false) {
 const NAME = 'shrimp'
 const CX = 11.6, CY = 12.6, R = 5.3
 const pt = (deg, r = R) => [CX + r * Math.cos(deg * Math.PI / 180), CY + r * Math.sin(deg * Math.PI / 180)]
+const ANT = 'M17.9 9.2C19.4 7.6 20.6 5.6 21.1 2.9M17 8.4C17.9 6.6 18.1 4.7 17.6 2.8'
 const A0 = -22, A1 = -238
 const hw = t => 2.55 - 1.5 * Math.pow(t, 0.85)
 const at = deg => (deg - A0) / (A1 - A0)
@@ -95,7 +96,7 @@ export default function render() {
   const eye = pt(-32, R + 1.2)
   return [
     ['defs', {}, [light(0, 6, 4, 13, 21)]],
-    ['path', { d: 'M17.9 9.2C19.4 7.6 20.6 5.6 21.1 2.9M17 8.4C17.9 6.6 18.1 4.7 17.6 2.8', fill: 'none', stroke: C.ink, 'stroke-width': 0.7, 'stroke-linecap': 'round', class: 'wm-k' }],
+    cased(ANT, 0.4, 'wm-k'), stroke(ANT, C.c1, 0.4, 'wm-k'),
     cased(legs, 0.7, 'wm-k'),
     stroke(legs, C.c1, 0.7, 'wm-k'),
     ['path', { d: fan, fill: C.c1, ...INK, class: 'wm-k' }],

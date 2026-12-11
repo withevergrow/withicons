@@ -2,7 +2,9 @@
 // eyes set either side of the slash) ringed in ink with one hard ink shadow, struck through by a paper-gapped ink slash.
 // Replaces the generated drawing, where the shadow and slash fused into a heavy black mass with a scribbled antenna.
 // Roles: head c1, ears c3, ball accent, outline + shadow ink. Motion: head wm-k, slash wm-s (pulse), shadow wm-shadow.
-import { K } from '../../styles/_brutal-core.mjs'
+import { K as K0 } from '../../styles/_brutal-core.mjs'
+// thinner ink and a shorter hard shadow than the generated recipe, so the colour fields stay readable
+const K = { ...K0, W: 1.4, SHIFT: -0.45, OFF: 0.9, BOFF: 0.7, TUBE: 3.6, CORE: 1.8 }
 
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => `var(--with-brutal-${k}, ${hex})`
@@ -27,9 +29,9 @@ function build(shapes) {
 }
 
 const SHAPES = [
-  { d: 'M3.3 11.6 L3.3 15', w: 2.2 },
-  { d: 'M20.7 11.6 L20.7 15', w: 2.2 },
-  { d: 'M12 8.2 L12 5.2', w: 2.2 },
+  { d: 'M3.3 11.6 L3.3 15', w: 1.4 },
+  { d: 'M20.7 11.6 L20.7 15', w: 1.4 },
+  { d: 'M12 8.2 L12 5.2', w: 1.4 },
   { c: [12, 4, 1.8], fill: ACC },
   { d: 'M8 8.2 L16 8.2 Q19.4 8.2 19.4 11.6 L19.4 17.2 Q19.4 20.6 16 20.6 L8 20.6 Q4.6 20.6 4.6 17.2 L4.6 11.6 Q4.6 8.2 8 8.2 Z', fill: C1 },
 ]

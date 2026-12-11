@@ -6,7 +6,7 @@
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
 const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.4
 const f = n => +(+n).toFixed(2)
 // move an absolute M L C Q A H V Z path by (dx, dy)
 function mv(d, dx, dy) {
@@ -67,6 +67,6 @@ export default function render() {
   return build([
     [{ d: ROPE, line: W, flat: true }],
     [L[0], M[0], Rr[0]], [L[1], M[1], Rr[1]],
-    [{ d: star(12, 19.4, 2.7, 0.6), fill: C1, w: 1.5, flat: true, cls: 'wm-s' }],
+    [{ d: star(12, 19.4, 2.7, 0.6), fill: C1, w: 0.95, flat: true, cls: 'wm-s' }],
   ])
 }

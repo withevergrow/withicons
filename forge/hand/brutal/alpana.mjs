@@ -5,7 +5,7 @@
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
 const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.4
 const f = n => +(+n).toFixed(2)
 // move an absolute M L C Q A H V Z path by (dx, dy)
 function mv(d, dx, dy) {
@@ -64,7 +64,7 @@ function flower() {
 const R = 8.75 / Math.SQRT2
 export default function render() {
   return build([
-    [{ d: flower(), fill: C2 }, { c: [12, 12, 2.3], fill: C1, w: 1.5, inner: true }],
+    [{ d: flower(), fill: C2 }, { c: [12, 12, 2.3], fill: C1, w: 0.95, inner: true }],
     [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([a, b]) => ({ c: [12 + a * R, 12 + b * R], fill: INK, w: 0, flat: true, cls: 'wm-a' })).map(s => ({ ...s, c: [...s.c, 1.25] })),
   ])
 }

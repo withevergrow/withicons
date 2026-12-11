@@ -83,12 +83,12 @@ function ctx(NAME, icon, S, cx0, cy0, C0) {
 
 const NAME = 'shrimp'
 const O = [12.6, 12.4], RM = 5.4                      // the curl: centre and centre-line radius
-const A0 = 196, A1 = 468                              // from the head (left) clockwise over the top to the tail (bottom)
+const A0 = 196, A1 = 456                              // from the head (left) clockwise over the top to the tail (bottom)
 const w = a => 4.6 - 2.9 * ((a - A0) / (A1 - A0)) ** 1.2   // body weight, plump at the head, slim at the tail
 const at = (a, r) => [O[0] + r * Math.cos(a * Math.PI / 180), O[1] + r * Math.sin(a * Math.PI / 180)]
 const BODY = (() => {
   const outer = [], inner = []
-  for (let a = A0 + 4; a <= A1; a += 6) { outer.push(at(a, RM + w(a) / 2)); inner.push(at(a, RM - w(a) / 2)) }
+  for (let a = A0 + 4; a <= A1; a += 10) { outer.push(at(a, RM + w(a) / 2)); inner.push(at(a, RM - w(a) / 2)) }
   const e = at(A1, RM), r = w(A1) / 2
   return poly(outer).replace(/Z$/, '') + `A${r2(r)} ${r2(r)} 0 0 1 ${p2(...inner[inner.length - 1])}` + poly(inner.reverse()).replace(/^M/, 'L')
 })()
@@ -97,7 +97,7 @@ const HEAD = circ(HC[0] - 0.25, HC[1] + 0.1, 2.75)
 // the rostrum: a short point off the head, down and to the left
 const ROST = poly([[HC[0] - 2.2, HC[1] - 1.1], [HC[0] - 4.5, HC[1] + 1.9], [HC[0] - 1.6, HC[1] + 1.7]])
 // segment lines across the body
-const SEGS = [240, 276, 312, 348, 384, 418].map(a => {
+const SEGS = [242, 278, 314, 350, 386, 420].map(a => {
   const p = at(a, RM + w(a) / 2 - 0.45), q = at(a, RM - w(a) / 2 + 0.45), m = at(a + 4, RM)
   return `M${p2(...p)}Q${p2(...m)} ${p2(...q)}`
 }).join('')
@@ -108,12 +108,12 @@ const lobe = (deg, len, wd) => {
   const c = [T[0] + ux * len / 2, T[1] + uy * len / 2], hx = ux * len / 2, hy = uy * len / 2
   return `M${p2(c[0] - hx, c[1] - hy)}A${r2(len / 2)} ${r2(wd / 2)} ${r2(deg)} 1 1 ${p2(c[0] + hx, c[1] + hy)}A${r2(len / 2)} ${r2(wd / 2)} ${r2(deg)} 1 1 ${p2(c[0] - hx, c[1] - hy)}Z`
 }
-const FAN = lobe(TD - 38, 4, 1.9) + lobe(TD, 4.4, 2) + lobe(TD + 38, 4, 1.9)
-const ANT = `M${p2(HC[0] - 0.6, HC[1] - 2.4)}C${p2(HC[0] - 1.6, HC[1] - 5.6)} ${p2(HC[0] - 3, HC[1] - 6.6)} ${p2(HC[0] - 4.6, HC[1] - 6.9)}` +
-  `M${p2(HC[0] + 0.5, HC[1] - 2.6)}C${p2(HC[0] + 0.3, HC[1] - 6.4)} ${p2(HC[0] - 0.6, HC[1] - 7.9)} ${p2(HC[0] - 1.8, HC[1] - 8.7)}`
+const FAN = lobe(TD - 40, 3.7, 1.8) + lobe(TD, 4.1, 1.9) + lobe(TD + 40, 3.7, 1.8)
+const ANT = `M${p2(HC[0] - 0.6, HC[1] - 2.4)}C${p2(HC[0] - 1.6, HC[1] - 5.6)} ${p2(HC[0] - 3, HC[1] - 6.6)} ${p2(HC[0] - 4, HC[1] - 6.3)}` +
+  `M${p2(HC[0] + 0.5, HC[1] - 2.6)}C${p2(HC[0] + 0.3, HC[1] - 6.4)} ${p2(HC[0] - 0.6, HC[1] - 7.9)} ${p2(HC[0] - 1.2, HC[1] - 8)}`
 
 export default function render(icon) {
-  const X = ctx(NAME, icon, 0.78, 11.6, 12.3)
+  const X = ctx(NAME, icon, 0.8, 11.1, 12.1)
   const { v, url, shade, shadeS, key, keyS, raised, raisedS, flat, line } = X
   return [
     ...X.head(4.5, 20, []),

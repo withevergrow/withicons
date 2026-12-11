@@ -17,8 +17,8 @@ export default function render() {
     ['path', { d: UL, fill: LIGHT, 'fill-opacity': 0.95, stroke: 'none' }],
     ['path', { d: LR, fill: DEEP, 'fill-opacity': 0.92, stroke: 'none' }],
     ['path', { d: 'M11.2 4.6L8.6 11.6', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: `M${T}L${F}L${B}M${L}L${F}L${R}`, 'stroke-width': 1.3, class: 'wm-k' }],
-    ['path', { d: `M${T}L${R}L${B}L${L}Z`, 'stroke-width': 2.2, class: 'wm-k' }],
+    ['path', { d: `M${T}L${F}L${B}M${L}L${F}L${R}`, 'stroke-width': 1.05, class: 'wm-k' }],
+    ['path', { d: `M${T}L${R}L${B}L${L}Z`, 'stroke-width': 1.75, class: 'wm-k' }],
     ['path', { d: sparkleD(19.4, 5.2, 1.9) + sparkleD(4.6, 18.4, 1.2), fill: SPARK, stroke: 'none', class: 'wm-deco' }],
   ]
 }

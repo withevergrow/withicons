@@ -21,15 +21,15 @@ const FLAMED = 'M12 14C13 15.1 13.25 15.75 13.25 16.25C13.25 16.95 12.7 17.4 12 
 
 export default function render() {
   return [
-    ['path', { d: PILLARS, fill: PILLAR, 'fill-opacity': 0.75, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: BASE, fill: PILLAR, 'fill-opacity': 0.5, 'stroke-width': 1.5, class: 'wm-k' }],
-    ...PENN.map(([d, i]) => ['path', { d, fill: FLAG[i], 'fill-opacity': 0.9, 'stroke-width': 1.2, class: 'wm-a' }]),
+    ['path', { d: PILLARS, fill: PILLAR, 'fill-opacity': 0.75, 'stroke-width': 1.15, class: 'wm-k' }],
+    ['path', { d: BASE, fill: PILLAR, 'fill-opacity': 0.5, 'stroke-width': 1.15, class: 'wm-k' }],
+    ...PENN.map(([d, i]) => ['path', { d, fill: FLAG[i], 'fill-opacity': 0.9, 'stroke-width': 0.9, class: 'wm-a' }]),
     ['path', { d: TIER, fill: ROOF, 'fill-opacity': 0.85, stroke: 'none' }],
     ['path', { d: TOP, fill: DOME, 'fill-opacity': 0.75, stroke: 'none' }],
     ['path', { d: 'M9.25 6.5Q9.5 5.5 10.6 4.75M5 10.1L6 9', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: TIER + TOP + 'M12 2.75V1.5', 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: disc(12, 1.25, 0.75), fill: ROOF, 'stroke-width': 1, class: 'wm-k' }],
-    ['path', { d: DIYA, fill: LAMP, 'fill-opacity': 0.9, 'stroke-width': 1.4, class: 'wm-k' }],
-    ['path', { d: FLAMED, fill: FLAME, 'fill-opacity': 0.95, 'stroke-width': 1.1, class: 'wm-k' }],
+    ['path', { d: TIER + TOP + 'M12 2.75V1.5', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: disc(12, 1.25, 0.75), fill: ROOF, 'stroke-width': 0.75, class: 'wm-k' }],
+    ['path', { d: DIYA, fill: LAMP, 'fill-opacity': 0.9, 'stroke-width': 1.05, class: 'wm-k' }],
+    ['path', { d: FLAMED, fill: FLAME, 'fill-opacity': 0.95, 'stroke-width': 0.85, class: 'wm-k' }],
   ]
 }

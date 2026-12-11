@@ -18,8 +18,8 @@ export default function render() {
   return [
     ['path', { d: BOX, fill: PLATE, 'fill-opacity': 0.5, stroke: 'none' }],
     ['path', { d: 'M5 7.6Q5.2 6.9 6 6.85', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BOX, class: 'wm-k' }],
-    ['path', { d: STAR, 'stroke-width': 2.4, class: 'wm-k' }],
+    ['path', { d: BOX, 'stroke-width': 1.7, class: 'wm-k' }],
+    ['path', { d: STAR, 'stroke-width': 1.8, class: 'wm-k' }],
     ['path', { d: disc(7.75, 14.25, 1.55), fill: 'currentColor', stroke: 'none', class: 'wm-a' }],
     ['path', { d: sparkleD(20.6, 3.2, 1.5), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }],
   ]

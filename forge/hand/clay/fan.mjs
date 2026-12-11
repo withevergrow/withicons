@@ -28,19 +28,19 @@ const poly = pts => 'M' + pts.map(p => p.map(r2).join(' ')).join('L') + 'Z'
 const ring = (cx, cy, rx, ry = rx, n = 40, rot = 0) => Array.from({ length: n }, (_, i) => { const t = i / n * 2 * Math.PI, c = Math.cos(rot), s = Math.sin(rot), x = rx * Math.cos(t), y = ry * Math.sin(t); return [cx + x * c - y * s, cy + x * s + y * c] })
 const shrink = (pts, k) => { const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length; return pts.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]) }
 
-// the blades spin about the hub; skeleton (12, 11.35) lands on the motion origin (12, 10.5)
-const CX = 12, CY = 11.35, RG = 7.3
+// the blades spin about the hub; skeleton (12, 10.9) lands next to the motion origin (12, 10.5)
+const CX = 12, CY = 10.9, RG = 7.9
 // a blade: a plump oval leaning round the hub, its centre swung a little ahead of its root
 function blade(a) {
-  const c = [CX + 3.45 * Math.cos(a), CY + 3.45 * Math.sin(a)]
-  return ring(c[0], c[1], 2.75, 2.05, 32, a + 0.32)
+  const c = [CX + 3.7 * Math.cos(a), CY + 3.7 * Math.sin(a)]
+  return ring(c[0], c[1], 2.9, 2.2, 32, a + 0.3)
 }
 const BLADES = [-90, 30, 150].map(d => blade(d * Math.PI / 180))
 const GUARD = poly(ring(CX, CY, RG, RG, 56))
-const NECK = `M${CX} ${CY + RG + 0.6}V20.2`
-const FOOT = poly([[7.6, 20], [16.4, 20], [17.4, 21], [16.4, 22], [7.6, 22], [6.6, 21]])
-const FOOT_C = 'M8.6 21H15.4'
-const HUB = poly(ring(CX, CY, 1.15, 1.15, 24))
+const NECK = `M${CX} ${CY + RG + 0.6}V20.4`
+const FOOT = poly([[8.2, 20.3], [15.8, 20.3], [16.7, 21.2], [15.8, 22.1], [8.2, 22.1], [7.3, 21.2]])
+const FOOT_C = 'M9.2 21.2H14.8'
+const HUB = poly(ring(CX, CY, 0.35, 0.35, 16))
 
 export default function render(icon) {
   const name = (icon && icon.name) || 'fan'

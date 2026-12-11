@@ -19,10 +19,10 @@ export default function render() {
     ['path', { d: WINS, fill: GLASS, 'fill-opacity': 0.8, stroke: 'none' }],
     ['path', { d: DOOR_D, fill: DOOR, 'fill-opacity': 0.85, stroke: 'none', class: 'wm-a' }],
     ['path', { d: 'M7 11.4V9.8Q7 9 7.8 9', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BODY + 'M3 21H21M10 5.4V7.5M14 5.4V7.5', 'stroke-width': 2, class: 'wm-k' }],
-    ['path', { d: SIGN_D, 'stroke-width': 1.6, class: 'wm-k' }],
-    ['path', { d: 'M10.6 2.8V4.4M13.4 2.8V4.4M10.6 3.6H13.4', 'stroke-width': 1.1, class: 'wm-k' }],
-    ['path', { d: WINS, 'stroke-width': 1.3, class: 'wm-k' }],
-    ['path', { d: DOOR_D, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: BODY + 'M3 21H21M10 5.4V7.5M14 5.4V7.5', 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: SIGN_D, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: 'M10.6 2.8V4.4M13.4 2.8V4.4M10.6 3.6H13.4', 'stroke-width': 0.85, class: 'wm-k' }],
+    ['path', { d: WINS, 'stroke-width': 1, class: 'wm-k' }],
+    ['path', { d: DOOR_D, 'stroke-width': 1.05, class: 'wm-a' }],
   ]
 }

@@ -31,11 +31,11 @@ const CUFFD = 'M6.6 19.2H16.8Q17.8 19.2 17.8 20.2V20.8Q17.8 21.8 16.8 21.8H6.6Q5
 export default function render() {
   return [
     ['path', { d: HAND, fill: SKIN, 'fill-opacity': 0.9, stroke: 'none' }],
-    ['path', { d: HAND, 'stroke-width': 1.7, class: 'wm-k' }],
+    ['path', { d: HAND, 'stroke-width': 1.3, class: 'wm-k' }],
     ['path', { d: THUMB + 'Z', fill: SKIN, 'fill-opacity': 0.9, stroke: 'none' }],
-    ['path', { d: THUMB, 'stroke-width': 1.4, class: 'wm-k' }],
-    ['path', { d: 'M12.1 10.6V12.1', 'stroke-width': 1.2, class: 'wm-k' }],
-    ['path', { d: CUFFD, fill: CUFF, 'fill-opacity': 0.85, 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: THUMB, 'stroke-width': 1.05, class: 'wm-k' }],
+    ['path', { d: 'M12.1 10.6V12.1', 'stroke-width': 0.9, class: 'wm-k' }],
+    ['path', { d: CUFFD, fill: CUFF, 'fill-opacity': 0.85, 'stroke-width': 1.2, class: 'wm-k' }],
     ['path', { d: 'M6.9 11.2V5.6', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
     ...face(13.2, 16.7, 0.58),
     ['path', { d: 'M21 1.2Q21.15 2.75 22.7 2.9Q21.15 3.05 21 4.6Q20.85 3.05 19.3 2.9Q20.85 2.75 21 1.2Z', fill: SPARK, stroke: 'none', class: 'wm-deco' }],

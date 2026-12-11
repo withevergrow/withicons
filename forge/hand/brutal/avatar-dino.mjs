@@ -8,7 +8,7 @@ import { normalize, unionSets } from '../../kernel/bool.mjs'
 import { circle, simplify, parsePath } from '../../kernel/geom.mjs'
 const INK = 'var(--with-brutal-ink, #16130F)'
 const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.6
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.6
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 // move an absolute path by dx dy
@@ -69,7 +69,7 @@ const R = 1.9 // the character rim, as on the other brutal animal avatars
 export default function render() {
   const SIL = silhouette()
   return [
-    ...layer([{ d: PLATES, fill: PLATE, w: 1.5 }, { d: SIL, fill: BODY, w: R }]),
+    ...layer([{ d: PLATES, fill: PLATE, w: 0.95 }, { d: SIL, fill: BODY, w: R }]),
     ['path', { d: sh(disc(16.5, 5.75, 1.6), S, S), fill: EYE, ...line(INK, 1.2), class: 'wm-k' }],
     ['path', { d: sh(disc(16.85, 6, 0.75), S, S), fill: INK, class: 'wm-k' }],
     ['path', { d: sh('M16.75 9.25 C17.75 9.85 18.85 9.85 19.75 9.25', S, S), fill: 'none', ...line(INK, 1.1), class: 'wm-k' }],

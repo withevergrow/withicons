@@ -15,17 +15,17 @@ function prep(name, G) {
 // every node of one build (its shadow included) moves as one motion part
 const retag = (nodes, cls) => nodes.map(([t, a, c]) => [t, { ...a, class: cls }, ...(c ? [c] : [])])
 
-TUNE['ant'] = { wk: 0.7, cut: 0.7 }
+TUNE['ant'] = { wk: 0.5, cut: 0.6 }
 TUNE['ant:legs'] = { wa: 1.05, aFront: false }
 TUNE['ant:feelers'] = { wa: 0.95, aFront: false }
 
-const ABD = 'M9.75 12 C9.75 14 8 15.25 6 15.25 C4 15.25 2.5 14 2.5 12 C2.5 10 4 8.75 6 8.75 C8 8.75 9.75 10 9.75 12 Z'
-const THX = 'M15.25 12 C15.25 13.25 14.25 14 12.75 14 C11.25 14 10.25 13.25 10.25 12 C10.25 10.75 11.25 10 12.75 10 C14.25 10 15.25 10.75 15.25 12 Z'
-const HEAD = 'M20.25 12 A2.5 2.5 0 1 1 15.25 12 A2.5 2.5 0 1 1 20.25 12 Z'
+const ABD = 'M9.5 12 C9.5 14.25 7.75 15.5 5.75 15.5 C3.5 15.5 2 14.25 2 12 C2 9.75 3.5 8.5 5.75 8.5 C7.75 8.5 9.5 9.75 9.5 12 Z'
+const THX = 'M14.75 12 C14.75 13 13.75 13.5 12.75 13.5 C11.75 13.5 10.75 13 10.75 12 C10.75 11 11.75 10.5 12.75 10.5 C13.75 10.5 14.75 11 14.75 12 Z'
+const HEAD = 'M20.5 12 A2.25 2.25 0 1 1 16 12 A2.25 2.25 0 1 1 20.5 12 Z'
 const G = {
   paths: [{ d: ABD, plate: 'K' }, { d: THX, plate: 'K' }, { d: HEAD, plate: 'K' }],
   fills: [ABD, THX, HEAD],
-  cutouts: ['M4.5 9.75 C5.25 11.25 5.25 12.75 4.5 14.25', 'M7 9.25 C7.75 11 7.75 13 7 14.75'],
+  cutouts: ['M6.25 9.5 C7 11 7 13 6.25 14.5'],
 }
 const L = {
   paths: [
@@ -35,7 +35,7 @@ const L = {
   fills: [], cutouts: [],
 }
 const A = {
-  paths: [{ d: 'M18.75 10 C19 8 20 6.75 21.5 6.5 M18.75 14 C19 16 20 17.25 21.5 17.5', plate: 'A' }],
+  paths: [{ d: 'M19 10 C19.25 8 20.25 6.75 21.75 6.5 M19 14 C19.25 16 20.25 17.25 21.75 17.5', plate: 'A' }],
   fills: [], cutouts: [],
 }
 

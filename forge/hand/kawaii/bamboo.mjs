@@ -28,8 +28,8 @@ export default function render() {
     ['path', { d: A + B, fill: STALK, 'fill-opacity': 0.6, stroke: 'none' }],
     ['path', { d: LEAVES, fill: LEAF, 'fill-opacity': 0.85, stroke: 'none', class: 'wm-a' }],
     ['path', { d: 'M6.25 5.5V6.75M6.25 10.25V12.75M13.5 9.75V10.25M13.5 13.75V15', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: LEAVES, 'stroke-width': 1.4, class: 'wm-a' }],
-    ['path', { d: A + B, 'stroke-width': 2, class: 'wm-k' }],
-    ['path', { d: nodes(7.25, 4.6, [8.5, 14.5]) + nodes(14.5, 4.6, [12, 16.75]), 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: LEAVES, 'stroke-width': 1.05, class: 'wm-a' }],
+    ['path', { d: A + B, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: nodes(7.25, 4.6, [8.5, 14.5]) + nodes(14.5, 4.6, [12, 16.75]), 'stroke-width': 1.15, class: 'wm-k' }],
   ]
 }

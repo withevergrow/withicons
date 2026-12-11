@@ -5,7 +5,8 @@
 // Motion: the spec rocks the icon about 13 12, so the disc is wm-k and the rays wm-a.
 const INK = 'var(--with-brutal-ink, #16130F)'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C3 = 'var(--with-brutal-c3, #4D7CFE)'
-const W = 2.2, OFF = 1.25
+// lighter pen + shorter shadow than the house 2.2 / 1.25 so the colour fills are not swallowed by ink
+const W = 1.6, OFF = 0.95
 const f = n => +n.toFixed(2)
 const line = w => ({ stroke: INK, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })
 
@@ -13,7 +14,7 @@ const CX = 14.3, CY = 11.6, R = 6.2
 const circ = o => ({ cx: f(CX + o), cy: f(CY + o), r: R })
 // sun half: the left semicircle closed by the seam, which bulges right a little
 const SUN = `M${CX} ${f(CY - R)}A${R} ${R} 0 0 0 ${CX} ${f(CY + R)}A16.4 16.4 0 0 0 ${CX} ${f(CY - R)}Z`
-const RW = 2.9   // ray weight: fat solid ink, so the rays hold their shape at 16px
+const RW = 2.2   // ray weight: fat solid ink, so the rays hold their shape at 16px
 const rays = () => [125, 147, 169, 191, 213, 235].map(a => {
   const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180)
   return `M${f(CX + c * 9.2)} ${f(CY + s * 9.2)}L${f(CX + c * 10.6)} ${f(CY + s * 10.6)}`

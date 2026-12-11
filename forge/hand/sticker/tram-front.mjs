@@ -39,7 +39,7 @@ function paper(fills, lines = []) {
 
 const BODY = 'M5.4 10.6Q5.4 7.4 8.6 7.2L15.4 7.2Q18.6 7.4 18.6 10.6V17Q18.6 18.6 17 18.6H7Q5.4 18.6 5.4 17Z'
 const SCREEN = 'M7.2 11Q7.2 9.2 9 9.1H15Q16.8 9.2 16.8 11V12.6Q16.8 13.2 16.2 13.2H7.8Q7.2 13.2 7.2 12.6Z'
-const PANTO = 'M10.6 7.2L13.4 5.2L10.6 3.4'
+const PANTO = 'M12 7.2L10.3 5.3L12 3.4L13.7 5.3Z'
 const WIRE = 'M8 3.4H16'
 const RAILS = 'M8.4 18.6L7.4 20.6M15.6 18.6L16.6 20.6M3.6 20.8H20.4'
 export default function render() {

@@ -31,16 +31,16 @@ const NOZZLE = 'M18.1 13.8H19.9L20.5 17.4H17.5Z'
 
 export default function render() {
   return [
-    ['path', { d: HOSED, 'stroke-width': 3.6, class: 'wm-a' }],
+    ['path', { d: HOSED, 'stroke-width': 2.7, class: 'wm-a' }],
     ['path', { d: HOSED, stroke: HOSE, 'stroke-width': 1.6, class: 'wm-a' }],
-    ['path', { d: NOZZLE, fill: 'currentColor', 'stroke-width': 1.2, class: 'wm-a' }],
-    ['path', { d: 'M8.6 5.2H12.2V8.2H8.6Z', fill: VALVE, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: 'M9.2 4.4L13.6 3.1M8.6 4.6L6.2 3.4', 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: NOZZLE, fill: 'currentColor', 'stroke-width': 0.9, class: 'wm-a' }],
+    ['path', { d: 'M8.6 5.2H12.2V8.2H8.6Z', fill: VALVE, 'stroke-width': 1.15, class: 'wm-k' }],
+    ['path', { d: 'M9.2 4.4L13.6 3.1M8.6 4.6L6.2 3.4', 'stroke-width': 1.2, class: 'wm-k' }],
     ['path', { d: BODY, fill: RED, 'fill-opacity': 0.85, stroke: 'none' }],
     ['path', { d: LABEL, fill: SHINE, 'fill-opacity': 0.95, stroke: 'none' }],
     ['path', { d: 'M7.6 11.6Q7.8 10 9 9.6', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BODY, 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: 'M5.6 13.2H14.4M5.6 18H14.4', 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: BODY, 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: 'M5.6 13.2H14.4M5.6 18H14.4', 'stroke-width': 0.9, class: 'wm-k' }],
     ...face(10, 15.2, 0.7),
   ]
 }

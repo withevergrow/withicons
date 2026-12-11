@@ -5,7 +5,8 @@
 // Motion: the spec pulses parts.A about 12 13.5 (the big button, wm-a) and draws parts.S (the arcs, wm-s).
 const INK = 'var(--with-brutal-ink, #16130F)'
 const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.6
+// lighter pen + shorter shadow than the house 2.2 / 1.25 so the colour fills are not swallowed by ink
+const W = 1.6, S = -0.5, O = 0.95, HALO = 1.4
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 // move an absolute path by dx dy
@@ -54,7 +55,7 @@ const arc = (r, a0 = -125, a1 = -55) => {
 }
 export default function render() {
   return [
-    ...layer([{ d: arc(4.5), w: 2, shadow: false, cls: 'wm-s' }, { d: arc(7.75), w: 2, shadow: false, cls: 'wm-s' }]),
+    ...layer([{ d: arc(4.5), w: 1.5, shadow: false, cls: 'wm-s' }, { d: arc(7.75), w: 1.5, shadow: false, cls: 'wm-s' }]),
     ...layer([{ d: BODY, fill: C1 }]),
     ...layer([{ d: disc(12, 14.25, 1.7), fill: C2, w: 1.5, shadow: false, cls: 'wm-a' }]).filter(n => n[1].stroke !== PAPER),
     ['path', { d: sh(disc(10.25, 18.25, 0.9) + disc(13.75, 18.25, 0.9), S, S), fill: INK, class: 'wm-k' }],

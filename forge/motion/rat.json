@@ -4,8 +4,8 @@
   "loop": {
     "preset": "wiggle",
     "origin": [
-      12,
-      16.5
+      13,
+      18
     ],
     "amount": 0.5,
     "duration": 1.4

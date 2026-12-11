@@ -6,7 +6,7 @@
 // Motion: the spec rocks the whole broom about its handle top (21 3), so every part is wm-k.
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)', ACC = 'var(--with-brutal-accent, #FF8A3D)'
-const W = 2.2, IN = 1.25, S = -0.6, O = 1.25
+const W = 1.4, IN = 0.9, S = -0.45, O = 0.9
 const f = n => +n.toFixed(2)
 const LINE = w => ({ stroke: INK, 'stroke-width': w, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })
 
@@ -25,7 +25,7 @@ export default function render() {
     ['path', { d: HANDLE(o), fill: 'none', ...LINE(4.2), class: 'wm-shadow' }],
     ['path', { d: FAN(o) + BIND(o), fill: INK, ...LINE(W), class: 'wm-shadow' }],
     ['path', { d: HANDLE(s), fill: 'none', ...LINE(4.2), class: 'wm-k' }],
-    ['path', { d: HANDLE(s), fill: 'none', stroke: C2, 'stroke-width': 1.6, 'stroke-linecap': 'round', class: 'wm-k' }],
+    ['path', { d: HANDLE(s), fill: 'none', stroke: C2, 'stroke-width': 1, 'stroke-linecap': 'round', class: 'wm-k' }],
     ['path', { d: FAN(s), fill: C1, ...LINE(W), class: 'wm-k' }],
     ['path', { d: STRANDS(s), fill: 'none', ...LINE(IN), class: 'wm-k' }],
     ['path', { d: BIND(s), fill: ACC, ...LINE(W), class: 'wm-k' }],

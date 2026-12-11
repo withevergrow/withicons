@@ -25,8 +25,8 @@ export default function render() {
   const petals = PETALS.map(a => petal(a, 8.4, 2.35)).join('')
   out.push(['path', { d: petals, fill: PETAL, 'fill-opacity': 0.8, stroke: 'none' }])
   out.push(['path', { d: PETALS.map(a => `M${P(a, 4.4, 0)}L${P(a, 6.6, 0)}`).join(''), stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }])
-  out.push(['path', { d: petals, 'stroke-width': 1.4, class: 'wm-k' }])
-  out.push(['path', { d: disc(12, 12, 2.2), fill: HEART, 'stroke-width': 1.4, class: 'wm-k' }])
+  out.push(['path', { d: petals, 'stroke-width': 1.05, class: 'wm-k' }])
+  out.push(['path', { d: disc(12, 12, 2.2), fill: HEART, 'stroke-width': 1.05, class: 'wm-k' }])
   out.push(['path', { d: disc(12, 12, 0.7), fill: 'currentColor', stroke: 'none' }])
   out.push(['path', { d: DOTS.map(a => { const [x, y] = XY(a, 8.2); return disc(x, y, 1.3) }).join(''), fill: DOT, 'stroke-width': 0.9, class: 'wm-a' }])
   return out

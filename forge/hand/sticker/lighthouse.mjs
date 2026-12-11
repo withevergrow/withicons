@@ -1,4 +1,4 @@
-// forge/hand/sticker/lighthouse.mjs — a die-cut lighthouse: a tall white tower with two pink bands, a gallery, a lemon lamp room under a red cap, and two lemon beams fanning out to the right; replaces the generated drawing, a tiny tower whose symmetric rays read as bow-ties or wings.
+// forge/hand/sticker/lighthouse.mjs — a die-cut lighthouse: a tall white tower with two pink bands, a gallery, a lemon lamp room under a red cap, and two lemon beams fanning out to each side; replaces the generated drawing, a tiny tower whose symmetric rays read as bow-ties or wings.
 const f = v => +v.toFixed(2)
 const INK = 'var(--with-sticker-ink, #1D1530)'
 const EDGE = 'var(--with-sticker-edge, #FFFFFF)'
@@ -41,7 +41,7 @@ const TOWER = 'M7.6 20.6L9.2 10.2H14.8L16.4 20.6Z'
 const GALLERY = rr(7.9, 8.8, 8.2, 1.6, 0.6)
 const LAMP = rr(9.6, 5.4, 4.8, 3.6, 0.6)
 const ROOF = 'M9 5.6L12 2.6L15 5.6Z'
-const BEAMS = 'M15.6 6.2L21.4 3.6V6.4Z M15.6 8.2L21.4 8.6L21.4 11.4Z'
+const BEAMS = 'M8.4 6.6L3 4.6V9.4L8.4 7.8Z M15.6 6.6L21 4.6V9.4L15.6 7.8Z'
 const BASE = 'M5 20.8H19'
 export default function render() {
   return [
@@ -59,7 +59,7 @@ export default function render() {
     ['path', { d: ROOF, fill: C(1, '#FF6FB5'), stroke: INK, 'stroke-width': 1.4 }],
     ['path', { d: BASE, stroke: INK, 'stroke-width': 1.5 }],
     ['path', { d: 'M10.1 11.6L9.8 13.6', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.6, class: 'wm-shine' }],
-    ['path', { d: spark(4.2, 5, 1.7), fill: ACC('#5BC6FF'), class: 'wm-deco' }],
-    ['path', { d: spark(4.4, 13.8, 0.9), fill: ACC('#5BC6FF'), class: 'wm-deco' }],
+    ['path', { d: spark(19.6, 14.2, 1.5), fill: ACC('#5BC6FF'), class: 'wm-deco' }],
+    ['path', { d: spark(4.4, 14.6, 0.9), fill: ACC('#5BC6FF'), class: 'wm-deco' }],
   ]
 }

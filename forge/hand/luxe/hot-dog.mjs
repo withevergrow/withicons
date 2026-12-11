@@ -21,13 +21,13 @@ TUNE['hot-dog:top'] = { tone: BREAD, wk: 0.6 }
 TUNE['hot-dog'] = { tone: { c1: '#B8323A', c3: '#5E1218', shadow: '#22060A', edge: '#FFC0B8' }, wk: 0.6, wa: 0.8, aFront: true }
 TUNE['hot-dog:bun'] = { tone: BREAD, wk: 0.6, cut: 0.6 }
 
-const TOP = 'M4.5 10 C4.5 7.75 6.25 6.25 8.75 6.25 H15.25 C17.75 6.25 19.5 7.75 19.5 10 Z'
-const SAUSAGE = 'M4.5 9.25 H19.5 A2.25 2.25 0 0 1 19.5 13.75 H4.5 A2.25 2.25 0 0 1 4.5 9.25 Z'
-const MUSTARD = 'M6.25 11.75 L7.75 10.5 L9.25 11.75 L10.75 10.5 L12.25 11.75 L13.75 10.5 L15.25 11.75 L16.75 10.5 L18.25 11.75'
-const BUN = 'M4.75 12.5 H19.25 C20.25 12.5 20.75 13.25 20.25 14.25 C19.25 16.5 17.25 18 14.75 18 H9.25 C6.75 18 4.75 16.5 3.75 14.25 C3.25 13.25 3.75 12.5 4.75 12.5 Z'
+const TOP = 'M6 10 C6 7.5 7.5 5.75 10 5.75 H14 C16.5 5.75 18 7.5 18 10 Z'
+const SAUSAGE = 'M4.25 9 H19.75 A2.25 2.25 0 0 1 19.75 13.5 H4.25 A2.25 2.25 0 0 1 4.25 9 Z'
+const MUSTARD = 'M6.5 11.25 L8 10.25 L9.5 11.25 L11 10.25 L12.5 11.25 L14 10.25 L15.5 11.25 L17 10.25'
+const BUN = 'M6.25 12.25 H17.75 C18.75 12.25 19.25 13 18.75 14.25 C18 16.75 16.25 18.25 14 18.25 H10 C7.75 18.25 6 16.75 5.25 14.25 C4.75 13 5.25 12.25 6.25 12.25 Z'
 const T = { paths: [{ d: TOP, plate: 'K' }], fills: [TOP], cutouts: [] }
 const G = { paths: [{ d: SAUSAGE, plate: 'K' }, { d: MUSTARD, plate: 'A' }], fills: [SAUSAGE], cutouts: [] }
-const B = { paths: [{ d: BUN, plate: 'K' }], fills: [BUN], cutouts: ['M7 15.25 H17'] }
+const B = { paths: [{ d: BUN, plate: 'K' }], fills: [BUN], cutouts: ['M8.25 15.25 H15.75'] }
 
 export default function render(icon) {
   return [...build(prep(icon.name + ':top', T)), ...retag(build(prep(icon.name, G)), 'wm-a'), ...build(prep(icon.name + ':bun', B))]

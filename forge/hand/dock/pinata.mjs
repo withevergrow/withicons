@@ -69,13 +69,13 @@ const rr = (x0, y0, x1, y1, r) => `M${r2(x0 + r)} ${y0}H${r2(x1 - r)}A${r} ${r} 
 const NAME = 'pinata'
 const BODY = 'M5.25 8.75H12.5V6A1.75 1.75 0 0 1 14.25 4.25H18.75A1.75 1.75 0 0 1 20.5 6V6.75A1.75 1.75 0 0 1 18.75 8.5H15.75V14A1.75 1.75 0 0 1 14 15.75H5.25A1.75 1.75 0 0 1 3.5 14V10.5A1.75 1.75 0 0 1 5.25 8.75Z'
 const EARS = rr(13, 1.25, 14.5, 5, 0.75) + rr(15.25, 1.75, 16.75, 5, 0.75)
-const LEGS = rr(4.75, 14.5, 7, 19.5, 0.7) + rr(12, 14.5, 14.25, 19.5, 0.7)
+const LEGS = rr(4.5, 14.5, 7.25, 19.5, 0.8) + rr(11.75, 14.5, 14.5, 19.5, 0.8)
 const ROPE = 'M9 0V8.75'
 const TAIL = 'M3.75 10.5L2.25 13.25'
 const BANDS = [['c2', 10.25], ['accent', 11.75], ['c4', 13.25]]
 
 export default function render(icon) {
-  const X = ctx(NAME, 'objects', icon, 0.74, 11.5, 10.6)
+  const X = ctx(NAME, 'objects', icon, 0.78, 11.5, 10.4)
   const { v, url, M } = X
   return [
     ...X.head(1.25, 19.5),
@@ -87,7 +87,7 @@ export default function render(icon) {
     ...X.raised(BODY, url(3), 'wm-k'),
     // the fringe bands across the body and the hooves
     ...BANDS.map(([role, y]) => ['path', { d: M(`M3.5 ${y}H15.75V${y + 1.05}H3.5Z`), fill: v(role), class: 'wm-k' }]),
-    ['path', { d: M('M4.75 18.25H7V19.5H4.75ZM12 18.25H14.25V19.5H12Z'), fill: v('accent'), class: 'wm-k' }],
+    ['path', { d: M('M4.5 18.25H7.25V19.5H4.5ZM11.75 18.25H14.5V19.5H11.75Z'), fill: v('accent'), class: 'wm-k' }],
     ['path', { d: M('M14 5.6H20.5V6.7H14Z'), fill: v('c2'), class: 'wm-k' }],
     ['path', { d: M(cp(17.5, 7.5, 0.6)), fill: v('ink'), 'fill-opacity': 0.88, class: 'wm-k' }],
     ['path', { d: M(cp(9, 8.75, 0.75)), fill: v('ink'), 'fill-opacity': 0.8, class: 'wm-a' }],

@@ -26,12 +26,12 @@ const TASSELS = 'M2.2 12.4L1.8 15.6M21.8 12.4L22.2 15.6'
 
 export default function render() {
   return [
-    ['path', { d: TAILS + TASSELS, 'stroke-width': 3, class: 'wm-k' }],
+    ['path', { d: TAILS + TASSELS, 'stroke-width': 2.25, class: 'wm-k' }],
     ['path', { d: TAILS + TASSELS, stroke: THREAD, 'stroke-width': 1.1 }],
-    ['path', { d: disc(2.3, 11.6, 1.2) + disc(21.7, 11.6, 1.2), fill: BEAD, 'stroke-width': 1.1, class: 'wm-k' }],
-    ['path', { d: RIM, fill: MEDAL, 'fill-opacity': 0.8, 'stroke-width': 2, class: 'wm-k' }],
+    ['path', { d: disc(2.3, 11.6, 1.2) + disc(21.7, 11.6, 1.2), fill: BEAD, 'stroke-width': 0.85, class: 'wm-k' }],
+    ['path', { d: RIM, fill: MEDAL, 'fill-opacity': 0.8, 'stroke-width': 1.5, class: 'wm-k' }],
     ['path', { d: PETALS, fill: FLOWER, stroke: 'none' }],
-    ['path', { d: disc(12, 11.4, 0.95), fill: SHINE, 'stroke-width': 0.9, class: 'wm-s' }],
+    ['path', { d: disc(12, 11.4, 0.95), fill: SHINE, 'stroke-width': 0.7, class: 'wm-s' }],
     ['path', { d: 'M8.4 9.4Q8.9 8.2 10 7.6', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
   ]
 }

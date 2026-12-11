@@ -19,15 +19,15 @@ const WC = [9, 16.75], WR = 4.75
 
 export default function render() {
   return [
-    ['path', { d: 'M4.25 9.5H5.75V15', 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: 'M4.25 9.5H5.75V15', 'stroke-width': 1.2, class: 'wm-k' }],
     ['path', { d: disc(WC[0], WC[1], WR), fill: WHEEL, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M9 13.5V20M5.75 16.75H12.25', 'stroke-width': 0.9, class: 'wm-k' }],
-    ['path', { d: disc(WC[0], WC[1], WR) + 'M14.75 20.75H20', 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: LEGS, fill: PANTS, 'fill-opacity': 0.9, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: TORSO, fill: SHIRT, 'fill-opacity': 0.95, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M9 13.5V20M5.75 16.75H12.25', 'stroke-width': 0.7, class: 'wm-k' }],
+    ['path', { d: disc(WC[0], WC[1], WR) + 'M14.75 20.75H20', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: LEGS, fill: PANTS, 'fill-opacity': 0.9, 'stroke-width': 1.15, class: 'wm-k' }],
+    ['path', { d: TORSO, fill: SHIRT, 'fill-opacity': 0.95, 'stroke-width': 1.15, class: 'wm-k' }],
     ['path', { d: HEAD, fill: SKIN, 'fill-opacity': 0.97, stroke: 'none' }],
     ['path', { d: HAIRD, fill: HAIR, 'fill-opacity': 0.95, stroke: 'none' }],
-    ['path', { d: HEAD + HAIRD, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: HEAD + HAIRD, 'stroke-width': 1.15, class: 'wm-k' }],
     ['path', { d: disc(WC[0], WC[1], 1), fill: 'currentColor', stroke: 'none', class: 'wm-k' }],
     ['path', { d: 'M7.2 6.95a.72 .44 0 1 0 1.44 0a.72 .44 0 1 0 -1.44 0ZM10.86 6.95a.72 .44 0 1 0 1.44 0a.72 .44 0 1 0 -1.44 0Z', fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }],
     ['path', { d: disc(8.5, 5.9, 0.66) + disc(11, 5.9, 0.66), fill: FACE, stroke: 'none' }],

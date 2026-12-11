@@ -13,7 +13,8 @@ import { normalize, strokeSet, roundStrokeSet, differenceSets, unionSets, transl
 const INK = 'var(--with-brutal-ink, #16130F)'
 const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const C1 = 'var(--with-brutal-c1, #FFD23F)'
-const W = K.W, O = K.OFF, S = K.SHIFT
+// lighter pen + shorter shadow than the house 2.2 / 1.25 so the colour fills are not swallowed by ink
+const W = 1.6, O = 0.95, S = -0.5
 const GAP = 0.9 // paper between the slash and the mic
 
 // skeleton space

@@ -29,10 +29,10 @@ const LEGS = 'M16.35 17.35Q15.35 16.65 15.15 15.65M16.15 18.65H14.65M16.45 19.85
 export default function render() {
   return [
     ['path', { d: ring(R), fill: TINT, 'fill-opacity': 0.22, stroke: 'none' }],
-    ['path', { d: RADIALS + ring(3.75, 0.84) + ring(6.6, 0.84), 'stroke-width': 1, class: 'wm-k' }],
-    ['path', { d: ring(R) + `M${CX} 0.75V3`, 'stroke-width': 1.7, class: 'wm-k' }],
-    ['path', { d: LEGS, 'stroke-width': 1.1, class: 'wm-a' }],
-    ['path', { d: disc(SX, SY, 2.3), fill: SPIDER, 'fill-opacity': 0.9, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: RADIALS + ring(3.75, 0.84) + ring(6.6, 0.84), 'stroke-width': 0.75, class: 'wm-k' }],
+    ['path', { d: ring(R) + `M${CX} 0.75V3`, 'stroke-width': 1.3, class: 'wm-k' }],
+    ['path', { d: LEGS, 'stroke-width': 0.85, class: 'wm-a' }],
+    ['path', { d: disc(SX, SY, 2.3), fill: SPIDER, 'fill-opacity': 0.9, 'stroke-width': 1.05, class: 'wm-a' }],
     ['path', { d: disc(17.55, 18.35, 0.42) + disc(18.95, 18.35, 0.42), fill: FACE, stroke: 'none', class: 'wm-a' }],
     ['path', { d: 'M16.95 19.25a.45 .28 0 1 0 .9 0a.45 .28 0 1 0 -.9 0ZM18.65 19.25a.45 .28 0 1 0 .9 0a.45 .28 0 1 0 -.9 0Z', fill: BLUSH, 'fill-opacity': 0.7, stroke: 'none', class: 'wm-a' }],
     ['path', { d: 'M17.05 17.65Q17.35 17.05 17.95 16.9', stroke: SHINE, 'stroke-width': 0.6, 'stroke-opacity': 0.9, class: 'wm-shine' }],

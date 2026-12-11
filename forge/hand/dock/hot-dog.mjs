@@ -73,7 +73,7 @@ const FRONT = 'M4.25 12.25H19.75A.75 .75 0 0 1 20.5 13V14.5A3.25 3.25 0 0 1 17.2
 const MUSTARD = 'M6 10.9C6.75 10 7.5 10 8.25 10.9C9 11.8 9.75 11.8 10.5 10.9C11.25 10 12 10 12.75 10.9C13.5 11.8 14.25 11.8 15 10.9C15.75 10 16.5 10 17.25 10.9C17.6 11.3 17.85 11.45 18.1 11.5'
 
 export default function render(icon) {
-  const X = ctx(NAME, 'food', icon, 0.72, 12, 12.25, { c2: '#D9402B', accent: '#FFD23F' })
+  const X = ctx(NAME, 'food', icon, 0.8, 12, 12.25, { c2: '#D9402B', accent: '#FFD23F' })
   const { v, url, M } = X
   return [
     ...X.head(6.75, 17.75, [

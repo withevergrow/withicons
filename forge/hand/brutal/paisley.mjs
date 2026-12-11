@@ -8,7 +8,8 @@ import { K } from '../../styles/_brutal-core.mjs'
 
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
-const W = K.W, O = K.OFF, S = K.SHIFT
+// lighter pen + shorter shadow than the house 2.2 / 1.25 so the colour fills are not swallowed by ink
+const W = 1.6, O = 0.95, S = -0.5
 const f = n => +n.toFixed(2)
 // shift every absolute coordinate of a path (M L C A Z)
 const AR = { M: 2, L: 2, C: 6, A: 7, Z: 0 }

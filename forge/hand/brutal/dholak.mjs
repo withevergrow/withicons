@@ -3,7 +3,9 @@
 // lacing into chevrons and diamonds that lost the laced barrel.
 // House recipe: 2.2 ink outline, flat fills, hard ink shadow down-right. Roles: body c1, skin c2, end cap c3, ink.
 // Motion: skin wm-a (the spec beats parts.A), barrel + lacing wm-k, shadow wm-shadow.
-import { K } from '../../styles/_brutal-core.mjs'
+import { K as K0 } from '../../styles/_brutal-core.mjs'
+// thinner ink and a shorter hard shadow than the generated recipe, so the colour fields stay readable
+const K = { ...K0, W: 1.4, SHIFT: -0.45, OFF: 0.9, BOFF: 0.7, TUBE: 3.6, CORE: 1.8 }
 
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)', C3 = 'var(--with-brutal-c3, #4D7CFE)'
@@ -43,7 +45,7 @@ function draw() {
     ['path', { d: sd(SKIN), fill: INK, ...LINE, class: 'wm-shadow' }],
     ['path', { d: at(BODY), fill: C1, ...LINE, class: 'wm-k' }],
     ['path', { d: at(CAP), fill: C3, class: 'wm-k' }],
-    ['path', { d: at(LACE), fill: 'none', ...LINE, 'stroke-width': 1.45, class: 'wm-k' }],
+    ['path', { d: at(LACE), fill: 'none', ...LINE, 'stroke-width': 0.95, class: 'wm-k' }],
     ['path', { d: at(BODY), fill: 'none', ...LINE, class: 'wm-k' }],
     ['path', { d: at(SKIN), fill: C2, ...LINE, class: 'wm-a' }],
   ]

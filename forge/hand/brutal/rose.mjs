@@ -7,7 +7,8 @@ import { K } from '../../styles/_brutal-core.mjs'
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => `var(--with-brutal-${k}, ${hex})`
 const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = K.W, S = K.SHIFT, SO = K.SHIFT + K.OFF
+// lighter pen + shorter shadow than the house 2.2 / 1.25 so the colour fills are not swallowed by ink
+const W = 1.6, S = -0.5, SO = 0.45
 const f = n => +n.toFixed(2)
 const LJ = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
 // shift an absolute M/L/C/Q path by (dx, dy)
@@ -27,7 +28,7 @@ function build(shapes) {
 }
 
 const SHAPES = [
-  { d: 'M12 13 L12 20.8', w: 2.2 },
+  { d: 'M12 13 L12 20.8', w: W },
   { d: 'M12 19.4 C8 19.8 4.6 17.8 3.8 14.2 C8 13.8 11.4 15.6 12 19.4 Z', fill: C4, cls: 'wm-a' },
   { d: 'M12 17.2 C16 17.6 19.4 16 20.2 12.9 C16 12.5 12.6 14.2 12 17.2 Z', fill: C4, cls: 'wm-a' },
   { d: 'M12 13.4 C8.5 13.4 6.4 11 6.4 7.8 C6.4 6.2 6.9 4.9 7.8 3.9 C9 4.6 10.2 4.3 11.2 3.1 C12.7 2.9 14 3.4 14.8 4.3 C15.5 4.1 16.3 3.8 17.1 3.6 C17.6 4.8 17.6 6.3 17.6 7.8 C17.6 11 15.5 13.4 12 13.4 Z', fill: C2 },

@@ -25,9 +25,9 @@ export default function render() {
   return [
     ['path', { d: L1.d + L2.d, fill: LEAF, 'fill-opacity': 0.85, stroke: 'none' }],
     ['path', { d: L1.vein + L2.vein, stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: L1.d + L2.d + 'M12 5.8V9.2', 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: BOW_D, fill: BOW, 'fill-opacity': 0.9, 'stroke-width': 1.6, class: 'wm-k' }],
-    ['path', { d: BERRIES, fill: BERRY, 'stroke-width': 1.1, class: 'wm-s' }],
+    ['path', { d: L1.d + L2.d + 'M12 5.8V9.2', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: BOW_D, fill: BOW, 'fill-opacity': 0.9, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: BERRIES, fill: BERRY, 'stroke-width': 0.85, class: 'wm-s' }],
     ['path', { d: disc(9.8, 10.8, 0.5) + disc(13.3, 10.8, 0.5) + disc(11.55, 13.6, 0.5), fill: BLUSH, 'fill-opacity': 0.7, stroke: 'none', class: 'wm-s' }],
   ]
 }

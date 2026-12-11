@@ -15,8 +15,8 @@ const parts = (d) => [
   ['path', { d: `M${f(12 + d)} ${f(3.6 + d)}c-1.2-.4-1.6-1.6-.9-2.5.4.6 1 .7 1.6.3.5.8.3 1.8-.7 2.2z` }, W],
 ];
 export default function render() {
-  const halo = parts(0).concat(parts(1.2)).map(([t, a]) => [t, { ...a, fill: W, stroke: W, 'stroke-width': '2', 'stroke-linejoin': 'round', class: 'wm-shadow' }]);
-  const shadow = parts(1.2).map(([t, a]) => [t, { ...a, fill: K, class: 'wm-shadow' }]);
+  const halo = parts(0).concat(parts(0.85)).map(([t, a]) => [t, { ...a, fill: W, stroke: W, 'stroke-width': '2', 'stroke-linejoin': 'round', class: 'wm-shadow' }]);
+  const shadow = parts(0.85).map(([t, a]) => [t, { ...a, fill: K, class: 'wm-shadow' }]);
   const body = parts(0).map(([t, a, fill]) => [t, { ...a, fill, ...S, class: 'wm-k' }]);
   return [
     ...halo,

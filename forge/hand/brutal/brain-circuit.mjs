@@ -6,7 +6,7 @@
 // Motion: the spec pulses the whole icon and fills parts.A (the traces and nodes, wm-a).
 const INK = 'var(--with-brutal-ink, #16130F)'
 const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.6
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.6
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 // move an absolute path by dx dy

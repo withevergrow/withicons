@@ -32,16 +32,16 @@ const C = [
 ]
 
 export default function render() {
-  const out = [['path', { d: 'M12 3.75V18.5', 'stroke-width': 1.2, class: 'wm-k' }]]
+  const out = [['path', { d: 'M12 3.75V18.5', 'stroke-width': 0.9, class: 'wm-k' }]]
   const top = C.slice(0, 3), last = C[3]
-  out.push(['path', { d: top.map(c => c.body).join(''), fill: RED, 'fill-opacity': 0.85, 'stroke-width': 1.3, class: 'wm-k' }])
+  out.push(['path', { d: top.map(c => c.body).join(''), fill: RED, 'fill-opacity': 0.85, 'stroke-width': 1, class: 'wm-k' }])
   out.push(['path', { d: top.map(c => c.shine).join(''), stroke: SHINE, 'stroke-width': 0.75, 'stroke-opacity': 0.9, class: 'wm-shine' }])
-  out.push(['path', { d: top.map(c => c.band + c.fuse).join(''), 'stroke-width': 1, class: 'wm-k' }])
+  out.push(['path', { d: top.map(c => c.band + c.fuse).join(''), 'stroke-width': 0.75, class: 'wm-k' }])
   out.push(['path', { d: top.map(c => disc(r2(c.tip[0]), r2(c.tip[1]), 0.65)).join(''), fill: GOLD, stroke: 'none', class: 'wm-k' }])
-  out.push(['path', { d: last.body, fill: RED, 'fill-opacity': 0.85, 'stroke-width': 1.3, class: 'wm-s' }])
+  out.push(['path', { d: last.body, fill: RED, 'fill-opacity': 0.85, 'stroke-width': 1, class: 'wm-s' }])
   out.push(['path', { d: last.shine, stroke: SHINE, 'stroke-width': 0.75, 'stroke-opacity': 0.9, class: 'wm-shine' }])
-  out.push(['path', { d: last.band + last.fuse, 'stroke-width': 1, class: 'wm-s' }])
+  out.push(['path', { d: last.band + last.fuse, 'stroke-width': 0.75, class: 'wm-s' }])
   out.push(['path', { d: sparkleD(r2(last.tip[0] + 0.4), r2(last.tip[1] + 0.3), 1.7), fill: SPARKLE, stroke: 'none', class: 'wm-s' }])
-  out.push(['path', { d: 'M12 1.25L13.6 2.85L12 4.45L10.4 2.85Z', fill: GOLD, 'stroke-width': 1.3, class: 'wm-k' }])
+  out.push(['path', { d: 'M12 1.25L13.6 2.85L12 4.45L10.4 2.85Z', fill: GOLD, 'stroke-width': 1, class: 'wm-k' }])
   return out
 }

@@ -6,7 +6,7 @@
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
 const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.4
 const f = n => +(+n).toFixed(2)
 // move an absolute M L C Q A H V Z path by (dx, dy)
 function mv(d, dx, dy) {
@@ -61,8 +61,8 @@ const TEETH = 'M9.6 14.1H11.1L10.35 15.6ZM12.9 14.1H14.4L13.65 15.6Z'
 export default function render() {
   return build([[
     { d: fur(), fill: C2 },
-    { c: [9.25, 10.25, 2.35], fill: PAPER, w: 1.6, inner: true, cls: 'wm-a' },
-    { c: [14.75, 10.25, 2.35], fill: PAPER, w: 1.6, inner: true, cls: 'wm-a' },
+    { c: [9.25, 10.25, 2.35], fill: PAPER, w: 1, inner: true, cls: 'wm-a' },
+    { c: [14.75, 10.25, 2.35], fill: PAPER, w: 1, inner: true, cls: 'wm-a' },
     { c: [9.75, 10.75, 1.05], fill: INK, w: 0, inner: true, cls: 'wm-a' },
     { c: [15.25, 10.75, 1.05], fill: INK, w: 0, inner: true, cls: 'wm-a' },
     { d: MOUTH, fill: INK, w: 0, inner: true },

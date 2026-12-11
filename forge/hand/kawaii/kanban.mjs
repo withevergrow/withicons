@@ -22,7 +22,7 @@ export default function render() {
     shine += `M${r2(x + 0.9)} ${r2(TOP + 2.2)}V${r2(TOP + 1.4)}Q${r2(x + 0.9)} ${r2(TOP + 0.9)} ${r2(x + 1.4)} ${r2(TOP + 0.9)}`
   })
   out.push(['path', { d: shine, stroke: SHINE, 'stroke-width': 0.75, 'stroke-opacity': 0.9, class: 'wm-shine' }])
-  out.push(['path', { d: ink + div, 'stroke-width': 1.25, class: 'wm-a' }])
-  out.push(['path', { d: BOARD, class: 'wm-k' }])
+  out.push(['path', { d: ink + div, 'stroke-width': 0.95, class: 'wm-a' }])
+  out.push(['path', { d: BOARD, 'stroke-width': 1.7, class: 'wm-k' }])
   return out
 }

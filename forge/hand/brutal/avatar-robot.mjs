@@ -6,7 +6,7 @@
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const HEAD = 'var(--with-brutal-c1, #FFD23F)', VISOR = 'var(--with-brutal-c2, #FF6BA8)'
 const EAR = 'var(--with-brutal-c3, #4D7CFE)', BALL = 'var(--with-brutal-accent, #FF8A3D)', TINT = 'var(--with-brutal-tint, #FFF0E4)'
-const S = -0.6, O = 1.25, RIM = 1.9, IN = 1.15
+const S = -0.45, O = 0.9, RIM = 1.2, IN = 0.9
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 function sh(d, dx, dy) {

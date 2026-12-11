@@ -1,12 +1,13 @@
-// forge/hand/brutal/christmas-tree.mjs — a christmas tree: three stacked green tiers under one hard ink shadow,
-// an orange trunk, a yellow star on top and three big baubles hung on the tier edges; thick ink with the paper keyline
-// (the generated drawing was a lumpy black blob with pin-prick dots). Motion: the tree sways (wm-k), the star twinkles
+// forge/hand/brutal/christmas-tree.mjs — a christmas tree: one stepped green three-tier silhouette under one hard ink shadow,
+// an orange trunk, a yellow star on top and three baubles on the green; a lighter ink weight and shorter shadow than the
+// generated recipe so the green stays the main read (the generated drawing was a lumpy black blob with pin-prick dots,
+// and the first hand pass, three separately shadowed tiers, still read as black bands). Motion: the tree sways (wm-k), the star twinkles
 // (parts.A, wm-a about 12 4.6).
 
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
 const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.4
 const f = n => +(+n).toFixed(2)
 // move an absolute M L C Q A H V Z path by (dx, dy)
 function mv(d, dx, dy) {
@@ -47,7 +48,8 @@ function build(groups) {
   return out
 }
 const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
-const tier = (apex, base, hw) => poly([[12, apex], [12 + hw, base], [12 - hw, base]])
+// one stepped silhouette (three tiers as a single outline) so the tiers cast one shadow, not ink bands across each other
+const TREE = poly([[12, 6.25], [16, 10.5], [14.5, 10.5], [18.25, 14.75], [16.5, 14.75], [20.5, 19.25], [3.5, 19.25], [7.5, 14.75], [5.75, 14.75], [9.5, 10.5], [8, 10.5]])
 function star(cx, cy, r, k) {
   const pts = []
   for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * k : r; pts.push([cx + Math.cos(a) * rr, cy + Math.sin(a) * rr]) }
@@ -56,8 +58,8 @@ function star(cx, cy, r, k) {
 export default function render() {
   return build([
     [{ d: poly([[10.5, 18], [13.5, 18], [13.5, 21.25], [10.5, 21.25]]), fill: ACC }],
-    [{ d: tier(12, 19.25, 8.5), fill: C4 }, { d: tier(9, 15, 6.5), fill: C4 }, { d: tier(6.5, 10.75, 4.5), fill: C4 },
-      { c: [14.75, 10.75, 1.6], fill: C2, w: 1.5, flat: true }, { c: [7.75, 14.75, 1.6], fill: C1, w: 1.5, flat: true }, { c: [16.25, 19, 1.6], fill: C3, w: 1.5, flat: true }],
-    [{ d: star(12, 4.9, 2.9, 0.5), fill: C1, w: 1.8, flat: true, cls: 'wm-a' }],
+    [{ d: TREE, fill: C4 },
+      { c: [12.6, 9.9, 1.25], fill: C2, w: 0.8, inner: true }, { c: [9.6, 13.6, 1.4], fill: C1, w: 0.8, inner: true }, { c: [14.6, 16.9, 1.4], fill: C3, w: 0.8, inner: true }],
+    [{ d: star(12, 4.9, 2.9, 0.5), fill: C1, w: 1.15, flat: true, cls: 'wm-a' }],
   ])
 }

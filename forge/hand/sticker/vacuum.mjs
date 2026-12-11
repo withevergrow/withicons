@@ -1,4 +1,4 @@
-// forge/hand/sticker/vacuum.mjs — a die-cut upright vacuum cleaner: a lemon T-grip on a tall stick, a candy-pink body with a sky dust cup, and a long lilac floor head with a back wheel; replaces the generated drawing, a yellow dome and pink wedge that read as a hat and a ramp.
+// forge/hand/sticker/vacuum.mjs — a die-cut canister vacuum cleaner: a round pink canister on a wheel, a lilac hose arcing up into a long wand that runs down to a lemon floor nozzle; replaces the generated drawing, a yellow dome and pink wedge that read as a hat and a ramp.
 const f = v => +v.toFixed(2)
 const INK = 'var(--with-sticker-ink, #1D1530)'
 const EDGE = 'var(--with-sticker-edge, #FFFFFF)'
@@ -37,28 +37,26 @@ function paper(fills, lines = []) {
   return out
 }
 
-const GRIP = 'M13.2 3.2H18.2'
-const STICK = 'M15.7 3.6V8'
-const BODY = rr(12.6, 7.4, 6.2, 9.4, 2.6)
-const HEAD = 'M3.4 19.6V18.4Q3.4 16.4 5.6 16.2L16.2 15.4Q19.4 15.2 19.4 17.9V19.6Q19.4 20.6 18.4 20.6H4.4Q3.4 20.6 3.4 19.6Z'
-const CUP = rr(14.1, 9.4, 3.2, 3.8, 1.2)
+const CAN = 'M3 17.6Q3 12.4 7.6 12.4Q12.2 12.4 12.2 17.6V18.4Q12.2 19.4 11.2 19.4H4Q3 19.4 3 18.4Z'
+const HOSE = 'M9.4 12.8Q10.2 5.4 14.6 5.6'
+const WAND = 'M14.6 5.6L18 17.4'
+const NOZZLE = 'M14.6 20.2V19Q14.6 17.4 16.4 17.2L20 16.9Q21.6 16.8 21.6 18.4V20.2Z'
 export default function render() {
   return [
-    ...paper(BODY + HEAD + circ(19.2, 19.6, 1.6), [[GRIP, 1.9], [STICK, 1.5]]),
-    ['path', { d: STICK, stroke: INK, 'stroke-width': 3 }],
-    ['path', { d: STICK, stroke: C(4, '#A98BFF'), 'stroke-width': 1.5 }],
-    ['path', { d: GRIP, stroke: INK, 'stroke-width': 3.4 }],
-    ['path', { d: GRIP, stroke: C(2, '#FFD43B'), 'stroke-width': 1.9 }],
-    ['path', { d: BODY, fill: C(1, '#FF6FB5'), stroke: INK, 'stroke-width': 1.5 }],
-    ['path', { d: CUP, fill: C(3, '#5BC6FF'), stroke: INK, 'stroke-width': 1.1 }],
-    ['path', { d: 'M15.1 12.2V11.4', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    // floor head (motion parts.A wiggles it)
-    ['path', { d: HEAD, fill: C(4, '#A98BFF'), stroke: INK, 'stroke-width': 1.5, class: 'wm-a' }],
-    ['path', { d: 'M5.6 18.4H13.6', stroke: INK, 'stroke-width': 1, 'stroke-opacity': 0.45, class: 'wm-a' }],
-    ['path', { d: 'M5.4 17.6Q5.6 17.3 6.4 17.2', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: circ(19.2, 19.6, 1.6), fill: INK }],
-    ['path', { d: circ(19.2, 19.6, 0.55), fill: EDGE }],
-    ['path', { d: spark(5.4, 6.4, 1.7), fill: ACC('#5BC6FF'), class: 'wm-deco' }],
-    ['path', { d: spark(8.6, 11.2, 1), fill: ACC('#FF6FB5'), class: 'wm-deco' }],
+    ...paper(CAN + NOZZLE + circ(7.6, 19.6, 1.5), [[HOSE, 1.8], [WAND, 1.6]]),
+    // hose and wand (motion parts.A wiggles them)
+    ['path', { d: HOSE, stroke: INK, 'stroke-width': 3.3, class: 'wm-a' }],
+    ['path', { d: HOSE, stroke: C(4, '#A98BFF'), 'stroke-width': 1.8, class: 'wm-a' }],
+    ['path', { d: WAND, stroke: INK, 'stroke-width': 3.1, class: 'wm-a' }],
+    ['path', { d: WAND, stroke: C(3, '#5BC6FF'), 'stroke-width': 1.6, class: 'wm-a' }],
+    ['path', { d: NOZZLE, fill: C(2, '#FFD43B'), stroke: INK, 'stroke-width': 1.5 }],
+    ['path', { d: 'M16.2 19.2H20.2', stroke: INK, 'stroke-width': 1, 'stroke-opacity': 0.45 }],
+    ['path', { d: CAN, fill: C(1, '#FF6FB5'), stroke: INK, 'stroke-width': 1.5 }],
+    ['path', { d: 'M3 16.4H12.2', stroke: INK, 'stroke-width': 1.1 }],
+    ['path', { d: 'M4.8 15Q5.2 14 6.4 13.7', stroke: SHINE, 'stroke-width': 1, 'stroke-opacity': 0.92, class: 'wm-shine' }],
+    ['path', { d: circ(7.6, 19.6, 1.5), fill: INK }],
+    ['path', { d: circ(7.6, 19.6, 0.5), fill: EDGE }],
+    ['path', { d: spark(4.6, 5.6, 1.8), fill: ACC('#5BC6FF'), class: 'wm-deco' }],
+    ['path', { d: spark(20.4, 4.4, 1), fill: ACC('#FF6FB5'), class: 'wm-deco' }],
   ]
 }

@@ -22,13 +22,13 @@ const BANDD = 'M5.25 14.25Q12 16 18.75 14.25L18.95 16.25Q12 18 5.05 16.25Z'
 
 export default function render() {
   return [
-    ['path', { d: LEAVES, fill: LEAF, 'fill-opacity': 0.9, 'stroke-width': 1.4, class: 'wm-a' }],
-    ['path', { d: NUTD, fill: NUT, 'fill-opacity': 0.85, 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: LEAVES, fill: LEAF, 'fill-opacity': 0.9, 'stroke-width': 1.05, class: 'wm-a' }],
+    ['path', { d: NUTD, fill: NUT, 'fill-opacity': 0.85, 'stroke-width': 1.2, class: 'wm-k' }],
     ['path', { d: BODY, fill: POT, 'fill-opacity': 0.8, stroke: 'none' }],
     ['path', { d: BANDD, fill: BAND, 'fill-opacity': 0.9, stroke: 'none' }],
     ['path', { d: disc(9, 15.6, 0.45) + disc(12, 16.05, 0.45) + disc(15, 15.6, 0.45), fill: SHINE, stroke: 'none' }],
     ['path', { d: 'M7 13.25Q7.75 12.25 9 11.75M10.5 4.75Q10.9 3.9 11.6 3.4', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BODY, 'stroke-width': 2, class: 'wm-k' }],
-    ['path', { d: RIM, fill: POT, 'fill-opacity': 0.95, 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: BODY, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: RIM, fill: POT, 'fill-opacity': 0.95, 'stroke-width': 1.2, class: 'wm-k' }],
   ]
 }

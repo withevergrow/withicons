@@ -1,6 +1,6 @@
-// forge/hand/dock/crutch.mjs — a forearm crutch leaning on the diagonal: a long light shaft with an open arm cuff at the
-// top, a handgrip sticking out below it, two adjustment holes and a dark rubber tip at the foot. The generated glyph was a
-// short T-top with a blob that read as a medal or key. Drawn upright on the 24 grid, then turned 30 degrees.
+// forge/hand/dock/crutch.mjs — an underarm crutch leaning on the diagonal: a padded arm rest on top, two light rails
+// that close into one leg, a handgrip across the rails, adjustment holes and a dark rubber tip at the foot. The generated
+// glyph was a short T-top with a blob that read as a medal or key. Drawn upright on the 24 grid, then turned 30 degrees.
 import { squircle, D } from '../../styles/_dock-core.mjs'
 import { colourway } from '../../styles/_dock-tune.mjs'
 
@@ -85,23 +85,26 @@ function rot(d) {
   }
   return out
 }
-// upright: the cuff's open U around the forearm, the shaft, the grip to the right, the rubber tip
-const CUFF = rot('M8.6 4.4A3.4 3.4 0 0 0 15.4 4.4A.75 .75 0 0 0 13.9 4.4A1.9 1.9 0 0 1 10.1 4.4A.75 .75 0 0 0 8.6 4.4Z')
-const SHAFT = rot(rr(10.9, 6.5, 13.1, 19.5, 1.1))
-const GRIP = rot(rr(12, 9.6, 17.6, 11.9, 1.15))
-const TIP = rot(rr(10.35, 18.6, 13.65, 22, 1.2))
-const HOLES = rot(cp(12, 14.6, 0.5) + cp(12, 16.6, 0.5))
+// upright: the arm pad, the two rails closing into the leg, the grip across them, the rubber tip
+const PAD = rot(rr(8.25, 2, 15.75, 4.5, 1.25))
+const RAILS = rot('M9.9 4L12 14.75M14.1 4L12 14.75')
+const LEG = rot(rr(11.1, 14, 12.9, 19.5, 0.9))
+const GRIP = rot(rr(9.5, 9.1, 14.5, 11.1, 1))
+const TIP = rot(rr(10.5, 18.6, 13.5, 22, 1.2))
+const HOLES = rot(cp(12, 15.9, 0.42) + cp(12, 17.4, 0.42))
 
 export default function render(icon) {
-  const X = ctx(NAME, 'health', icon, 0.8, 12, 12.3)
+  const X = ctx(NAME, 'health', icon, 0.8, 12, 12)
   const { v, url, M } = X
   return [
-    ...X.head(3.5, 21),
-    X.shadow(CUFF + SHAFT + GRIP + TIP),
-    ...X.raised(SHAFT, url(3), 'wm-k'),
+    ...X.head(2, 22),
+    X.shadow(PAD + LEG + GRIP + TIP), X.shadowLine(RAILS, 1.5),
+    ['path', { d: M(RAILS, D.LIP), stroke: v('shadow'), 'stroke-opacity': 0.3, 'stroke-width': r2(1.5 * X.S), 'stroke-linecap': 'round', class: 'wm-k' }],
+    X.line(RAILS, 1.5, url(3), 'wm-k'),
+    ...X.raised(LEG, url(3), 'wm-k'),
     ['path', { d: M(HOLES), fill: v('shadow'), 'fill-opacity': 0.6, class: 'wm-k' }],
-    ...X.raised(CUFF, v('c2'), 'wm-a'),
     ...X.raised(GRIP, v('c2'), 'wm-a'),
+    ...X.raised(PAD, v('c2'), 'wm-a'),
     ...X.raised(TIP, v('ink'), 'wm-a', { 'fill-opacity': 0.85 }),
   ]
 }

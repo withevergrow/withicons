@@ -31,13 +31,13 @@ const TAIL = 'M18.5 18.2L16.5 21.2Q18.5 20.5 20.5 21.2Z'
 
 export default function render() {
   return [
-    ['path', { d: ROD, 'stroke-width': 1.8, class: 'wm-k' }],
-    ...tube('M4 19.9L7.4 16.05', 4.2, GRIP),
-    ['path', { d: disc(10.1, 16.3, 2.3), fill: REEL, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: ROD, 'stroke-width': 1.35, class: 'wm-k' }],
+    ...tube('M4 19.9L7.4 16.05', 4.2, GRIP, 'wm-k', 0.8),
+    ['path', { d: disc(10.1, 16.3, 2.3), fill: REEL, 'stroke-width': 1.15, class: 'wm-k' }],
     ['path', { d: disc(10.1, 16.3, 0.65), fill: 'currentColor', stroke: 'none', class: 'wm-k' }],
-    ['path', { d: 'M18.5 3.5V11.6', 'stroke-width': 1.1, class: 'wm-a' }],
-    ['path', { d: TAIL, fill: FISH, 'stroke-width': 1.3, class: 'wm-a' }],
-    ['path', { d: BODY, fill: FISH, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: 'M18.5 3.5V11.6', 'stroke-width': 0.85, class: 'wm-a' }],
+    ['path', { d: TAIL, fill: FISH, 'stroke-width': 1, class: 'wm-a' }],
+    ['path', { d: BODY, fill: FISH, 'stroke-width': 1.05, class: 'wm-a' }],
     ...face(18.5, 15, 0.72, true).map(([t, a]) => [t, { ...a, class: ((a.class || '') + ' wm-a').trim() }]),
     ['path', { d: 'M5.6 4.8C4.95 4.3 4.05 3.65 4.05 2.9C4.05 2.2 4.55 1.8 5.05 1.8C5.4 1.8 5.6 2 5.6 2.3C5.6 2 5.8 1.8 6.15 1.8C6.65 1.8 7.15 2.2 7.15 2.9C7.15 3.65 6.25 4.3 5.6 4.8Z', fill: ACCENT, stroke: 'none', class: 'wm-deco' }],
   ]

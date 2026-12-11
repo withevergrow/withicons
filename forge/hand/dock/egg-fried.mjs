@@ -1,6 +1,6 @@
-// forge/hand/dock/egg-fried.mjs — a fried egg in a pan seen from above: a deep round pan with a handle to the lower
-// right, a smooth soft white and a glossy yolk with a highlight. The generated glyph was a lumpy cloud with a red dot
-// that read as a flower. Drawn on the 24 grid with the house tile, drop shadow and bottom lip.
+// forge/hand/dock/egg-fried.mjs — a fried egg from above: one smooth soft white with gentle waves (no lumps), a faint
+// rim, and a big glossy yolk with a highlight set a little off centre. The generated glyph was a lumpy cloud with a red
+// dot that read as a flower. Drawn on the 24 grid with the house tile, drop shadow and bottom lip.
 import { squircle, D } from '../../styles/_dock-core.mjs'
 import { colourway } from '../../styles/_dock-tune.mjs'
 
@@ -67,27 +67,22 @@ const cp = (x, y, r) => `M${r2(x - r)} ${r2(y)}A${r} ${r} 0 1 1 ${r2(x + r)} ${r
 const rr = (x0, y0, x1, y1, r) => `M${r2(x0 + r)} ${y0}H${r2(x1 - r)}A${r} ${r} 0 0 1 ${x1} ${r2(y0 + r)}V${r2(y1 - r)}A${r} ${r} 0 0 1 ${r2(x1 - r)} ${y1}H${r2(x0 + r)}A${r} ${r} 0 0 1 ${x0} ${r2(y1 - r)}V${r2(y0 + r)}A${r} ${r} 0 0 1 ${r2(x0 + r)} ${y0}Z`
 
 const NAME = 'egg-fried'
-const PAN = cp(10.25, 10.25, 7.75)
-const HANDLE = 'M15.9 15.9L20.5 20.5'
-const WHITE = 'M10.6 4.9C13.7 4.7 16.1 6.6 15.95 9.7C15.8 12.4 14.7 15.3 11.7 15.75C8.7 16.2 5.2 15 4.85 11.5C4.5 7.9 7.4 5.1 10.6 4.9Z'
-const YOLK = cp(10.75, 10.5, 2.55)
+const WHITE = 'M11.5 3.25C14.6 3.1 17 4.6 18.6 6.9C20.6 9.6 21.2 13 19.6 15.9C18.1 18.8 15.4 20.6 12 20.75C8.4 20.9 5.2 19.4 3.9 16.4C2.6 13.4 3.2 10.4 4.8 7.75C6.3 5.2 8.6 3.4 11.5 3.25Z'
+const YOLK = cp(11.25, 11.5, 3.75)
 
 export default function render(icon) {
-  const X = ctx(NAME, 'food', icon, 0.76, 11.5, 12.25, { c2: '#FFC21A' })
-  const { v, url, M, circ } = X
+  const X = ctx(NAME, 'food', icon, 0.8, 12.1, 12, { c2: '#FFC21A' })
+  const { v, url, M } = X
   return [
-    ...X.head(4.7, 16, [
+    ...X.head(3.25, 20.75, [
       // 4 the yolk: bright on top, deeper below
-      X.lin(4, 12, X.fy(8), 12, X.fy(13), [X.stop(0, 'c2'), X.stop(1, 'c2', 0.82)]),
+      X.lin(4, 12, X.fy(7.75), 12, X.fy(15.25), [X.stop(0, 'c2'), X.stop(1, 'c2', 0.8)]),
     ]),
-    X.shadow(PAN), X.shadowLine(HANDLE, 2.6),
-    // the pan: a deep ink disc with a lit rim, and its handle
-    X.line(HANDLE, 2.6, v('ink'), 'wm-k', { 'stroke-opacity': 0.88 }),
-    ['path', { d: M(PAN), fill: v('ink'), 'fill-opacity': 0.88, stroke: v('shine'), 'stroke-opacity': 0.3, 'stroke-width': 0.35, class: 'wm-k' }],
-    // the white, then the yolk with its highlight
-    ...X.raised(WHITE, url(3), 'wm-k'),
-    ['path', { d: M(YOLK, D.LIP), fill: v('shadow'), 'fill-opacity': 0.35, class: 'wm-a' }],
+    X.shadow(WHITE),
+    ...X.raised(WHITE, url(3), 'wm-k', { stroke: v('shadow'), 'stroke-opacity': 0.12, 'stroke-width': 0.3 }),
+    // the yolk: a soft cast shadow on the white, the yolk, its highlight
+    ['path', { d: M(YOLK, 0.55), fill: v('shadow'), 'fill-opacity': 0.25, class: 'wm-a' }],
     ['path', { d: M(YOLK), fill: url(4), class: 'wm-a' }],
-    ['ellipse', { cx: X.fx(9.85), cy: X.fy(9.55), rx: r2(0.85 * X.S), ry: r2(0.55 * X.S), fill: v('shine'), 'fill-opacity': 0.85, class: 'wm-shine' }],
+    ['ellipse', { cx: X.fx(9.9), cy: X.fy(10), rx: r2(1.15 * X.S), ry: r2(0.75 * X.S), fill: v('shine'), 'fill-opacity': 0.85, class: 'wm-shine' }],
   ]
 }

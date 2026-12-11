@@ -6,7 +6,7 @@
 // Motion: the spec breathes the whole icon; figure + chair wm-k, shadow wm-shadow.
 const INK = 'var(--with-brutal-ink, #16130F)'
 const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.6
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.6
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 // move an absolute path by dx dy
@@ -60,7 +60,7 @@ export default function render() {
   return [
     ...layer([{ d: BACK }, { d: WHEEL, fill: TINT }]),
     ['path', { d: sh(disc(8.25, 17.75, 1.2), S, S), fill: INK, class: 'wm-k' }],
-    ...layer([{ d: BODY, fill: CLOTH, w: P }, { d: HEAD, fill: SKIN, w: P }, { d: FOOT, w: 2 }]),
+    ...layer([{ d: BODY, fill: CLOTH, w: P }, { d: HEAD, fill: SKIN, w: P }, { d: FOOT, w: 1.3 }]),
     ['path', { d: sh(HAIRCAP, S, S), fill: HAIR, ...line(INK, 1), class: 'wm-k' }],
   ]
 }

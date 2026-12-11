@@ -31,12 +31,12 @@ const BOTTOM = 'M5.4 17.6H17.6Q19.2 17.6 19.2 19.2V19.6Q19.2 21.2 17.6 21.2H5.4Q
 
 export default function render() {
   return [
-    ['path', { d: 'M6.4 5.2V17.6M16.6 5.2V17.6', 'stroke-width': 0.9, class: 'wm-k' }],
-    ['path', { d: SLATS, fill: SLAT, 'fill-opacity': 0.75, 'stroke-width': 1.25, class: 'wm-a' }],
-    ['path', { d: HEAD, fill: RAIL, 'fill-opacity': 0.85, 'stroke-width': 1.6, class: 'wm-k' }],
-    ['path', { d: BOTTOM, fill: BAR, 'fill-opacity': 0.8, 'stroke-width': 1.6, class: 'wm-k' }],
-    ['path', { d: 'M20.3 5.2V13.4', 'stroke-width': 0.9, class: 'wm-k' }],
-    ['path', { d: ell(20.3, 14.4, 0.8, 1.1), fill: SLAT, 'stroke-width': 1.1, class: 'wm-k' }],
+    ['path', { d: 'M6.4 5.2V17.6M16.6 5.2V17.6', 'stroke-width': 0.7, class: 'wm-k' }],
+    ['path', { d: SLATS, fill: SLAT, 'fill-opacity': 0.75, 'stroke-width': 0.95, class: 'wm-a' }],
+    ['path', { d: HEAD, fill: RAIL, 'fill-opacity': 0.85, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: BOTTOM, fill: BAR, 'fill-opacity': 0.8, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: 'M20.3 5.2V13.4', 'stroke-width': 0.7, class: 'wm-k' }],
+    ['path', { d: ell(20.3, 14.4, 0.8, 1.1), fill: SLAT, 'stroke-width': 0.85, class: 'wm-k' }],
     ['path', { d: 'M6 7.6H9.5', stroke: SHINE, 'stroke-width': 0.7, 'stroke-opacity': 0.9, class: 'wm-shine' }],
     ...face(11.5, 19.1, 0.66),
   ]

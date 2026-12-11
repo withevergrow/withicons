@@ -15,10 +15,10 @@ export default function render() {
     ['path', { d: BARREL, fill: SHELL, 'fill-opacity': 0.72, stroke: 'none' }],
     ['path', { d: LEFT_HEAD, fill: HEAD, 'fill-opacity': 0.9, stroke: 'none' }],
     ['path', { d: 'M3.6 11.4Q3.7 9.8 4.4 8.8', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: LACE, 'stroke-width': 1.1, class: 'wm-a' }],
-    ['path', { d: BARREL.slice(0, -1) + LEFT_HEAD, 'stroke-width': 2, class: 'wm-k' }],
-    ['path', { d: 'M13.6 5.6L20.6 2.2', 'stroke-width': 3.4, class: 'wm-k' }],
+    ['path', { d: LACE, 'stroke-width': 0.85, class: 'wm-a' }],
+    ['path', { d: BARREL.slice(0, -1) + LEFT_HEAD, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M13.6 5.6L20.6 2.2', 'stroke-width': 2.55, class: 'wm-k' }],
     ['path', { d: 'M13.6 5.6L20.6 2.2', stroke: STICK, 'stroke-width': 1.2 }],
-    ['path', { d: disc(13.4, 5.7, 1.1), fill: STICK, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: disc(13.4, 5.7, 1.1), fill: STICK, 'stroke-width': 0.9, class: 'wm-k' }],
   ]
 }

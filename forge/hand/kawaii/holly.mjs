@@ -28,8 +28,8 @@ export default function render() {
   return [
     ['path', { d: L1.d + L2.d, fill: LEAF, 'fill-opacity': 0.85, stroke: 'none' }],
     ['path', { d: L1.vein + L2.vein, stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: L1.d + L2.d, 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: BERRIES, fill: BERRY, 'stroke-width': 1.7, class: 'wm-a' }],
+    ['path', { d: L1.d + L2.d, 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: BERRIES, fill: BERRY, 'stroke-width': 1.3, class: 'wm-a' }],
     ['path', { d: disc(9.3, 8.6, 0.5) + disc(13.5, 8.6, 0.5) + disc(11.4, 5.3, 0.5), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
   ]
 }

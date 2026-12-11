@@ -40,7 +40,7 @@ function paper(fills, lines = []) {
 const CAN = rr(4.6, 9.4, 8.6, 11.4, 1.8)
 const CAP = 'M5.8 9.4Q5.8 6.8 8.9 6.8Q12 6.8 12 9.4Z'
 const NOZZLE = rr(7.8, 3.8, 2.6, 3.2, 0.6)
-const MIST = circ(15.2, 5.2, 0.95) + circ(18.4, 3.2, 1.05) + circ(18.8, 7.4, 1.05)
+const MIST = circ(15.4, 5.4, 1.1) + circ(18.8, 3.6, 1.25) + circ(19.2, 8, 1.25)
 export default function render() {
   return [
     ...paper(CAN + CAP + NOZZLE + MIST),
@@ -53,7 +53,7 @@ export default function render() {
     ['path', { d: CAN, stroke: INK, 'stroke-width': 1.5 }],
     ['path', { d: 'M6.4 14V16', stroke: SHINE, 'stroke-width': 1, 'stroke-opacity': 0.92, class: 'wm-shine' }],
     // mist (motion parts.S twinkles it)
-    ['path', { d: MIST, fill: C(3, '#5BC6FF'), stroke: INK, 'stroke-width': 1.1, class: 'wm-s' }],
-    ['path', { d: spark(19.2, 15.6, 1.7), fill: ACC('#FF6FB5'), class: 'wm-deco' }],
+    ['path', { d: MIST, fill: C(3, '#5BC6FF'), stroke: INK, 'stroke-width': 0.9, class: 'wm-s' }],
+    ['path', { d: spark(19, 16.4, 1.7), fill: ACC('#FF6FB5'), class: 'wm-deco' }],
   ]
 }

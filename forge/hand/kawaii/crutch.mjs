@@ -31,12 +31,12 @@ const TIPD = 'M10.2 19H13.8V20.4Q13.8 22 12.2 22H11.8Q10.2 22 10.2 20.4Z'
 
 export default function render() {
   return [
-    ...tube('M8.9 6L11 13.8M15.1 6L13 13.8', 3.4, RAIL, 'wm-k', 0.85),
-    ...tube('M12 14.4V19.4', 3.6, RAIL, 'wm-k', 0.85),
-    ['path', { d: 'M10.3 13.4H13.7V15.2H10.3Z', fill: 'currentColor', 'stroke-width': 1.2, class: 'wm-k' }],
-    ['path', { d: TIPD, fill: TIP, 'fill-opacity': 0.95, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: GRIPD, fill: GRIP, 'fill-opacity': 0.95, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: PADD, fill: PAD, 'fill-opacity': 0.85, 'stroke-width': 1.7, class: 'wm-k' }],
+    ...tube('M8.9 6L11 13.8M15.1 6L13 13.8', 3.4, RAIL, 'wm-k', 0.65),
+    ...tube('M12 14.4V19.4', 3.6, RAIL, 'wm-k', 0.65),
+    ['path', { d: 'M10.3 13.4H13.7V15.2H10.3Z', fill: 'currentColor', 'stroke-width': 0.9, class: 'wm-k' }],
+    ['path', { d: TIPD, fill: TIP, 'fill-opacity': 0.95, 'stroke-width': 1.15, class: 'wm-k' }],
+    ['path', { d: GRIPD, fill: GRIP, 'fill-opacity': 0.95, 'stroke-width': 1.15, class: 'wm-k' }],
+    ['path', { d: PADD, fill: PAD, 'fill-opacity': 0.85, 'stroke-width': 1.3, class: 'wm-k' }],
     ['path', { d: 'M7.4 3.9Q8.2 3.3 9.2 3.2', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
     ...face(12, 3.7, 0.62),
   ]

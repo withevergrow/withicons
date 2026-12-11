@@ -32,13 +32,13 @@ const TDROP = 'M8.1 13.5C9.1 14.75 9.25 15.6 9.25 16.25Q9.25 17.5 8.1 17.5Q6.95 
 
 export default function render() {
   return [
-    ['path', { d: LEAVES, fill: LEAF, 'fill-opacity': 0.85, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: LEAVES, fill: LEAF, 'fill-opacity': 0.85, 'stroke-width': 1.05, class: 'wm-a' }],
     ['path', { d: 'M4.25 10.5V14.5M12 11V17M19.75 10.5V14.5', stroke: SHINE, 'stroke-width': 0.75, 'stroke-opacity': 0.85, class: 'wm-shine' }],
-    ['path', { d: TASS, 'stroke-width': 1.1, class: 'wm-a' }],
-    ['path', { d: TDROP, fill: TASSEL, 'fill-opacity': 0.9, 'stroke-width': 1.1, class: 'wm-a' }],
-    ['path', { d: BLOOMS, fill: BLOOM, 'fill-opacity': 0.9, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: TASS, 'stroke-width': 0.85, class: 'wm-a' }],
+    ['path', { d: TDROP, fill: TASSEL, 'fill-opacity': 0.9, 'stroke-width': 0.85, class: 'wm-a' }],
+    ['path', { d: BLOOMS, fill: BLOOM, 'fill-opacity': 0.9, 'stroke-width': 1.05, class: 'wm-a' }],
     ['path', { d: disc(8.1, 8, 0.95) + disc(15.9, 8, 0.95), fill: HEART, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: 'M2.5 5H21.5', 'stroke-width': 2.2, class: 'wm-k' }],
-    ['path', { d: disc(2.25, 5, 1.2) + disc(21.75, 5, 1.2), fill: HEART, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: 'M2.5 5H21.5', 'stroke-width': 1.65, class: 'wm-k' }],
+    ['path', { d: disc(2.25, 5, 1.2) + disc(21.75, 5, 1.2), fill: HEART, 'stroke-width': 0.9, class: 'wm-k' }],
   ]
 }
