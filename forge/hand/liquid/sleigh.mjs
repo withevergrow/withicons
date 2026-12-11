@@ -66,6 +66,6 @@ export default function render() {
     ...curve([21.2, 15.8], [21.1, 14.6], [19.6, 14.4], [19.4, 15.5], 0.7, 6),
     bar(6.4, 15, 6.4, 19.2, 0.65), bar(14.2, 15, 14.2, 19.2, 0.65),
   ], { plate: 'A' }, 0, 'wm-k', { role: 'c3', ops: [0.55, 0.9], pool: 0.5 })
-  const body = layer([BODY], { cuts: [bar(4.4, 12.7, 16.4, 12.7, 0.38)] }, 6, 'wm-k', { role: 'c4', main: true })
+  const body = layer([BODY], {}, 6, 'wm-k', { role: 'c4', main: true })
   return compose([runner, body])
 }

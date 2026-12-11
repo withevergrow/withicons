@@ -56,8 +56,8 @@ function compose(passes) {
 }
 const layer = (fills, opt, off, cls, popt) => pass(build(glass(fills, opt)) || [], off, cls, popt)
 export default function render() {
-  const prongs = layer([bar(9, 9.8, 14.6, 9.8, 0.85), bar(9, 14.2, 14.6, 14.2, 0.85)], { plate: 'A' }, 0, 'wm-k', { role: 'accent', ops: [0.7, 1], deep: 'accent', pool: 0.5 })
-  const client = layer(['M5 5.6 H8.4 A2.4 2.4 0 0 1 10.8 8 V16 A2.4 2.4 0 0 1 8.4 18.4 H5 A2.4 2.4 0 0 1 2.6 16 V8 A2.4 2.4 0 0 1 5 5.6 Z'], { cuts: [bar(5.2, 9.4, 5.2, 14.6, 0.45)] }, 6, 'wm-k', { main: true })
-  const server = layer(['M15.6 5.6 H19 A2.4 2.4 0 0 1 21.4 8 V16 A2.4 2.4 0 0 1 19 18.4 H15.6 A2.4 2.4 0 0 1 13.2 16 V8 A2.4 2.4 0 0 1 15.6 5.6 Z'], { plate: 'A', cuts: [bar(18.8, 9.4, 18.8, 14.6, 0.45)] }, 12, 'wm-a', { pool: 0.7 })
+  const prongs = layer([bar(9.4, 9.9, 14.6, 9.9, 0.85), bar(9.4, 14.1, 14.6, 14.1, 0.85)], { plate: 'A' }, 0, 'wm-k', { role: 'accent', ops: [0.7, 1], deep: 'accent', pool: 0.5 })
+  const client = layer(['M5 6.6 H7.8 A2.4 2.4 0 0 1 10.2 9 V15 A2.4 2.4 0 0 1 7.8 17.4 H5 A2.4 2.4 0 0 1 2.6 15 V9 A2.4 2.4 0 0 1 5 6.6 Z'], {}, 6, 'wm-k', { main: true })
+  const server = layer(['M16.2 4.2 H18.8 A2.6 2.6 0 0 1 21.4 6.8 V17.2 A2.6 2.6 0 0 1 18.8 19.8 H16.2 A2.6 2.6 0 0 1 13.6 17.2 V6.8 A2.6 2.6 0 0 1 16.2 4.2 Z'], { plate: 'A' }, 12, 'wm-a', { pool: 0.7 })
   return compose([prongs, client, server])
 }

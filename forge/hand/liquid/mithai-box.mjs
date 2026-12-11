@@ -1,10 +1,9 @@
-// forge/hand/liquid/mithai-box.mjs: a glass mithai box: an open box with a rim and three separate sweets (round, diamond, round) sitting above it.
-// Same glass model and light as the generator (_liquid-core.mjs); only the geometry is drawn here.
+// forge/hand/liquid/mithai-box.mjs — an open clear-glass sweet box with a wide rim (a groove marks the lid edge) and three separate violet-glass sweets resting on it, round, diamond, round, each with clear space around it (the generated sweets blurred into the box and the pink accent looked stray).
 import { parsePath } from '../../kernel/geom.mjs'
 import { setOf } from '../../kernel/bool.mjs'
 import { build } from '../../styles/_liquid-core.mjs'
 
-// a prepared skeleton for the liquid model: parts [{ d, plate, fill }], cutouts [d]
+// a prepared skeleton for the liquid model: parts [{ d, plate, fill, line }], cutouts [d]
 function skeleton(name, parts, cuts = []) {
   const paths = parts.map((p, i) => ({ id: 'p' + i, d: p.d, plate: p.plate || 'K', subs: parsePath(p.d), fillOnly: p.line === false }))
   const fills = parts.filter(p => p.fill).map(p => { const subs = parsePath(p.d); return { d: p.d, subs, set: setOf(subs.map(s => s.pts)) } })
@@ -26,16 +25,34 @@ function roundPoly(pts, rs) {
   return d + 'Z'
 }
 const circ = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`
+const line = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${r2(p[0])} ${r2(p[1])}`).join('')
 
+// lift the glass out of the white (as liquid bell / ship): deeper clear and coloured tint, firmer hairline
+const DEEP = { 0: [0.24, 0.48, 0.74], 1: [0.46, 0.88] }
+function deepen(nodes) {
+  return nodes.map(n => {
+    if (n[0] === 'defs') {
+      return ['defs', {}, n[2].map(g => {
+        const k = +g[1].id.split('-').pop()
+        if (!DEEP[k]) return g
+        return [g[0], g[1], g[2].map((s, i) => ['stop', { ...s[1], 'stop-opacity': DEEP[k][i] }])]
+      })]
+    }
+    let a = n[1]
+    if (a.stroke === 'currentColor' && a['stroke-opacity'] === 0.3) a = { ...a, 'stroke-opacity': 0.5, 'stroke-width': 0.28 }
+    if (String(a.fill).includes('liquid-accent') && a['fill-opacity'] === 0.75) a = { ...a, 'fill-opacity': 0.92 }
+    return a === n[1] ? n : [n[0], a]
+  })
+}
+const BOX = roundPoly([[2.25, 12.75], [21.75, 12.75], [21.75, 15.75], [20.5, 15.75], [20.5, 21.5], [3.5, 21.5], [3.5, 15.75], [2.25, 15.75]], [1, 1, 0.4, 0, 1.25, 1.25, 0, 0.4])
 
 export default function render(icon) {
   const name = (icon && icon.name) || 'mithai-box'
-  return build(skeleton(name, [
-    { d: roundPoly([[3.8, 14], [20.2, 14], [20.2, 20.6], [3.8, 20.6]], 1.8), plate: 'K' },
-    { d: 'M2.6 14H21.4', plate: 'K' },
-    { d: 'M3.8 17.4H20.2', plate: 'K' },
-    { d: circ(6, 9.4, 1.8), plate: 'A', fill: true },
-    { d: roundPoly([[12, 4.2], [14.2, 7.6], [12, 11], [9.8, 7.6]], 0.6), plate: 'A', fill: true },
-    { d: circ(18, 9.4, 1.8), plate: 'A', fill: true },
-  ]))
+  return deepen(build(skeleton(name, [
+    { d: BOX, plate: 'K', fill: true, line: false },
+    { d: 'M4.25 15.5H19.75', plate: 'K' },
+    { d: circ(6, 9.25, 1), plate: 'A', fill: true },
+    { d: roundPoly([[12, 4.75], [14.25, 8], [12, 11.25], [9.75, 8]], 0.5), plate: 'A', fill: true },
+    { d: circ(18, 9.25, 1), plate: 'A', fill: true },
+  ])))
 }

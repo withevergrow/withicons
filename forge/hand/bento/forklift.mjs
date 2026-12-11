@@ -47,7 +47,7 @@ const CAB = 'M5 11.5V6.5A1 1 0 0 1 6 5.5H10L12.5 11.5'
 const MAST = 'M14.75 4.25H16V19.25H14.75Z'
 const BOX = 'M17.5 12.5H19.75A.75 .75 0 0 1 20.5 13.25V17.5H16.75V13.25A.75 .75 0 0 1 17.5 12.5Z'
 const FORK = 'M16 19.25H20.5'
-const WHEELS = [[7, 17.5, 2.1], [12.25, 17.5, 2.1]]
+const WHEELS = [[6.75, 17.6, 1.95], [12.4, 17.6, 1.95]]
 const O = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`
 
 export default function render() {

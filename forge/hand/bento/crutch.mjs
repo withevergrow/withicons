@@ -45,8 +45,8 @@ const tone = (d, cls, role = 'c1', w = T.SW) => [P(M(d), { stroke: col(role === 
 const NAME = 'crutch', SC = 0.6, DY = 0
 
 // drawn upright in a local frame (x across, y down the crutch, centred on 0), rotated and scaled onto the 24 grid
-const A = 20 * Math.PI / 180, F = 0.9, cs = Math.cos(A), sn = Math.sin(A)
-const rot = d => d.replace(/(-?\d*\.?\d+)\s+(-?\d*\.?\d+)/g, (_, x, y) => `${r2(12 + F * (x * cs - y * sn))} ${r2(12.25 + F * (x * sn + y * cs))}`)
+const A = 20 * Math.PI / 180, F = 0.95, cs = Math.cos(A), sn = Math.sin(A)
+const rot = d => d.replace(/(-?\d*\.?\d+)\s+(-?\d*\.?\d+)/g, (_, x, y) => `${r2(12 + F * (x * cs - y * sn))} ${r2(12.1 + F * (x * sn + y * cs))}`)
 const PAD = rot('M-4.75 -9.75C-4.75 -11.25 -2.75 -11.75 0 -11.75C2.75 -11.75 4.75 -11.25 4.75 -9.75C4.75 -8.75 4 -8.25 3 -8.5C1 -9 -1 -9 -3 -8.5C-4 -8.25 -4.75 -8.75 -4.75 -9.75Z')
 const RAILS = rot('M-3 -8.75L-1 3.5M3 -8.75L1 3.5')
 const GRIP = rot('M-3.25 -2.5L3.25 -2.5L3.25 -0.75L-3.25 -0.75Z')
@@ -56,8 +56,8 @@ const TIP = rot('M-1.75 9L1.75 9L1.75 10.75C1.75 11.5 1.25 12 0.5 12L-0.5 12C-1.
 
 export default function render() {
   const out = base(PAD + GRIP + COLLAR + TIP, RAILS + SHAFT)
-  out.push(...tone(RAILS + SHAFT, null, 'c1', 1.2))
-  out.push(P(M(SHAFT), { stroke: col('shadow'), 'stroke-width': 1.35 }))
+  out.push(...tone(RAILS + SHAFT, null, 'c1', 1.35))
+  out.push(P(M(SHAFT), { stroke: col('shadow'), 'stroke-width': 1.5 }))
   out.push(...mass(GRIP, ['c1', 0.62]))
   out.push(ink(GRIP, null, 0.85))
   out.push(P(M(COLLAR), { fill: col('shadow') }))

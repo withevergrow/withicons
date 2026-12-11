@@ -55,10 +55,12 @@ function compose(passes) {
   return [['defs', {}, passes.flatMap(p => p.defs).filter(g => used.has(g[1].id))], ...body]
 }
 const layer = (fills, opt, off, cls, popt) => pass(build(glass(fills, opt)) || [], off, cls, popt)
-const picket = x => `M${P(x - 2.1, 20.6)}V7.4C${P(x - 2.1, 6.9)} ${P(x - 1.9, 6.5)} ${P(x - 1.6, 6.1)}L${P(x - 0.6, 4.7)}C${P(x - 0.3, 4.3)} ${P(x + 0.3, 4.3)} ${P(x + 0.6, 4.7)}L${P(x + 1.6, 6.1)}C${P(x + 1.9, 6.5)} ${P(x + 2.1, 6.9)} ${P(x + 2.1, 7.4)}V20.6C${P(x + 2.1, 21)} ${P(x + 1.8, 21.3)} ${P(x + 1.4, 21.3)}H${P(x - 1.4, 21.3)[0] === undefined ? '' : r2(x - 1.4)}C${P(x - 1.8, 21.3)} ${P(x - 2.1, 21)} ${P(x - 2.1, 20.6)}Z`
-const rail = y => `M2.8 ${y}H21.2A1.1 1.1 0 0 1 21.2 ${r2(y + 2.2)}H2.8A1.1 1.1 0 0 1 2.8 ${y}Z`
+const picket = x => `M${P(x - 2.1, 20.6)}V7.4C${P(x - 2.1, 6.9)} ${P(x - 1.9, 6.5)} ${P(x - 1.6, 6.1)}L${P(x - 0.6, 4.7)}C${P(x - 0.3, 4.3)} ${P(x + 0.3, 4.3)} ${P(x + 0.6, 4.7)}L${P(x + 1.6, 6.1)}C${P(x + 1.9, 6.5)} ${P(x + 2.1, 6.9)} ${P(x + 2.1, 7.4)}V20.6C${P(x + 2.1, 21)} ${P(x + 1.8, 21.3)} ${P(x + 1.4, 21.3)}H${r2(x - 1.4)}C${P(x - 1.8, 21.3)} ${P(x - 2.1, 21)} ${P(x - 2.1, 20.6)}Z`
+// the rails show only between and beside the pickets (each piece tucks 0.4 under a picket's edge)
+const XS = [[2.2, 4.1], [7.1, 10.3], [13.3, 16.5], [19.5, 21.8]]
+const rail = y => XS.map(([a, b]) => `M${r2(a + 1)} ${y}H${r2(b - 1)}A1 1 0 0 1 ${r2(b - 1)} ${r2(y + 2)}H${r2(a + 1)}A1 1 0 0 1 ${r2(a + 1)} ${y}Z`)
 export default function render() {
-  const rails = layer([rail(8.9), rail(15.1)], { plate: 'A' }, 0, 'wm-k', { pool: 0.5 })
-  const pickets = layer([picket(5.8), picket(12), picket(18.2)], {}, 6, 'wm-k', { main: true })
+  const rails = layer([...rail(9), ...rail(15.2)], { plate: 'A' }, 0, 'wm-k', { pool: 0.5 })
+  const pickets = layer([picket(5.7), picket(11.8), picket(18)], {}, 6, 'wm-k', { main: true })
   return compose([rails, pickets])
 }

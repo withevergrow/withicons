@@ -45,15 +45,15 @@ const tone = (d, cls, role = 'c1', w = T.SW) => [P(M(d), { stroke: col(role === 
 const NAME = 'kayak', SC = 0.62, DY = -0.4
 
 const HULL = 'M1.75 11.5C6 8.5 18 8.5 22.25 11.5C18 14.5 6 14.5 1.75 11.5Z'
-const SEAM = 'M4.5 11.5H8.25M15.75 11.5H19.5'
-const PIT = 'M8.75 11.5C8.75 10.65 10.1 10.25 12 10.25C13.9 10.25 15.25 10.65 15.25 11.5C15.25 12.35 13.9 12.75 12 12.75C10.1 12.75 8.75 12.35 8.75 11.5Z'
+const SEAM = 'M4 11.5H6.75M17.25 11.5H20'
+const PIT = 'M8.25 11.5C8.25 10.75 9.75 10.4 12 10.4C14.25 10.4 15.75 10.75 15.75 11.5C15.75 12.25 14.25 12.6 12 12.6C9.75 12.6 8.25 12.25 8.25 11.5Z'
 // the paddle: a steep shaft through the cockpit, a long blade at each end (along the shaft)
 const A = [12, 11.5], ang = 62 * Math.PI / 180, L = [Math.cos(ang), Math.sin(ang)], N = [-L[1], L[0]]
 const pt = (s, n) => `${r2(A[0] + L[0] * s + N[0] * n)} ${r2(A[1] + L[1] * s + N[1] * n)}`
 const SHAFT = `M${pt(-6, 0)}L${pt(6, 0)}`
 const blade = d => `M${pt(d * 5.25, 0)}C${pt(d * 5.6, 1.7)} ${pt(d * 8.4, 1.9)} ${pt(d * 9.6, 0)}C${pt(d * 8.4, -1.9)} ${pt(d * 5.6, -1.7)} ${pt(d * 5.25, 0)}Z`
 const BLADES = blade(-1) + blade(1)
-const WAVE = 'M2.5 19.25C3.75 18 5 18 6.25 19.25C7.5 20.5 8.75 20.5 10 19.25M17.5 4.25C18.5 3.25 19.5 3.25 20.5 4.25'
+const WAVE = 'M2.5 19.25C3.75 18 5 18 6.25 19.25C7.5 20.5 8.75 20.5 10 19.25'
 
 export default function render() {
   const out = base(HULL + BLADES, SHAFT + WAVE, 8.5, 14.5)
@@ -62,7 +62,8 @@ export default function render() {
   out.push(...mass(HULL, 'grad'))
   out.push(P(M(SEAM), { stroke: col('shadow'), 'stroke-opacity': 0.45, 'stroke-width': 0.6 }))
   out.push(ink(HULL))
-  out.push(P(M(PIT), { fill: col('shadow') }))
+  out.push(...mass(PIT, ['c1', 0.85]))
+  out.push(ink(PIT, null, 0.7))
   // the paddle (A): a deep shaft, two toned blades
   out.push(P(M(SHAFT), { stroke: col('shadow'), 'stroke-width': 0.9, class: 'wm-a' }))
   out.push(...mass(BLADES, ['c1', 0.7], 'wm-a'))

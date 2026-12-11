@@ -45,12 +45,12 @@ const tone = (d, cls, role = 'c1', w = T.SW) => [P(M(d), { stroke: col(role === 
 const NAME = 'blinds', SC = 0.6, DY = 0
 
 const RAIL = 'M3.5 3H20.5C21.05 3 21.5 3.45 21.5 4V5.5H2.5V4C2.5 3.45 2.95 3 3.5 3Z'
-const SL = [8, 10.75, 13.5, 16.25]
+const SL = [7.75, 10.5, 13.25, 16]
 // a slat: a thin plate, its near (lower) edge dropped a hair so it reads tilted
-const slat = y => `M4 ${y - 0.6}H17.5L18 ${y + 0.65}H3.5Z`
+const slat = y => `M4.25 ${y - 0.9}H17.25L18 ${y + 0.9}H3.5Z`
 const SLATS = SL.map(slat).join('')
-const BOTTOM = 'M3.5 18.75H18V20.5H3.5Z'
-const LADDER = 'M6.5 5.5V18.75M15 5.5V18.75'
+const BOTTOM = 'M3.5 18.5H18V20.5H3.5Z'
+const LADDER = 'M6.5 5.5V18.5M15 5.5V18.5'
 const CORD = 'M20.5 5.5V16.75'
 const KNOB = 'M20.5 16.25C21.3 16.25 21.75 17.25 21.75 18.5C21.75 19.6 21.2 20.25 20.5 20.25C19.8 20.25 19.25 19.6 19.25 18.5C19.25 17.25 19.7 16.25 20.5 16.25Z'
 
@@ -59,7 +59,7 @@ export default function render() {
   out.push(P(M(LADDER), { stroke: col('shadow'), 'stroke-opacity': 0.35, 'stroke-width': 0.4 }))
   // slats and bottom rail (A): pale plates under the deep edge
   out.push(...mass(SLATS + BOTTOM, 'grad', 'wm-a'))
-  out.push(ink(SLATS + BOTTOM, 'wm-a', 0.75))
+  out.push(ink(SLATS + BOTTOM, 'wm-a', 0.6))
   // headrail: the deepest tone
   out.push(P(M(RAIL), { fill: col('shadow') }))
   out.push(P(M('M4 3.9H20'), { stroke: col('shine'), 'stroke-opacity': 0.55, 'stroke-width': 0.4, class: 'wm-shine' }))

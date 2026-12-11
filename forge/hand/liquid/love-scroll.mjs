@@ -1,55 +1,64 @@
-// shared helper text pasted into each hand file
-const r2 = (n) => Math.round(n * 100) / 100;
-const V = (role, hex) => `var(--with-liquid-${role}, ${hex})`;
-const COL = { c1: '#4A9DFF', c2: '#A77BFF', c3: '#1C3F9E', c4: '#FF7EC1', accent: '#FF5F8F', shine: '#FFFFFF', shadow: '#0C1A3A', edge: '#B9E6FF' };
-function lin(id, x1, y1, x2, y2, stops) {
-  return ['linearGradient', { id, x1, y1, x2, y2, gradientUnits: 'userSpaceOnUse' },
-    stops.map(([o, role, op]) => ['stop', op === 1 ? { offset: o, 'stop-color': V(role, COL[role]) } : { offset: o, 'stop-color': V(role, COL[role]), 'stop-opacity': op }])];
+// forge/hand/liquid/love-scroll.mjs — a clear-glass parchment with rolled ends (grooves part the rolls from the sheet) and a violet-glass heart on it, with an accent-glass quill standing apart in the right corner (the generated quill crossed the scroll edge and clashed with it).
+import { parsePath } from '../../kernel/geom.mjs'
+import { setOf } from '../../kernel/bool.mjs'
+import { build } from '../../styles/_liquid-core.mjs'
+
+// a prepared skeleton for the liquid model: parts [{ d, plate, fill, line }], cutouts [d]
+function skeleton(name, parts, cuts = []) {
+  const paths = parts.map((p, i) => ({ id: 'p' + i, d: p.d, plate: p.plate || 'K', subs: parsePath(p.d), fillOnly: p.line === false }))
+  const fills = parts.filter(p => p.fill).map(p => { const subs = parsePath(p.d); return { d: p.d, subs, set: setOf(subs.map(s => s.pts)) } })
+  const cutouts = cuts.map(d => ({ d, subs: parsePath(d) }))
+  return { name, paths, fills, cutouts, lines: paths.filter(p => !p.fillOnly).flatMap(p => p.subs.map(x => ({ pts: x.pts, closed: x.closed, plate: p.plate, pathId: p.id }))) }
 }
-function liquid(icon, parts) {
-  const P = `wg-liquid-${icon}-`;
-  const defs = ['defs', {}, [
-    lin(P + 0, 2, 2, 22, 22, [[0, 'c1', 0.2], [0.6, 'c1', 0.45], [1, 'c1', 0.72]]),
-    lin(P + 1, 2, 2, 22, 22, [[0, 'c2', 0.35], [1, 'c2', 0.8]]),
-    lin(P + 2, 2, 2, 22, 22, [[0, 'c3', 0.45], [1, 'c3', 1]]),
-    lin(P + 3, 2, 2, 22, 22, [[0, 'accent', 0.8], [1, 'accent', 1]]),
-    ['radialGradient', { id: P + 4, cx: 8.5, cy: 7.5, r: 10, gradientUnits: 'userSpaceOnUse' },
-      [['stop', { offset: 0, 'stop-color': V('shine', COL.shine), 'stop-opacity': 0.75 }], ['stop', { offset: 1, 'stop-color': V('shine', COL.shine), 'stop-opacity': 0 }]]],
-    lin(P + 5, 2, 8, 10, 23, [[0, 'shadow', 0.1], [1, 'c4', 0.34]]),
-    lin(P + 6, 2, 2, 22, 22, [[0, 'c3', 0.3], [1, 'c3', 0.6]]),
-  ]];
-  const fills = { k: `url(#${P}0)`, a: `url(#${P}1)`, s: `url(#${P}3)`, d: `url(#${P}6)`, dark: V('c3', COL.c3) };
-  const out = [defs];
-  for (const p of parts) if (!p.noShadow) for (const sh of p.shapes(0.7, 0.9)) out.push([sh[0], { ...sh[1], fill: `url(#${P}5)`, class: 'wm-shadow' }]);
-  for (const p of parts) {
-    const cls = p.cls || 'wm-k';
-    const fill = fills[p.fill || 'k'];
-    for (const sh of p.shapes(0, 0)) {
-      const a = { ...sh[1] };
-      if (p.fill === 'dark') { out.push([sh[0], { ...a, fill, class: cls }]); continue; }
-      out.push([sh[0], { ...a, fill, stroke: 'currentColor', 'stroke-opacity': 0.35, 'stroke-width': 0.24, class: cls }]);
-      out.push([sh[0], { ...a, fill: 'none', stroke: p.fill === 's' ? V('accent', COL.accent) : `url(#${P}2)`, 'stroke-width': 0.5, 'stroke-linejoin': 'round', 'stroke-opacity': 0.8, class: cls }]);
-      if (!p.noShine) out.push([sh[0], { ...a, fill: `url(#${P}4)`, class: cls }]);
-    }
-    for (const h of (p.shine ? p.shine() : [])) out.push([h[0], { ...h[1], fill: V('edge', COL.edge), 'fill-opacity': 0.85, class: 'wm-shine' }]);
+const r2 = n => Math.round(n * 100) / 100
+// polygon with rounded corners (radius per vertex)
+function roundPoly(pts, rs) {
+  const n = pts.length
+  let d = ''
+  for (let i = 0; i < n; i++) {
+    const v = pts[i], a = pts[(i - 1 + n) % n], b = pts[(i + 1) % n], r = Array.isArray(rs) ? rs[i] : rs
+    const la = Math.hypot(a[0] - v[0], a[1] - v[1]), lb = Math.hypot(b[0] - v[0], b[1] - v[1])
+    const ka = Math.min(r, la / 2) / la, kb = Math.min(r, lb / 2) / lb
+    const p1 = [v[0] + (a[0] - v[0]) * ka, v[1] + (a[1] - v[1]) * ka], p2 = [v[0] + (b[0] - v[0]) * kb, v[1] + (b[1] - v[1]) * kb]
+    d += `${i ? 'L' : 'M'}${r2(p1[0])} ${r2(p1[1])}Q${r2(v[0])} ${r2(v[1])} ${r2(p2[0])} ${r2(p2[1])}`
   }
-  return out.map(fix);
+  return d + 'Z'
 }
-function fix(n) {
-  const [t, a, c] = n; const b = {};
-  for (const k in a) b[k] = typeof a[k] === 'number' ? r2(a[k]) : a[k];
-  return c ? [t, b, c.map(fix)] : [t, b];
+const circ = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`
+const line = pts => pts.map((p, i) => `${i ? 'L' : 'M'}${r2(p[0])} ${r2(p[1])}`).join('')
+
+// lift the glass out of the white (as liquid bell / ship): deeper clear and coloured tint, firmer hairline
+const DEEP = { 0: [0.24, 0.48, 0.74], 1: [0.46, 0.88] }
+function deepen(nodes) {
+  return nodes.map(n => {
+    if (n[0] === 'defs') {
+      return ['defs', {}, n[2].map(g => {
+        const k = +g[1].id.split('-').pop()
+        if (!DEEP[k]) return g
+        return [g[0], g[1], g[2].map((s, i) => ['stop', { ...s[1], 'stop-opacity': DEEP[k][i] }])]
+      })]
+    }
+    let a = n[1]
+    if (a.stroke === 'currentColor' && a['stroke-opacity'] === 0.3) a = { ...a, 'stroke-opacity': 0.5, 'stroke-width': 0.28 }
+    if (String(a.fill).includes('liquid-accent') && a['fill-opacity'] === 0.75) a = { ...a, 'fill-opacity': 0.92 }
+    return a === n[1] ? n : [n[0], a]
+  })
 }
-const C = (cx, cy, r) => (dx, dy) => ['circle', { cx: cx + dx, cy: cy + dy, r }];
-const E = (cx, cy, rx, ry) => (dx, dy) => ['ellipse', { cx: cx + dx, cy: cy + dy, rx, ry }];
-const R = (x, y, w, h, rx) => (dx, dy) => ['rect', { x: x + dx, y: y + dy, width: w, height: h, rx }];
-// path from absolute point commands: list of [cmd, ...nums] where nums are x,y pairs (arcs: A rx ry rot large sweep x y)
-const Pth = (cmds, extra = {}) => (dx, dy) => ['path', { d: cmds.map(([c, ...n]) => c + (c === 'A' ? [n[0], n[1], n[2], n[3], n[4], r2(n[5] + dx), r2(n[6] + dy)] : n.map((v, i) => r2(v + (i % 2 ? dy : dx)))).join(' ')).join(''), ...extra }];
-export default function render() {
-  return liquid('love-scroll', [
-    { fill: 'k', cls: 'wm-k', shapes: (dx, dy) => [R(4, 5, 9, 14, 0.8)(dx, dy)], shine: () => [R(4.8, 6.2, 0.7, 10.5, 0.35)(0, 0)] },
-    { fill: 's', cls: 'wm-s', shapes: (dx, dy) => [R(2.5, 2.8, 12, 3.6, 1.8)(dx, dy), R(2.5, 17.6, 12, 3.6, 1.8)(dx, dy)], shine: () => [R(4.2, 3.5, 8.6, 0.6, 0.3)(0, 0), R(4.2, 18.3, 8.6, 0.6, 0.3)(0, 0)] },
-    { fill: 'a', cls: 'wm-a', shapes: (dx, dy) => [Pth([['M', 8.5, 15.4], ['C', 5.1, 13.1, 4.6, 11.5, 4.6, 10.3], ['C', 4.6, 9, 5.6, 8.1, 6.7, 8.1], ['C', 7.5, 8.1, 8.2, 8.5, 8.5, 9.3], ['C', 8.8, 8.5, 9.5, 8.1, 10.3, 8.1], ['C', 11.4, 8.1, 12.4, 9, 12.4, 10.3], ['C', 12.4, 11.5, 11.9, 13.1, 8.5, 15.4], ['Z']])(dx, dy)], shine: () => [Pth([['M', 5.9, 9.7], ['C', 6.1, 9.1, 6.5, 8.9, 7, 8.9], ['L', 7.1, 9.5], ['C', 6.7, 9.5, 6.6, 9.8, 6.5, 10.2], ['Z']])(0, 0)] },
-    { fill: 'a', cls: 'wm-a', shapes: (dx, dy) => [Pth([['M', 11.8, 22], ['L', 13.4, 18.5], ['C', 12.7, 11.6, 16.3, 5.4, 22, 2.4], ['C', 22.4, 9.4, 19.2, 15.8, 14.4, 18.9], ['Z']])(dx, dy)], shine: () => [Pth([['M', 15, 14], ['C', 16.4, 10.6, 18.4, 7.4, 20.6, 5.4], ['L', 21, 5.8], ['C', 19, 8.2, 17.2, 11.2, 15.8, 14.4], ['Z']])(0, 0)] },
-  ]);
+// one glass piece: the sheet with a wider rolled end at the top and bottom
+const SCROLL = roundPoly([[2, 2.75], [14, 2.75], [14, 6.5], [13, 6.5], [13, 17.5], [14, 17.5], [14, 21.25], [2, 21.25], [2, 17.5], [3, 17.5], [3, 6.5], [2, 6.5]], [1.75, 1.75, 0.5, 0, 0, 0.5, 1.75, 1.75, 0.5, 0, 0, 0.5])
+const HEART = 'M8 15C6 13.6 4.9 12.3 4.9 10.9C4.9 9.75 5.75 8.9 6.8 8.9C7.35 8.9 7.75 9.15 8 9.6C8.25 9.15 8.65 8.9 9.2 8.9C10.25 8.9 11.1 9.75 11.1 10.9C11.1 12.3 10 13.6 8 15Z'
+// quill: a leaf-shaped vane with a shaft running down to the nib at the bottom left of the corner
+const VANE = 'M16.25 18C15.75 12.5 17.5 6.5 21.75 2.5C22.5 8 20.75 14 16.25 18Z'
+
+export default function render(icon) {
+  const name = (icon && icon.name) || 'love-scroll'
+  return deepen(build(skeleton(name, [
+    { d: SCROLL, plate: 'K', fill: true, line: false },
+    { d: 'M3.5 6.5H12.5', plate: 'K' },
+    { d: 'M3.5 17.5H12.5', plate: 'K' },
+    { d: HEART, plate: 'A', fill: true, line: false },
+    { d: 'M8 11.5V12.25', plate: 'A' },
+    { d: VANE, plate: 'S', fill: true, line: false },
+    { d: 'M15.5 21.25L17.75 15.5', plate: 'S' },
+  ])))
 }

@@ -74,7 +74,8 @@ const CW = O(CX - 1.4, CY - 1.1, 0.75) + O(CX + 1.4, CY - 1.1, 0.75)
 
 export default function render() {
   const out = base(CAR, TRACK + POSTS + BRACE + GROUND)
-  out.push(P(M(POSTS + BRACE), { stroke: col('c1'), 'stroke-opacity': 0.6, 'stroke-width': 0.75 }))
+  out.push(P(M(BRACE), { stroke: col('c1'), 'stroke-opacity': 0.45, 'stroke-width': 0.5 }))
+  out.push(P(M(POSTS), { stroke: col('c1'), 'stroke-opacity': 0.75, 'stroke-width': 0.75 }))
   out.push(P(M(GROUND), { stroke: col('shadow'), 'stroke-opacity': 0.5, 'stroke-width': 0.8 }))
   out.push(ink(TRACK, null, 1.35))
   out.push(P(M(CAR), { fill: col('ink'), class: 'wm-s' }))
