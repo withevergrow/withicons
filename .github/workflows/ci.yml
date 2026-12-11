@@ -47,6 +47,19 @@ jobs:
 
       - run: npm ci
 
+      # Renders are cached by content hash (forge/lib/render-pool.mjs: renderer + helpers + loader, skeleton, hand
+      # override + its imports; forge/tools/site-seo.mjs likewise), so restoring the last run's caches only skips work
+      # whose inputs are unchanged. ~45-60 min cold, a few minutes when few icons changed. After npm ci (it clears node_modules).
+      - name: Restore render caches (icon x style renders, site page renders)
+        uses: actions/cache@v4
+        with:
+          path: |
+            .tmp/render-cache
+            node_modules/.cache/withicons-seo
+          key: withicons-renders-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            withicons-renders-${{ runner.os }}-
+
       - name: Build every icon x style, packages and site
         run: node forge/build.mjs
 
