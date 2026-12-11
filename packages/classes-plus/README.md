@@ -1,6 +1,6 @@
 # @withicons/classes-plus
 
-CSS icon classes for 10 with icons styles (`glass`, `skeuo`, `gothic`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`: the newest, and the heaviest older ones), for all 1000 icons.
+CSS icon classes for 9 with icons styles (`glass`, `gothic`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`: the newest, and the heaviest older ones), for all 1200 icons.
 A companion of [`@withicons/classes`](https://www.npmjs.com/package/@withicons/classes): its loader (`with-loader.js`) and
 runtime (`with-icons.js`) find these styles by themselves, so a page needs nothing extra:
 

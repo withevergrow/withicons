@@ -27,8 +27,17 @@ Planned as 0.6.0.
 - Soft 3D: depth follows the drawing's thickness (thin parts are no longer blown into slabs), rounder volume for organic
   objects, and about 170 icons redrawn by hand. In the 3D styles, slashes (`-off`) and badges sit in front of an intact
   object instead of cutting it apart (`bluetooth-off`, `calendar-off`, `calendar-search`, `candy-bucket`, `certificate`, ...).
-- The class files of `glass`, `skeuo` and `gothic` moved from `@withicons/classes` to `@withicons/classes-plus` to keep every package under
-  jsDelivr's 150 MB limit (one 145 MB budget everywhere). `with-loader.js` finds them automatically; direct CSS links change package.
+- The class files of `glass` and `gothic` moved from `@withicons/classes` to `@withicons/classes-plus` to keep every package under
+  jsDelivr's 150 MB limit (one 149.9 MB budget everywhere). `with-loader.js` finds them automatically; direct CSS links change package.
+  `skeuo`'s class files stay in `@withicons/classes`.
+- `soft3d`'s `<with-icon>` data and static files moved into `@withicons/soft3d`: `dist/web/` (was `@withicons/web-plus/dist/`,
+  `data/soft3d.js` and `icons/soft3d/`) and `dist/static/` (was `@withicons/static-plus/dist/`: `sprite-soft3d.svg`,
+  `svg/soft3d/`). `<with-icon>`, `with-icons.js` and bundled apps find them by themselves (`@withicons/web` now depends on
+  `@withicons/soft3d`); direct links change, e.g. `@withicons/soft3d@<v>/dist/static/sprite-soft3d.svg`.
+- `@withicons/mcp` ships its icon data gzip-compressed (`dist/data/*.json.gz`, read with `node:zlib`); the
+  `@withicons/mcp/data/<file>.json` subpaths are now `@withicons/mcp/data/<file>.json.gz`.
+- The framework packages (react, vue, svelte, angular, solid) declare their icon exports once (`dist/style-icons.d.ts`,
+  `.d.cts`); each style's `index.d.ts` re-exports it. Same types, names and docs, much smaller packages.
 - 85 icons redrawn (skeleton reworks), among them the avatars, `black-cat`, `salad`, `oven`, `firecracker`, `jalebi`,
   `rose-bouquet`, `zap-off` and `camera-off`. Names and aliases are unchanged (`firecracker` keeps `anar`, `anaar`,
   `flowerpot-cracker`, `fountain-cracker`, `cone-firecracker`).

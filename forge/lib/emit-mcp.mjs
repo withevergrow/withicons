@@ -1,5 +1,6 @@
 // Emits @withicons/mcp (MCP server: stdio bin + AWS Lambda handler + JSON API) and the unscoped `withicons` CLI.
-//   packages/mcp/dist/data/{meta,search-index,svg-<style>}.json   icon data (read from disk by stdio/lib)
+//   packages/mcp/dist/data/{meta,search-index,svg-<style>}.json.gz   icon data, gzip (read from disk by stdio/lib; on npm)
+//   packages/mcp/dist/data/*.json   the same, uncompressed: for the Lambda bundle and deploy (byte-range reads), not on npm
 //   packages/mcp/dist/stdio.mjs     bin `withicons-mcp`  (bundled: MCP SDK + zod + search engine; no runtime deps)
 //   packages/mcp/dist/lib.mjs       library used by the CLI (search, get, snippets)
 //   packages/mcp/dist/lambda.mjs    `handler` for a Lambda Function URL: code + small data inlined (~1.8 MB); the per-style SVG maps and
@@ -13,15 +14,19 @@
 // and package files are still written and the previous bundles are kept.
 import fs from 'fs'
 import path from 'path'
+import zlib from 'zlib'
 import { createRequire } from 'module'
 import { fileURLToPath, pathToFileURL } from 'url'
-import { basePkg, writePkg, countText, totalText, cdnPkg } from './emit-core.mjs'
+import { basePkg, writePkg, countText, totalText, cdnPkg, cdnDir } from './emit-core.mjs'
 import { fill } from './emit-search.mjs'
 
 // search writes the index we ship; motion (when present) writes the animation specs we expose;
 // palettes writes the per-icon colour palettes (packages/core/dist/palettes) we expose
 export const after = ['search', 'motion', 'palettes', 'loaders']
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
+// gzip of a data file for npm, read back with node:zlib. Deterministic: Node writes no name and a zero mtime in the
+// header; the OS byte is pinned to 3 (unix) so every platform builds the same bytes
+const gzipData = txt => { const b = zlib.gzipSync(Buffer.from(txt, 'utf8'), { level: 9 }); b[9] = 3; return b }
 
 // skills/with-icons/** -> packages/cli/src/skill-data.mjs (strings), so `withicons init` / `withicons skill` work offline
 export function writeSkillData(root = ROOT) {
@@ -283,6 +288,9 @@ export default async function emit(ctx) {
   const root = ctx.root || ROOT
   const version = ctx.version || '0.1.0'
   const P = 'packages/mcp/dist/data'
+  // every data file twice: <name>.json.gz ships on npm (the server reads it with node:zlib, packages/mcp/src/data-fs.mjs),
+  // <name>.json (uncompressed) feeds the Lambda bundle and scripts/deploy.mjs and stays out of the npm package
+  const writeData = (name, txt) => { ctx.write(`${P}/${name}`, txt); ctx.write(`${P}/${name}.gz`, gzipData(txt)) }
   // meta + search index + per-style SVG maps
   const idxFile = path.join(root, 'packages', 'search', 'dist', 'index.json')
   if (!fs.existsSync(idxFile)) throw new Error('packages/search/dist/index.json missing (emit-search must run first)')
@@ -291,24 +299,25 @@ export default async function emit(ctx) {
   for (const ic of ctx.icons) cats.set(ic.category, (cats.get(ic.category) || 0) + 1)
   const meta = {
     version,
-    // static: the package with the style's standalone files when it is not @withicons/static (static-plus)
-    styles: ctx.styles.map(s => ({ name: s.name, title: s.title, kind: s.kind, description: s.description, ...(s.palette ? { palette: true, vars: s.vars || {} } : {}), ...(cdnPkg(s.name, 'static') !== 'static' ? { static: cdnPkg(s.name, 'static') } : {}) })),
+    // static: the package with the style's standalone files when it is not @withicons/static (static-plus, soft3d);
+    // staticDir: their folder in it when not dist/ (soft3d: dist/static)
+    styles: ctx.styles.map(s => ({ name: s.name, title: s.title, kind: s.kind, description: s.description, ...(s.palette ? { palette: true, vars: s.vars || {} } : {}), ...(cdnPkg(s.name, 'static') !== 'static' ? { static: cdnPkg(s.name, 'static') } : {}), ...(cdnDir(s.name, 'static') !== 'dist' ? { staticDir: cdnDir(s.name, 'static') } : {}) })),
     categories: [...cats].sort((a, b) => a[0] < b[0] ? -1 : 1).map(([name, count]) => ({ name, count })),
     icons: ctx.icons.map(ic => ({ name: ic.name, category: ic.category, description: ic.description, aliases: ic.aliases, tags: ic.tags })),
   }
-  ctx.write(`${P}/meta.json`, JSON.stringify(meta))
-  ctx.write(`${P}/search-index.json`, index)
+  writeData('meta.json', JSON.stringify(meta))
+  writeData('search-index.json', index)
   const motion = await motionData(root, ctx.icons.map(i => i.name))
-  ctx.write(`${P}/motion.json`, JSON.stringify(motion))
+  writeData('motion.json', JSON.stringify(motion))
   const palettes = palettesData(root, ctx.icons.map(i => i.name))
-  ctx.write(`${P}/palettes.json`, JSON.stringify(palettes))
+  writeData('palettes.json', JSON.stringify(palettes))
   let svgBytes = 0
   for (const s of ctx.styles) {
     const map = {}
     for (const ic of ctx.icons) if (ic.render[s.name]) map[ic.name] = ic.render[s.name].svg
     const txt = JSON.stringify(map)
     svgBytes += txt.length
-    ctx.write(`${P}/svg-${s.name}.json`, txt)
+    writeData(`svg-${s.name}.json`, txt)
   }
 
   const rv = { version, icons: ctx.icons.length, styles: ctx.styles.length, styleList: ctx.styles.map(s => s.name).join(', '), total: totalText(ctx), animated: Object.keys(motion.icons).length, paletteIcons: Object.keys(palettes.icons).length }
@@ -329,8 +338,8 @@ export default async function emit(ctx) {
       './package.json': './package.json',
     },
     // dist/lambda.mjs (the site's API; reads dist/data/svg-*.json at run time) and its PNG renderer dist/resvg.wasm are
-    // deployed by scripts/deploy.mjs, not shipped on npm
-    files: ['dist', '!dist/lambda.mjs', '!dist/resvg.wasm', 'README.md', 'LICENSE'],
+    // deployed by scripts/deploy.mjs, not shipped on npm; nor is the uncompressed data (npm: dist/data/*.json.gz)
+    files: ['dist', '!dist/lambda.mjs', '!dist/resvg.wasm', '!dist/data/*.json', 'README.md', 'LICENSE'],
     // the bin runs code on import; the library does not
     sideEffects: ['./dist/stdio.mjs'],
     publishConfig: { access: 'public' },
@@ -372,8 +381,9 @@ export default async function emit(ctx) {
 if (process.argv[1] && pathToFileURL(path.resolve(process.argv[1])).href === import.meta.url) {
   const meta = JSON.parse(fs.readFileSync(path.join(ROOT, 'packages', 'mcp', 'dist', 'data', 'meta.json'), 'utf8'))
   const mf = path.join(ROOT, 'packages', 'mcp', 'dist', 'data', 'motion.json')
-  if (!fs.existsSync(mf)) fs.writeFileSync(mf, JSON.stringify(await motionData(ROOT, meta.icons.map(i => i.name))))
+  const both = (f, txt) => { fs.writeFileSync(f, txt); fs.writeFileSync(f + '.gz', gzipData(txt)) }
+  if (!fs.existsSync(mf)) both(mf, JSON.stringify(await motionData(ROOT, meta.icons.map(i => i.name))))
   // palettes are cheap to refresh from @withicons/core's dist
-  fs.writeFileSync(path.join(ROOT, 'packages', 'mcp', 'dist', 'data', 'palettes.json'), JSON.stringify(palettesData(ROOT, meta.icons.map(i => i.name))))
+  both(path.join(ROOT, 'packages', 'mcp', 'dist', 'data', 'palettes.json'), JSON.stringify(palettesData(ROOT, meta.icons.map(i => i.name))))
   console.log(await bundle({ root: ROOT, version: meta.version, styles: meta.styles.map(s => s.name) }))
 }

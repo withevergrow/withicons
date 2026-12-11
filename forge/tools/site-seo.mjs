@@ -24,6 +24,16 @@ import { handHash } from '../lib/render-pool.mjs'
 import { DUO_PRESETS } from '../styles/_duo-presets.mjs'
 
 const SELF = fileURLToPath(import.meta.url)
+// where the standalone SVGs of the styles that are not in @withicons/static live (cdnPkg / cdnDir, emit-core.mjs):
+// 'clay, bento … are in `static-plus`; soft3d in `soft3d` (dist/static/)'
+const staticHomes = list => {
+  const by = new Map()
+  for (const x of list.map(y => y.name).filter(y => cdnPkg(y, 'static') !== 'static')) {
+    const k = cdnPkg(x, 'static') + '|' + cdnDir(x, 'static')
+    by.set(k, [...(by.get(k) || []), x])
+  }
+  return [...by].map(([k, l]) => { const [p, d] = k.split('|'); return `${l.join(', ')} ${l.length > 1 ? 'are' : 'is'} in \`${p}\`${d !== 'dist' ? ` (\`${d}/\`)` : ''}` }).join('; ') || 'none'
+}
 
 /* ───────────────────────── worker: render a slice of icons ───────────────────────── */
 if (!isMainThread && workerData && workerData.withSeoWorker) {
@@ -1541,7 +1551,7 @@ import { Icon } from '${SCOPE}/react'                    // <Icon name="home" va
 - Icon classes: \`<i class="with with-home"></i>\` (line), \`<i class="with with-home with-solid"></i>\` (also ${STYLES.slice(2).map(x => `\`with-${x.name}\``).join(', ')}). Load them with \`with-loader.js\` (only the icons on the page) or one stylesheet per style (\`with-line.css\`, \`with-solid.css\`, …), not \`with-all.css\`.
 - Angular: \`import { WithIconComponent, Home } from '${SCOPE}/angular'\`, then \`<with-icon [icon]="Home" />\`.
 - Sprite: \`<svg width="24" height="24"><use href="/sprite-line.svg#with-home"/></svg>\` (symbol ids are \`with-<name>\`).
-- Single SVG (palette colours baked in; \`<img>\` cannot follow currentColor and renders the ink black): \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${STYLES.map(x => x.name).filter(x => cdnPkg(x, 'static') !== 'static').join(', ') || 'none'} are in \`static-plus\`), or \`${BASE}/api/icon/<name>.svg?style=<style>\`. CDN links here use \`@latest\`; pin one version (\`@<version>\`) for a look that never changes.
+- Single SVG (palette colours baked in; \`<img>\` cannot follow currentColor and renders the ink black): \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${staticHomes(STYLES)}), or \`${BASE}/api/icon/<name>.svg?style=<style>\`. CDN links here use \`@latest\`; pin one version (\`@<version>\`) for a look that never changes.
 - Framework SVGs carry \`class="withi withi-<name>"\`. CSS hooks: \`--with-duo\` recolours the duo tone, \`--with-accent\` the blueprint construction lines.
 
 ## Styles (subpath = style name)
@@ -1689,7 +1699,7 @@ ${hub('styles', 'Styles', `all ${NS} styles with examples`)}${hub('categories', 
   const llmsFull = llmsCore.replace(/^# .*\n/, `# ${BRAND}: full reference\n`) + `
 ## Every icon
 
-Format: name | category | also known as | page URL. Component = PascalCase(name). SVG = \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${STYLES.map(x => x.name).filter(x => cdnPkg(x, 'static') !== 'static').join(', ') || 'none'} are in \`static-plus\`)
+Format: name | category | also known as | page URL. Component = PascalCase(name). SVG = \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${staticHomes(STYLES)})
 
 ${ICONS.map(i => `${i.name} | ${i.category} | ${akaOf(i).join(', ')} | ${pageUrl(i.name)}`).join('\n')}
 

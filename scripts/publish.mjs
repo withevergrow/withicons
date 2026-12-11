@@ -12,7 +12,8 @@
 // Packages (lockstep, one version): core core-plus soft3d holiday react vue svelte angular solid web web-plus classes classes-plus static
 // static-plus search mcp
 // motion dynamic loaders + the `withicons` CLI. core-plus, classes-plus, web-plus, static-plus, soft3d and holiday are companions holding the newest styles (jsDelivr's
-// 150 MB package limit): core-plus, soft3d and holiday depend on core, web on web-plus; classes goes out after its companions, since its loader links them.
+// 150 MB package limit; soft3d also holds its own web data and static files): core-plus, soft3d and holiday depend on core,
+// web on web-plus and soft3d; classes and static go out after their companions, since their files link them.
 // The run fails when one of them is missing or on another version, and (outside --dry-run, where it warns) when the
 // git tag v<version> already exists on a different commit: that version was released with other content, so bump first.
 //
@@ -61,7 +62,7 @@ const missing = EXPECTED.filter(n => !names.has(n))
 // installable, and `npx withicons@latest` failed for minutes; the guard below and the registry wait prevent that.
 const CLI = 'withicons'
 // runtime links that are not npm dependencies: the classes loader loads the companions' CSS from the same CDN version
-const AFTER = { '@withicons/classes': ['@withicons/classes-plus', '@withicons/soft3d', '@withicons/holiday', '@withicons/web-plus'], '@withicons/static': ['@withicons/static-plus'] }
+const AFTER = { '@withicons/classes': ['@withicons/classes-plus', '@withicons/soft3d', '@withicons/holiday', '@withicons/web-plus'], '@withicons/static': ['@withicons/static-plus', '@withicons/soft3d'] }
 const deps = p => [...new Set([
   ...(AFTER[p.json.name] || []),
   ...Object.keys({ ...p.json.dependencies, ...p.json.peerDependencies, ...p.json.optionalDependencies }),
@@ -130,7 +131,7 @@ else if (problems.length) console.warn('  (dry run, --lenient) ' + problems.join
 // then caches the packument for another 5 min. 0.5.0 failed twice on a fixed 10-min wait that blocked the whole run, so:
 //   - visibility is read from the registry directly (abbreviated packument, what `npm install` reads) with a
 //     cache-busting query, so neither npm's local cache nor the CDN hides a version that just went out
-//   - only real npm dependencies wait for visibility (core before core-plus/soft3d/holiday, web-plus before web, mcp
+//   - only real npm dependencies wait for visibility (core before core-plus/soft3d/holiday, web-plus and soft3d before web, mcp
 //     before the CLI); runtime links (AFTER) only need the companion published first, not installable
 //   - a waiting package does not block the others: every package whose dependencies are ready goes out meanwhile
 //   - the wait budget (--wait <min>, default 40) covers the whole run, not one package

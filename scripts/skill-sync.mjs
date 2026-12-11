@@ -73,7 +73,7 @@ const styleNames = new Set(styles.map(s => s.name))
 const groupsBody = '| group | styles |\n|---|---|\n' + STYLE_GROUPS
   .map(g => [g, g.styles.filter(s => styleNames.has(s))]).filter(([, l]) => l.length)
   .map(([g, l]) => `| ${g.title} | ${l.map(s => '`' + s + '`').join(', ')} |`).join('\n') + '\n'
-// where each style's files live: @withicons/core and @withicons/classes keep the older styles (except the class files of glass, skeuo and gothic: classes-plus), the newest ones are in
+// where each style's files live: @withicons/core and @withicons/classes keep the older styles (except the class files of glass and gothic: classes-plus), the newest ones are in
 // companion packages (jsDelivr serves at most 150 MB per package; forge/lib/emit-core.mjs cdnPkg / cdnDir)
 const companion = styles.map(s => s.name).filter(n => cdnPkg(n) !== 'core' || cdnPkg(n, 'classes') !== 'classes')
 const tick = '`'
@@ -81,27 +81,35 @@ const code = x => tick + x + tick
 const nodesImport = n => cdnPkg(n) === n ? '@withicons/' + n : '@withicons/' + cdnPkg(n) + '/nodes/' + n
 const packagesBody = companion.length
   ? "The newest styles' files live in companion packages (jsDelivr serves at most 150 MB per package). The framework packages\n" +
-    '(react, vue, svelte, angular, solid) hold every style. ' + code('@withicons/web') + ' installs ' + code('@withicons/web-plus') +
-    ' and loads it by itself (CDN or bundler), and the classes loader and runtime find the class companions by themselves,\n' +
+    '(react, vue, svelte, angular, solid) hold every style. ' + code('@withicons/web') + ' installs ' +
+    [...new Set(companion.map(n => cdnPkg(n, 'web')).filter(p => p !== 'web'))].map(p => code('@withicons/' + p)).join(' and ') +
+    ' and loads them by itself (CDN or bundler), and the classes loader and runtime find the class companions by themselves,\n' +
     'so pages never name a companion. Name one only for direct file URLs, ' + code('@withicons/core') + ' node imports or self-hosting.\n' +
     'The two SVG columns hold the same standalone files (colours baked in): take files and sprites from the static package,\n' +
     'node data for ' + code('toSvg') + ' from the core companion.\n\n' +
     '| style | SVG files + IconNode data | prebuilt SVG + sprites | CSS class files |\n|---|---|---|---|\n' +
-    companion.map(n => `| ${code(n)} | ${code('@withicons/' + cdnPkg(n))} (${code(cdnDir(n) + '/svg/' + n + '/<name>.svg')}, import ${code(nodesImport(n))}) | ${code('@withicons/' + cdnPkg(n, 'static'))} (${code('dist/svg/' + n + '/<name>.svg')}, ${code('dist/sprite-' + n + '.svg')}) | ${code('@withicons/' + cdnPkg(n, 'classes'))} (${code(cdnDir(n, 'classes') + '/' + n + '/<name>.css')}) |`).join('\n') + '\n\n' +
-    'CDN file URL of any style: ' + code('https://cdn.jsdelivr.net/npm/@withicons/<package>@latest/dist/svg/<style>/<name>.svg') +
-    ' with the package from this table (' + code('static') + ' / ' + code('core') + ' for the styles not listed).\n\n' +
+    companion.map(n => `| ${code(n)} | ${code('@withicons/' + cdnPkg(n))} (${code(cdnDir(n) + '/svg/' + n + '/<name>.svg')}, import ${code(nodesImport(n))}) | ${code('@withicons/' + cdnPkg(n, 'static'))} (${code(cdnDir(n, 'static') + '/svg/' + n + '/<name>.svg')}, ${code(cdnDir(n, 'static') + '/sprite-' + n + '.svg')}) | ${code('@withicons/' + cdnPkg(n, 'classes'))} (${code(cdnDir(n, 'classes') + '/' + n + '/<name>.css')}) |`).join('\n') + '\n\n' +
+    'CDN file URL of any style: ' + code('https://cdn.jsdelivr.net/npm/@withicons/<package>@latest/<folder>/svg/<style>/<name>.svg') +
+    ' with the package and folder from this table (' + code('static') + ' / ' + code('core') + ' and ' + code('dist') + ' for the styles not listed).\n\n' +
     'In short, by package (every other style is in ' + code('@withicons/core') + ', ' + code('@withicons/static') + ' and ' + code('@withicons/classes') + '):\n\n' +
     (() => {
       const by = (base) => { const m = new Map(); for (const n of companion) { if (cdnPkg(n, base) === base) continue; const k = '@withicons/' + cdnPkg(n, base); m.set(k, [...(m.get(k) || []), n]) } return m }
       const lines = []
       for (const [k, l] of by('core')) lines.push(`- ${code(k)}: SVG files and node data of ${l.map(code).join(', ')}`)
-      for (const [k, l] of by('static')) lines.push(`- ${code(k)}: prebuilt SVGs and sprites (${code('dist/sprite-<style>.svg')}) of ${l.map(code).join(', ')}`)
+      for (const [k, l] of by('static')) { const d = cdnDir(l[0], 'static'), i = lines.findIndex(x => x.startsWith('- ' + code(k)))
+        if (i < 0) lines.push(`- ${code(k)}: prebuilt SVGs and sprites (${code(d + '/sprite-<style>.svg')}) of ${l.map(code).join(', ')}`)
+        else lines[i] += `; prebuilt SVGs and sprites (${code(d + '/sprite-<style>.svg')}, ${code(d + '/svg/')}) of ${l.map(code).join(', ')}` }
+      for (const [k, l] of by('web')) if (!k.endsWith('/web-plus')) { const i = lines.findIndex(x => x.startsWith('- ' + code(k)))
+        const t = `${code('<with-icon>')} data (${code(cdnDir(l[0], 'web') + '/')}, installed and loaded by ${code('@withicons/web')}) of ${l.map(code).join(', ')}`
+        if (i < 0) lines.push(`- ${code(k)}: ${t}`); else lines[i] += '; ' + t }
       for (const [k, l] of by('classes')) if (!lines.some(x => x.startsWith('- ' + code(k)))) lines.push(`- ${code(k)}: CSS class files of ${l.map(code).join(', ')}`)
         else lines.push(`- ${code(k)} also: CSS class files of ${l.map(code).join(', ')}${k.endsWith('/classes-plus') ? '' : ` (${code('dist/classes/')})`}`)
       return lines.join('\n') + '\n'
     })() + '\n' +
-    'Sprite URL: ' + code('https://cdn.jsdelivr.net/npm/@withicons/<static or static-plus>@latest/dist/sprite-<style>.svg') +
-    ' (e.g. ' + code('…/@withicons/static-plus@latest/dist/sprite-soft3d.svg') + '). Download it and serve it from your own origin: ' +
+    'Sprite URL: ' + code('https://cdn.jsdelivr.net/npm/@withicons/<package>@latest/<folder>/sprite-<style>.svg') +
+    ' with the static package and folder from this table (e.g. ' + (ex => code('…/@withicons/' + cdnPkg(ex, 'static') + '@latest/' + cdnDir(ex, 'static') + '/sprite-' + ex + '.svg'))(companion.find(n => cdnPkg(n, 'static') === 'static-plus') || companion[0]) +
+    (companion.some(n => cdnDir(n, 'static') !== 'dist') ? ', ' + code(companion.filter(n => cdnDir(n, 'static') !== 'dist').map(n => '…/@withicons/' + cdnPkg(n, 'static') + '@latest/' + cdnDir(n, 'static') + '/sprite-' + n + '.svg')[0]) : '') +
+    '). Download it and serve it from your own origin: ' +
     'browsers block a cross-origin ' + code('<use href>') + '.\n'
   : 'Every style lives in ' + code('@withicons/core') + ' and ' + code('@withicons/classes') + '.\n'
 
@@ -193,6 +201,8 @@ const guide = {
     ...pick(INFO[n] || {}, ['title', 'plain', 'good', 'who']),
     ...(minSizes[n] ? { minSize: minSizes[n] } : {}),
     packages: { core: '@withicons/' + cdnPkg(n), classes: '@withicons/' + cdnPkg(n, 'classes'), static: '@withicons/' + cdnPkg(n, 'static'), web: '@withicons/' + cdnPkg(n, 'web') },
+    // the folder in that package when it is not dist/ (own packages: dist/classes, dist/static, dist/web)
+    ...(() => { const d = Object.fromEntries(['core', 'classes', 'static', 'web'].map(b => [b, cdnDir(n, b)]).filter(([, x]) => x !== 'dist')); return Object.keys(d).length ? { dirs: d } : {} })(),
     nodes: cdnPkg(n) === 'core' ? '@withicons/core/nodes/' + n : nodesImport(n),
     zip: `https://withicons.com/downloads/with-icons-${n}.zip`,
   }])),

@@ -1,6 +1,6 @@
 # @withicons/static-plus
 
-The newest with icons styles (`clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `soft3d`, `brutal`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`) as plain SVG, laid out exactly like
+The newest with icons styles (`clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`) as plain SVG, laid out exactly like
 [`@withicons/static`](https://www.npmjs.com/package/@withicons/static) (which holds the other styles and `icons.json`).
 They live here because jsDelivr serves at most 150 MB per package.
 

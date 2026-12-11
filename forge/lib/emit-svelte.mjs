@@ -137,8 +137,17 @@ export default Icon
   W('meta.d.ts', `import type { IconName, StyleName } from './types.js'\nexport declare const iconNames: IconName[]\nexport declare const styleNames: StyleName[]\n/** alias -> canonical names (more than one = ambiguous) */\nexport declare const aliases: Record<string, IconName[]>\n`)
 
   let files = 0
+  // every style module exports the same names with the same docs: their declarations live once, in style-icons.d.ts,
+  // and each <style>/index.d.ts re-exports them
+  W('style-icons.d.ts', `// the named icon exports of every style module (dist/<style>/index.js): each style's index.d.ts re-exports this file\n` +
+    `import type { WithIcon as I, WithIconComponent as C } from './types.js'\n` +
+    ctx.icons.map(i => `/** ${i.name} — ${i.description.replace(/\*\//g, '')} */
+export declare const ${i.pascal}: C
+export type ${i.pascal} = I
+export declare const ${i.pascal}Icon: C
+export type ${i.pascal}Icon = I`).join('\n') + '\n')
   for (const s of styleNames) {
-    const idx = [], idxDts = [], fallback = {}
+    const idx = [], fallback = {}
     // Each drawing ships once, in a chunk module of 32 drawings (dist/<style>/nodes/<k>.js), and the attribute values a
     // style repeats (palette variables, classes) once in dist/<style>/values.js. The per-icon .svelte imports its
     // drawing and the generic <Icon>'s nodes.js all of them: nothing twice, and a deep import loads only its own chunk, and bundlers keep just the exports used.
@@ -166,14 +175,9 @@ export default Icon
 `)
       files += 1
       idx.push(`export { default as ${i.pascal}, default as ${i.pascal}Icon } from './icons/${i.name}.svelte'`)
-      idxDts.push(`/** ${i.name} — ${i.description.replace(/\*\//g, '')} */
-export declare const ${i.pascal}: C
-export type ${i.pascal} = I
-export declare const ${i.pascal}Icon: C
-export type ${i.pascal}Icon = I`)
     }
     W(`${s}/index.js`, `${header}${idx.join('\n')}\n`)
-    W(`${s}/index.d.ts`, `import type { WithIcon as I, WithIconComponent as C } from '../types.js'\n${idxDts.join('\n')}\n`)
+    W(`${s}/index.d.ts`, `export * from '../style-icons.js'\n`)
     W(`${s}/nodes.js`, `${header}${chunks.map((names, k) => `import { ${names.map(n => ctx.icons.find(x => x.name === n).pascal).join(', ')} } from './nodes/${k}.js'`).join('\n')}\n` +
       `export const nodes = { ${ctx.icons.map(i => `${J(i.name)}: ${i.pascal}`).join(', ')} }\nexport const fallback = ${J(fallback)}\n`)
   }

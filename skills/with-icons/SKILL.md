@@ -20,7 +20,7 @@ the file a rule links to before going beyond the rule.
 | SolidJS | `npm i @withicons/solid` | same named imports |
 | any HTML, no build | CDN `@withicons/web/dist/cdn.js` | `<with-icon name="home"></with-icon>` |
 | Font Awesome-style classes | CDN `@withicons/classes/dist/with-loader.js` | `<i class="with with-home"></i>` |
-| static SVG, sprite, CMS | `npm i @withicons/static` (newer styles: `static-plus`) | `<svg><use href="sprite-line.svg#with-home"/></svg>` |
+| static SVG, sprite, CMS | `npm i @withicons/static` (newer styles: `static-plus`, soft3d: `@withicons/soft3d` `dist/static/`) | `<svg><use href="sprite-line.svg#with-home"/></svg>` |
 | a whole style as files | `https://withicons.com/downloads/with-icons-<style>.zip` | every SVG + an offline searchable viewer |
 | files (slides, print, email, social) | `npx withicons export <name> --format …` | section 7 |
 | Node, name lookup | `npm i @withicons/core` | `resolve('bin').name` is `'trash'` |
@@ -30,8 +30,8 @@ the file a rule links to before going beyond the rule.
 
 Every framework package, `<with-icon>` and the class loader carry all 34 styles (they fetch companions themselves).
 Only raw files are split: the newest styles' SVGs and node data are in `@withicons/core-plus`, `soft3d` and `holiday`,
-prebuilt SVGs and sprites in `static-plus`, classes in `classes-plus` / `soft3d` / `holiday` (so soft3d's SVGs and nodes are in
-`@withicons/soft3d`, its sprite `sprite-soft3d.svg` in `@withicons/static-plus`): see
+prebuilt SVGs and sprites in `static-plus` (soft3d: `@withicons/soft3d` `dist/static/`), classes in `classes-plus` / `soft3d` / `holiday`
+(so everything of soft3d is in `@withicons/soft3d`: SVGs and nodes in `dist/`, its sprite in `dist/static/sprite-soft3d.svg`): see
 [frameworks.md](reference/frameworks.md#where-the-newest-styles-live-core-files-and-icon-classes) for any file's URL.
 
 Every framework has the same props: `size` (24), `color` (`currentColor`; prefer CSS `color` on a parent), `strokeWidth`

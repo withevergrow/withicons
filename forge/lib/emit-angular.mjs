@@ -54,8 +54,13 @@ export default async function emit(ctx) {
     styleNames.map(s => `export declare const ${id(s)}: WithIconStyle`).join('\n') +
     `\nexport declare const styles: Record<${styleNames.map(J).join(' | ') || 'string'}, WithIconStyle>\n`)
 
+  // every style module exports the same names with the same docs: their declarations live once, in style-icons.d.ts,
+  // and each <style>/index.d.ts re-exports them
+  W('style-icons.d.ts', `// the named icon exports of every style module (dist/<style>/index.mjs): each style's index.d.ts re-exports this file\n` +
+    `import type { WithIconData } from './types/withicons-angular.js'\n` +
+    ctx.icons.map(i => `/** ${i.name} — ${i.description.replace(/\*\//g, '')} */\nexport declare const ${i.pascal}: WithIconData\nexport declare const ${i.pascal}Icon: WithIconData`).join('\n') + '\n')
   for (const s of styleNames) {
-    const idx = [], idxDts = []
+    const idx = []
     // a style that failed for an icon falls back to the default style
     const renders = ctx.icons.map(i => [i, renderOf(ctx, i, s)])
     // attribute values the style repeats (palette variables, classes) live once in <style>/values.mjs (package size)
@@ -70,7 +75,6 @@ export { ${N}, ${N} as ${N}Icon }
 export default ${N}
 `)
       idx.push(`export { ${N}, ${N}Icon } from './icons/${i.name}.mjs'`)
-      idxDts.push(`/** ${i.name} — ${i.description.replace(/\*\//g, '')} */\nexport declare const ${N}: WithIconData\nexport declare const ${N}Icon: WithIconData`)
     }
     // ONE declaration for every deep import of the style (no per-icon .d.ts: npm refuses ~75,000 files, E415, and we stay far below):
     // '<style>/icons/home' resolves here, where the named exports (Home, HomeIcon) come from the style's index.d.ts.
@@ -80,7 +84,7 @@ declare const icon: WithIconData
 export default icon
 `)
     W(`${s}/index.mjs`, header + idx.join('\n') + '\n')
-    W(`${s}/index.d.ts`, `import type { WithIconData } from '../types/withicons-angular'\n${idxDts.join('\n')}\n`)
+    W(`${s}/index.d.ts`, `export * from '../style-icons.js'\n`)
   }
   W('meta.mjs', `${header}export const iconNames = ${J(ctx.icons.map(i => i.name))}\nexport const styleNames = ${J(styleNames)}\n`)
   W('meta.d.ts', `export declare const iconNames: Array<${ctx.icons.map(i => J(i.name)).join(' | ') || 'string'}>\nexport declare const styleNames: Array<${styleNames.map(J).join(' | ') || 'string'}>\n`)

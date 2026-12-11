@@ -1,6 +1,6 @@
 # @withicons/soft3d
 
-The `soft3d` style of with icons for all 1000 icons:
+The `soft3d` style of with icons for all 1200 icons:
 standalone SVG files and IconNode data, plus their CSS class icons, laid out like [`@withicons/core`](https://www.npmjs.com/package/@withicons/core),
 which holds the older styles and the shared API (`toSvg`, `resolve`, `search`, metadata, palettes; its `styles.json`
 says which package holds each style). The newest styles have packages of their own because jsDelivr serves at most 150 MB per package.
@@ -23,9 +23,11 @@ CDN: `https://cdn.jsdelivr.net/npm/@withicons/soft3d@latest/dist/svg/soft3d/home
 | `dist/svg/<style>/<name>.svg` | standalone SVG (CSS variables flattened to their defaults) |
 | `dist/nodes/<style>.js` (`.cjs`) | IconNode data: one tree-shakable named export per icon plus `nodes` / default |
 | `dist/classes/with-<style>.css`, `dist/classes/<style>/<name>.css` | CSS class icons (`<i class="with with-home with-soft3d">`); the @withicons/classes loader finds them by itself |
+| `dist/web/data/<style>.js`, `dist/web/icons/<style>/<name>.js` | `<with-icon>` data of [`@withicons/web`](https://www.npmjs.com/package/@withicons/web), which installs this package and loads it by itself (`@withicons/soft3d/web/data/<style>`) |
+| `dist/static/sprite-<style>.svg`, `dist/static/svg/<style>/<name>.svg` | SVG sprite and standalone SVG files laid out like [`@withicons/static`](https://www.npmjs.com/package/@withicons/static): `https://cdn.jsdelivr.net/npm/@withicons/soft3d@latest/dist/static/sprite-soft3d.svg` |
 
-Every framework package (`@withicons/react`, `vue`, `svelte`, `angular`, `solid`) and `@withicons/web`, `@withicons/static`
-hold every style, these included.
+Every framework package (`@withicons/react`, `vue`, `svelte`, `angular`, `solid`) holds every style, these included.
+
 
 `glass`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `soft3d`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine` draw real SVG gradients: a `<defs>` of `linearGradient` / `radialGradient` whose stop
 colours are the same CSS variables, so palettes and `--with-*` overrides recolour them too. Every inline copy gets its own

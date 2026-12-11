@@ -370,7 +370,7 @@ Try them at [withicons.com/live.html](https://withicons.com/live.html). Spec: [`
 | [`@withicons/web-plus`](packages/web-plus), [`classes-plus`](packages/classes-plus), [`static-plus`](packages/static-plus) | `npm i @withicons/web-plus` | the newer styles for `web`, `classes` and `static` (jsDelivr serves at most 150 MB per package) |
 | [`@withicons/core`](packages/core) | `npm i @withicons/core` | `import { resolve, search } from '@withicons/core'` |
 | [`@withicons/core-plus`](packages/core-plus) | `npm i @withicons/core-plus` | SVGs and node data of clay, bento, suite, dock, liquid, chrome and brutal (same paths as core) |
-| [`@withicons/soft3d`](packages/soft3d) | `npm i @withicons/soft3d` | the `soft3d` style's SVGs, node data and CSS classes |
+| [`@withicons/soft3d`](packages/soft3d) | `npm i @withicons/soft3d` | the `soft3d` style's SVGs, node data, CSS classes, `<with-icon>` data (`dist/web/`) and sprite (`dist/static/`) |
 | [`@withicons/holiday`](packages/holiday) | `npm i @withicons/holiday` | the six holiday styles' SVGs, node data and CSS classes |
 | [`@withicons/motion`](packages/motion) | `npm i @withicons/motion` | `import '@withicons/motion/motion.css'` (animations, optional) |
 | [`@withicons/dynamic`](packages/dynamic) | `npm i @withicons/dynamic` | `import { render } from '@withicons/dynamic'` (live icons) |

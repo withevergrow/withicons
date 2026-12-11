@@ -185,7 +185,9 @@ describe('no-match suggestions', () => {
   test('suggestions are short and all above the floor: no unrelated name rides along', t => {
     const r = unmatched(t, 'keybord', { category: 'food' })
     if (!r) return
-    assert.deepEqual(r.suggestions, ['keyboard'], 'tag, key-round, baby and lock-keyhole are not suggestions')
+    // keyboard first; only its own family (keyboard-off) may ride along, never tag, key-round, baby or lock-keyhole
+    assert.equal(r.suggestions[0], 'keyboard', r.suggestions.join(', '))
+    assert.ok(r.suggestions.every(n => n === 'keyboard' || n.startsWith('keyboard-')), r.suggestions.join(', '))
     const c = unmatched(t, 'calandar', { category: 'food' })
     if (!c) return
     assert.ok(!c.suggestions.includes('database'), c.suggestions.join(', '))

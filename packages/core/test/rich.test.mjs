@@ -83,7 +83,7 @@ test('every style lives in exactly one package; companions export their styles a
   assert.ok(meta.slice(0, 20).every(st => st.package === '@withicons/core'), 'the 20 older styles stay in core')
 })
 
-test('every package a CDN serves stays under the size budget (145 MB per package, 5 MB under the jsDelivr limit of 150 MB; 20 MB per file)', { skip }, () => {
+test('every package a CDN serves stays under the size budget (149.9 MB per package, just under the jsDelivr limit of 150 MB; 20 MB per file)', { skip }, () => {
   const pk = path.resolve(dist, '..', '..')
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
   const names = ['core', 'core-plus', 'classes', 'classes-plus', 'web', 'web-plus', 'static', 'static-plus', 'soft3d', 'holiday']

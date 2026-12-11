@@ -1,7 +1,7 @@
 {
   "name": "@withicons/classes-plus",
   "version": "0.6.0",
-  "description": "CSS icon classes for 10 with icons styles (glass, skeuo, gothic, clay, bento, suite, dock, liquid, chrome, brutal): the newest, and the heaviest older ones. Companion of @withicons/classes, whose loader finds them by itself.",
+  "description": "CSS icon classes for 9 with icons styles (glass, gothic, clay, bento, suite, dock, liquid, chrome, brutal): the newest, and the heaviest older ones. Companion of @withicons/classes, whose loader finds them by itself.",
   "license": "MIT",
   "author": {
     "name": "with icons — powered by Evergrow",
@@ -27,7 +27,6 @@
     "icon-classes",
     "cdn",
     "glass",
-    "skeuo",
     "gothic",
     "clay",
     "bento",

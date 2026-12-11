@@ -31,13 +31,16 @@ export const PALETTE_STYLES = ['glass', 'kawaii', 'sticker', 'pixel', 'retro', '
 export const RICH_STYLES = ['glass', 'clay', 'bento', 'suite', 'dock', 'liquid', 'chrome', 'soft3d', 'brutal', 'utsav', 'rangoli', 'halloween', 'christmas', 'lunar', 'valentine']
 // Split packages (jsDelivr serves at most 150 MB per package). @withicons/core keeps the 20 older styles (glass
 // included), so no import path or CDN URL of an older style changes; @withicons/classes keeps them too, except the class
-// files of the three heaviest ones (CLASSES_PLUS_STYLES: glass, skeuo, gothic), which live in @withicons/classes-plus.
+// files of the two heaviest ones (CLASSES_PLUS_STYLES: glass, gothic), which live in @withicons/classes-plus.
 // The run 12 styles live in companions with the SAME layout (dist/svg/<style>/<name>.svg, dist/nodes/<style>.js, dist/<style>/<name>.css):
 //   STYLE_PACKAGE  the ONE style -> package map for styles with a package of their own (one or several styles each):
 //                  core files in dist/, class files in dist/classes/
 //   PLUS_STYLES    every other style after 'plush' in STYLE_ORDER: @withicons/core-plus and @withicons/classes-plus
 //   CLASSES_PLUS_STYLES  older styles whose CLASS files alone moved to @withicons/classes-plus (their core files stay in core)
-// Every other package (react, vue, svelte, angular, solid, web, static, dynamic, mcp) holds every style.
+//   OWN_WEB_STATIC_STYLES  own-package styles whose @withicons/web and @withicons/static files live in their own package
+//                  too (dist/web/, dist/static/) instead of web-plus / static-plus
+// Every other package (react, vue, svelte, angular, solid, dynamic, mcp) holds every style. Packages stay under 149.9 MB
+// (scripts/package-budget.mjs).
 export const STYLE_PACKAGE = {
   soft3d: 'soft3d',
   utsav: 'holiday', rangoli: 'holiday', halloween: 'holiday', christmas: 'holiday', lunar: 'holiday', valentine: 'holiday',
@@ -46,24 +49,34 @@ export const OWN_STYLES = Object.keys(STYLE_PACKAGE)
 // the run 12 styles: everything after 'plush' in STYLE_ORDER (so the list follows STYLE_ORDER), own-package styles excepted
 export const PLUS_STYLES = STYLE_ORDER.slice(STYLE_ORDER.indexOf('plush') + 1).filter(s => !OWN_STYLES.includes(s))
 // older styles whose class files (base 'classes' only) live in @withicons/classes-plus to keep @withicons/classes under budget
-export const CLASSES_PLUS_STYLES = ['glass', 'skeuo', 'gothic']
+export const CLASSES_PLUS_STYLES = ['glass', 'gothic']
+// own-package styles (STYLE_PACKAGE) whose web data and static files also live in their own package (dist/web/, dist/static/),
+// which keeps @withicons/web-plus and @withicons/static-plus under budget; the other own-package styles keep theirs there
+export const OWN_WEB_STATIC_STYLES = ['soft3d']
 export const isPlusStyle = style => PLUS_STYLES.includes(style)
 export const isOwnStyle = style => Object.prototype.hasOwnProperty.call(STYLE_PACKAGE, style)
 /** true for a package name from STYLE_PACKAGE ('soft3d', 'holiday'): core files in dist/, class files in dist/classes/ */
 export const isOwnPackage = pkg => Object.values(STYLE_PACKAGE).includes(pkg)
 /** The npm package (without scope) that holds a style's files of a split package ('core' or 'classes'):
- *  cdnPkg('clay') -> 'core-plus', cdnPkg('soft3d', 'classes') -> 'soft3d', cdnPkg('line', 'classes') -> 'classes'. */
+ *  cdnPkg('clay') -> 'core-plus', cdnPkg('soft3d', 'classes') -> 'soft3d', cdnPkg('line', 'classes') -> 'classes',
+ *  cdnPkg('soft3d', 'web') -> 'soft3d', cdnPkg('utsav', 'static') -> 'static-plus'. */
 export const cdnPkg = (style, base = 'core') => !SPLIT_BASES.includes(base) ? base
   : (base === 'core' || base === 'classes') && isOwnStyle(style) ? STYLE_PACKAGE[style]
+  : (base === 'web' || base === 'static') && isOwnStyle(style) && OWN_WEB_STATIC_STYLES.includes(style) ? STYLE_PACKAGE[style]
   : base === 'classes' && CLASSES_PLUS_STYLES.includes(style) ? 'classes-plus'
   : isPlusStyle(style) || isOwnStyle(style) ? base + '-plus' : base
 // the packages that are split: core and classes (companions: -plus and the STYLE_PACKAGE packages), web and static
-// (every newer style, own-package ones included, in web-plus / static-plus: one package each keeps them under the limit)
+// (every newer style in web-plus / static-plus, own-package ones included except OWN_WEB_STATIC_STYLES, which have
+// dist/web/ and dist/static/ in their own package)
 export const SPLIT_BASES = ['core', 'classes', 'web', 'static']
 /** true when a style's files of a split package live outside it */
 export const isAwayStyle = style => isPlusStyle(style) || isOwnStyle(style)
-/** That package's folder for those files, relative to the package root: 'dist' or (own packages' classes) 'dist/classes'. */
-export const cdnDir = (style, base = 'core') => base === 'classes' && isOwnStyle(style) ? 'dist/classes' : 'dist'
+/** That package's folder for those files, relative to the package root: 'dist', or in an own package (STYLE_PACKAGE)
+ *  'dist/classes' (class files), 'dist/web' and 'dist/static' (OWN_WEB_STATIC_STYLES). */
+export const cdnDir = (style, base = 'core') => base === 'classes' && isOwnStyle(style) ? 'dist/classes'
+  : (base === 'web' || base === 'static') && isOwnPackage(cdnPkg(style, base)) ? 'dist/' + base : 'dist'
+/** The folders of an own package (STYLE_PACKAGE) that other emitters write (emit-classes, emit-web, emit-static). */
+export const ownSubdirs = pkg => ['classes', ...(Object.entries(STYLE_PACKAGE).some(([st, p]) => p === pkg && OWN_WEB_STATIC_STYLES.includes(st)) ? ['web', 'static'] : [])]
 /** CDN base URL (no trailing slash) of a style's files: cdnBase('clay', 'classes') -> https://…/@withicons/classes-plus@latest/dist */
 export const cdnBase = (style, base = 'core', version = 'latest') => `https://cdn.jsdelivr.net/npm/@withicons/${cdnPkg(style, base)}@${version}/${cdnDir(style, base)}`
 /** CDN URL of a standalone SVG in the package that holds the style. */
@@ -497,7 +510,7 @@ export default async function emit(ctx) {
   const homes = splitPackages(styleNames, 'core')
   const writers = { core: out }
   // an own-style package also holds the class icons (emit-classes writes its dist/classes/)
-  for (const p of Object.keys(homes)) if (p !== 'core') writers[p] = distWriter(ctx, `packages/${p}/dist`, { keep: isOwnPackage(p) ? ['classes'] : [] })
+  for (const p of Object.keys(homes)) if (p !== 'core') writers[p] = distWriter(ctx, `packages/${p}/dist`, { keep: isOwnPackage(p) ? ownSubdirs(p) : [] })
   const plusNames = homes['core-plus'] || [], baseNames = homes.core || []
   const categories = [...new Set(meta.map(m => m.category))]
 
@@ -697,12 +710,19 @@ export declare function toSvg(iconNode: IconNode, style?: StyleName, options?: T
     for (const st of list) pex[`./nodes/${st}`] = dual(`dist/nodes/${st}`)
     pex['./svg/*'] = './dist/svg/*'
     if (own) pex['./classes/*'] = './dist/classes/*'
+    // OWN_WEB_STATIC_STYLES: @withicons/web's data (emit-web) and @withicons/static's files (emit-static) of the style
+    const webStatic = own && ownSubdirs(p).includes('web')
+    if (webStatic) {
+      pex['./web/data/*'] = { types: './dist/web/data/*.d.ts', default: './dist/web/data/*.js' }
+      pex['./web/icons/*'] = './dist/web/icons/*'
+      pex['./static/*'] = './dist/static/*'
+    }
     pex['./dist/*'] = './dist/*'
     pex['./package.json'] = './package.json'
     const ptv = {}
     for (const st of list) ptv[`nodes/${st}`] = [`./dist/nodes/${st}.d.ts`]
     const desc = own
-      ? `${list.length === 1 ? `The ${list[0]} style` : `The ${p} styles (${list.join(', ')})`} of with icons (${ctx.icons.length} icons): standalone SVGs, IconNode data and CSS class icons. Companion of @withicons/core.`
+      ? `${list.length === 1 ? `The ${list[0]} style` : `The ${p} styles (${list.join(', ')})`} of with icons (${ctx.icons.length} icons): standalone SVGs, IconNode data and CSS class icons${webStatic ? ', <with-icon> data and SVG sprites' : ''}. Companion of @withicons/core.`
       : `${list.length} newer with icons styles (${list.join(', ')}) for ${ctx.icons.length} icons: standalone SVGs and IconNode data. Companion of @withicons/core.`
     const ppkg = {
       ...basePkg(ctx, '@withicons/' + p, desc, ['svg-icons', 'multicolor-icons', 'gradient-icons', ...list, ...(own ? ['css-icons'] : [])]),
@@ -723,6 +743,7 @@ export declare function toSvg(iconNode: IconNode, style?: StyleName, options?: T
 function companionReadme(ctx, pkg, list) {
   const ex = list[0], own = isOwnPackage(pkg), N = '@withicons/' + pkg, t = '`', fence = '```'
   const one = own && list.length === 1, nodesPath = one ? N : `${N}/nodes/${ex}`
+  const webStatic = own && ownSubdirs(pkg).includes('web')
   return `# ${N}
 
 ${one ? `The ${t}${ex}${t} style` : `${list.length} ${own ? '' : 'newer '}styles (${list.map(x => t + x + t).join(', ')})`} of with icons for all ${ctx.icons.length} icons:
@@ -748,9 +769,12 @@ CDN: ${t}https://cdn.jsdelivr.net/npm/${N}@latest/dist/svg/${ex}/home.svg${t}
 | ${t}dist/svg/<style>/<name>.svg${t} | standalone SVG (CSS variables flattened to their defaults) |
 | ${t}dist/nodes/<style>.js${t} (${t}.cjs${t}) | IconNode data: one tree-shakable named export per icon plus ${t}nodes${t} / default |
 ${own ? `| ${t}dist/classes/with-<style>.css${t}, ${t}dist/classes/<style>/<name>.css${t} | CSS class icons (${t}<i class="with with-home with-${ex}">${t}); the @withicons/classes loader finds them by itself |
+` : ''}${webStatic ? `| ${t}dist/web/data/<style>.js${t}, ${t}dist/web/icons/<style>/<name>.js${t} | ${t}<with-icon>${t} data of [${t}@withicons/web${t}](https://www.npmjs.com/package/@withicons/web), which installs this package and loads it by itself (${t}${N}/web/data/<style>${t}) |
+| ${t}dist/static/sprite-<style>.svg${t}, ${t}dist/static/svg/<style>/<name>.svg${t} | SVG sprite and standalone SVG files laid out like [${t}@withicons/static${t}](https://www.npmjs.com/package/@withicons/static): ${t}https://cdn.jsdelivr.net/npm/${N}@latest/dist/static/sprite-${ex}.svg${t} |
 ` : ''}
-Every framework package (${t}@withicons/react${t}, ${t}vue${t}, ${t}svelte${t}, ${t}angular${t}, ${t}solid${t}) and ${t}@withicons/web${t}, ${t}@withicons/static${t}
-hold every style, these included.
+Every framework package (${t}@withicons/react${t}, ${t}vue${t}, ${t}svelte${t}, ${t}angular${t}, ${t}solid${t}) holds every style, these included.
+${webStatic ? '' : `${t}@withicons/web${t} and ${t}@withicons/static${t} carry them through ${t}@withicons/web-plus${t} and ${t}@withicons/static-plus${t}.
+`}
 ${gradientDoc(ctx)}
 MIT licensed. [withicons.com](https://withicons.com) · [GitHub](https://github.com/withevergrow/withicons) · Powered by [Evergrow](https://withevergrow.com).
 `
@@ -975,7 +999,7 @@ They work with every style and every package because they animate the element th
 //                                 only what is imported; Node, Jest and Vitest parse one file instead of 500); the
 //                                 drawings are compact JS (nodePool: repeated values once), the .cjs a thin require()
 //                                 of the .js (thinCjs) or, for solid, both formats read them from <style>/nodes.js
-//   dist/<style>/index.{d.ts,d.cts}
+//   dist/<style>/index.{d.ts,d.cts}  export * from ../style-icons.{d.ts,d.cts}: the icon declarations, once per package
 //   dist/<style>/icons/<name>.js  deep import path: re-exports one icon of the style module (all typed by <style>/deep.d.ts)
 //   dist/icon-lazy.{js,d.ts}      the root's generic <Icon>: default style eager, any other style loaded on first use
 //   dist/icon.{js,d.ts}           generic <Icon> with every style imported up front (synchronous everywhere; heavy)
@@ -1037,8 +1061,14 @@ export async function emitComponentPackage(ctx, spec) {
 
   let files = 0
   const doc = i => i.description.replace(/\*\//g, '')
+  // every style module exports the same names with the same docs: their declarations live once, in style-icons.d.ts
+  // (.d.cts), and each <style>/index.d.ts (.d.cts) re-exports them (about 230 KB per style and module format saved)
+  const iconDecls = ctx.icons.map(i => `/** ${i.name} — ${doc(i)} */\nexport declare const ${i.pascal}: WithIcon\nexport declare const ${i.pascal}Icon: WithIcon`).join('\n')
+  const sharedHead = `// the named icon exports of every style module (dist/<style>/index): each style's declaration file re-exports this one\n`
+  W(`${P}/style-icons.d.ts`, `${sharedHead}import type { WithIcon } from './types.js'\n${iconDecls}\n`)
+  W(`${P}/style-icons.d.cts`, `${sharedHead}import type { WithIcon } from './types.cjs'\n${iconDecls}\n`)
   for (const s of styleNames) {
-    const consts = [], names = [], idxDts = [], data = []
+    const consts = [], names = [], data = []
     const renders = ctx.icons.map(i => [i, renderOf(ctx, i, s)]).map(([i, r]) => [i, r, mapNodes(r.nodes, spec.mapAttrs)])
     const pool = nodePool(renders.map(x => x[2]))
     for (const [i, r, mapped] of renders) {
@@ -1051,11 +1081,10 @@ export async function emitComponentPackage(ctx, spec) {
       // deep path = a re-export: the drawing ships once per module format, and the style module tree-shakes
       W(`${P}/${s}/icons/${i.name}.js`, `export { ${i.pascal}, ${i.pascal}Icon, ${i.pascal} as default } from '../index.js'\n`)
       files++
-      idxDts.push(`/** ${i.name} — ${doc(i)} */\nexport declare const ${i.pascal}: WithIcon\nexport declare const ${i.pascal}Icon: WithIcon`)
     }
     const prelude = spec.thinCjs ? pool.decl() + '\n' : ''
     W(`${P}/${s}/index.js`, `${header}import { createWithIcon } from '../base.js'\n${spec.thinCjs ? '' : `import * as N from './nodes.js'\n`}${prelude}${consts.join('\n')}\nexport {\n${names.map(n => `  ${n}, ${n} as ${n}Icon,`).join('\n')}\n}\n`)
-    W(`${P}/${s}/index.d.ts`, `import type { WithIcon } from '../types.js'\n${idxDts.join('\n')}\n`)
+    W(`${P}/${s}/index.d.ts`, `export * from '../style-icons.js'\n`)
     const needEsm = (what, file) => `  if (e && (e.code === 'ERR_REQUIRE_ESM' || e.code === 'ERR_REQUIRE_ASYNC_MODULE')) throw new Error(${J(`@withicons/${spec.dir}: require() of the ${s} icons needs Node 20.19+ or 22.12+ (${what} load from the ES module ${file}). Use import, or a newer Node.`)})\n`
     // require(): the icons live once, in an ES module (Node 20.19+ / 22.12+ and every bundler load it with require()).
     // A second copy of every drawing would push the package over jsDelivr's 150 MB limit.
@@ -1071,7 +1100,7 @@ export async function emitComponentPackage(ctx, spec) {
       `  throw e\n}\n`)
     // one declaration file types every deep path of the style (exports './<style>/icons/*' -> deep.d.ts): no per-icon .d.ts
     W(`${P}/${s}/deep.d.ts`, `import type { WithIcon } from '../types.js'\nexport * from './index.js'\n/** The icon named in the deep import path ('@withicons/${spec.dir}/${s === D ? '' : s + '/'}icons/home'). */\ndeclare const Icon: WithIcon\nexport default Icon\n`)
-    W(`${P}/${s}/index.d.cts`, `import type { WithIcon } from '../types.cjs'\n${idxDts.join('\n')}\n`)
+    W(`${P}/${s}/index.d.cts`, `export * from '../style-icons.cjs'\n`)
   }
 
   // Generic <Icon>: LOAD has a key per style, getSet(style) returns the loaded style module (sync), withLoadStyle loads one.
