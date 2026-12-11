@@ -30,11 +30,11 @@ const rot = (pts, cx, cy, deg) => { const a = deg * Math.PI / 180, c = Math.cos(
 const poly = pts => 'M' + pts.map(p => r2(p[0]) + ' ' + r2(p[1])).join('L') + 'Z'
 export default function render(icon) {
   const g = glass()
-  const B = rot([[2, 8], [17, 8], [17, 15.5], [2, 15.5]], 9.5, 11.75, -20)
+  const B = rot([[2, 10], [16.5, 10], [16.5, 17], [2, 17]], 9.25, 13.5, -16)
   g.piece(poly(B))
-  g.tube('M20 7H15.5V9.5', 'K')
-  g.piece(RR(19, 2.5, 3.5, 9.5, 1.5), 'K')
-  const [l] = rot([[5.5, 11.75]], 9.5, 11.75, -20)
-  g.piece(E(r2(l[0]), r2(l[1]), 2.6), 'A')
+  g.tube('M19.5 7.5H14.75V10', 'A')
+  g.piece(RR(18.75, 3, 3.75, 9.5, 1.5), 'A')
+  const [l] = rot([[5.25, 13.5]], 9.25, 13.5, -16)
+  g.piece(E(r2(l[0]), r2(l[1]), 2.5), 'S')
   return g.build((icon && icon.name) || 'cctv')
 }

@@ -26,7 +26,7 @@ function glass() {
 }
 const E = (cx, cy, rx, ry = rx) => `M${r2(cx - rx)} ${r2(cy)}A${rx} ${ry} 0 1 0 ${r2(cx + rx)} ${r2(cy)}A${rx} ${ry} 0 1 0 ${r2(cx - rx)} ${r2(cy)}Z`
 const RR = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`
-const HEART = 'M12 16.75C6.5 14 3 10.5 3 6.75C3 3.75 5.25 1.75 8 1.75C9.75 1.75 11.25 2.5 12 4.5C12.75 2.5 14.25 1.75 16 1.75C18.75 1.75 21 3.75 21 6.75C21 10.5 17.5 14 12 16.75Z'
+const HEART = 'M12 17C6 13.5 2.75 10.25 2.75 6.5C2.75 3.75 4.75 1.75 7.5 1.75C9.5 1.75 11.25 3 12 5.5C12.75 3 14.5 1.75 16.5 1.75C19.25 1.75 21.25 3.75 21.25 6.5C21.25 10.25 18 13.5 12 17Z'
 export default function render(icon) {
   const g = glass()
   g.piece(HEART, 'S')

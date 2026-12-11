@@ -1,47 +1,44 @@
-// forge/hand/liquid/holi-splash.mjs: the liquid holi splash: one soft round-lobed colour splat in clear glass, three round
-// flung droplets tinted with the palette's own second colour (not the loud accent). No spikes, no hole, so it reads as a splash at 16px.
+// forge/hand/liquid/holi-splash.mjs: a burst of holi colour: a round clear-glass splat with three fingers of colour flung
+// out of it, flying drops of coloured glass between them (wm-a, they spin) and accent beads off the long fingers (wm-s).
+// The generated drawing was an amorphous blob with three loose dots and no clear subject.
 import { parsePath } from '../../kernel/geom.mjs'
-import { build } from '../../styles/_liquid-core.mjs'
+import { setOf, erode, roundStrokeSet } from '../../kernel/bool.mjs'
+import { build, col } from '../../styles/_liquid-core.mjs'
 
-const fill = d => ({ subs: parsePath(d) })
-const lines = (d, plate) => parsePath(d).map(s => ({ pts: s.pts, closed: s.closed, plate }))
-const f = n => (+n.toFixed(2))
-
-// round-tipped lobes: [angle in degrees (0 = right, clockwise), reach, half-width in degrees]
-const CX = 11.4, CY = 12.2, BASE = 4.7
-const LOBES = [[-70, 7.0, 24], [-15, 5.9, 22], [35, 6.4, 24], [95, 5.8, 22], [150, 7.2, 25], [205, 6.1, 22]]
-const radius = a => {
-  let r = BASE
-  for (const [c, reach, w] of LOBES) {
-    let d = Math.abs(((a - c + 540) % 360) - 180)
-    if (d < w) r = Math.max(r, BASE + (reach - BASE) * (0.5 + 0.5 * Math.cos((d / w) * Math.PI)))
+const r2 = n => Math.round(n * 100) / 100
+// Same glass model and light as the generator (_liquid-core.mjs); only the geometry is drawn here, on the 24 grid.
+// piece(d): d is where the glass should end; the model grows a tube (K 2.6u, A 2.3u, S 2.2u, after its 0.88 scale)
+// along a ring, so the ring is d pulled in by half a tube. tube(d): a centre line grown into a tube. cut(d, w): a
+// groove w wide cut through K (and through A where it lies inside an A piece).
+const PULL = { K: 1.48, A: 1.31, S: 1.25 }
+function glass() {
+  const lines = [], fills = [], cutouts = []
+  const subs = set => set.map(r => ({ pts: r, closed: true }))
+  return {
+    piece(d, plate = 'K') {
+      const set = erode(setOf(parsePath(d, 0.04).map(s => s.pts)), PULL[plate])
+      for (const r of set) lines.push({ pts: r, closed: true, plate, pathId: 'p' })
+      fills.push({ subs: subs(set), set })
+    },
+    tube(d, plate = 'K') { for (const s of parsePath(d, 0.04)) lines.push({ pts: s.pts, closed: s.closed, plate, pathId: 't' }) },
+    cut(d, w) { for (const s of parsePath(d, 0.04)) cutouts.push({ subs: s.closed ? [s] : subs(roundStrokeSet(s.pts, w)) }) },
+    build(name) { return build({ name, paths: [], lines, fills, cutouts }) || [] },
   }
-  return r
 }
-function blob() {
-  const N = 72, p = []
-  for (let i = 0; i < N; i++) {
-    const a = (i / N) * 360, r = radius(a), t = (a * Math.PI) / 180
-    p.push([CX + r * Math.cos(t), CY + r * Math.sin(t)])
-  }
-  let d = `M${f(p[0][0])} ${f(p[0][1])}`
-  for (let i = 0; i < N; i++) {
-    const p0 = p[(i + N - 1) % N], p1 = p[i], p2 = p[(i + 1) % N], p3 = p[(i + 2) % N]
-    const c1 = [p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]
-    const c2 = [p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]
-    d += ` C${f(c1[0])} ${f(c1[1])} ${f(c2[0])} ${f(c2[1])} ${f(p2[0])} ${f(p2[1])}`
-  }
-  return d + ' Z'
-}
-const circle = (x, y, r) => `M${f(x + r)} ${f(y)} A${r} ${r} 0 1 1 ${f(x - r)} ${f(y)} A${r} ${r} 0 1 1 ${f(x + r)} ${f(y)} Z`
-const SPLAT = blob()
-const DOTS = [circle(20, 4.4, 1.7), circle(3.6, 20.2, 1.4), circle(20.3, 19.6, 1.2)]
-
+const E = (cx, cy, rx, ry = rx) => `M${r2(cx - rx)} ${r2(cy)}A${rx} ${ry} 0 1 0 ${r2(cx + rx)} ${r2(cy)}A${rx} ${ry} 0 1 0 ${r2(cx - rx)} ${r2(cy)}Z`
+const RR = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`
+const D = Math.PI / 180
+const at = (r, a) => [12 + r * Math.cos(a * D), 12 + r * Math.sin(a * D)]
+const P = p => r2(p[0]) + ' ' + r2(p[1])
+// the splat: a soft round body
+const splat = () => { const pts = []; for (let i = 0; i < 72; i++) { const a = i * 5; pts.push(at(5.9 + 0.45 * Math.cos(3 * a * D + 1) + 0.35 * Math.cos(7 * a * D + 2), a)) } return 'M' + pts.map(P).join('L') + 'Z' }
+// fingers of colour flung out of it (angle, length)
+const FINGERS = [[-62, 8.6], [70, 8.6], [188, 8.4]]
 export default function render(icon) {
-  return build({
-    name: (icon && icon.name) || 'holi-splash', paths: [],
-    lines: [...lines(SPLAT, 'K'), ...DOTS.flatMap(d => lines(d, 'A'))],
-    fills: [fill(SPLAT), ...DOTS.map(fill)],
-    cutouts: [],
-  }) || []
+  const g = glass()
+  g.piece(splat())
+  for (const [a, r] of FINGERS) g.tube(`M${P(at(4, a))}L${P(at(r, a))}`, 'K')
+  const DROPS = [[-62, 11.1, 1.15], [70, 11.1, 1.15], [188, 10.9, 1.15], [-5, 9.3, 1.6], [128, 9.3, 1.5], [242, 9.4, 1.5], [-118, 9.6, 1.2]]
+  for (const [a, r, w] of DROPS) g.piece(E(...at(r, a).map(r2), w), w < 1.2 ? 'S' : 'A')
+  return g.build((icon && icon.name) || 'holi-splash')
 }
