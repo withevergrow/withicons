@@ -13535,11 +13535,7 @@
     "refresh-folder",
     "folder-sync-arrows",
     "synced-folder",
-    "folder-update",
-    "folder-reload",
-    "backup-folder",
-    "folder-backup",
-    "shared-sync"
+    "folder-update"
    ],
    "batch": "new-52"
   },
@@ -13570,9 +13566,7 @@
     "settings-folder",
     "folder-config",
     "config-folder",
-    "folder-preferences",
     "system-folder",
-    "folder-options",
     "manage-folder",
     "folder-admin"
    ],
@@ -13608,8 +13602,7 @@
     "into-folder",
     "folder-incoming",
     "incoming-folder",
-    "file-to-folder",
-    "folder-receive"
+    "file-to-folder"
    ],
    "batch": "new-52"
   },
@@ -13726,8 +13719,7 @@
     "chat-disabled",
     "disable-chat",
     "bubble-off",
-    "chat-slash",
-    "no-messages"
+    "chat-slash"
    ],
    "batch": "new-53"
   },
@@ -13804,14 +13796,10 @@
    "category": "communication",
    "description": "Two square speech bubbles, one behind the other, for conversations, group chats and comment threads.",
    "aliases": [
-    "chat-boxes",
-    "comment-boxes",
     "square-chats",
-    "conversation-boxes",
     "comments-thread",
     "chat-squares",
     "group-comments",
-    "message-boxes",
     "square-dialogue"
    ],
    "batch": "new-53"
@@ -13924,7 +13912,6 @@
    "aliases": [
     "remove-group",
     "delete-group",
-    "remove-team",
     "group-x",
     "team-x",
     "users-remove",
@@ -14150,7 +14137,6 @@
    "aliases": [
     "add-time",
     "time-plus",
-    "add-hours",
     "new-time-entry",
     "extend-time",
     "more-time",
@@ -14185,7 +14171,6 @@
     "page-curl-calendar",
     "tear-off-calendar",
     "calendar-note",
-    "calendar-dog-ear",
     "date-page",
     "agenda-page"
    ],
@@ -14248,8 +14233,7 @@
     "print-success",
     "printer-ok",
     "print-ready",
-    "printer-connected",
-    "job-done"
+    "printer-connected"
    ],
    "batch": "new-54"
   },
@@ -14530,7 +14514,6 @@
    "description": "A cabin hanging from a sloping cable, for cable cars, gondola lifts and aerial tramways.",
    "aliases": [
     "gondola",
-    "gondola-lift",
     "aerial-tramway",
     "ropeway",
     "cableway",
@@ -15081,7 +15064,6 @@
    "aliases": [
     "pears",
     "pear-fruit",
-    "conference-pear",
     "bartlett",
     "nashi",
     "williams-pear"
@@ -15201,7 +15183,6 @@
     "counting-frame",
     "soroban",
     "suanpan",
-    "counter",
     "counting",
     "bead-counter",
     "tally"
@@ -15286,7 +15267,6 @@
    "description": "A rat in side view with a round ear, pointed nose and long curling tail, for rodents, pests, pets and the zodiac.",
    "aliases": [
     "rodent",
-    "mice",
     "pest",
     "vermin",
     "year-of-the-rat",
@@ -15528,7 +15508,6 @@
     "steam-iron",
     "ironing",
     "flat-iron",
-    "pressing",
     "garment-care"
    ],
    "batch": "new-59"

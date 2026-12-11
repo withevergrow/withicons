@@ -48,23 +48,19 @@
   ],
   "synonyms": [
     "git",
-    "version control",
     "vcs",
     "source control",
     "commit",
     "commits",
-    "history",
     "project",
     "codebase",
     "clone",
-    "github",
-    "gitlab",
-    "bitbucket",
     "monorepo",
     "workspace",
     "dot git",
     "checkout",
     "local repo",
-    "source code"
+    "source code",
+    "version control"
   ]
 }

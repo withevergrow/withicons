@@ -10,8 +10,7 @@
     "into-folder",
     "folder-incoming",
     "incoming-folder",
-    "file-to-folder",
-    "folder-receive"
+    "file-to-folder"
   ],
   "tags": [
     "folder",
@@ -54,7 +53,6 @@
     "drop in",
     "incoming",
     "inbox",
-    "receive",
     "ingest",
     "load",
     "upload to folder",

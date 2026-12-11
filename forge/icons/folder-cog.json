@@ -8,9 +8,7 @@
     "settings-folder",
     "folder-config",
     "config-folder",
-    "folder-preferences",
     "system-folder",
-    "folder-options",
     "manage-folder",
     "folder-admin"
   ],
@@ -44,11 +42,7 @@
     "M19.25 17.5 A1.75 1.75 0 1 1 15.75 17.5 A1.75 1.75 0 1 1 19.25 17.5 Z"
   ],
   "synonyms": [
-    "settings",
-    "configuration",
     "config",
-    "preferences",
-    "options",
     "properties",
     "manage",
     "admin",

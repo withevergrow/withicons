@@ -49,7 +49,6 @@
   "cutouts": [],
   "synonyms": [
     "cherry pick",
-    "version control",
     "commit",
     "branch",
     "backport",
@@ -59,8 +58,6 @@
     "copy change",
     "select commit",
     "source control",
-    "github",
-    "gitlab",
     "rebase"
   ]
 }

@@ -16,13 +16,11 @@
     "cellular",
     "reception",
     "network",
-    "mobile",
     "dead zone",
     "out of range",
     "offline",
     "no coverage",
-    "weak",
-    "searching"
+    "weak"
   ],
   "tags": [
     "signal",

@@ -8,11 +8,7 @@
     "refresh-folder",
     "folder-sync-arrows",
     "synced-folder",
-    "folder-update",
-    "folder-reload",
-    "backup-folder",
-    "folder-backup",
-    "shared-sync"
+    "folder-update"
   ],
   "tags": [
     "folder",
@@ -59,11 +55,7 @@
     "synchronise",
     "syncing",
     "synced",
-    "refresh",
-    "reload",
     "update",
-    "backup",
-    "back up",
     "mirror",
     "replicate",
     "cloud sync",

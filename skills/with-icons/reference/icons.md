@@ -316,7 +316,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `folder-archive` | `FolderArchive` | archived-folder, archive-folder, folder-zip, zip-folder, compressed-folder, folder-storage, folder-box, stored-folder |
 | `folder-check` | `FolderCheck` | folder-done, folder-ok, folder-approved, folder-synced, folder-verified, folder-tick, folder-complete, checked-folder |
 | `folder-closed` | `FolderClosed` | shut-folder, collapsed-folder, folder-collapsed, folder-shut, folder-cover, folder-front, folder-hidden-content, closed-directory |
-| `folder-cog` | `FolderCog` | folder-settings, folder-gear, settings-folder, folder-config, config-folder, folder-preferences, system-folder, folder-options |
+| `folder-cog` | `FolderCog` | folder-settings, folder-gear, settings-folder, folder-config, config-folder, system-folder, manage-folder, folder-admin |
 | `folder-down` | `FolderDown` | folder-download, download-folder, folder-arrow-down, save-to-folder, folder-import, downloads-folder |
 | `folder-git` | `FolderGit` | git-folder, repository, repo, folder-repo, git-repo, git-repository, folder-version, folder-vcs |
 | `folder-heart` | `FolderHeart` | favorite-folder, favourite-folder, folder-favorite, folder-favourite, liked-folder, folder-like, loved-folder, folder-love |
@@ -330,7 +330,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `folder-pen` | `FolderPen` | edit-folder, folder-edit, rename-folder, folder-rename, folder-pencil, modify-folder, folder-write, annotate-folder |
 | `folder-plus` | `FolderPlus` | new-folder, add-folder, create-folder, create-directory, mkdir, new-directory, add-directory |
 | `folder-search` | `FolderSearch` | search-folder, find-in-folder, folder-find, folder-lookup, explore-folder, file-finder, find-folder, search-directory |
-| `folder-sync` | `FolderSync` | sync-folder, folder-refresh, refresh-folder, folder-sync-arrows, synced-folder, folder-update, folder-reload, backup-folder |
+| `folder-sync` | `FolderSync` | sync-folder, folder-refresh, refresh-folder, folder-sync-arrows, synced-folder, folder-update |
 | `folder-tree` | `FolderTree` | directory-tree, file-tree, folder-structure, file-structure, folder-hierarchy, project-tree, sitemap-tree, nested-folders |
 | `folder-up` | `FolderUp` | folder-upload, upload-folder, folder-arrow-up, up-directory, folder-export, send-folder, go-up-folder |
 | `folder-x` | `FolderX` | delete-folder-x, folder-delete, folder-close, folder-error, folder-cross, remove-folder-x, folder-cancel, invalid-folder |
@@ -388,7 +388,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `message-square-warning` | `MessageSquareWarning` | message-alert, chat-alert, comment-warning, comment-alert, report-comment, important-message, message-error, urgent-message |
 | `message-square-x` | `MessageSquareX` | delete-comment, remove-comment, close-chat, delete-message, message-delete, comment-x, chat-x, message-failed |
 | `message-square` | `MessageSquare` | comment, comment-box, chat-box, feedback, annotation, remark, note-bubble, square-bubble |
-| `messages-square` | `MessagesSquare` | chat-boxes, comment-boxes, square-chats, conversation-boxes, comments-thread, chat-squares, group-comments, message-boxes |
+| `messages-square` | `MessagesSquare` | square-chats, comments-thread, chat-squares, group-comments, square-dialogue |
 | `messages` | `Messages` | chats, conversation, conversations, dialogue, dialog, chat-thread, forum, group-chat |
 | `phone-call` | `PhoneCall` | calling, ringing, incoming-call, outgoing-call, active-call, phone-ringing, on-call, ring |
 | `phone-forwarded` | `PhoneForwarded` | call-forward, call-forwarding, forward-call, forwarded-call, redirect-call, phone-forward, divert-call, transfer-call |
@@ -454,7 +454,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `user` | `User` | person, account, profile, member, individual, human, me, single-user |
 | `users-plus` | `UsersPlus` | add-group, add-team, add-members, group-add, team-add, invite-team, invite-members, add-to-group |
 | `users-round` | `UsersRound` | people-round, team-round, group-round, members-round, round-users, avatars, user-avatars, people-group |
-| `users-x` | `UsersX` | remove-group, delete-group, remove-team, group-x, team-x, users-remove, group-delete, disband-team |
+| `users-x` | `UsersX` | remove-group, delete-group, group-x, team-x, users-remove, group-delete, disband-team, remove-members |
 | `users` | `Users` | group, team, people, members, community, audience, persons, user-group |
 | `wink` | `Wink` | winking, winky, face-wink, wink-emoji, cheeky, playful, just-kidding, winking-face |
 | `worried` | `Worried` | anxious, nervous, worry, worried-face, anxious-face, nervous-face, concerned, uneasy |
@@ -527,7 +527,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `calendar-clock` | `CalendarClock` | schedule-time, event-time, appointment-time, date-time, datetime, meeting-time, time-slot, schedule-later |
 | `calendar-cog` | `CalendarCog` | calendar-settings, schedule-settings, calendar-preferences, calendar-config, event-settings, manage-calendar, calendar-gear, booking-settings |
 | `calendar-days` | `CalendarDays` | month-view, dates, days, date-grid, calendar-grid, monthly |
-| `calendar-fold` | `CalendarFold` | calendar-page, calendar-sheet, page-curl-calendar, tear-off-calendar, calendar-note, calendar-dog-ear, date-page, agenda-page |
+| `calendar-fold` | `CalendarFold` | calendar-page, calendar-sheet, page-curl-calendar, tear-off-calendar, calendar-note, date-page, agenda-page |
 | `calendar-heart` | `CalendarHeart` | special-date, date-night, favorite-date, favourite-date, wedding-date, save-the-date, love-calendar, favorite-event |
 | `calendar-minus` | `CalendarMinus` | calendar-remove, remove-date, event-minus, remove-day, calendar-subtract, subtract-day, date-minus |
 | `calendar-off` | `CalendarOff` | calendar-disabled, calendar-slash, no-events, no-schedule, schedule-off, events-off, scheduling-off, no-calendar |
@@ -539,7 +539,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `calendar` | `Calendar` | date, schedule, planner, agenda, date-picker, appointment, event, month |
 | `clock-alert` | `ClockAlert` | clock-warning, overdue, time-alert, time-warning, deadline-alert, clock-exclamation, past-due, running-late |
 | `clock-check` | `ClockCheck` | on-time, time-check, clock-done, time-confirmed, clock-complete, timesheet-approved, time-approved |
-| `clock-plus` | `ClockPlus` | add-time, time-plus, add-hours, new-time-entry, extend-time, more-time, log-time, add-clock |
+| `clock-plus` | `ClockPlus` | add-time, time-plus, new-time-entry, extend-time, more-time, log-time, add-clock |
 | `clock` | `Clock` | time, hour, analog-clock, time-picker, timestamp, current-time, wall-clock, clock-face |
 | `history` | `History` | recent, past, revisions, version-history, activity-log, timeline, undo-history, log |
 | `hourglass` | `Hourglass` | sandglass, sand-timer, egg-timer, pending, waiting, time-left, time-remaining, loading-time |
@@ -585,7 +585,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `plug-zap` | `PlugZap` | plug-power, connected-power, plug-lightning, charging-plug, electric-plug-bolt, live-plug, plugin-active, powered |
 | `plug` | `Plug` | connector, electric-plug, power-plug, power-cord, adapter, plug-in, socket |
 | `power` | `Power` | on-off, shutdown, power-off, power-button, standby, turn-off, switch-off, power-on |
-| `printer-check` | `PrinterCheck` | print-done, print-complete, printed, print-success, printer-ok, print-ready, printer-connected, job-done |
+| `printer-check` | `PrinterCheck` | print-done, print-complete, printed, print-success, printer-ok, print-ready, printer-connected |
 | `printer` | `Printer` | print, printing, hardcopy, print-preview, print-document, print-page, printout |
 | `projector` | `Projector` | video-projector, beamer, movie-projector, home-cinema, home-theater, projection, presentation-projector |
 | `remote-control` | `RemoteControl` | remote, tv-remote, remote-controller, clicker, ir-remote, television-remote, media-remote, zapper |
@@ -729,7 +729,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `baggage-claim` | `BaggageClaim` | luggage-claim, baggage-carousel, luggage-belt, baggage-reclaim, conveyor-belt, bag-drop |
 | `building-2` | `Building2` | office-tower, office-block, offices, company-building, corporate-building, headquarters, hq, business-park |
 | `building` | `Building` | office-building, company, organization, organisation, skyscraper, apartment, tower |
-| `cable-car` | `CableCar` | gondola, gondola-lift, aerial-tramway, ropeway, cableway, ski-lift, telepherique |
+| `cable-car` | `CableCar` | gondola, aerial-tramway, ropeway, cableway, ski-lift, telepherique |
 | `car` | `Car` | vehicle, automobile, auto, sedan, motorcar |
 | `caravan` | `Caravan` | trailer, camper, travel-trailer, rv, camper-van, motorhome, mobile-home |
 | `castle` | `Castle` | fortress, palace, fort, citadel, chateau, kingdom, stronghold |
@@ -1014,7 +1014,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `milk` | `Milk` | milk-carton, carton, dairy, milk-box, carton-of-milk, whole-milk, oat-milk, skim-milk |
 | `oven` | `Oven` | baking-oven, stove, cooker, kitchen-oven, range-cooker, electric-oven, gas-oven, built-in-oven |
 | `peach` | `Peach` | peaches, nectarine, apricot, peach-fruit, stone-fruit-peach |
-| `pear` | `Pear` | pears, pear-fruit, conference-pear, bartlett, nashi, williams-pear |
+| `pear` | `Pear` | pears, pear-fruit, bartlett, nashi, williams-pear |
 | `pizza` | `Pizza` | pizza-slice, takeaway, italian-food, slice, pepperoni, fast-food, pizzeria, slice-of-pizza |
 | `popcorn` | `Popcorn` | movie-snack, film-night, movie-night |
 | `pretzel` | `Pretzel` | bretzel, brezel, pretzel-knot, soft-pretzel, twist, bakery-knot |
@@ -1060,7 +1060,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 
 | name | component | aliases |
 |---|---|---|
-| `abacus` | `Abacus` | counting-frame, soroban, suanpan, counter, counting, bead-counter, tally |
+| `abacus` | `Abacus` | counting-frame, soroban, suanpan, counting, bead-counter, tally |
 | `atom` | `Atom` | physics, nucleus, electron, nuclear, molecule, science-atom, quantum, atomic |
 | `backpack` | `Backpack` | rucksack, schoolbag, bag-pack, knapsack, school-bag, daypack, hiking-bag, back-pack |
 | `book-heart` | `BookHeart` | book-love, love-book, romance-novel, liked-books, book-favorite |
@@ -1103,7 +1103,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `palm-tree` | `PalmTree` | palm, tropical, beach, island, vacation, coconut-tree, summer-holiday, tropics |
 | `paw-print` | `PawPrint` | paw, pets, pet, animal, footprint-paw, pet-friendly, vet, paw-mark |
 | `rabbit` | `Rabbit` | bunny, hare, easter-bunny, fast-animal, bunny-rabbit, cottontail, bunny-face, rabbit-head |
-| `rat` | `Rat` | rodent, mice, pest, vermin, year-of-the-rat, rat-zodiac, hamster, pet-rat |
+| `rat` | `Rat` | rodent, pest, vermin, year-of-the-rat, rat-zodiac, hamster, pet-rat |
 | `recycle` | `Recycle` | recycling, reuse, sustainable, chasing-arrows, circular |
 | `shrimp` | `Shrimp` | prawn, prawns, shellfish, crustacean, scampi, krill, langoustine |
 | `snail` | `Snail` | slug, gastropod, escargot, mollusk, garden-snail |
@@ -1135,7 +1135,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `heater` | `Heater` | radiator, space-heater, room-heater, heating, oil-heater, warmer, heating-unit |
 | `house-plus` | `HousePlus` | home-plus, add-home, add-house, new-home, add-property, add-address, new-property, home-add |
 | `house-wifi` | `HouseWifi` | smart-home, home-wifi, home-network, connected-home, home-automation, house-signal, home-internet, iot-home |
-| `iron` | `Iron` | clothes-iron, steam-iron, ironing, flat-iron, pressing, garment-care |
+| `iron` | `Iron` | clothes-iron, steam-iron, ironing, flat-iron, garment-care |
 | `lamp-ceiling` | `LampCeiling` | ceiling-lamp, pendant-lamp, pendant-light, ceiling-light, hanging-lamp, overhead-light |
 | `lamp-desk` | `LampDesk` | task-lamp, study-lamp, office-lamp, work-lamp, anglepoise, swing-arm-lamp, architect-lamp, lamp-arm |
 | `lamp-floor` | `LampFloor` | standing-lamp, standard-lamp, torchiere, pole-lamp, arc-lamp |

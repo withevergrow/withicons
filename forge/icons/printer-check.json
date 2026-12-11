@@ -9,8 +9,7 @@
     "print-success",
     "printer-ok",
     "print-ready",
-    "printer-connected",
-    "job-done"
+    "printer-connected"
   ],
   "tags": [
     "printer",

@@ -4,7 +4,6 @@
   "description": "A cabin hanging from a sloping cable, for cable cars, gondola lifts and aerial tramways.",
   "aliases": [
     "gondola",
-    "gondola-lift",
     "aerial-tramway",
     "ropeway",
     "cableway",
@@ -15,7 +14,6 @@
     "mountain",
     "ski",
     "cable",
-    "lift",
     "ride",
     "alps",
     "sightseeing",

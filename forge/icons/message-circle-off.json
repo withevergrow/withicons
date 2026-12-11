@@ -11,8 +11,7 @@
     "chat-disabled",
     "disable-chat",
     "bubble-off",
-    "chat-slash",
-    "no-messages"
+    "chat-slash"
   ],
   "synonyms": [
     "muted conversation",
