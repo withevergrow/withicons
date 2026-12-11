@@ -1,41 +1,38 @@
-// forge/hand/soft3d/chart-treemap.mjs — a treemap as five raised soft tiles of different sizes and colours on a light tray, with even gaps between them so every boundary reads (the generated slab was one red block with stray lines).
+// forge/hand/soft3d/chart-treemap.mjs: a treemap as five chunky rounded pillow tiles of different sizes and colours, with even gaps so every block reads.
 const N = 'chart-treemap'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', a == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': a }]
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const S = (d, c, w, o = 1, cls = 'wm-k', lc = 'round') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': lc, 'stroke-linejoin': 'round' }, cls)
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}a${f(rx)} ${f(ry)} 0 1 0 ${f(2 * rx)} 0a${f(rx)} ${f(ry)} 0 1 0 ${f(-2 * rx)} 0Z`
-const rr = (x0, y0, x1, y1, r) => `M${f(x0 + r)} ${f(y0)}H${f(x1 - r)}a${f(r)} ${f(r)} 0 0 1 ${f(r)} ${f(r)}V${f(y1 - r)}a${f(r)} ${f(r)} 0 0 1 ${f(-r)} ${f(r)}H${f(x0 + r)}a${f(r)} ${f(r)} 0 0 1 ${f(-r)} ${f(-r)}V${f(y0 + r)}a${f(r)} ${f(r)} 0 0 1 ${f(r)} ${f(-r)}Z`
-const EDGE = { fill: 'none', stroke: SH, 'stroke-opacity': 0.4, 'stroke-width': 0.5, 'stroke-linejoin': 'round' }
-const DEFS = () => ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.38), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-  ['radialGradient', { id: id(1), cx: 0.32, cy: 0.28, r: 0.9 }, [stop(0, SN, 0.5), stop(0.5, SN, 0), stop(1, SH, 0.24)]],
-]]
-// a lit piece: colour, the style's light gradient, a rim that holds it on white and on dark
-const solid = (n, d, c, cls = 'wm-k', g = 0, edge = true) => { n.push(P(d, { fill: c }, cls), P(d, { fill: url(g) }, cls)); if (edge) n.push(P(d, EDGE, cls)) }
-// three soft contact-shadow ellipses
-const ground = (n, cx, cy, rx, ry) => [1, 0.78, 0.56].forEach((k, i) => n.push(P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': [0.06, 0.08, 0.12][i] }, 'wm-shadow')))
-// a capsule from (x1,y1) to (x2,y2) with radius r
-const cap = (x1, y1, x2, y2, r) => { const dx = x2 - x1, dy = y2 - y1, L = Math.hypot(dx, dy), nx = -dy / L * r, ny = dx / L * r; return `M${f(x1 + nx)} ${f(y1 + ny)}L${f(x2 + nx)} ${f(y2 + ny)}A${r} ${r} 0 0 0 ${f(x2 - nx)} ${f(y2 - ny)}L${f(x1 - nx)} ${f(y1 - ny)}A${r} ${r} 0 0 0 ${f(x1 + nx)} ${f(y1 + ny)}Z` }
-// Roles (forge/palettes/chart-treemap.json): tiles c1, c2, c3, c4 and accent; tray tint. The two small tiles wm-a (they pulse).
-const C = { c1: v('c1', '#4C86E8'), c2: v('c2', '#F2B33D'), c3: v('c3', '#25A99B'), c4: v('c4', '#8A66DE'), accent: v('accent', '#E8584A'), tint: v('tint', '#EEF1F5') }
-const T = [[3.4, 3.4, 12.4, 13.4, 'c1', 'wm-k'], [13.6, 3.4, 20.6, 10.6, 'c2', 'wm-k'], [3.4, 14.6, 12.4, 20.6, 'c3', 'wm-k'], [13.6, 11.8, 20.6, 15.8, 'c4', 'wm-a'], [13.6, 17, 20.6, 20.6, 'accent', 'wm-a']]
-
+const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx, rot = 0) => { const c = Math.cos(rot * Math.PI / 180), s = Math.sin(rot * Math.PI / 180)
+  return `M${f(x - rx * c)} ${f(y - rx * s)}A${f(rx)} ${f(ry)} ${rot} 1 0 ${f(x + rx * c)} ${f(y + rx * s)}A${f(rx)} ${f(ry)} ${rot} 1 0 ${f(x - rx * c)} ${f(y - rx * s)}Z` }
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// move an absolute path (for the rounded wall under each solid)
+const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.35, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.25 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// pillow light from the upper left (0), a soft diagonal tone (1), a cylinder band across a 45-degree axis (2)
+const GR = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0.2, y1: 0.2, x2: 0.8, y2: 0.8 }, [stop(0, SH, 0.1), stop(0.3, SN, 0.5), stop(0.5, SN, 0.06), stop(0.85, SH, 0.18), stop(1, SH, 0.32)]],
+]
+// a pillowy solid: rounded wall below, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.16, dx = 0.35, dy = 0.65) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
+  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
+// a puffy tube along a centre line: wall, body, light
+const tube = (d, c, w, cls = 'wm-k', g = 0) => [S(mv(d, 0.3, 0.6), c, w, 1, cls), S(mv(d, 0.3, 0.6), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(g), w, 1, cls)]
+const C1 = v('c1', '#3D7BE8'), C2 = v('c2', '#F5A524'), C3 = v('c3', '#2EB88A'), C4 = v('c4', '#9B6CF0'), AC = v('accent', '#EF4B43')
 export default function render() {
-  const n = [DEFS()]
-  ground(n, 12, 22, 10.4, 1)
-  // the tray
-  n.push(P(rr(2, 2.6, 22, 22.2, 2.4), { fill: C.tint }), P(rr(2, 2.6, 22, 22.2, 2.4), { fill: SH, 'fill-opacity': 0.3 }))
-  solid(n, rr(2, 2, 22, 21.8, 2.4), C.tint)
-  n.push(P(rr(3, 3, 21, 21, 1.6), { fill: SH, 'fill-opacity': 0.12 }))
-  // tiles: a dark foot, the lit face, a bevel highlight on the upper left
-  for (const [x0, y0, x1, y1, r, cls] of T) {
-    n.push(P(rr(x0, y0 + 0.5, x1, y1 + 0.5, 1), { fill: C[r] }, cls), P(rr(x0, y0 + 0.5, x1, y1 + 0.5, 1), { fill: SH, 'fill-opacity': 0.38 }, cls))
-    solid(n, rr(x0, y0, x1, y1 - 0.1, 1), C[r], cls)
-    n.push(S(`M${f(x0 + 0.5)} ${f(y1 - 1.2)}V${f(y0 + 1)}Q${f(x0 + 0.5)} ${f(y0 + 0.5)} ${f(x0 + 1)} ${f(y0 + 0.5)}H${f(x1 - 1.2)}`, SN, 0.45, 0.55, 'wm-shine'))
-  }
-  return n
+  return [['defs', {}, GR()], ...ground(12, 21.6, 9.4),
+    ...solid(rr(2.6, 2.6, 10, 11.2, 2.6), C1),
+    ...solid(rr(14, 2.6, 7.4, 8.2, 2.2), C2),
+    ...solid(rr(14, 12.2, 7.4, 8.4, 2.2), C3),
+    ...solid(rr(2.6, 15.2, 4.6, 5.4, 1.8), C4),
+    ...solid(rr(8.6, 15.2, 4, 5.4, 1.6), AC, 'wm-a'),
+    S('M4.6 4.4H9.2', SN, 0.7, 0.6, 'wm-shine'), S('M15.8 4.4H18.6', SN, 0.6, 0.6, 'wm-shine')]
 }

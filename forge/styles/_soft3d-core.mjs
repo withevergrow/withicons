@@ -441,7 +441,7 @@ export function build(icon, lite = 0, opts = {}) {
     const op = so.body ? 1 : 0.8
     // soft-edged paints (bounding-box gradients fade each layer out toward its own edge, so no layer shows a hard rim)
     const glow = grad('pg', i => ['radialGradient', { id: i, cx: 0.5, cy: 0.5, r: 0.5 }, [stop(0, 'shine', 0.7), stop(0.55, 'shine', 0.28), stop(1, 'shine', 0)]])
-    const dome = grad('pd', i => ['radialGradient', { id: i, cx: 0.42, cy: 0.4, r: 0.6 }, [stop(0, 'shine', 0.3), stop(0.6, 'shine', 0.12), stop(1, 'shine', 0)]])
+    const dome = grad('pd', i => ['radialGradient', { id: i, cx: 0.42, cy: 0.4, r: 0.6 }, [stop(0, 'shine', 0.24), stop(0.5, 'shine', 0.07), stop(0.82, 'shine', 0)]])
     const turn = grad('pt', i => ['linearGradient', { id: i, x1: 0.15, y1: 0.1, x2: 0.85, y2: 0.95 }, [stop(0, 'shadow', 0), stop(0.55, 'shadow', 0.08), stop(1, 'shadow', 0.36)]])
     P_(dOf(face), { fill: faceShade(), 'fill-rule': 'evenodd' }, cls)
     try {
@@ -452,8 +452,13 @@ export function build(icon, lite = 0, opts = {}) {
       if (er1.length) lay(I_(face, sh(er1, -0.1 * h, -0.13 * h)), { fill: dome })
       // the soft specular spot high on the upper left
       if (LITE < 3) {
-        const er = erode(face, 0.62 * h)
-        if (er.length) lay(I_(face, sh(er, -0.3 * h, -0.4 * h)), { fill: glow, 'fill-opacity': fmt(op) })
+        // a spot, not a copy of the outline: the eroded face, inside a disc high on its upper left
+        const er = erode(face, 0.62 * h), fb = bboxOf([face])
+        if (er.length && fb) {
+          const w = fb[2] - fb[0], hh = fb[3] - fb[1], rr = Math.max(0.6, Math.min(w, hh) * 0.3)
+          const spot = I_(sh(er, -0.3 * h, -0.4 * h), [circle(fb[0] + w * 0.36, fb[1] + hh * 0.3, rr, 0.2)])
+          if (spot.length) lay(I_(face, spot), { fill: glow, 'fill-opacity': fmt(op) })
+        }
       }
       // a thin rim light along the upper-left edge
       lay(D_(face, sh(face, 0.06 * h + 0.14, 0.08 * h + 0.17)), { fill: col('shine'), 'fill-opacity': fmt(0.26 * op) })

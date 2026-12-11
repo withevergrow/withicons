@@ -1,51 +1,35 @@
-// forge/hand/soft3d/command.mjs: the command knot as one continuous thick rounded clay ribbon: four round loops joined by two
-// crossing bars that leave a small square window in the centre, lit from the upper left with a darker underside. The generated
-// one broke the knot into separate chunks with gaps; here a single stroked path keeps it connected.
+// forge/hand/soft3d/command.mjs: the command key symbol as one chunky, puffy clay ribbon: four fat round loops joined by crossing bars, lit from the upper left.
 const N = 'command'
+const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#F5A524'), c2: v('c2', '#3A404C'), c3: v('c3', '#F3E7D3'), c4: v('c4', '#BFC7D2'), ink: v('ink', '#232733'), tint: v('tint', '#A9D8F2'), accent: v('accent', '#E5483F'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
-const G = `url(#wg-soft3d-${N}-0)`, GL = `url(#wg-soft3d-${N}-1)`
-const f = n => (Math.round(n * 100) / 100).toString()
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, ...(a === undefined ? {} : { 'stop-opacity': a }) }]
-// rounded rect with per-corner radii [tl, tr, br, bl]
-function rr(x, y, w, h, [a, b, c, d]) {
-  const arc = (r, X, Y) => (r ? `A${f(r)} ${f(r)} 0 0 1 ${f(X)} ${f(Y)}` : '')
-  return `M${f(x + a)} ${f(y)}H${f(x + w - b)}${arc(b, x + w, y + b)}V${f(y + h - c)}${arc(c, x + w - c, y + h)}H${f(x + d)}${arc(d, x, y + h - d)}V${f(y + a)}${arc(a, x + a, y)}Z`
-}
-const disc = (cx, cy, r) => `M${f(cx - r)} ${f(cy)}a${f(r)} ${f(r)} 0 1 0 ${f(2 * r)} 0a${f(r)} ${f(r)} 0 1 0 ${f(-2 * r)} 0z`
-const P = (d, a) => ['path', { d, ...a }]
-const fill = (d, c, cls, o) => P(d, { fill: c, ...(o ? { 'fill-opacity': o } : {}), class: cls })
-const lit = (d, cls) => P(d, { fill: G, class: cls })
-const ln = (d, c, w, o, cls) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o === 1 ? {} : { 'stroke-opacity': o }), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: cls })
-const DEFS = ['defs', {}, [
-  ['radialGradient', { id: `wg-soft3d-${N}-0`, cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, C.shine, 0.58), stop(0.38, C.shine, 0.06), stop(0.7, C.shadow, 0), stop(1, C.shadow, 0.26)]],
-  ['linearGradient', { id: `wg-soft3d-${N}-1`, x1: 0, y1: 0, x2: 0.4, y2: 1 }, [stop(0, C.tint), stop(1, C.ink)]],
-]]
-const shadow = (cx, cy, rx, ry) => [0.06, 0.08, 0.11].map((o, i) => ['ellipse', { cx, cy, rx: f(rx * (1 - i * 0.22)), ry: f(ry * (1 - i * 0.22)), fill: C.shadow, 'fill-opacity': o, class: 'wm-shadow' }])
-
-const R = 2.9, XL = 9.6, XR = 14.4, YT = 8.9, YB = 13.7
-const knot = dy => {
-  const t = YT + dy, u = YB + dy, r = R
-  return `M${f(XL)} ${f(t)}V${f(t - r)}A${r} ${r} 0 1 0 ${f(XL - r)} ${f(t)}H${f(XR + r)}A${r} ${r} 0 1 0 ${f(XR)} ${f(t - r)}V${f(u + r)}A${r} ${r} 0 1 0 ${f(XR + r)} ${f(u)}H${f(XL - r)}A${r} ${r} 0 1 0 ${f(XL)} ${f(u + r)}Z`
-}
-const stroke = (d, c, w, cls, o) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, 'stroke-linejoin': 'round', ...(o ? { 'stroke-opacity': o } : {}), class: cls })
-const arcAt = (cx, cy, r, a0, a1) => {
-  const p = a => `${f(cx + r * Math.cos(a * Math.PI / 180))} ${f(cy + r * Math.sin(a * Math.PI / 180))}`
-  return `M${p(a0)}A${r} ${r} 0 0 1 ${p(a1)}`
-}
-
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx, rot = 0) => { const c = Math.cos(rot * Math.PI / 180), s = Math.sin(rot * Math.PI / 180)
+  return `M${f(x - rx * c)} ${f(y - rx * s)}A${f(rx)} ${f(ry)} ${rot} 1 0 ${f(x + rx * c)} ${f(y + rx * s)}A${f(rx)} ${f(ry)} ${rot} 1 0 ${f(x - rx * c)} ${f(y - rx * s)}Z` }
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// move an absolute path (for the rounded wall under each solid)
+const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.35, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.25 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// pillow light from the upper left (0), a soft diagonal tone (1), a cylinder band across a 45-degree axis (2)
+const GR = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0.2, y1: 0.2, x2: 0.8, y2: 0.8 }, [stop(0, SH, 0.1), stop(0.3, SN, 0.5), stop(0.5, SN, 0.06), stop(0.85, SH, 0.18), stop(1, SH, 0.32)]],
+]
+// a pillowy solid: rounded wall below, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.16, dx = 0.35, dy = 0.65) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
+  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
+// a puffy tube along a centre line: wall, body, light
+const tube = (d, c, w, cls = 'wm-k', g = 0) => [S(mv(d, 0.3, 0.6), c, w, 1, cls), S(mv(d, 0.3, 0.6), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(g), w, 1, cls)]
+const C1 = v('c1', '#F5A524')
+const KNOT = 'M9.6 9.6V6.8A2.8 2.8 0 1 0 6.8 9.6H17.2A2.8 2.8 0 1 0 14.4 6.8V17.2A2.8 2.8 0 1 0 17.2 14.4H6.8A2.8 2.8 0 1 0 9.6 17.2Z'
 export default function render() {
-  const W = 2.5
-  const cs = [[XL - R, YT - R], [XR + R, YT - R], [XR + R, YB + R], [XL - R, YB + R]]
-  const hl = cs.map(([cx, cy]) => arcAt(cx, cy, R - 0.35, 195, 265)).join('')
-  return [
-    DEFS,
-    ...shadow(12, 21.1, 9.2, 1.3),
-    stroke(knot(1), C.c1, W, 'wm-k'),
-    stroke(knot(1), C.shadow, W, 'wm-k', 0.36),
-    stroke(knot(0), C.c1, W, 'wm-k'),
-    stroke(knot(0), G, W, 'wm-k'),
-    ln(hl + `M${f(XL + 0.5)} ${f(YT - 0.7)}H${f(XR - 0.5)}M${f(XL - 0.7)} ${f(YT + 0.5)}V${f(YB - 0.5)}`, C.shine, 0.55, 0.55, 'wm-shine'),
-    ln(`M${f(XL + 0.8)} ${f(YB + 0.75)}H${f(XR - 0.4)}M${f(XR + 0.75)} ${f(YT + 0.8)}V${f(YB - 0.4)}`, C.shadow, 0.5, 0.3, 'wm-k'),
-  ]
+  return [['defs', {}, GR()], ...ground(12, 21.6, 8.4), ...tube(KNOT, C1, 2.7, 'wm-k', 0),
+    S(KNOT, INK, 2.7, 0.0),
+    S('M4.9 6.9A2 2 0 0 1 6.9 4.9', SN, 0.7, 0.75, 'wm-shine'), S('M16.9 4.9A2 2 0 0 1 18.4 5.5', SN, 0.6, 0.55, 'wm-shine'), S('M10.8 9.6H13.2', SN, 0.6, 0.5, 'wm-shine')]
 }
