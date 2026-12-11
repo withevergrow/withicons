@@ -1,35 +1,65 @@
-// forge/hand/chrome/nutcracker.mjs: chrome nutcracker soldier: tall hat with accent band, bold eyes, white beard, dark jaw.
-const v = (r, h) => `var(--with-chrome-${r}, ${h})`
-const INK = v('ink', '#10131B'), SH = v('shadow', '#1A1E2A'), SHINE = v('shine', '#FFFFFF'), ACC = v('accent', '#E0457B')
-const f = x => Math.round(x * 100) / 100
-function defs(n) {
-  const g = (i, stops) => ['linearGradient', { id: `wg-chrome-${n}-${i}`, x1: 0, y1: 2.4, x2: 0, y2: 20.6, gradientUnits: 'userSpaceOnUse' },
-    stops.map(([o, r, h]) => ['stop', { offset: o, 'stop-color': v(r, h) }])]
-  return ['defs', {}, [
-    g(0, [[0, 'edge', '#F4F7FC'], [0.42, 'tint', '#DCE5F2'], [0.56, 'c1', '#8794AA'], [0.78, 'c4', '#CDB9A4'], [1, 'edge', '#F4F7FC']]),
-    g(1, [[0, 'shine', '#FFFFFF'], [0.3, 'tint', '#DCE5F2'], [0.52, 'c1', '#8794AA'], [0.56, 'c2', '#B7C2D4'], [1, 'c4', '#CDB9A4']]),
-    g(2, [[0, 'c3', '#3E4556'], [0.7, 'c1', '#8794AA'], [1, 'c4', '#CDB9A4']]),
-  ]]
-}
-function metal(n, tag, a, cls = 'wm-k', grad = 1) {
-  const sh = { ...a }
-  if ('cy' in sh) sh.cy = f(sh.cy + 0.6); else if ('y' in sh) sh.y = f(sh.y + 0.6)
-  const out = []
-  if (tag !== 'path') out.push([tag, { ...sh, fill: SH, 'fill-opacity': 0.2, class: 'wm-shadow' }])
-  out.push([tag, { ...a, fill: 'none', stroke: `url(#wg-chrome-${n}-0)`, 'stroke-width': 1.7, 'stroke-linejoin': 'round', class: cls }])
-  out.push([tag, { ...a, fill: `url(#wg-chrome-${n}-${grad})`, stroke: SH, 'stroke-width': 0.6, 'stroke-linejoin': 'round', class: cls }])
+// forge/hand/chrome/nutcracker.mjs — a nutcracker soldier in polished chrome, front on: a tall gunmetal shako hat over a
+// hot-pink enamel hat band, a long chrome face running down into a rounded beard, two dark eyes, a curled gunmetal
+// moustache, and the hinged jaw drawn by the mouth slot cut across the beard. The earlier one was heavy black ink with a
+// stiff white beard that read as a robot or a doorman.
+import { parsePath } from '../../kernel/geom.mjs'
+import * as F from '../../styles/_chrome-field.mjs'
+import { layers, emit } from '../../styles/_chrome-core.mjs'
+
+// the style's placement (scaled about the centre, lifted for the shadow) and field helpers
+const SC = 0.88, OX = -0.2, OY = -0.55, M0 = 0.7
+const tf = p => [(p[0] - 12) * SC + 12 + OX, (p[1] - 12) * SC + 12 + OY]
+const subs = d => parsePath(d).map(s => ({ pts: s.pts.map(tf), closed: s.closed }))
+const reg = (ds, into = F.field(M0)) => { for (const d of ds) F.region(subs(d).filter(s => s.closed && s.pts.length > 2).map(s => s.pts), M0, into); return into }
+const tube = (ds, w, into = F.field(M0)) => F.strokes(ds.flatMap(subs), w, M0, into)
+const size = n => n.reduce((a, x) => a + (x[0] === 'defs' ? 0 : x[1].d.length + 70), 0)
+// paint the pieces with the style's own layer recipe: front A parted from the chrome by a dark seam, S jewels cleared
+// by a moat, every edge rounded
+// (extra: more chrome pieces [{ F, cls }] painted in front of the rest, each its own polished piece)
+function paint(name, { K, Af = null, Ab = null, S = null, cut = null }, extra = []) {
+  const raw = F.copy(K)
+  let seam = null
+  if (cut) { F.subtract(K, cut); if (Af) F.subtract(Af, cut) }
+  if (Af) { const g = F.offset(F.copy(Af), -0.42); F.subtract(K, g); seam = F.intersect(F.copy(g), raw); if (cut) F.subtract(seam, cut) }
+  if (S) { const m = F.offset(F.copy(S), -0.55); F.subtract(K, m); if (Af) F.subtract(Af, m); if (Ab) F.subtract(Ab, m); if (seam) F.subtract(seam, m) }
+  const sil = F.copy(K); for (const x of [Af, Ab, S]) if (x) F.union(sil, x)
+  const o = x => x ? F.open(x, 0.32) : null
+  const Ls = layers({ T: {}, K: o(K), Af: o(Af), Ab: o(Ab), S: S, sil, txt: null, seam })
+  for (const L of Ls.list) if (!L.cls) L.cls = 'wm-k'
+  for (const { F: X, cls } of extra) {
+    const E = layers({ T: { noGlint: true }, K: o(X), Af: null, Ab: null, S: null, sil: F.copy(X), txt: null, seam: null })
+    for (const L of E.list) if (L.cls !== 'wm-shine') L.cls = L.cls === 'wm-shadow' ? 'wm-shadow' : cls
+    Ls.list.splice(1, 0, ...E.list.filter(L => L.cls === 'wm-shadow'))
+    Ls.list.push(...E.list.filter(L => L.cls !== 'wm-shadow'))
+  }
+  let out = emit(Ls, name, 0)
+  for (let t = 1; t < 3 && size(out) > 9000; t++) out = emit(Ls, name, t)
   return out
 }
-const inkS = (d, w = 2, cls) => ['path', { d, stroke: INK, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', fill: 'none', ...(cls ? { class: cls } : {}) }]
-const glint = (x, y) => ['path', { d: `M${x} ${f(y - 1.5)}Q${f(x + 0.3)} ${f(y - 0.3)} ${f(x + 1.5)} ${y}Q${f(x + 0.3)} ${f(y + 0.3)} ${x} ${f(y + 1.5)}Q${f(x - 0.3)} ${f(y + 0.3)} ${f(x - 1.5)} ${y}Q${f(x - 0.3)} ${f(y - 0.3)} ${x} ${f(y - 1.5)}Z`, fill: SHINE, class: 'wm-shine' }]
-const hiS = d => ['path', { d, stroke: SHINE, 'stroke-width': 0.9, 'stroke-linecap': 'round', 'stroke-opacity': 0.85, fill: 'none', class: 'wm-shine' }]
+
+const box = (x0, y0, x1, y1, r = 1.5) => `M${x0 + r} ${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${y0 + r}V${y1 - r}A${r} ${r} 0 0 1 ${x1 - r} ${y1}H${x0 + r}A${r} ${r} 0 0 1 ${x0} ${y1 - r}V${y0 + r}A${r} ${r} 0 0 1 ${x0 + r} ${y0}Z`
+const HAT = 'M8.25 1.5H15.75Q16.75 1.5 16.8 2.5L17.25 8.5H6.75L7.2 2.5Q7.25 1.5 8.25 1.5Z'
+const BAND = box(5.5, 7.5, 18.5, 9.75, 1.1)
+const FACE = box(6.75, 9.5, 17.25, 15.5, 1)
+// the beard and the hinged jaw below the moustache, the mouth slot cut across it
+const BEARD = 'M6.75 15.75H17.25V17C17.25 19.75 15 22 12 22C9 22 6.75 19.75 6.75 17Z'
+const MOUTH = 'M9 18.5H15'
+const MOUSTACHE = 'M5.75 14.75Q9.25 12.5 12 14.5Q14.75 12.5 18.25 14.75Q15.25 17.5 12 16Q8.75 17.5 5.75 14.75Z'
+const r2 = v => Math.round(v * 100) / 100
+const star = (x, y, r, w = 0.3) =>
+  `M${r2(x)} ${r2(y - r)}Q${r2(x + w)} ${r2(y - w)} ${r2(x + r)} ${r2(y)}Q${r2(x + w)} ${r2(y + w)} ${r2(x)} ${r2(y + r)}` +
+  `Q${r2(x - w)} ${r2(y + w)} ${r2(x - r)} ${r2(y)}Q${r2(x - w)} ${r2(y - w)} ${r2(x)} ${r2(y - r)}Z`
+
 export default function render(icon) {
-  const n = 'nutcracker'
-  return [defs(n), ...metal(n, 'rect', { x: 7.2, y: 7.6, width: 9.6, height: 9.6, rx: 2.6 }),
-    ...metal(n, 'rect', { x: 7.6, y: 1.4, width: 8.8, height: 6.4, rx: 1 }, 'wm-a'),
-    ['rect', { x: 7.6, y: 5.6, width: 8.8, height: 1.6, fill: ACC, stroke: SH, 'stroke-width': 0.5, class: 'wm-s' }],
-    ['circle', { cx: 9.9, cy: 10.4, r: 1.2, fill: INK }], ['circle', { cx: 14.1, cy: 10.4, r: 1.2, fill: INK }],
-    ['path', { d: 'M6.6 13.2C6.6 19 9.2 22 12 22C14.8 22 17.4 19 17.4 13.2L15.2 14.6H8.8Z', fill: SHINE, stroke: SH, 'stroke-width': 0.7, 'stroke-linejoin': 'round' }],
-    ['rect', { x: 9.4, y: 15.4, width: 5.2, height: 1.9, rx: 0.5, fill: INK, class: 'wm-a' }],
-    inkS('M9.2 13.4Q12 12.2 14.8 13.4', 1.3), hiS('M8.8 2.8H12.4'), glint(19.4, 4)]
+  const name = (icon && icon.name) || 'nutcracker'
+  // the moustache sits in front of the beard too: the beard is parted round it
+  const beard = F.subtract(F.subtract(reg([BEARD]), tube([MOUTH], 0.9)), F.offset(reg([MOUSTACHE]), -0.42))
+  const out = paint(name, { K: reg([FACE]), Af: reg([HAT, MOUSTACHE]), S: reg([BAND]) }, [{ F: beard, cls: 'wm-k' }])
+  // two dark eyes on the face, and the glint moved onto the hat (on the face it would cover an eye)
+  const gi = out.findIndex(n => n[0] === 'path' && n[1].class === 'wm-shine' && /Q/.test(n[1].d))
+  if (gi >= 0) out.splice(gi, 1)
+  for (const x of [9.75, 14.25]) { const [cx, cy] = tf([x, 12]); out.push(['circle', { cx: r2(cx), cy: r2(cy), r: r2(0.95 * SC), fill: 'var(--with-chrome-ink, #10131B)', class: 'wm-k' }]) }
+  const [gx, gy] = tf([8.6, 3])
+  out.push(['path', { d: star(gx, gy, 1.4), fill: 'var(--with-chrome-shine, #FFFFFF)', class: 'wm-shine' }])
+  return out
 }

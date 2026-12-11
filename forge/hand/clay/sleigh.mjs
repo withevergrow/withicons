@@ -92,7 +92,7 @@ const RUNNER = 'M2.25 19.5H17.5C19.9 19.5 21.5 18.1 21.5 16.4C21.5 15.2 20.6 14.
 
 export default function render(icon) {
   const name = (icon && icon.name) || 'sleigh'
-  const gold = { c1: 'c2', tint: 'accent' }
+  const gold = { c1: 'c2', tint: 'c2' }
   return clay(name, [
     { fills: [unionSets([tube(RUNNER, 1.5), tube('M6.5 16V19.5M14.5 16V19.5', 1.3)])], roles: gold, cls: 'wm-k' },
     { fills: [area(BODY)], cls: 'wm-k' },

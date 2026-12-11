@@ -1,12 +1,12 @@
-// forge/hand/pixel/snake.mjs — a snake in an S: a uniform two-tone tube (tone back, shade belly) from a pointed tail at the lower left up to a wider oval head at the top right with an eye and a forked tongue.
+// forge/hand/pixel/snake.mjs — a snake in an S: a uniform two-tone tube (tone back, shade belly) from a pointed tail at the lower left up to a wider oval head at the top right with a glint, an eye and a forked tongue.
 // Hand-drawn 24x24 pixel sprite (1u cells). Legend: '#' ink, '+' tone (.28), '=' shade (.55), 'o' shine;
-// part A: 'A' ink, 'a' tone, 'X' shade; part S (badge): 'S' ink, 's' tone, 'Z' shade, 'Q' shine.
+// part A: 'A' ink, 'a' tone, 'X' shade, 'O' shine; part S (badge): 'S' ink, 's' tone, 'Z' shade, 'Q' shine; 'D' deco.
 const ROWS = [
   '........................', // 0
   '........................', // 1
   '........................', // 2
   '...............####.....', // 3
-  '.............##++++##...', // 4
+  '.............##oo++##...', // 4
   '...##########++++++++#..', // 5
   '..#++++++++++++++#+++#..', // 6
   '..#==========++++++++#.#', // 7
@@ -38,11 +38,13 @@ const PAINT = [
   ['a', { fill: F, 'fill-opacity': '0.28', class: 'wm-a' }],
   ['X', { fill: F, 'fill-opacity': '0.55', class: 'wm-a' }],
   ['A', { class: 'wm-a' }],
+  ['O', { fill: W, class: 'wm-a' }],
   ['s', { fill: F, 'fill-opacity': '0.28', class: 'wm-s' }],
   ['Z', { fill: F, 'fill-opacity': '0.55', class: 'wm-s' }],
   ['S', { class: 'wm-s' }],
   ['Q', { fill: W, class: 'wm-s' }],
   ['o', { fill: W, class: 'wm-shine' }],
+  ['D', { class: 'wm-deco' }],
 ]
 
 export default function render() {
