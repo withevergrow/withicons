@@ -4,6 +4,8 @@
 // geometry, no blur). Secondary (A) parts take a second flat colour, separate
 // fields a third, and S-plate badges are stuck on top as bold c4 discs with their
 // own little hard shadow. Line-only glyphs become fat ink tubes with a c1 core.
+// The outline adapts: dense drawings (a christmas tree, an abacus, a QR code) get a thinner pen, down to
+// K.W_MIN, and a shorter shadow, so every colour region keeps a visible interior (inkWeight, _brutal-core.mjs).
 //
 // Geometry lives in _brutal-core.mjs (signed distance fields), per-icon tuning in
 // _brutal-tune.mjs. Flat on purpose: no defs, no gradients.
@@ -67,6 +69,7 @@ function drawPerson(icon) {
 function draw(icon) {
   if (isPerson(icon)) return drawPerson(icon)
   const B = build(icon)
+  const OFF = B.off || K.OFF   // the hard shadow scales with the adaptive pen (thin pen, shorter drop)
   const nodes = []
   const add = (Fd, fill, tol, minArea, cls, dx = 0, dy = 0) => {
     if (!Fd) return
@@ -77,10 +80,10 @@ function draw(icon) {
     nodes.push(['path', a])
   }
   // the ink outline is traced once; the hard shadow reuses the silhouette moved down-right
-  add(halo(B.shadow || B.ink, K.OFF), PAPER, K.TOL_C, 0.3, 'wm-shadow')
+  add(halo(B.shadow || B.ink, OFF), PAPER, K.TOL_C, 0.3, 'wm-shadow')
   if (B.bshadow) add(halo(B.bshadow, K.BOFF), PAPER, K.TOL_C, 0.3, 'wm-s')
-  if (B.echo) add(B.echo, paint('c1'), K.TOL, 0.15, 'wm-shadow', K.OFF, K.OFF)
-  if (B.shadow) add(B.shadow, paint('ink'), K.TOL_C, 0.2, 'wm-shadow', K.OFF, K.OFF)
+  if (B.echo) add(B.echo, paint('c1'), K.TOL, 0.15, 'wm-shadow', OFF, OFF)
+  if (B.shadow) add(B.shadow, paint('ink'), K.TOL_C, 0.2, 'wm-shadow', OFF, OFF)
   if (!B.tube) for (const f of B.fields) add(f.f, paint(f.c), K.TOL_C, 0.6)
   add(B.ink, paint('ink'), K.TOL, 0.15)
   if (B.tube) for (const f of B.fields) add(f.f, paint(f.c), K.TOL_C, 0.6)

@@ -41,6 +41,91 @@ export const K = {
   CORE: 1.9,        // ...and its colour core
   TUBE_GAP: 5.0,    // tubes need distinct lines at least this far apart
   TOL: 0.035, TOL_C: 0.05,
+  // adaptive ink weight (inkWeight below): dense drawings thin the pen so the colour still reads
+  W_MIN: 1.5,       // never thinner: below this it stops reading as brutal
+  VIS: 0.5,         // share of the drawing's open space (colour + inner paper) that must stay clearly visible
+  VIS_LINE: 0.4,    // ...for line work (next to no fill): its open space is mostly the bays at its joints
+  LINE_FILL: 16,    // fill area (u^2) below which a drawing counts as line work here
+  VIS_EDGE: 0.3,    // ...clearly = at least this far from the ink
+  OFF_MIN: 0.8,     // the hard shadow shrinks with the pen, down to this share of OFF
+  GAP: 0.7,         // paper kept between two strokes running side by side
+  GAP_TOUCH: 1.7,   // ...closer centrelines are meant to touch (a join, a double line)
+  GAP_TOL: 3,       // ...tight length (u) tolerated: a pinch, not a gap
+  CORE_MIN: 1.2,    // under a thinned pen, a colour field with this much deep core (u^2) is never a sliver
+}
+
+// ADAPTIVE WEIGHT. The bold 2.2 pen is the look, but on a busy drawing (a christmas tree, a wreath, an abacus,
+// a snowflake) it closes the gaps between parts and eats the colour fields: the icon turns into a black mass.
+// Two measures, both from the drawing itself, and the pen is the widest that passes both:
+//   space - the open space the drawing holds (everything a 1.2 pen leaves inside its closed hull: colour
+//           fields and the paper between parts): VIS of it must stay VIS_EDGE clear of the ink;
+//   gaps  - two separate strokes running side by side (centreline spacing s, joints excluded) keep GAP of
+//           paper between them, w <= s - GAP, unless they are meant to touch (s < GAP_TOUCH); a pinch
+//           shorter than GAP_TOL is tolerated.
+// Floored at W_MIN and snapped down to 0.1u (within 0.15 of the full pen it stays whole), so simple icons
+// keep the full weight and stay byte-identical. A thinner pen also shortens the hard shadow (OFF_MIN) and
+// relaxes the sliver test for colour fields (CORE_MIN). A tuned `w` (_brutal-tune.mjs) overrides it.
+// Pure geometry: deterministic.
+export function spaceWeight(L, fillRings, vis = K.VIS) {
+  const REACH = K.W / 2 + K.VIS_EDGE + 0.2, THIN = 0.6
+  const d = F.strokes(L, 0, REACH)
+  const fill = F.field(1.2)
+  for (const rings of fillRings) F.region(rings, 1.2, fill)
+  const hull = F.offset(F.copy(d), -THIN)
+  F.union(hull, fill)
+  for (let i = 0; i < hull.length; i++) hull[i] = -hull[i]
+  const closed = F.open(hull, 1.0)
+  for (let i = 0; i < closed.length; i++) closed[i] = -closed[i]
+  F.fillHoles(closed, K.HOLE)
+  const BINS = 200, hist = new Uint32Array(BINS + 1)
+  let n = 0
+  for (let k = 0; k < d.length; k++) {
+    if (!(closed[k] < 0) || d[k] <= THIN) continue
+    n++
+    hist[Math.min(BINS, Math.floor((d[k] - THIN) / (REACH - THIN) * BINS))]++
+  }
+  if (n * F.H * F.H < 4) return K.W
+  // the clearance that VIS of the open space reaches
+  const need = n * (1 - vis)
+  let acc = 0, q = BINS
+  for (let b = 0; b <= BINS; b++) { acc += hist[b]; if (acc > need) { q = b; break } }
+  return 2 * (THIN + q / BINS * (REACH - THIN) - K.VIS_EDGE)
+}
+export function gapWeight(L) {
+  const STEP = 0.25, GROW = 0.45, FAR = K.W + K.GAP
+  const S = L.map(l => l.pts.length > 1 ? resample(l.pts, STEP, l.closed).map(o => o.p) : l.pts)
+  const sp = []
+  for (let i = 0; i < L.length; i++) {
+    const best = new Float64Array(S[i].length).fill(Infinity)
+    for (let j = 0; j < L.length; j++) {
+      if (i === j) continue
+      const b = L[j]
+      const dj = S[i].map(p => distToPolyline(p, b.pts, b.closed))
+      if (!dj.some(d => d >= K.GAP_TOUCH && d < FAR)) continue
+      const joints = S[i].filter((p, k) => dj[k] < K.GAP_TOUCH)
+      S[i].forEach((p, k) => {
+        const d = dj[k]
+        if (d < K.GAP_TOUCH || d >= FAR || d >= best[k]) return
+        let s = Infinity
+        for (const q of joints) s = Math.min(s, Math.hypot(p[0] - q[0], p[1] - q[1]))
+        if (d < GROW * s) best[k] = d
+      })
+    }
+    for (const d of best) if (d < Infinity) sp.push(d)
+  }
+  sp.sort((a, b) => a - b)
+  const k = Math.round(K.GAP_TOL / STEP)
+  return sp.length > k ? sp[k] - K.GAP : K.W
+}
+export function inkWeight(lines, fillRings = []) {
+  const L = lines.filter(l => l.pts && l.pts.length)
+  if (!L.length) return K.W
+  let fa = 0
+  if (fillRings.length) { const R = F.field(1.2); for (const rings of fillRings) F.region(rings, 1.2, R); fa = F.extent(R, 0).area }
+  const w = Math.min(spaceWeight(L, fillRings, fa < K.LINE_FILL ? K.VIS_LINE : K.VIS), gapWeight(L))
+  // a hair under the full pen is not worth a different look: keep it whole
+  if (w >= K.W - 0.15) return K.W
+  return Math.max(K.W_MIN, Math.floor(w * 10 + 1e-6) / 10)
 }
 
 const polyArea = r => Math.abs(area(r))
@@ -109,9 +194,8 @@ function only(Fd, lab, keep) {
 }
 
 // -------------------------------------------------------------------------------
-export function build(icon) {
+export function build(icon, opt = {}) {
   const T = tune(icon.name)
-  const W = T.w || K.W
   const lines = [...(icon.lines || []), ...dots(icon)]
     .filter(l => l.pts && l.pts.length)
     .map(l => ({ ...l, pts: mv(l.pts) }))
@@ -137,6 +221,9 @@ export function build(icon) {
     return badges.some(b => pts.filter(p => distToPolyline(p, b.pts, true) < 0.6).length / pts.length > 0.6)
   }
   const baseFills = fills.filter(r => !onBadge(r))
+  // the pen: a tuned weight wins, else it adapts to the drawing's density; the hard shadow follows it
+  const W = opt.w || T.w || inkWeight(base, baseFills)
+  const OFF = K.OFF * Math.max(K.OFF_MIN, Math.min(1, W / K.W))
 
   // --- INK, by plate (the A ink tells which colour fields are secondary parts)
   const kLines = base.filter(l => l.plate !== 'A'), aLines = base.filter(l => l.plate === 'A')
@@ -213,7 +300,7 @@ export function build(icon) {
   const visAll = F.subtract(F.copy(mass), ink)
   // slivers (a fill poking out past the ink) do not count as colour
   const ext = F.extent(F.offset(visAll, 0.45), 0.3)
-  const out = { ink, inkS: null, shadow: null, fields: [], echo: null, tube: null, badge: null, bshadow: null }
+  const out = { w: W, off: OFF, ink, inkS: null, shadow: null, fields: [], echo: null, tube: null, badge: null, bshadow: null }
 
   // line-only glyphs
   const lineWork = () => {
@@ -254,8 +341,10 @@ export function build(icon) {
     }
     const colour = new Array(comps.length).fill('c1')
     // a sliver field (nothing thicker than ~1u) is a fill poking out past the ink: drop it
-    const core = new Float32Array(comps.length)
-    for (let k = 0; k < pcol.length; k++) if (lab[k] >= 0 && pcol[k] < -0.75) core[lab[k]]++
+    // (under a thinned pen a narrower field still reads: the depth and the share it needs shrink with the pen)
+    const core = new Float32Array(comps.length), thin = W < K.W, deep = thin ? 0.75 * W / K.W : 0.75
+    for (let k = 0; k < pcol.length; k++) if (lab[k] >= 0 && pcol[k] < -deep) core[lab[k]]++
+    const coreMin = a => Math.max(0.12, thin ? Math.min(0.2 * a, K.CORE_MIN) : 0.2 * a)
     // ...and so is a field the ink does not hold: brutal colour always sits inside an outline
     const rim = new Float32Array(comps.length), rimInk = new Float32Array(comps.length)
     for (let k = 0; k < pcol.length; k++) {
@@ -264,7 +353,7 @@ export function build(icon) {
       rim[c]++
       if (pre.ink[k] < 0.9 || (moat && moat[k] < 0.9)) rimInk[c]++
     }
-    comps.forEach((c, i) => { if ((!(T.keep && c.area > 6) && core[i] * F.H * F.H < Math.max(0.12, 0.2 * c.area)) || (!T.open && rim[i] > 10 && rimInk[i] / rim[i] < K.HELD)) colour[i] = null })
+    comps.forEach((c, i) => { if ((!(T.keep && c.area > 6) && core[i] * F.H * F.H < coreMin(c.area)) || (!T.open && rim[i] > 10 && rimInk[i] / rim[i] < K.HELD)) colour[i] = null })
     comps.forEach((c, i) => { if (colour[i] && tot[i] > 4 && aShare[i] / tot[i] > K.A_SHARE) colour[i] = 'c2' })
     const order = comps.map((c, i) => i).filter(i => colour[i] === 'c1').sort((p, q) => comps[q].area - comps[p].area)
     const extra = T.extra || ['c3', 'accent']
