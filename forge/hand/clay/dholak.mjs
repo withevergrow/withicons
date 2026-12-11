@@ -26,8 +26,8 @@ function recolor(n) {
   if (Array.isArray(n[2])) n[2].forEach(recolor)
 }
 
-const CY = 12.75, XL = 5, XR = 19
-const h = x => 3.7 + 1.0 * (1 - ((x - 12) / 7) ** 2)
+const CY = 12.5, XL = 4, XR = 20
+const h = x => 4.5 + 1.1 * (1 - ((x - 12) / 8) ** 2)
 const shell = (k = 1) => {
   const top = [], bot = []
   for (let i = 0; i <= 14; i++) { const x = XL + (XR - XL) * i / 14; top.push([x, CY - h(x)]); bot.push([x, CY + h(x)]) }
@@ -42,7 +42,7 @@ export default function render(icon) {
   const name = (icon && icon.name) || 'dholak'
   const sk = skeleton(name, [
     { d: shell(0.45), f: SHELL, plate: 'K' },
-    ...RIMS.map(x => ({ d: `M${x} ${CY - 3}V${CY + 3}`, f: rim(x, 1.25, 5.6), plate: 'A' })),
+    ...RIMS.map(x => ({ d: `M${x} ${CY - 3}V${CY + 3}`, f: rim(x, 1.4, 6.3), plate: 'A' })),
   ])
   const nodes = build(sk)
   if (!nodes) return nodes
@@ -52,9 +52,9 @@ export default function render(icon) {
   const zig = [], rings = []
   const n = 6
   for (let i = 0; i <= n; i++) {
-    const x = 6.6 + i * (10.8 / n), up = i % 2 === 0
+    const x = 5.9 + i * (12.2 / n), up = i % 2 === 0
     zig.push(tf(x, CY + (up ? -1 : 1) * (h(x) - 0.55)))
-    if (i < n) rings.push(tf(x + 10.8 / n / 2, CY))
+    if (i < n) rings.push(tf(x + 12.2 / n / 2, CY))
   }
   const d = 'M' + zig.map(p => p.join(' ')).join('L')
   nodes.push(['path', { d: d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (m, x, y) => `${r2(+x + 0.06)} ${r2(+y + 0.26)}`), stroke: col('shine'), 'stroke-opacity': 0.35, 'stroke-width': 0.5, ...rnd, class: 'wm-a' }])

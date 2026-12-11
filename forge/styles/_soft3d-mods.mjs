@@ -64,8 +64,12 @@ export function heal(mass, S, dil, ero, items = null) {
     const rods = (items || []).filter(m => m.kind === 'rod'), rest = (items || []).filter(m => m.kind !== 'rod')
     const rodSet = items ? U(rods.map(m => capsule([m.a, m.b], 2))) : S
     if (rodSet.length) adds.push(I_(ero(dil(mass, 2.3), 2.3), dil(rodSet, 2.4)))
-    const badge = U(rest.filter(m => m.kind === 'inlay').map(m => m.set || []))
-    if (badge.length) adds.push(I_([hull(mass)], dil(badge, 2.2)))
+    // badges: the hull of the body near each badge (a local hull: the chord across the notch, never across the icon)
+    for (const m of rest) {
+      if (m.kind === 'object' || m.kind === 'lens' || !(m.set && m.set.length)) continue
+      const near = I_(mass, dil(m.set, 4.2))
+      if (near.length) adds.push(I_([hull(near)], dil(m.set, 2.2)))
+    }
     const add = U(adds)
     return add.length ? U([mass, add]) : mass
   } catch { return mass }
@@ -193,7 +197,7 @@ export function paintMods(items, ctx) {
     return grad(key + (ri++), i => ['linearGradient', { id: i, gradientUnits: 'userSpaceOnUse', x1: fmt(m[0] + nx * w / 2), y1: fmt(m[1] + ny * w / 2), x2: fmt(m[0] - nx * w / 2), y2: fmt(m[1] - ny * w / 2) },
       [stop(0, 'shine', 0.2), stop(0.24, 'shine', 0.62), stop(0.48, 'shine', 0), stop(0.78, 'shadow', 0.22), stop(1, 'shadow', 0.45)]])
   }
-  const glyph = (it, c0, scale, w) => {
+  const glyph = (it, c0, scale, w, ink = 'shine') => {
     // the glyph's strokes, scaled about the item's centre, as one stroked path (screen space)
     const tr = p => { const q = sp([c0[0] + (p[0] - c0[0]) * scale, c0[1] + (p[1] - c0[1]) * scale]); return q }
     let d = ''
@@ -205,7 +209,7 @@ export function paintMods(items, ctx) {
     const st = { fill: 'none', 'stroke-width': fmt(w * k), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
     const dd = d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => fmt(+x + 0.14 * k) + ' ' + fmt(+y + 0.3 * k))
     out.push(['path', { d: dd, ...st, stroke: col('shadow'), 'stroke-opacity': 0.32, class: 'wm-s' }])
-    out.push(['path', { d, ...st, stroke: col('shine'), class: 'wm-s' }])
+    out.push(['path', { d, ...st, stroke: col(ink), class: 'wm-s' }])
   }
   for (const it of items) {
     if (it.kind === 'rod') {
@@ -231,7 +235,7 @@ export function paintMods(items, ctx) {
       add(ring(c, Rs), { fill: coin() })
       glyph(it, it.c, scale, 1.55 * Math.max(0.8, scale))
     } else if (it.kind === 'inlay') {
-      glyph(it, it.c, 1, 1.9)
+      glyph(it, it.c, 1, 1.9, ctx.light ? 'accent' : 'shine') // on a pale body (a cream ticket) the glyph is coloured
     } else if (it.kind === 'lens') {
       const c = sp(it.c), r = it.r * k
       const ux = it.h1[0] - it.h0[0], uy = it.h1[1] - it.h0[1], ul = Math.hypot(ux, uy) || 1

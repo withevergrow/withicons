@@ -15,8 +15,8 @@ const light = (n, x1, y1, x2, y2) => ['linearGradient', { id: id(n), x1, y1, x2,
   [st(0, C.shine, 0.34), st(0.42, C.shine, 0), st(0.58, C.shadow, 0), st(1, C.shadow, 0.42)]]
 const snowG = (n, y1, y2) => ['linearGradient', { id: id(n), x1: 0, y1, x2: 0, y2, gradientUnits: 'userSpaceOnUse' }, [st(0.25, C.shine), st(1, C.tint)]]
 // a snow cap resting on the surface top(x) between xa and xb: thick in the middle, thinning to nothing, soft drips
-function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2 } = {}) {
-  const n = 24, U = [], L = []
+function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2, n = 24 } = {}) {
+  const U = [], L = []
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = xa + (xb - xa) * t, e = Math.pow(Math.sin(Math.PI * t), 0.45)
     let d = dn * e * (1 + 0.16 * Math.sin(x * 2.1 + ph))
@@ -52,13 +52,13 @@ const BODY = rr(7.5, 7.75, 13.5, 18, 2.5)
 const WIN = rr(9, 11, 12, 15.5, 1)
 const HANDLE = 'M10.5 8V3.25'
 const GRIP = 'M8 2.75H13'
-const HOSE = 'M13.5 15.75Q18.25 16 18 11.25Q17.75 6 12.25 5.25'
+const HOSE = 'M13.5 15.5Q16.75 15.5 16.75 12.5V8.25Q16.75 5.5 12 5.5'
 export default function render() {
   const top = x => 7.75 + 2.5 - Math.sqrt(Math.max(0, 6.25 - Math.max(0, Math.abs(x - 10.5) - 0.5) ** 2))
   const cap = snow(7.9, 13.1, top, { up: 0.95, dn: 0.55, maxDn: 0.9 })
   return [
     ['defs', {}, [light(0, 3.5, 3, 14, 21.5), snowG(1, 6, 9.5)]],
-    ...line2(HOSE, C.c4, 1.2, 'wm-k'),
+    ...line2(HOSE, C.c4, 0.8, 'wm-k'),
     ...body(HEAD, C.c2),
     ['path', { d: 'M5.5 19.25H15.5', stroke: C.c4, 'stroke-width': 0.8, 'stroke-linecap': 'round', 'stroke-dasharray': '.01 1.5', class: 'wm-k' }],
     ...body(circ(5.25, 21, 1.1) + circ(15.75, 21, 1.1), C.c3),

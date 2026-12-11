@@ -45,9 +45,9 @@ const petal = (base, tip, w) => [[C, base], [C - w, base - 1.25], [C - w * 0.85,
 const pth = p => { const f = ([x, y]) => `${r2(x)} ${r2(y)}`; return `M${f(p[0])}C${f(p[1])} ${f(p[2])} ${f(p[3])}C${f(p[4])} ${f(p[5])} ${f(p[0])}Z` }
 const PETALS = [0, 1, 2, 3].map(k => pth(rot(petal(9, 2, 3.9), k))).join('')
 const DROPS = [0, 1, 2, 3].map(k => pth(rot(petal(7, 4.5, 0.8), k))).join('')
-const ROSE = dot(C, C, 2.6)
+const ROSE = dot(C, C, 2.5)
 const HEART = dot(C, C, 1)
-const DOTS = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sy]) => dot(C + sx * 5.9, C + sy * 5.9, 1.2)).join('')
+const DOTS = [[1, 1], [1, -1], [-1, 1], [-1, -1]].map(([sx, sy]) => dot(C + sx * 6.1, C + sy * 6.1, 1.25)).join('')
 
 export default function render() {
   const out = tile(2.25, 21.75)
@@ -56,13 +56,13 @@ export default function render() {
   out.push(['path', { d: M(PETALS), fill: col('shine') }])
   out.push(['path', { d: M(PETALS), fill: url(2) }])
   out.push(['path', { d: M(DROPS), fill: col('accent'), 'fill-opacity': 0.85 }])
-  out.push(['path', { d: M(PETALS), stroke: col('shadow'), 'stroke-width': 0.95 }])
+  out.push(['path', { d: M(PETALS), stroke: col('shadow'), 'stroke-width': 0.8 }])
   // the rosette: a deeper lobed disc with a solid heart
   out.push(['path', { d: M(ROSE), fill: col('shine') }])
-  out.push(['path', { d: M(ROSE), fill: col('c1'), 'fill-opacity': 0.3, stroke: col('shadow'), 'stroke-width': T.SW }])
+  out.push(['path', { d: M(ROSE), fill: col('c1'), 'fill-opacity': 0.3, stroke: col('shadow'), 'stroke-width': 0.8 }])
   out.push(['path', { d: M(HEART), fill: col('shadow') }])
   // the dots (the A part: they twinkle)
-  out.push(['path', { d: M(DOTS), fill: col('shine'), class: 'wm-a' }])
-  out.push(['path', { d: M(DOTS), fill: col('c1'), 'fill-opacity': 0.6, stroke: col('shadow'), 'stroke-width': 0.8, class: 'wm-a' }])
+  out.push(['path', { d: M(DOTS), fill: col('shadow'), class: 'wm-a' }])
+  out.push(['path', { d: M(DOTS), fill: col('c1'), 'fill-opacity': 0.8, class: 'wm-a' }])
   return out
 }

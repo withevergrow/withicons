@@ -47,7 +47,7 @@ function layer(parts) {
 const C1 = 'var(--with-brutal-c1, #FFD23F)'
 const PIPE = 'M3 3.75 H9.75 C11.15 3.75 12 4.6 12 6 V7.5'
 const HEAD = 'M4.5 13 C4.5 9.75 7.75 7.75 12 7.75 C16.25 7.75 19.5 9.75 19.5 13 Z'
-const DROPS = disc(7.5, 16.25, 1.2) + disc(12, 16.25, 1.2) + disc(16.5, 16.25, 1.2) + disc(9.75, 20, 1.2) + disc(14.25, 20, 1.2)
+const DROPS = disc(7.5, 16.75, 1.2) + disc(12, 16.75, 1.2) + disc(16.5, 16.75, 1.2) + disc(9.75, 20.5, 1.2) + disc(14.25, 20.5, 1.2)
 export default function render() {
   return [
     ...layer([{ d: PIPE }]),

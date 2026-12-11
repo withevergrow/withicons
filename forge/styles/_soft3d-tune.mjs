@@ -163,6 +163,10 @@ const NATURAL = [
   ['lock unlock lock-keyhole key key-round', C.gold, [C.silver, C.dark]],
   ['siren', C.red, [C.silver, C.dark]],
   ['bell bell-ring jingle-bells', C.gold, [C.brown, C.gold]],
+  // fruit drawn as soft inflated forms (PUFFY_OBJECTS)
+  ['cherry', C.red, [C.green, C.brown]], ['grape', C.purple, [C.green, C.brown]], ['peach', C.peach, [C.green, C.brown]],
+  ['mandarin-orange', C.orange, [C.green, C.brown]], ['banana', C.yellow, [C.brown, C.green]], ['avocado', C.green, [C.cream, C.brown]],
+  ['bell-concierge', C.gold, [C.dark, C.silver]],
   // home and objects
   ['sofa bed', C.teal, [C.wood, C.cream]],
   ['lamp lightbulb lightbulb-off', C.yellow, [C.silver, C.dark]],

@@ -1,4 +1,4 @@
-// forge/hand/christmas/crutch.mjs — a forearm crutch: a cranberry open arm cuff at the top, a gold shaft with adjustment holes, a cranberry hand grip sticking out to the side with snow on it, and a chunky pine rubber foot (replaces a thin pine stick that read as an IV pole).
+// forge/hand/christmas/crutch.mjs — a classic underarm crutch: a cranberry arm pad with snow on top, two gold rails converging to a single gold leg, a cranberry hand grip across the rails, a gold adjustment collar and a chunky pine rubber foot (replaces a thin pine stick that read as an IV pole).
 const NAME = 'crutch'
 import { C, num } from '../../styles/_christmas-core.mjs'
 
@@ -15,8 +15,8 @@ const light = (n, x1, y1, x2, y2) => ['linearGradient', { id: id(n), x1, y1, x2,
   [st(0, C.shine, 0.34), st(0.42, C.shine, 0), st(0.58, C.shadow, 0), st(1, C.shadow, 0.42)]]
 const snowG = (n, y1, y2) => ['linearGradient', { id: id(n), x1: 0, y1, x2: 0, y2, gradientUnits: 'userSpaceOnUse' }, [st(0.25, C.shine), st(1, C.tint)]]
 // a snow cap resting on the surface top(x) between xa and xb: thick in the middle, thinning to nothing, soft drips
-function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2 } = {}) {
-  const n = 24, U = [], L = []
+function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2, n = 24 } = {}) {
+  const U = [], L = []
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = xa + (xb - xa) * t, e = Math.pow(Math.sin(Math.PI * t), 0.45)
     let d = dn * e * (1 + 0.16 * Math.sin(x * 2.1 + ph))
@@ -47,24 +47,25 @@ const body = (d, col, cls = 'wm-k', g = 0) => [
   ['path', { d, fill: url(g), class: 'wm-shine' }],
 ]
 
-const CUFF = 'M6.25 5.25A3.25 3.25 0 1 0 12.25 3.25'
-const UPPER = 'M10.25 7.75L12 11.5'
-const SHAFT = 'M12 11V19'
-const GRIP = 'M12 12.25H17.5'
-const FOOT = rr(10.5, 18.25, 13.5, 21.75, 1.25)
+const PAD = rr(6.5, 2.5, 17.5, 5, 1.25)
+const RAILS = 'M8.75 4.5L11.5 15.5M15.25 4.5L12.5 15.5'
+const GRIP = rr(8.75, 9.5, 15.25, 11.75, 1.1)
+const LEG = 'M12 15.5V19'
+const COLLAR = rr(10.5, 14.75, 13.5, 16.5, 0.5)
+const FOOT = rr(10.75, 18.5, 13.25, 21.75, 1.1)
 export default function render() {
-  const cap = snow(12.9, 17.9, () => 11.2, { up: 0.85, dn: 0.45, maxDn: 0.7 })
+  const cap = snow(6.9, 17.1, () => 2.5, { up: 1, dn: 0.55, maxDn: 0.9, drips: [[10, 0.45, 0.35]] })
   return [
-    ['defs', {}, [light(0, 4, 1, 14, 22), snowG(1, 9.5, 12)]],
-    ...line2(UPPER, C.c3, 1.6, 'wm-k'),
-    ...line2(SHAFT, C.c3, 1.8, 'wm-k'),
-    ['path', { d: circ(12, 14.5, 0.35) + circ(12, 16.25, 0.35), fill: C.ink, class: 'wm-k' }],
-    ...line2(CUFF, C.c1, 1.9, 'wm-k'),
-    ['path', { d: CUFF, fill: 'none', stroke: url(0), 'stroke-width': 1.9, 'stroke-linecap': 'round', class: 'wm-shine' }],
-    ...line2(GRIP, C.c1, 2.1, 'wm-k'),
-    ...snowNodes(cap, 1),
+    ['defs', {}, [light(0, 6, 1, 14, 22), snowG(1, 1, 4)]],
+    ...line2(RAILS, C.c3, 1.5, 'wm-k'),
+    ...line2(LEG, C.c3, 1.7, 'wm-k'),
+    ['path', { d: circ(12, 17.75, 0.35), fill: C.ink, class: 'wm-k' }],
+    ...body(COLLAR, C.c3),
     ...body(FOOT, C.c2),
-    ['path', { d: 'M11.25 20.25H12.75', stroke: C.c4, 'stroke-width': 0.6, 'stroke-linecap': 'round', class: 'wm-k' }],
-    sparkle(18.5, 5.25, 1.5),
+    ['path', { d: 'M11.5 20.5H12.5', stroke: C.c4, 'stroke-width': 0.6, 'stroke-linecap': 'round', class: 'wm-k' }],
+    ...body(GRIP, C.c1),
+    ...body(PAD, C.c1),
+    ...snowNodes(cap, 1),
+    sparkle(19, 9, 1.5),
   ]
 }

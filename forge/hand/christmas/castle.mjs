@@ -15,8 +15,8 @@ const light = (n, x1, y1, x2, y2) => ['linearGradient', { id: id(n), x1, y1, x2,
   [st(0, C.shine, 0.34), st(0.42, C.shine, 0), st(0.58, C.shadow, 0), st(1, C.shadow, 0.42)]]
 const snowG = (n, y1, y2) => ['linearGradient', { id: id(n), x1: 0, y1, x2: 0, y2, gradientUnits: 'userSpaceOnUse' }, [st(0.25, C.shine), st(1, C.tint)]]
 // a snow cap resting on the surface top(x) between xa and xb: thick in the middle, thinning to nothing, soft drips
-function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2 } = {}) {
-  const n = 24, U = [], L = []
+function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2, n = 24 } = {}) {
+  const U = [], L = []
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = xa + (xb - xa) * t, e = Math.pow(Math.sin(Math.PI * t), 0.45)
     let d = dn * e * (1 + 0.16 * Math.sin(x * 2.1 + ph))
@@ -52,7 +52,7 @@ const GATE = 'M10 21.25V17.75A2 2 0 0 1 14 17.75V21.25Z'
 const WINDOWS = ['M4.25 15.5V13.25A.75 .75 0 0 1 5.75 13.25V15.5Z', 'M18.25 15.5V13.25A.75 .75 0 0 1 19.75 13.25V15.5Z', 'M11.25 11.5V9.5A.75 .75 0 0 1 12.75 9.5V11.5Z'].join('')
 const TOPS = [[2.5, 4, 8], [4, 6, 9.5], [6, 7.5, 8], [7.5, 9, 12.5], [9, 10.75, 5], [10.75, 13.25, 6.5], [13.25, 15, 5], [15, 16.5, 12.5], [16.5, 18, 8], [18, 20, 9.5], [20, 21.5, 8]]
 export default function render() {
-  const caps = TOPS.map(([a, b, y]) => snow(a + 0.05, b - 0.05, () => y, { up: 0.7, dn: 0.45, maxDn: 0.6 }))
+  const caps = TOPS.map(([a, b, y]) => snow(a + 0.05, b - 0.05, () => y, { up: 0.7, dn: 0.45, maxDn: 0.6, n: 10 }))
   return [
     ['defs', {}, [light(0, 2.5, 2, 13, 21.25), snowG(1, 4, 13)]],
     ...line2('M12 6.5V1.75', C.c3, 0.5, 'wm-k'),

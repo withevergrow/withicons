@@ -23,7 +23,7 @@
 import { area, simplify, fmt, arclen, circle, pointInRing, distToPolyline } from '../kernel/geom.mjs'
 import { model, U, D_, I_, cleanSet, ringArea, bboxOf, depths, mapSet, insideFrac } from './_soft3d-model.mjs'
 import { pathD } from './_soft3d-path.mjs'
-import { modeOf, depthOf, paletteFor, capOf, isLens, tuneOf, PUFFY_OBJECTS } from './_soft3d-tune.mjs'
+import { modeOf, depthOf, paletteFor, capOf, isLens, tuneOf, PUFFY_OBJECTS, lum } from './_soft3d-tune.mjs'
 import { dilate, erode } from '../kernel/bool.mjs'
 import { classify, paintMods, modExtents, isModName, heal, modAccent } from './_soft3d-mods.mjs'
 import { pathSet, N_ } from './_soft3d-model.mjs'
@@ -141,7 +141,14 @@ export function build(icon, lite = 0, opts = {}) {
     M0 = model(icon, T)
     // modifier items (slash rods, badge tokens, lenses): painted after the solids; 'object' items stay raised solids
     let items = []
-    if (opts.mods && M0.S.length && isModName(icon.name)) { try { items = classify(icon, M0.mass) } catch { items = [] } }
+    if (opts.mods && M0.S.length && isModName(icon.name)) {
+      // a fill that only repeats the S part (bell-dot's dot) is not body
+      try {
+        const sz = dilate(M0.S, 0.6), keep = components(M0.mass).filter(c => insideFrac(c[0].filter((_, i) => i % 2 === 0), sz) < 0.85)
+        if (keep.length) M0 = { ...M0, mass: U(keep) }
+      } catch { /* as modelled */ }
+      try { items = classify(icon, M0.mass) } catch { items = [] }
+    }
     if (opts.heal && M0.S.length) M0 = { ...M0, mass: heal(M0.mass, M0.S, dilate, erode, items.length ? items : null) }
     M0.mods = items
     MODELS.set(icon, M0)
@@ -482,7 +489,7 @@ export function build(icon, lite = 0, opts = {}) {
     }
   }
 
-  if (mods.length) { try { paintMods(mods, { P, k, zs: zMods, col, grad, stop, out, lite: LITE }) } catch { /* the body alone */ } }
+  if (mods.length) { try { paintMods(mods, { P, k, zs: zMods, col, grad, stop, out, lite: LITE, light: lum(pal.c1) > 0.7 }) } catch { /* the body alone */ } }
 
   const refs = new Set()
   for (const [, a] of out) for (const v of [a.fill, a.stroke]) { const m = /^url\(#(.+)\)$/.exec(String(v || '')); if (m) refs.add(m[1]) }

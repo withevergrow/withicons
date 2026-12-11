@@ -1,6 +1,6 @@
 // forge/hand/brutal/avatar-dino.mjs — a friendly little T-rex standing to the right: one smooth green silhouette (round
-// head with a long snout, neck, chubby body, tapering tail, two stubby legs with a clear gap) with three pink back
-// plates, a big eye with a catch-light, a smile and a tiny arm; 2.2 ink rim, hard shadow, paper keyline. Replaces the
+// head with a long snout, neck, chubby body, tapering tail, two stubby legs with a clear gap) with three round pink
+// back plates, a big eye with a catch-light, a smile and a tiny arm; 1.9 ink rim (as on the frog), hard shadow, paper keyline. Replaces the
 // generated drawing, whose spiky lumpy outline merged legs and tail into a blob lizard. The silhouette is one kernel
 // union, so the outline is smooth with no seams. Roles: body c1, plates c2, eye shine, ink.
 // Motion: the spec sways the whole figure about 8.5 21.5; body wm-k, shadow wm-shadow.
@@ -54,24 +54,25 @@ const poly = d => parsePath(d, 0.2)[0].pts
 const ringD = r => 'M' + simplify(r, 0.03, true).map(p => `${f(p[0])} ${f(p[1])}`).join('L') + 'Z'
 function silhouette() {
   const parts = [
-    ell(15.75, 6.5, 4.25, 3.25),                 // head
-    ell(18, 7.75, 3, 2),                         // snout / jaw
-    poly('M11.75 8.5 L15.5 8.5 L15.25 14 L11 14 Z'), // neck
-    ell(10.5, 14.5, 5, 4),                       // body
-    poly('M7 12 C5 14 3.5 16.5 2.5 19.25 C5 18.75 7.5 17.75 9 16.75 Z'), // tail
-    poly('M7.75 16 H11 V20.25 A0.75 0.75 0 0 1 10.25 21 H8.5 A0.75 0.75 0 0 1 7.75 20.25 Z'), // back leg
-    poly('M12.25 16 H15 V20.25 A0.75 0.75 0 0 1 14.25 21 H13 A0.75 0.75 0 0 1 12.25 20.25 Z'), // front leg
+    ell(15.25, 6.75, 4.75, 3.75),               // head
+    ell(18.25, 8, 2.75, 2.5),                    // snout / jaw
+    poly('M10.75 8.5 L16.75 9 L16.25 14.5 L10 14.5 Z'), // neck
+    ell(10, 15, 5.25, 4),                        // body
+    poly('M6.5 12.25 C4.75 14.25 3.25 16.75 2.25 19.5 C4.75 19 7.25 18 8.75 17 Z'), // tail
+    poly('M7 16.5 H10.25 V20.25 A0.75 0.75 0 0 1 9.5 21 H7.75 A0.75 0.75 0 0 1 7 20.25 Z'), // back leg
+    poly('M11.75 16.5 H15 V20.25 A0.75 0.75 0 0 1 14.25 21 H12.5 A0.75 0.75 0 0 1 11.75 20.25 Z'), // front leg
   ]
   return unionSets(parts.map(normalize)).filter(r => r.length > 2).map(ringD).join('')
 }
-const PLATES = 'M6.25 11.75 L5.25 8.75 L8.5 10 Z M8.75 10 L9 6.75 L11.5 9 Z M11.5 7 L13 4.25 L13.75 7.5 Z'
+const PLATES = disc(4.1, 12.4, 1.9) + disc(6.6, 9.9, 2.1) + disc(9.6, 8.4, 1.8)
+const R = 1.9 // the character rim, as on the other brutal animal avatars
 export default function render() {
   const SIL = silhouette()
   return [
-    ...layer([{ d: PLATES, fill: PLATE, w: 1.8 }, { d: SIL, fill: BODY }]),
-    ['path', { d: sh(disc(16.5, 5.75, 1.35), S, S), fill: EYE, ...line(INK, 1.2), class: 'wm-k' }],
-    ['path', { d: sh(disc(16.8, 5.95, 0.65), S, S), fill: INK, class: 'wm-k' }],
-    ['path', { d: sh('M16.25 9.25 C17.25 10 18.75 10 19.75 9', S, S), fill: 'none', ...line(INK, 1.2), class: 'wm-k' }],
-    ['path', { d: sh('M15.25 14 L16.75 15', S, S), fill: 'none', ...line(INK, 1.6), class: 'wm-k' }],
+    ...layer([{ d: PLATES, fill: PLATE, w: 1.5 }, { d: SIL, fill: BODY, w: R }]),
+    ['path', { d: sh(disc(16.5, 5.75, 1.6), S, S), fill: EYE, ...line(INK, 1.2), class: 'wm-k' }],
+    ['path', { d: sh(disc(16.85, 6, 0.75), S, S), fill: INK, class: 'wm-k' }],
+    ['path', { d: sh('M16.75 9.25 C17.75 9.85 18.85 9.85 19.75 9.25', S, S), fill: 'none', ...line(INK, 1.1), class: 'wm-k' }],
+    ['path', { d: sh('M15.5 13 L17 13.75', S, S), fill: 'none', ...line(INK, 1.4), class: 'wm-k' }],
   ]
 }

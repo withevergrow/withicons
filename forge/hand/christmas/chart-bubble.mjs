@@ -15,8 +15,8 @@ const light = (n, x1, y1, x2, y2) => ['linearGradient', { id: id(n), x1, y1, x2,
   [st(0, C.shine, 0.34), st(0.42, C.shine, 0), st(0.58, C.shadow, 0), st(1, C.shadow, 0.42)]]
 const snowG = (n, y1, y2) => ['linearGradient', { id: id(n), x1: 0, y1, x2: 0, y2, gradientUnits: 'userSpaceOnUse' }, [st(0.25, C.shine), st(1, C.tint)]]
 // a snow cap resting on the surface top(x) between xa and xb: thick in the middle, thinning to nothing, soft drips
-function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2 } = {}) {
-  const n = 24, U = [], L = []
+function snow(xa, xb, top, { up = 1.1, dn = 0.7, drips = [], ph = 0.7, maxDn = 1.2, n = 24 } = {}) {
+  const U = [], L = []
   for (let i = 0; i <= n; i++) {
     const t = i / n, x = xa + (xb - xa) * t, e = Math.pow(Math.sin(Math.PI * t), 0.45)
     let d = dn * e * (1 + 0.16 * Math.sin(x * 2.1 + ph))
