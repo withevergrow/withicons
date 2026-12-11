@@ -1,0 +1,46 @@
+{
+  "name": "panel-left",
+  "category": "layout",
+  "description": "A window frame with a floating panel on the left, for side panels, navigation drawers and left sidebars.",
+  "aliases": [
+    "left-sidebar",
+    "drawer-left",
+    "sidebar-left"
+  ],
+  "synonyms": [
+    "navigation drawer",
+    "side menu",
+    "layout",
+    "pane",
+    "dock left",
+    "window",
+    "split view",
+    "inspector",
+    "toggle sidebar",
+    "left pane",
+    "left panel",
+    "side panel",
+    "nav panel"
+  ],
+  "tags": [
+    "layout",
+    "panel",
+    "sidebar",
+    "window",
+    "left"
+  ],
+  "paths": [
+    {
+      "d": "M5 3 H19 A2 2 0 0 1 21 5 V19 A2 2 0 0 1 19 21 H5 A2 2 0 0 1 3 19 V5 A2 2 0 0 1 5 3 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8 6.5 H10.5 A1.5 1.5 0 0 1 12 8 V16 A1.5 1.5 0 0 1 10.5 17.5 H8 A1.5 1.5 0 0 1 6.5 16 V8 A1.5 1.5 0 0 1 8 6.5 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8 6.5 H10.5 A1.5 1.5 0 0 1 12 8 V16 A1.5 1.5 0 0 1 10.5 17.5 H8 A1.5 1.5 0 0 1 6.5 16 V8 A1.5 1.5 0 0 1 8 6.5 Z"
+  ],
+  "cutouts": []
+}

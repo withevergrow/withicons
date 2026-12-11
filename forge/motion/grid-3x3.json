@@ -1,0 +1,29 @@
+{
+  "name": "grid-3x3",
+  "intent": "the grid pops into view",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "alt": [
+    {
+      "preset": "zoom"
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "grid-2x2",
+      "effect": "morph"
+    },
+    {
+      "to": "layout-grid",
+      "effect": "fade"
+    }
+  ]
+}

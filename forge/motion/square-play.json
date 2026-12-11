@@ -1,0 +1,47 @@
+{
+  "name": "square-play",
+  "intent": "a play button that breathes ready, presses in on hover like a real button",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.5,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "press"
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.5,
+      "duration": 1.6
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "pulse",
+      "amount": 0.6
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "square",
+      "effect": "fade"
+    },
+    {
+      "to": "circle-play",
+      "effect": "morph"
+    },
+    {
+      "to": "square-play@solid",
+      "effect": "scale"
+    }
+  ]
+}

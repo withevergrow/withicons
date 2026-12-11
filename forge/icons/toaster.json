@@ -1,0 +1,59 @@
+{
+  "name": "toaster",
+  "category": "food",
+  "description": "A toaster with two slices of bread popping up, for breakfast, kitchen appliances and toast.",
+  "aliases": [
+    "bread-toaster",
+    "pop-up-toaster",
+    "toasting",
+    "breakfast-toast"
+  ],
+  "tags": [
+    "food",
+    "kitchen",
+    "appliance",
+    "breakfast"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 13 A3 3 0 0 1 5.5 10 H18.5 A3 3 0 0 1 21.5 13 V17.5 A2.5 2.5 0 0 1 19 20 H5 A2.5 2.5 0 0 1 2.5 17.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6 10 V6 A2 2 0 0 1 10 6 V10 M14 10 V6 A2 2 0 0 1 18 6 V10",
+      "plate": "A"
+    },
+    {
+      "d": "M6.5 15 H9.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M2.5 13 A3 3 0 0 1 5.5 10 H18.5 A3 3 0 0 1 21.5 13 V17.5 A2.5 2.5 0 0 1 19 20 H5 A2.5 2.5 0 0 1 2.5 17.5 Z",
+    "M6 10 V6 A2 2 0 0 1 10 6 V10 Z",
+    "M14 10 V6 A2 2 0 0 1 18 6 V10 Z"
+  ],
+  "cutouts": [
+    "M6.5 15 H9.5",
+    "M2 10 H22"
+  ],
+  "synonyms": [
+    "bread",
+    "breakfast",
+    "kitchen",
+    "appliance",
+    "household",
+    "morning",
+    "pop up",
+    "slices",
+    "crumbs",
+    "cooking",
+    "electric",
+    "smart home",
+    "brunch",
+    "cheers",
+    "ready",
+    "toast",
+    "kitchen appliance"
+  ]
+}

@@ -1,73 +1,66 @@
-// hand-drawn halloween peacock feather: a witch-purple vane with a big concentric eye (slime ring, pumpkin ring, midnight dot), stem and barbs.
-import { unionSets, differenceSets, intersectSets, translateSet, erode, dilate, roundStrokeSet, normalize, setOf } from '../../kernel/bool.mjs'
-import { area, setD, circle, parsePath } from '../../kernel/geom.mjs'
+// forge/hand/halloween/peacock-feather.mjs — a peacock feather: a big witch-purple teardrop plume with a large concentric eye
+// (slime-green rim, pumpkin ring, midnight core with a glint), a centre vein and a few barb notches, on a curved bone quill.
+// Replaces the small fuzzy eye on a thin line that read as a lollipop. Motion: feather wm-k (sways about 6,20), eye wm-a (twinkles).
+const NAME = 'peacock-feather'
 import { C } from '../../styles/_halloween-palettes.mjs'
 
-const disc = (x, y, r) => normalize(circle(x, y, r, 0.15))
-const shape = d => setOf(parsePath(d, 0.15).map(s => s.pts))
-const rrect = (x0, y0, x1, y1, r) => { const k = r * 0.45; return shape(`M${x0 + r} ${y0}H${x1 - r}C${x1 - k} ${y0} ${x1} ${y0 + k} ${x1} ${y0 + r}V${y1 - r}C${x1} ${y1 - k} ${x1 - k} ${y1} ${x1 - r} ${y1}H${x0 + r}C${x0 + k} ${y1} ${x0} ${y1 - k} ${x0} ${y1 - r}V${y0 + r}C${x0} ${y0 + k} ${x0 + k} ${y0} ${x0 + r} ${y0}Z`) }
-const oval = (cx, cy, rx, ry, deg) => {
-  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), pts = []
-  for (let i = 0; i < 64; i++) { const t = i / 64 * 2 * Math.PI, x = rx * Math.cos(t), y = ry * Math.sin(t); pts.push([cx + x * c - y * s, cy + x * s + y * c]) }
-  return normalize(pts)
+const id = n => `wg-halloween-${NAME}-${n}`, url = n => `url(#${id(n)})`
+const f = v => Math.round(v * 100) / 100
+const st = (o, c, op) => ['stop', op === undefined ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const INK = { stroke: C.ink, 'stroke-width': 0.72, 'stroke-linejoin': 'round' }
+const ROUND = { fill: 'none', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
+const rg = (n, cx, cy, r, stops, fo = 3.2) => ['radialGradient', { id: id(n), cx, cy, r, fx: f(cx - fo), fy: f(cy - fo), gradientUnits: 'userSpaceOnUse' }, stops]
+const ORANGE = (n, cx, cy, r) => rg(n, cx, cy, r, [st(0, C.c1), st(0.45, C.c1), st(1, C.c2)])
+const PURPLE = (n, cx, cy, r) => rg(n, cx, cy, r, [st(0, C.c3), st(0.45, C.c3), st(1, C.edge)])
+const GLOW = (n, cx, cy, r) => rg(n, cx, cy, r, [st(0, C.tint), st(0.55, C.tint), st(1, C.accent)], 0)
+const HALO = n => rg(n, 12, 12.6, 12, [st(0, C.accent, 0.36), st(0.55, C.accent, 0.162), st(1, C.accent, 0)], 0)
+const BG = n => ['path', { d: 'M0 0H24V24H0Z', fill: url(n), class: 'wm-deco' }]
+// map every point of an absolute path (M L C Q A Z only; arcs circular) through fn
+function mapD(d, fn) {
+  return d.replace(/([MLCQAZ])([^MLCQAZ]*)/g, (_, c, args) => {
+    const v = args.trim() ? args.trim().split(/[\s,]+/).map(Number) : [], o = []
+    if (c === 'A') for (let i = 0; i < v.length; i += 7) o.push(v[i], v[i + 1], v[i + 2], v[i + 3], v[i + 4], ...fn(v[i + 5], v[i + 6]))
+    else for (let i = 0; i < v.length; i += 2) o.push(...fn(v[i], v[i + 1]))
+    return c + o.map(f).join(' ')
+  })
 }
+const shift = (d, dx = 0.15, dy = 0.85) => mapD(d, (x, y) => [x + dx, y + dy])
+const disc = (x, y, r) => `M${f(x - r)} ${f(y)}A${f(r)} ${f(r)} 0 1 0 ${f(x + r)} ${f(y)}A${f(r)} ${f(r)} 0 1 0 ${f(x - r)} ${f(y)}Z`
+const SH = { fill: C.shadow, 'fill-opacity': 0.3, class: 'wm-shadow' }
+const SHL = w => ({ ...ROUND, stroke: C.shadow, 'stroke-opacity': 0.3, 'stroke-width': w, class: 'wm-shadow' })
+const SHINE = (w = 0.5, op = 0.6) => ({ ...ROUND, stroke: C.shine, 'stroke-opacity': op, 'stroke-width': w, class: 'wm-shine' })
+// a thick ink-rimmed stroke: ink underneath, colour on top
+const bar = (d, paint, w, cls = 'wm-k') => [
+  ['path', { d, ...ROUND, stroke: C.ink, 'stroke-width': f(w + 0.72), class: cls }],
+  ['path', { d, ...ROUND, stroke: paint, 'stroke-width': f(w - 0.72), class: cls }],
+]
 
-// --- the style's layer recipe (_halloween-core.mjs), drawn from hand-made region sets ---------------------------
-const MAT = { pumpkin: { stops: [C.c1, C.c1, C.c2], shine: 0.55 }, witch: { stops: [C.c3, C.c3, C.edge], shine: 0.45 }, slime: { stops: [C.c4, C.c4, C.c4], shine: 0.4 }, bone: { stops: [C.shine, C.tint, C.accent], shine: 0.6 } }
-const f2 = v => Math.round(v * 100) / 100
-const bboxOf = set => {
-  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity
-  for (const r of set) for (const [x, y] of r) { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y) }
-  return [x0, y0, x1, y1]
-}
-const crescent = set => {
-  const inner = erode(set, 0.62)
-  return differenceSets(inner, translateSet(inner, 0.5, 0.62)).filter(r => Math.abs(area(r)) > 0.12)
-}
-// bodies: [{ set, mat, cls }] back to front; holes: set of carved details lit by the candle (optional)
-function paint(name, bodies, holes = null) {
-  const id = n => `wg-halloween-${name}-${n}`, url = n => `url(#${id(n)})`
-  const all = unionSets(bodies.map(b => b.set))
-  const [x0, y0, x1, y1] = bboxOf(all)
-  const w = x1 - x0, h = y1 - y0, cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, R = Math.max(w, h)
-  const st = (o, c, op) => ['stop', op === undefined ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-  const mats = [...new Set(bodies.map(b => b.mat))]
-  const defs = [['radialGradient', { id: id(0), cx: 12, cy: f2(cy + 0.65), r: 12, gradientUnits: 'userSpaceOnUse' },
-    [st(0, C.accent, 0.36), st(0.55, C.accent, 0.162), st(1, C.accent, 0)]]]
-  if (holes) defs.push(['radialGradient', { id: id(1), cx: f2(cx), cy: f2(cy + h * 0.1), r: f2(R * 0.62), gradientUnits: 'userSpaceOnUse' },
-    [st(0, C.tint), st(0.5, C.accent), st(1, C.c1)]])
-  const gi = {}
-  for (const m of mats) {
-    gi[m] = defs.length
-    const s = MAT[m].stops
-    defs.push(['radialGradient', { id: id(defs.length), cx: f2(cx), cy: f2(cy + h * 0.08), r: f2(R * 0.66), fx: f2(cx - w * 0.16), fy: f2(cy - h * 0.18), gradientUnits: 'userSpaceOnUse' },
-      [st(0, s[0]), st(0.45, s[1]), st(1, s[2])]])
-  }
-  const out = [['defs', {}, defs]]
-  out.push(['path', { d: 'M0 0H24V24H0Z', fill: url(0), class: 'wm-deco' }])
-  out.push(['path', { d: setD(translateSet(all, 0.15, 0.85)), fill: C.shadow, 'fill-opacity': 0.3, class: 'wm-shadow' }])
-  if (holes) out.push(['path', { d: setD(all.filter(r => area(r) * area(all[0]) > 0)), fill: url(1), class: 'wm-shine' }])
-  for (const b of bodies) {
-    const set = holes ? differenceSets(b.set, holes) : b.set
-    out.push(['path', { d: setD(set), fill: url(gi[b.mat]), 'fill-rule': 'evenodd', stroke: C.ink, 'stroke-width': 0.72, 'stroke-linejoin': 'round', class: b.cls || 'wm-k' }])
-    const sh = crescent(set)
-    if (sh.length) out.push(['path', { d: setD(sh), fill: C.shine, 'fill-opacity': MAT[b.mat].shine, class: 'wm-shine' }])
-  }
-  return out
-}
-
-// --- the drawing -------------------------------------------------------------------------------------------------
-export default function render(icon) {
-  const name = (icon && icon.name) || 'peacock-feather'
-  const vane = unionSets([
-    shape('M19.8 3C21.2 6.5 20.2 11.5 16.4 14.4C13.8 16.4 10.8 16.6 8.6 17.2C8.9 14.6 7.6 11.6 9.2 8.2C11 4.6 15.4 2.6 19.8 3Z'),
-    roundStrokeSet([[8.9, 15.4], [6.2, 13.9]], 1),
-    roundStrokeSet([[9, 12.6], [6.6, 10.6]], 1),
-    roundStrokeSet([[11.4, 16.4], [10.6, 18.9]], 1),
-    roundStrokeSet([[14, 15.6], [14.3, 18]], 1)
-  ])
-  const pts = []
-  for (let i = 0; i <= 8; i++) { const t = i / 8, u = 1 - t; pts.push([f2(u * u * 9.4 + 2 * u * t * 5.6 + t * t * 3.2), f2(u * u * 16.4 + 2 * u * t * 17.4 + t * t * 21.2)]) }
-  const stem = roundStrokeSet(pts, 1.7)
-  return paint(name, [{ set: stem, mat: 'pumpkin' }, { set: vane, mat: 'witch' }, { set: disc(14.6, 9.2, 3.8), mat: 'slime' }, { set: disc(14.6, 9.2, 2.4), mat: 'pumpkin', cls: 'wm-a' }, { set: disc(14.6, 9.2, 1.1), mat: 'witch' }])
+export default function render() {
+  // plume: a circle round (15.2, 8.8) narrowing to a point at (7, 17)
+  const cx = 15.2, cy = 8.8, r = 6.4, tx = 6.6, ty = 17.4
+  const dx = tx - cx, dy = ty - cy, d = Math.hypot(dx, dy), base = Math.atan2(dy, dx), a = Math.acos(r / d)
+  const t1 = [cx + r * Math.cos(base + a), cy + r * Math.sin(base + a)], t2 = [cx + r * Math.cos(base - a), cy + r * Math.sin(base - a)]
+  const k = 0.45 // bow the flanks out a little
+  const c1 = [t1[0] + (tx - t1[0]) * 0.5 + (t1[0] - cx) * k * 0.3, t1[1] + (ty - t1[1]) * 0.5 + (t1[1] - cy) * k * 0.3]
+  const c2 = [t2[0] + (tx - t2[0]) * 0.5 + (t2[0] - cx) * k * 0.3, t2[1] + (ty - t2[1]) * 0.5 + (t2[1] - cy) * k * 0.3]
+  const P = ([x, y]) => `${f(x)} ${f(y)}`
+  const PLUME = `M${tx} ${ty}Q${P(c2)} ${P(t2)}A${r} ${r} 0 1 0 ${P(t1)}Q${P(c1)} ${tx} ${ty}Z`
+  const QUILL = 'M3 21.4C3.8 19.8 5.2 18.4 7.4 16.8'
+  const VEIN = 'M7.2 16.8C8.8 15.4 10.2 13.9 11.6 12.4'
+  const BARBS = 'M9.4 13.2L8.6 12.2M10.6 15.4L11.6 16.2M11.8 10.6L10.9 9.4M13.2 13.6L14.4 14.2'
+  const eye = [15.6, 8.4]
+  return [
+    ['defs', {}, [PURPLE(0, 14, 10, 10), ORANGE(1, eye[0], eye[1], 4.5), HALO(2)]],
+    BG(2),
+    ['path', { d: shift(PLUME), ...SH }],
+    ['path', { d: shift(QUILL), ...SHL(1.8) }],
+    ...bar(QUILL, C.tint, 1.9),
+    ['path', { d: PLUME, fill: url(0), ...INK, class: 'wm-k' }],
+    ['path', { d: VEIN + BARBS, ...ROUND, stroke: C.ink, 'stroke-width': 0.55, class: 'wm-k' }],
+    ['path', { d: disc(eye[0], eye[1], 4.3), fill: C.c4, ...INK, class: 'wm-a' }],
+    ['path', { d: disc(eye[0], eye[1], 3), fill: url(1), ...INK, 'stroke-width': 0.6, class: 'wm-a' }],
+    ['path', { d: disc(eye[0], eye[1], 1.55), fill: C.ink, class: 'wm-a' }],
+    ['path', { d: disc(eye[0] - 0.5, eye[1] - 0.5, 0.45), fill: C.shine, class: 'wm-a' }],
+    ['path', { d: `M${f(cx - r + 0.9)} ${f(cy - 1.2)}A${r - 0.9} ${r - 0.9} 0 0 1 ${f(cx - 1.4)} ${f(cy - r + 0.9)}`, ...SHINE(0.55, 0.55) }],
+  ]
 }

@@ -1,0 +1,40 @@
+{
+  "name": "crutch",
+  "intent": "rocks forward step by step like walking on a crutch",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      21
+    ],
+    "amount": 0.6,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 0.8,
+    "duration": 0.7
+  },
+  "alt": [
+    {
+      "preset": "tilt",
+      "origin": [
+        12,
+        21
+      ]
+    },
+    {
+      "preset": "hop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "crutch@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "accessibility",
+      "effect": "fade"
+    }
+  ]
+}

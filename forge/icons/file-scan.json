@@ -1,0 +1,80 @@
+{
+  "name": "file-scan",
+  "category": "files",
+  "description": "A small page framed by scanner corners for scanning, digitising and capturing documents.",
+  "aliases": [
+    "scan-file",
+    "file-scanner",
+    "scanner-file",
+    "scanned-file",
+    "digitize-document",
+    "capture-document",
+    "file-capture",
+    "doc-scan"
+  ],
+  "tags": [
+    "file",
+    "scan",
+    "scanner",
+    "document",
+    "capture",
+    "digitize"
+  ],
+  "paths": [
+    {
+      "d": "M3 7.5 V5 A2 2 0 0 1 5 3 H7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M16.5 3 H19 A2 2 0 0 1 21 5 V7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M21 16.5 V19 A2 2 0 0 1 19 21 H16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 21 H5 A2 2 0 0 1 3 19 V16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M13 6.5 H9.75 A1.75 1.75 0 0 0 8 8.25 V15.75 A1.75 1.75 0 0 0 9.75 17.5 H14.25 A1.75 1.75 0 0 0 16 15.75 V9.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M13 6.5 V8.5 A1 1 0 0 0 14 9.5 H16",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M13 6.5 H9.75 A1.75 1.75 0 0 0 8 8.25 V15.75 A1.75 1.75 0 0 0 9.75 17.5 H14.25 A1.75 1.75 0 0 0 16 15.75 V9.5 Z"
+  ],
+  "cutouts": [
+    "M13 6.5 V8.5 A1 1 0 0 0 14 9.5 H16"
+  ],
+  "synonyms": [
+    "scan",
+    "scanner",
+    "scanning",
+    "scanned",
+    "digitize",
+    "digitise",
+    "capture",
+    "camera scan",
+    "mobile scan",
+    "ocr",
+    "receipt scan",
+    "id scan",
+    "photo of document",
+    "photocopy",
+    "copier",
+    "adobe scan",
+    "upload document",
+    "paperless",
+    "import paper",
+    "focus",
+    "frame",
+    "viewfinder",
+    "document camera"
+  ]
+}

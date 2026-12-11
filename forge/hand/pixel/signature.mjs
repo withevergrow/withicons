@@ -1,51 +1,53 @@
-// forge/hand/pixel/signature.mjs: the looping cursive h signature as a chunky two-pixel brush, a stepped hump and tail, over a solid unbroken two-pixel underline (wm-a).
-// Map: # ink scribble   a ink underline (wm-a)
+// forge/hand/pixel/signature.mjs: a bold two-pixel handwritten wave on a solid signing line, with a pen (part A) whose nib finishes the stroke.
+// One character per 1u cell on the 24 grid; each legend character is painted as one merged path (ink is currentColor).
+const LAYERS = [
+  ['a', { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': '0.28', class: 'wm-a' }],
+  ['b', { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': '0.55', class: 'wm-a' }],
+  ['#', {  }],
+  ['A', { class: 'wm-a' }],
+  ['w', { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-a' }],
+]
 const MAP = [
   '........................',
   '........................',
-  '.......##...............',
-  '......####..............',
-  '.....##..##.............',
-  '.....##..##.............',
-  '.....##..##.............',
-  '.....##..##.............',
-  '.....##..##.............',
-  '.....##..##.............',
-  '.....##.##..............',
-  '.....####...............',
-  '.....###.....###........',
-  '.....###....##.##...##..',
-  '....####...##...##.###..',
-  '...##..##.##.....##.....',
-  '..##...##.##....###.....',
-  '........###.............',
+  '........................',
+  '...................AAA..',
+  '..................AbbbA.',
+  '.................AwabA..',
+  '................AwabA...',
+  '...............AaabA....',
+  '..............AaabA.....',
+  '.............AabAA......',
+  '.............AbA........',
+  '.......##....AA.........',
+  '......####...A..........',
+  '.....##..##..#..........',
+  '....##....##.##.........',
+  '...##......###..........',
+  '...#........#...........',
   '........................',
   '........................',
-  '..aaaaaaaaaaaaaaaaaaaa..',
-  '..aaaaaaaaaaaaaaaaaaaa..',
+  '..####################..',
+  '..####################..',
+  '........................',
   '........................',
   '........................',
 ]
-const PAINT = {
-  '+': { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.28 },
-  '=': { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.55 },
-  '#': { class: 'wm-k' },
-  a: { class: 'wm-a' },
-  o: { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-shine' },
-}
-const ORDER = ['+', '=', '#', 'a', 'o']
-// one merged h/v path per paint: each row's runs, stacked into rectangles while the run repeats on the next row
-function pathOf(ch) {
-  const rects = [], open = new Map()
-  for (let j = 0; j <= MAP.length; j++) {
-    const row = MAP[j] || '', runs = new Set()
-    for (let i = 0; i < 24; i++) if (row[i] === ch) { let k = i; while (row[k + 1] === ch) k++; runs.add(i + ':' + (k - i + 1)); i = k }
-    for (const [key, r] of open) if (!runs.has(key)) { rects.push(r); open.delete(key) }
-    for (const key of runs) { if (open.has(key)) open.get(key).h++; else { const [x, w] = key.split(':').map(Number); open.set(key, { x, y: j, w, h: 1 }) } }
-  }
-  rects.sort((p, q) => p.y - q.y || p.x - q.x)
-  return rects.map(r => `M${r.x} ${r.y}h${r.w}v${r.h}h-${r.w}z`).join('')
-}
+
 export default function render() {
-  return ORDER.map(ch => ['path', { d: pathOf(ch), ...PAINT[ch] }]).filter(n => n[1].d)
+  const out = []
+  for (const [ch, attrs] of LAYERS) {
+    let d = ''
+    MAP.forEach((row, y) => {
+      for (let x = 0; x < 24; x++) {
+        if (row[x] !== ch) continue
+        let n = 1
+        while (row[x + n] === ch) n++
+        d += `M${x} ${y}h${n}v1h-${n}z`
+        x += n - 1
+      }
+    })
+    if (d) out.push(['path', { d, ...attrs }])
+  }
+  return out
 }

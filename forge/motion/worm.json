@@ -1,0 +1,33 @@
+{
+  "name": "worm",
+  "intent": "wriggles along like an earthworm in the soil",
+  "loop": {
+    "preset": "jelly",
+    "amount": 0.6,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "wiggle",
+    "amount": 1
+  },
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.6
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "sprout",
+      "effect": "slide-up"
+    },
+    {
+      "to": "worm@solid",
+      "effect": "scale"
+    }
+  ]
+}

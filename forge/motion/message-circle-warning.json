@@ -1,0 +1,51 @@
+{
+  "name": "message-circle-warning",
+  "intent": "the exclamation pulses inside the bubble, an urgent message",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      12.5,
+      11.5
+    ],
+    "amount": 0.3,
+    "duration": 2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "flicker",
+      "origin": [
+        12.5,
+        11.5
+      ],
+      "duration": 1.6,
+      "delay": 0.05
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "ring",
+      "origin": [
+        12.5,
+        2.5
+      ]
+    },
+    {
+      "preset": "glow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-circle",
+      "effect": "fade"
+    },
+    {
+      "to": "message-circle-x",
+      "effect": "scale"
+    }
+  ]
+}

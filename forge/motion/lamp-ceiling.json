@@ -1,0 +1,53 @@
+{
+  "name": "lamp-ceiling",
+  "intent": "swings gently on its cord and glows",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      2.5
+    ],
+    "amount": 0.7,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "ring",
+    "origin": [
+      12,
+      2.5
+    ],
+    "amount": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "flicker",
+      "delay": 0.15
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "glow"
+    },
+    {
+      "preset": "flicker"
+    },
+    {
+      "preset": "chime",
+      "origin": [
+        12,
+        2.5
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "lightbulb",
+      "effect": "fade"
+    },
+    {
+      "to": "lamp-ceiling@solid",
+      "effect": "fade"
+    }
+  ]
+}

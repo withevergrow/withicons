@@ -1,0 +1,52 @@
+{
+  "name": "roller-coaster",
+  "category": "maps",
+  "description": "A roller coaster cart cresting a hill of track on stilts, for theme parks, thrill rides and ups and downs.",
+  "aliases": [
+    "rollercoaster",
+    "coaster",
+    "theme-park",
+    "thrill-ride",
+    "switchback",
+    "scenic-railway"
+  ],
+  "synonyms": [
+    "amusement park",
+    "ride",
+    "fun",
+    "adventure",
+    "fairground",
+    "excitement",
+    "ups and downs",
+    "volatility",
+    "rollercoaster ride",
+    "attraction",
+    "entertainment",
+    "thrill"
+  ],
+  "tags": [
+    "amusement",
+    "ride",
+    "park",
+    "entertainment",
+    "travel"
+  ],
+  "paths": [
+    {
+      "d": "M2 14 C4.5 14 5 7 8.5 7 C12 7 12.5 16 16 16 C19 16 19.5 11 22 11",
+      "plate": "K"
+    },
+    {
+      "d": "M4.5 11.25 V21 M10.5 8.25 V21 M16 16 V21 M20.5 11.75 V21",
+      "plate": "A"
+    },
+    {
+      "d": "M6.75 2.5 H10.25 A1.25 1.25 0 0 1 11.5 3.75 V4.25 A1.25 1.25 0 0 1 10.25 5.5 H6.75 A1.25 1.25 0 0 1 5.5 4.25 V3.75 A1.25 1.25 0 0 1 6.75 2.5 Z",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M6.75 2.5 H10.25 A1.25 1.25 0 0 1 11.5 3.75 V4.25 A1.25 1.25 0 0 1 10.25 5.5 H6.75 A1.25 1.25 0 0 1 5.5 4.25 V3.75 A1.25 1.25 0 0 1 6.75 2.5 Z"
+  ],
+  "cutouts": []
+}

@@ -1,0 +1,46 @@
+{
+  "name": "snowboard",
+  "intent": "carves side to side down a snowy slope",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.8,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "spin-once"
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pass",
+      "dir": 135
+    },
+    {
+      "preset": "flip"
+    },
+    {
+      "preset": "float"
+    }
+  ],
+  "swap": [
+    {
+      "to": "snowflake",
+      "effect": "spin"
+    },
+    {
+      "to": "mountain-snow",
+      "effect": "slide-up"
+    },
+    {
+      "to": "snowboard@solid",
+      "effect": "fade"
+    }
+  ]
+}

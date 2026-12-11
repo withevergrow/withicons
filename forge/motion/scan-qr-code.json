@@ -1,0 +1,33 @@
+{
+  "name": "scan-qr-code",
+  "intent": "the frame focuses on the code like a camera finding it",
+  "loop": {
+    "preset": "pulse",
+    "amount": 0.7,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "zoom",
+    "amount": 0.7,
+    "duration": 0.6
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "breathe"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "qr-code",
+      "effect": "fade"
+    },
+    {
+      "to": "check",
+      "effect": "morph"
+    }
+  ]
+}

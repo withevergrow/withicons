@@ -1,0 +1,61 @@
+{
+  "name": "hand-grab",
+  "category": "actions",
+  "description": "A hand with its fingers curled closed, for grabbing, dragging and the grab cursor while panning.",
+  "aliases": [
+    "grab-hand",
+    "grabbing",
+    "closed-hand",
+    "hand-closed",
+    "grab-cursor",
+    "grasp",
+    "fist-grab",
+    "drag-hand",
+    "grabbing-hand"
+  ],
+  "synonyms": [
+    "grab",
+    "drag",
+    "pan",
+    "hold",
+    "grip",
+    "move canvas",
+    "pick up",
+    "closed fist",
+    "cursor",
+    "dragging",
+    "catch",
+    "clutch",
+    "squeeze",
+    "take"
+  ],
+  "tags": [
+    "hand",
+    "grab",
+    "drag",
+    "cursor",
+    "gesture"
+  ],
+  "paths": [
+    {
+      "d": "M6.5 12.5 V12 A2 2 0 0 0 2.5 12 V14.5 A5.5 5.5 0 0 0 8 20 H13.75 A5 5 0 0 0 17.29 18.54 L20.91 14.91 A2 2 0 0 0 18.5 11.77 V9.5 A2 2 0 0 0 14.5 9.5 V11",
+      "plate": "K"
+    },
+    {
+      "d": "M6.5 12.5 V9 A2 2 0 0 1 10.5 9 V11",
+      "plate": "K"
+    },
+    {
+      "d": "M10.5 11 V8.5 A2 2 0 0 1 14.5 8.5 V11",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M2.5 12 A2 2 0 0 1 6.5 12 V9 A2 2 0 0 1 10.5 9 V8.5 A2 2 0 0 1 14.5 8.5 V9.5 A2 2 0 0 1 18.5 9.5 V11.77 A2 2 0 0 1 20.91 14.91 L17.29 18.54 A5 5 0 0 1 13.75 20 H8 A5.5 5.5 0 0 1 2.5 14.5 Z"
+  ],
+  "cutouts": [
+    "M6.5 12 V14",
+    "M10.5 9 V12.5",
+    "M14.5 9.5 V12.5"
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "person-dancing",
+  "intent": "grooves to the music, busts a move on hover",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      21
+    ],
+    "amount": 1.2,
+    "duration": 1.2
+  },
+  "hover": {
+    "preset": "tada",
+    "amount": 1.1
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "bounce",
+      "amount": 0.7
+    },
+    {
+      "preset": "wiggle"
+    }
+  ],
+  "swap": [
+    {
+      "to": "person-standing",
+      "effect": "fade"
+    },
+    {
+      "to": "person-dancing@solid",
+      "effect": "scale"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "name": "hand-grab",
+  "intent": "squeezes closed like a hand grabbing and dragging the canvas",
+  "loop": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.7,
+    "duration": 0.6
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "hand",
+      "effect": "fade"
+    },
+    {
+      "to": "move",
+      "effect": "morph"
+    }
+  ]
+}

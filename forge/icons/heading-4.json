@@ -1,0 +1,51 @@
+{
+  "name": "heading-4",
+  "category": "text",
+  "description": "A capital H with a small 4, for the level-four heading in a text editor.",
+  "aliases": [
+    "h4",
+    "header-4",
+    "heading-four",
+    "title-4",
+    "subheading-4"
+  ],
+  "synonyms": [
+    "heading",
+    "subheading",
+    "markdown heading",
+    "level 4",
+    "h four",
+    "title",
+    "text style",
+    "rich text",
+    "editor",
+    "typography"
+  ],
+  "tags": [
+    "text",
+    "heading",
+    "editor",
+    "typography",
+    "format"
+  ],
+  "paths": [
+    {
+      "d": "M3 4 V20",
+      "plate": "K"
+    },
+    {
+      "d": "M12 4 V20",
+      "plate": "K"
+    },
+    {
+      "d": "M3 12 H12",
+      "plate": "A"
+    },
+    {
+      "d": "M19.5 20 V10 L15.5 16.5 H21.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

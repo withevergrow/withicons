@@ -1,0 +1,59 @@
+{
+  "name": "droplet-off",
+  "category": "weather",
+  "description": "A water drop with a slash through it, for no water, dry conditions, waterproof or ink turned off.",
+  "aliases": [
+    "no-water",
+    "water-off",
+    "dry",
+    "waterproof",
+    "no-liquid",
+    "droplet-slash",
+    "no-ink"
+  ],
+  "tags": [
+    "weather",
+    "water",
+    "off",
+    "drought",
+    "disabled"
+  ],
+  "paths": [
+    {
+      "d": "M9.74 5.36 C10.55 4.37 11.34 3.42 12 2.5 C14.5 6 19 10 19 14.5 A7 7 0 0 1 19 14.62",
+      "plate": "K"
+    },
+    {
+      "d": "M15.91 20.3 A7 7 0 0 1 5 14.5 C5 13.11 5.43 11.77 6.09 10.48",
+      "plate": "K"
+    },
+    {
+      "d": "M3 3 L21 21",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M16.43 19.92L15.95 20.28L15.35 20.64L14.72 20.95L14.16 21.16L13.59 21.32L13 21.43L12.3 21.49L11.7 21.49L11 21.43L10.41 21.32L9.84 21.16L9.18 20.91L8.65 20.64L8.05 20.28L7.49 19.86L7.05 19.45L6.64 19.01L6.22 18.45L5.86 17.85L5.59 17.32L5.34 16.66L5.18 16.09L5.07 15.5L5.01 14.9L5 14.32L5.05 13.69L5.15 13.07L5.3 12.45L5.49 11.84L5.77 11.15L6.1 10.48L6.44 9.84L16.48 19.88ZM19 14.6L18.92 15.53L9.29 5.9L11.02 3.79L12 2.5L12.98 3.79L15.93 7.45L16.81 8.65L17.54 9.8L18.19 11.07L18.44 11.67L18.65 12.28L18.81 12.89L18.92 13.42L18.99 14.05Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "drought",
+    "dehydrated",
+    "water shortage",
+    "water supply off",
+    "no rain",
+    "dry weather",
+    "water resistant",
+    "no moisture",
+    "humidity off",
+    "shut off water",
+    "no oil",
+    "blood drop off",
+    "ink off",
+    "colour off",
+    "no fill",
+    "tap off",
+    "leak stopped",
+    "drop off"
+  ]
+}

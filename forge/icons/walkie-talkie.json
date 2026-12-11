@@ -1,0 +1,76 @@
+{
+  "name": "walkie-talkie",
+  "category": "communication",
+  "description": "A handheld two-way radio with an antenna and speaker grille, for push-to-talk and field communication.",
+  "aliases": [
+    "two-way-radio",
+    "handheld-radio",
+    "ptt",
+    "transceiver",
+    "handie-talkie",
+    "radio-handset",
+    "field-radio",
+    "intercom",
+    "cb-radio"
+  ],
+  "synonyms": [
+    "walkie",
+    "radio",
+    "talk",
+    "over and out",
+    "security radio",
+    "dispatch",
+    "communication",
+    "team radio",
+    "outdoor",
+    "hiking",
+    "emergency",
+    "signal",
+    "channel",
+    "frequency",
+    "comms",
+    "push to talk"
+  ],
+  "tags": [
+    "radio",
+    "walkie-talkie",
+    "communication",
+    "device",
+    "talk"
+  ],
+  "paths": [
+    {
+      "d": "M8 7 H16 A2 2 0 0 1 18 9 V19.5 A2 2 0 0 1 16 21.5 H8 A2 2 0 0 1 6 19.5 V9 A2 2 0 0 1 8 7 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M9 7 V2.5",
+      "plate": "A"
+    },
+    {
+      "d": "M15 7 V5.5",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 11 H14.5",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 14.5 H14.5",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 18 H14.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8 7 H16 A2 2 0 0 1 18 9 V19.5 A2 2 0 0 1 16 21.5 H8 A2 2 0 0 1 6 19.5 V9 A2 2 0 0 1 8 7 Z",
+    "M8 7 V2.5 H10 V7 Z"
+  ],
+  "cutouts": [
+    "M9.5 11 H14.5",
+    "M9.5 14.5 H14.5",
+    "M9.5 18 H14.5"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "phone-plus",
+  "category": "communication",
+  "description": "A telephone handset with a plus, for adding a call, a new number or a participant to a call.",
+  "aliases": [
+    "add-call",
+    "add-phone",
+    "new-call",
+    "call-add",
+    "add-phone-number",
+    "phone-add",
+    "add-to-call",
+    "new-phone-number",
+    "add-caller"
+  ],
+  "synonyms": [
+    "new contact number",
+    "add number",
+    "conference call",
+    "merge call",
+    "add participant",
+    "invite to call",
+    "dial new",
+    "save number",
+    "new line",
+    "extra line",
+    "telephone",
+    "handset"
+  ],
+  "tags": [
+    "phone",
+    "call",
+    "add",
+    "plus",
+    "telephone"
+  ],
+  "paths": [
+    {
+      "d": "M3 5 A2 2 0 0 1 5 3 H8 A1.5 1.5 0 0 1 9.5 4.5 V6 C9.5 7.25 8.5 7.25 8.5 8.5 A7 7 0 0 0 15.5 15.5 C16.75 15.5 16.75 14.5 18 14.5 H19.5 A1.5 1.5 0 0 1 21 16 V19 A2 2 0 0 1 19 21 A16 16 0 0 1 3 5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17.5 3 V10",
+      "plate": "S"
+    },
+    {
+      "d": "M14 6.5 H21",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M3 5 A2 2 0 0 1 5 3 H8 A1.5 1.5 0 0 1 9.5 4.5 V6 C9.5 7.25 8.5 7.25 8.5 8.5 A7 7 0 0 0 15.5 15.5 C16.75 15.5 16.75 14.5 18 14.5 H19.5 A1.5 1.5 0 0 1 21 16 V19 A2 2 0 0 1 19 21 A16 16 0 0 1 3 5 Z"
+  ],
+  "cutouts": []
+}

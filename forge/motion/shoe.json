@@ -1,0 +1,51 @@
+{
+  "name": "shoe",
+  "intent": "taps its toe and steps forward",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      4,
+      19.5
+    ],
+    "amount": 0.5,
+    "duration": 1.8
+  },
+  "hover": {
+    "preset": "bounce",
+    "origin": [
+      12,
+      19.5
+    ],
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.3,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 0
+    },
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "footprints",
+      "effect": "slide-right"
+    },
+    {
+      "to": "shoe@solid",
+      "effect": "fade"
+    }
+  ]
+}

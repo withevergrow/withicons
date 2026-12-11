@@ -1,0 +1,52 @@
+{
+  "name": "hockey",
+  "intent": "the stick winds up and the puck slides away",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      16,
+      2.5
+    ],
+    "amount": 0.6,
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "swivel",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 1,
+      "delay": 0.15
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "tilt",
+      "origin": [
+        16,
+        2.5
+      ]
+    },
+    {
+      "preset": "shake",
+      "amount": 0.6
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "trophy",
+      "effect": "slide-up"
+    },
+    {
+      "to": "hockey@solid",
+      "effect": "fade"
+    }
+  ]
+}

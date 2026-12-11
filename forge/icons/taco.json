@@ -1,0 +1,55 @@
+{
+  "name": "taco",
+  "category": "food",
+  "description": "A folded taco shell with lettuce peeking out, for Mexican food, street food and taco Tuesday.",
+  "aliases": [
+    "tacos",
+    "taco-shell",
+    "mexican-food",
+    "tortilla",
+    "burrito",
+    "taco-tuesday",
+    "street-taco"
+  ],
+  "tags": [
+    "food",
+    "mexican",
+    "fast-food",
+    "street-food"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 19.5 A8.5 8.5 0 0 1 20.5 19.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3.19 13.33 A2.2 2.2 0 0 1 6.15 10.48 A2.2 2.2 0 0 1 9.95 8.95 A2.2 2.2 0 0 1 14.05 8.95 A2.2 2.2 0 0 1 17.85 10.48 A2.2 2.2 0 0 1 20.81 13.33",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 19.5 A8.5 8.5 0 0 1 20.5 19.5 Z",
+    "M3.19 13.33 A2.2 2.2 0 0 1 6.15 10.48 A2.2 2.2 0 0 1 9.95 8.95 A2.2 2.2 0 0 1 14.05 8.95 A2.2 2.2 0 0 1 17.85 10.48 A2.2 2.2 0 0 1 20.81 13.33 L20.5 19.5 A8.5 8.5 0 0 0 3.5 19.5 Z"
+  ],
+  "cutouts": [
+    "M2.5 19.5 A9.5 9.5 0 0 1 21.5 19.5"
+  ],
+  "synonyms": [
+    "mexican",
+    "tex mex",
+    "street food",
+    "fast food",
+    "taqueria",
+    "hard shell",
+    "soft taco",
+    "nachos",
+    "quesadilla",
+    "fiesta",
+    "cinco de mayo",
+    "lunch",
+    "dinner",
+    "menu",
+    "takeaway",
+    "delivery"
+  ]
+}

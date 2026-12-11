@@ -1,0 +1,60 @@
+{
+  "name": "cloud-lock",
+  "category": "security",
+  "description": "A cloud with a padlock hanging below, for secure cloud storage, encrypted backups and private data.",
+  "aliases": [
+    "secure-cloud",
+    "cloud-security",
+    "private-cloud",
+    "locked-cloud",
+    "encrypted-cloud",
+    "cloud-protected"
+  ],
+  "tags": [
+    "cloud",
+    "security",
+    "lock",
+    "storage",
+    "encryption",
+    "privacy"
+  ],
+  "paths": [
+    {
+      "d": "M7 15 A4.5 4.5 0 0 1 6.2 6.1 A6.2 6.2 0 0 1 18.1 6.6 A4.25 4.25 0 0 1 17.25 15",
+      "plate": "K"
+    },
+    {
+      "d": "M10 15 V13 A2 2 0 0 1 14 13 V15",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 15 H14.5 A1 1 0 0 1 15.5 16 V20 A1 1 0 0 1 14.5 21 H9.5 A1 1 0 0 1 8.5 20 V16 A1 1 0 0 1 9.5 15 Z",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M7 15 A4.5 4.5 0 0 1 6.2 6.1 A6.2 6.2 0 0 1 18.1 6.6 A4.25 4.25 0 0 1 17.25 15 Z",
+    "M9.5 15 H14.5 A1 1 0 0 1 15.5 16 V20 A1 1 0 0 1 14.5 21 H9.5 A1 1 0 0 1 8.5 20 V16 A1 1 0 0 1 9.5 15 Z"
+  ],
+  "cutouts": [
+    "M10 14.5 V13 A2 2 0 0 1 14 13 V14.5"
+  ],
+  "synonyms": [
+    "secure storage",
+    "encrypted",
+    "encryption",
+    "private",
+    "privacy",
+    "protected",
+    "backup",
+    "online storage",
+    "saas security",
+    "vault",
+    "cloud backup",
+    "safe",
+    "locked",
+    "data protection",
+    "compliance",
+    "vpn"
+  ]
+}

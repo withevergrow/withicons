@@ -1,0 +1,58 @@
+{
+  "name": "chart-histogram",
+  "category": "charts",
+  "description": "Touching bars of different heights on chart axes, for histograms and frequency distributions.",
+  "aliases": [
+    "frequency-chart",
+    "distribution-chart",
+    "bar-histogram",
+    "histogram-chart",
+    "frequency-distribution"
+  ],
+  "tags": [
+    "chart",
+    "histogram",
+    "statistics",
+    "distribution",
+    "data",
+    "analytics"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 3.5 V18.5 A2 2 0 0 0 5.5 20.5 H20.5",
+      "plate": "A"
+    },
+    {
+      "d": "M7 20.5 V15 H10.5 V8.5 H14 V6 H17.5 V12.5 H20.5 V20.5",
+      "plate": "K"
+    },
+    {
+      "d": "M10.5 15 V20.5 M14 8.5 V20.5 M17.5 12.5 V20.5",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M7 20.5 V15 H10.5 V8.5 H14 V6 H17.5 V12.5 H20.5 V20.5 Z"
+  ],
+  "cutouts": [
+    "M10.5 15 V19.25 M14 8.5 V19.25 M17.5 12.5 V19.25"
+  ],
+  "synonyms": [
+    "histogram",
+    "frequency",
+    "distribution",
+    "bins",
+    "buckets",
+    "statistics",
+    "bell curve",
+    "spread",
+    "range",
+    "data science",
+    "analytics",
+    "dashboard",
+    "report",
+    "graph",
+    "levels",
+    "exposure"
+  ]
+}

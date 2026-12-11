@@ -1,0 +1,77 @@
+{
+  "name": "tractor",
+  "category": "maps",
+  "description": "A farm tractor with a cab, big rear wheel and small front wheel, for farming, agriculture and rural places.",
+  "aliases": [
+    "farm-tractor",
+    "farming",
+    "agriculture",
+    "farm-vehicle",
+    "farm-machine",
+    "farm-truck"
+  ],
+  "tags": [
+    "farm",
+    "vehicle",
+    "agriculture",
+    "rural",
+    "machine",
+    "transport"
+  ],
+  "paths": [
+    {
+      "d": "M3 12 V5 A1.5 1.5 0 0 1 4.5 3.5 H9 A1.5 1.5 0 0 1 10.46 4.66 L11.5 9.5 H19 A2 2 0 0 1 21 11.5 V13.5",
+      "plate": "K"
+    },
+    {
+      "d": "M11.5 16.5 A4.5 4.5 0 1 1 2.5 16.5 A4.5 4.5 0 1 1 11.5 16.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M21 18.5 A2.5 2.5 0 1 1 16 18.5 A2.5 2.5 0 1 1 21 18.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M5.5 6 H8.25 L9 9.5 H5.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M15 9.5 V6.5",
+      "plate": "A"
+    },
+    {
+      "d": "M7 16.5 V16.51",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 12 V5 A1.5 1.5 0 0 1 4.5 3.5 H9 A1.5 1.5 0 0 1 10.46 4.66 L11.5 9.5 H19 A2 2 0 0 1 21 11.5 V14.5 H11.5 L3 12 Z",
+    "M11.5 16.5 A4.5 4.5 0 1 1 2.5 16.5 A4.5 4.5 0 1 1 11.5 16.5 Z",
+    "M21 18.5 A2.5 2.5 0 1 1 16 18.5 A2.5 2.5 0 1 1 21 18.5 Z"
+  ],
+  "cutouts": [
+    "M5.5 6 H8.25 L9 9.5 H5.5 Z",
+    "M8.25 16.5 A1.25 1.25 0 1 1 5.75 16.5 A1.25 1.25 0 1 1 8.25 16.5 Z"
+  ],
+  "synonyms": [
+    "harvest",
+    "farm",
+    "farmer",
+    "field",
+    "crop",
+    "plough",
+    "plow",
+    "rural",
+    "countryside",
+    "ranch",
+    "barn",
+    "harvester",
+    "agricultural machinery",
+    "heavy vehicle",
+    "john deere",
+    "cultivate",
+    "agritech",
+    "farm equipment",
+    "tractors"
+  ]
+}

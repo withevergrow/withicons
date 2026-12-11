@@ -1,0 +1,67 @@
+{
+  "name": "sliders-horizontal",
+  "category": "actions",
+  "description": "Three horizontal tracks each with a round knob, for filters, adjustments and settings.",
+  "aliases": [
+    "adjustments-horizontal",
+    "slider-controls",
+    "faders-horizontal",
+    "range-sliders",
+    "slider-bars"
+  ],
+  "synonyms": [
+    "filter",
+    "adjust",
+    "settings",
+    "preferences",
+    "controls",
+    "customize",
+    "customise",
+    "equalizer",
+    "mixer",
+    "options",
+    "refine",
+    "sort and filter",
+    "tweak",
+    "configure",
+    "levels"
+  ],
+  "tags": [
+    "controls",
+    "filter",
+    "settings",
+    "ui"
+  ],
+  "paths": [
+    {
+      "d": "M3 6 H12.5 M17.5 6 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M3 12 H6.5 M11.5 12 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M3 18 H11 M16 18 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M17.5 6 A2.5 2.5 0 1 1 12.5 6 A2.5 2.5 0 1 1 17.5 6 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M11.5 12 A2.5 2.5 0 1 1 6.5 12 A2.5 2.5 0 1 1 11.5 12 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M16 18 A2.5 2.5 0 1 1 11 18 A2.5 2.5 0 1 1 16 18 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M17.5 6 A2.5 2.5 0 1 1 12.5 6 A2.5 2.5 0 1 1 17.5 6 Z",
+    "M11.5 12 A2.5 2.5 0 1 1 6.5 12 A2.5 2.5 0 1 1 11.5 12 Z",
+    "M16 18 A2.5 2.5 0 1 1 11 18 A2.5 2.5 0 1 1 16 18 Z"
+  ],
+  "cutouts": []
+}

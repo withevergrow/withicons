@@ -1,0 +1,45 @@
+{
+  "name": "toggle-right",
+  "intent": "the knob snaps to the on side like a switch being flipped",
+  "loop": {
+    "preset": "jelly",
+    "amount": 0.3,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 1.5,
+      "delay": 0.05
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "pulse",
+      "origin": [
+        15,
+        12
+      ],
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "toggle",
+      "effect": "fade"
+    },
+    {
+      "to": "toggle-right@solid",
+      "effect": "scale"
+    }
+  ]
+}

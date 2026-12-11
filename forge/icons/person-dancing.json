@@ -1,0 +1,62 @@
+{
+  "name": "person-dancing",
+  "category": "users",
+  "description": "A person dancing with one arm raised and one leg kicked out.",
+  "aliases": [
+    "dance",
+    "dancer",
+    "dancing",
+    "party-person",
+    "disco",
+    "boogie",
+    "groove",
+    "dance-floor"
+  ],
+  "tags": [
+    "person",
+    "dance",
+    "party",
+    "music",
+    "fun",
+    "celebration"
+  ],
+  "synonyms": [
+    "party",
+    "club",
+    "nightlife",
+    "music",
+    "celebration",
+    "fun",
+    "happy",
+    "zumba",
+    "dance class",
+    "ballet",
+    "salsa",
+    "festival",
+    "move",
+    "rhythm",
+    "joy"
+  ],
+  "paths": [
+    {
+      "d": "M16 4.5 A2 2 0 1 1 12 4.5 A2 2 0 1 1 16 4.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M13 8.5 L12 14 L10 17.5 L11 21.5",
+      "plate": "K"
+    },
+    {
+      "d": "M12 14 L16 15.5 L18.5 19",
+      "plate": "K"
+    },
+    {
+      "d": "M8.5 3.5 L10 8 L13 8.5 L17.5 11",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M16 4.5 A2 2 0 1 1 12 4.5 A2 2 0 1 1 16 4.5 Z"
+  ],
+  "cutouts": []
+}

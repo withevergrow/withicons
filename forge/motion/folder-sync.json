@@ -1,0 +1,50 @@
+{
+  "name": "folder-sync",
+  "intent": "the arrows keep circling while the folder syncs",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "spin-once",
+    "origin": [
+      12,
+      13.5
+    ]
+  },
+  "parts": {
+    "A": {
+      "preset": "spin",
+      "origin": [
+        12,
+        13.5
+      ],
+      "duration": 2.4
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pulse",
+      "amount": 0.5
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "refresh",
+      "effect": "morph"
+    },
+    {
+      "to": "folder-check",
+      "effect": "fade"
+    },
+    {
+      "to": "folder",
+      "effect": "rotate"
+    }
+  ]
+}

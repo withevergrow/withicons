@@ -1,0 +1,53 @@
+{
+  "name": "square-split-horizontal",
+  "category": "layout",
+  "description": "A square split down the middle into a left and a right half, for side-by-side views and split screens.",
+  "aliases": [
+    "square-split",
+    "halves",
+    "split-square",
+    "vertical-split"
+  ],
+  "synonyms": [
+    "compare",
+    "two panes",
+    "split",
+    "divide",
+    "dual view",
+    "vertical divider",
+    "two columns",
+    "compare view",
+    "diff view",
+    "layout",
+    "split horizontal",
+    "split view",
+    "split screen",
+    "side by side"
+  ],
+  "tags": [
+    "layout",
+    "split",
+    "square",
+    "columns",
+    "view"
+  ],
+  "paths": [
+    {
+      "d": "M9 3 H5 A2 2 0 0 0 3 5 V19 A2 2 0 0 0 5 21 H9",
+      "plate": "K"
+    },
+    {
+      "d": "M15 3 H19 A2 2 0 0 1 21 5 V19 A2 2 0 0 1 19 21 H15",
+      "plate": "K"
+    },
+    {
+      "d": "M12 2 V22",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M9 3 H5 A2 2 0 0 0 3 5 V19 A2 2 0 0 0 5 21 H9 Z",
+    "M15 3 H19 A2 2 0 0 1 21 5 V19 A2 2 0 0 1 19 21 H15 Z"
+  ],
+  "cutouts": []
+}

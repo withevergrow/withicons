@@ -1,0 +1,89 @@
+{
+  "name": "cow",
+  "category": "nature",
+  "description": "A front-facing cow head with horns, ears and a broad muzzle, for farms, dairy, milk, beef and cattle.",
+  "aliases": [
+    "cattle",
+    "bull",
+    "ox",
+    "calf",
+    "moo",
+    "farm-animal",
+    "livestock",
+    "year-of-the-ox",
+    "heifer"
+  ],
+  "synonyms": [
+    "cows",
+    "cattle farm",
+    "dairy farm",
+    "milk",
+    "beef",
+    "cheese",
+    "farm",
+    "farmer",
+    "ranch",
+    "barn",
+    "countryside",
+    "agriculture",
+    "pasture",
+    "grazing",
+    "buffalo",
+    "bison",
+    "yak",
+    "chinese zodiac",
+    "holy cow",
+    "animal",
+    "mooo",
+    "kow",
+    "dairy"
+  ],
+  "tags": [
+    "animal",
+    "farm",
+    "dairy",
+    "livestock",
+    "nature"
+  ],
+  "paths": [
+    {
+      "d": "M10 13 H14 A4 4 0 0 1 18 17 A4 4 0 0 1 14 21 H10 A4 4 0 0 1 6 17 A4 4 0 0 1 10 13 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 14 V8.5 A2.5 2.5 0 0 1 10 6 H14 A2.5 2.5 0 0 1 16.5 8.5 V14",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 9 C5 8.5 3 9 2.5 10.75 C4 11.75 6 11.75 7.5 11.25",
+      "plate": "A"
+    },
+    {
+      "d": "M16.5 9 C19 8.5 21 9 21.5 10.75 C20 11.75 18 11.75 16.5 11.25",
+      "plate": "A"
+    },
+    {
+      "d": "M8.75 6.25 C6.75 6 5.5 4.5 5.5 2.5 M15.25 6.25 C17.25 6 18.5 4.5 18.5 2.5",
+      "plate": "A"
+    },
+    {
+      "d": "M10 9.75 V10.25 M14 9.75 V10.25",
+      "plate": "A"
+    },
+    {
+      "d": "M10 16.5 V17.5 M14 16.5 V17.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M10 13 H14 A4 4 0 0 1 18 17 A4 4 0 0 1 14 21 H10 A4 4 0 0 1 6 17 A4 4 0 0 1 10 13 Z",
+    "M7.5 14 V8.5 A2.5 2.5 0 0 1 10 6 H14 A2.5 2.5 0 0 1 16.5 8.5 V14 Z",
+    "M7.5 9 C5 8.5 3 9 2.5 10.75 C4 11.75 6 11.75 7.5 11.25 Z",
+    "M16.5 9 C19 8.5 21 9 21.5 10.75 C20 11.75 18 11.75 16.5 11.25 Z"
+  ],
+  "cutouts": [
+    "M10 16.5 V17.5 M14 16.5 V17.5",
+    "M10.75 10 A0.75 0.75 0 1 1 9.25 10 A0.75 0.75 0 1 1 10.75 10 Z",
+    "M14.75 10 A0.75 0.75 0 1 1 13.25 10 A0.75 0.75 0 1 1 14.75 10 Z"
+  ]
+}

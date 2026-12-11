@@ -1,0 +1,59 @@
+{
+  "name": "ice-cream-bowl",
+  "category": "food",
+  "description": "Two scoops of ice cream in a bowl, for desserts, gelato shops, sundaes and cold treats.",
+  "aliases": [
+    "ice-cream-cup",
+    "scoops",
+    "froyo",
+    "dessert-bowl",
+    "sorbet"
+  ],
+  "tags": [
+    "food",
+    "dessert",
+    "sweet",
+    "summer",
+    "cold"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 13 H20.5 C20.5 17.5 16.75 20.5 12 20.5 C7.25 20.5 3.5 17.5 3.5 13 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6.63 13 A3.75 3.75 0 0 1 10.91 6.88 A4.5 4.5 0 0 1 16.48 13",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 13 H20.5 C20.5 17.5 16.75 20.5 12 20.5 C7.25 20.5 3.5 17.5 3.5 13 Z",
+    "M6.63 13 A3.75 3.75 0 0 1 10.91 6.88 A4.5 4.5 0 0 1 16.48 13 Z"
+  ],
+  "cutouts": [
+    "M2 13 H22"
+  ],
+  "synonyms": [
+    "ice cream",
+    "icecream",
+    "scoop",
+    "two scoops",
+    "frozen dessert",
+    "parlour",
+    "parlor",
+    "creamery",
+    "sherbet",
+    "treat",
+    "summer",
+    "cold",
+    "sweet",
+    "snack",
+    "menu",
+    "cafe",
+    "dessert menu",
+    "kawaii",
+    "sundae",
+    "gelato",
+    "frozen yogurt"
+  ]
+}

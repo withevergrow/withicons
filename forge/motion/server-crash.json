@@ -1,0 +1,41 @@
+{
+  "name": "server-crash",
+  "intent": "the rack hums uneasily while the bolt flickers; jolts on hover",
+  "loop": {
+    "preset": "pulse",
+    "amount": 0.25,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "flicker",
+      "amount": 1,
+      "duration": 1.6,
+      "delay": 0
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "wiggle"
+    },
+    {
+      "preset": "tilt",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "server",
+      "effect": "fade"
+    },
+    {
+      "to": "server-off",
+      "effect": "flip"
+    }
+  ]
+}

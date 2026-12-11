@@ -1,0 +1,56 @@
+{
+  "name": "monitor-check",
+  "category": "devices",
+  "description": "A desktop monitor with a check on the screen, for a verified display, a connected screen or a completed setup.",
+  "aliases": [
+    "screen-check",
+    "display-check",
+    "desktop-check",
+    "monitor-ok",
+    "computer-check",
+    "screen-verified"
+  ],
+  "synonyms": [
+    "display connected",
+    "screen ready",
+    "setup complete",
+    "device verified",
+    "system ok",
+    "approved device",
+    "online",
+    "computer ready",
+    "trusted device",
+    "check screen"
+  ],
+  "tags": [
+    "monitor",
+    "display",
+    "check",
+    "device",
+    "verified"
+  ],
+  "paths": [
+    {
+      "d": "M4 3.5 H20 A2 2 0 0 1 22 5.5 V14.5 A2 2 0 0 1 20 16.5 H4 A2 2 0 0 1 2 14.5 V5.5 A2 2 0 0 1 4 3.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 16.5 V21",
+      "plate": "A"
+    },
+    {
+      "d": "M8 21 H16",
+      "plate": "A"
+    },
+    {
+      "d": "M8.5 10 L11 12.5 L15.5 7.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 3.5 H20 A2 2 0 0 1 22 5.5 V14.5 A2 2 0 0 1 20 16.5 H4 A2 2 0 0 1 2 14.5 V5.5 A2 2 0 0 1 4 3.5 Z"
+  ],
+  "cutouts": [
+    "M8.5 10 L11 12.5 L15.5 7.5"
+  ]
+}

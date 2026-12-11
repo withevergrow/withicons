@@ -1,13 +1,13 @@
-// forge/hand/pastel/lasso.mjs — the pastel lasso select: one soft lavender rope band (2.5) drawn as a wide open loop with
-// a short trailing end, and a broad peach pointer (A) at its tail, so it reads as the selection tool, not a ring.
+// forge/hand/pastel/lasso.mjs — pastel lasso select: one soft lavender freehand selection loop left open at the bottom,
+// its end trailing down into a short curled tail, and a small peach pointer (A) beside it, so it reads as the selection tool.
 import * as Prim from '../../styles/_pastel-prim.mjs'
 import { compose } from '../../styles/_pastel-compose.mjs'
 
 export default function render(icon) {
   const { stroke, poly } = Prim
-  const rope = 'M11 15.25 C9.5 14.75 8.25 13 7 11.5 C5.75 10 3.25 9.25 3.25 6.75 C3.25 4.25 7.5 2.25 12 2.25 C16.5 2.25 20.75 4.25 20.75 6.75 C20.75 9.5 16.5 11 12 11 C9.75 11 8.25 11 7 11.5 L4.75 12.75'
+  const loop = 'M12.5 13.5 C16.75 13.75 20.5 12 20.5 8.5 C20.5 5.25 16.75 3 12.25 3 C7.75 3 3.5 5 3.5 8.5 C3.5 11 5.5 12.75 7.5 13.75 C8.75 14.5 8.75 16.25 7.25 17.5 C6.25 18.25 5.25 19.25 5.25 20.75'
   return compose([
-    ['lavender@K', stroke(rope, 2.5)],
-    ['peach@A', poly([[13, 13.25], [21.75, 17.25], [17.75, 18.25], [16.75, 22.25]], [0.9, 1.3, 0.8, 1.3])],
+    ['lavender@K', stroke(loop, 2.25)],
+    ['peach@A', poly([[13.25, 14.5], [21.25, 19], [17.25, 19.75], [15, 22.75]], [0.9, 1, 0.9, 1])],
   ], icon)
 }

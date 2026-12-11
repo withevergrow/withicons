@@ -1,0 +1,35 @@
+{
+  "name": "shrimp",
+  "intent": "flicks its tail and darts backward like a shrimp",
+  "loop": {
+    "preset": "float",
+    "amount": 0.6,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 180,
+    "amount": 1,
+    "duration": 0.5
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "wiggle",
+      "amount": 0.7
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "fish",
+      "effect": "fade"
+    },
+    {
+      "to": "shrimp@solid",
+      "effect": "scale"
+    }
+  ]
+}

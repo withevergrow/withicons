@@ -1,0 +1,75 @@
+{
+  "name": "file-badge",
+  "category": "files",
+  "description": "A page with a rosette ribbon for certificates, diplomas, awards and verified documents.",
+  "aliases": [
+    "file-certificate",
+    "file-award",
+    "award-file",
+    "file-diploma",
+    "file-verified",
+    "file-ribbon",
+    "document-badge"
+  ],
+  "tags": [
+    "file",
+    "certificate",
+    "award",
+    "badge",
+    "verified",
+    "achievement"
+  ],
+  "paths": [
+    {
+      "d": "M14 2.5 H7 A2 2 0 0 0 5 4.5 V19.5 A2 2 0 0 0 7 21.5 H17 A2 2 0 0 0 19 19.5 V7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M14 2.5 V6 A1.5 1.5 0 0 0 15.5 7.5 H19",
+      "plate": "A"
+    },
+    {
+      "d": "M14.5 12.75 A2.5 2.5 0 1 1 9.5 12.75 A2.5 2.5 0 1 1 14.5 12.75 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M10.5 14.75 V18.75 L12 17.75 L13.5 18.75 V14.75",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M14 2.5 H7 A2 2 0 0 0 5 4.5 V19.5 A2 2 0 0 0 7 21.5 H17 A2 2 0 0 0 19 19.5 V7.5 Z"
+  ],
+  "cutouts": [
+    "M14 2.5 V6 A1.5 1.5 0 0 0 15.5 7.5 H19",
+    "M14.5 12.75 A2.5 2.5 0 1 1 9.5 12.75 A2.5 2.5 0 1 1 14.5 12.75",
+    "M10.5 15 V18.75 L12 17.75 L13.5 18.75 V15"
+  ],
+  "synonyms": [
+    "certificate",
+    "certification",
+    "certified",
+    "diploma",
+    "degree",
+    "award",
+    "achievement",
+    "accreditation",
+    "credential",
+    "qualification",
+    "official document",
+    "authentic",
+    "verified",
+    "approved",
+    "seal",
+    "stamp",
+    "rosette",
+    "ribbon",
+    "warranty",
+    "guarantee",
+    "license",
+    "licence",
+    "completion certificate",
+    "course certificate",
+    "quality"
+  ]
+}

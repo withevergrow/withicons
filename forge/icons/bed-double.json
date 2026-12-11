@@ -1,0 +1,66 @@
+{
+  "name": "bed-double",
+  "category": "home",
+  "description": "A double bed seen from the foot with a headboard and two pillows, for couples, hotel rooms and bedroom bookings.",
+  "aliases": [
+    "queen-bed",
+    "king-bed",
+    "twin-room",
+    "hotel-room",
+    "full-bed"
+  ],
+  "tags": [
+    "home",
+    "furniture",
+    "sleep",
+    "hotel",
+    "travel"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 11 V5.5 A2 2 0 0 1 5.5 3.5 H18.5 A2 2 0 0 1 20.5 5.5 V11",
+      "plate": "K"
+    },
+    {
+      "d": "M2.5 13 A2 2 0 0 1 4.5 11 H19.5 A2 2 0 0 1 21.5 13 V17 H2.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3.5 17 V20 M20.5 17 V20",
+      "plate": "K"
+    },
+    {
+      "d": "M6.5 11 V8.5 A1.5 1.5 0 0 1 8 7 H9 A1.5 1.5 0 0 1 10.5 8.5 V11 M13.5 11 V8.5 A1.5 1.5 0 0 1 15 7 H16 A1.5 1.5 0 0 1 17.5 8.5 V11",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 11 V5.5 A2 2 0 0 1 5.5 3.5 H18.5 A2 2 0 0 1 20.5 5.5 V11 Z",
+    "M2.5 13 A2 2 0 0 1 4.5 11 H19.5 A2 2 0 0 1 21.5 13 V17 H2.5 Z"
+  ],
+  "cutouts": [
+    "M6.5 11 V8.5 A1.5 1.5 0 0 1 8 7 H9 A1.5 1.5 0 0 1 10.5 8.5 V11",
+    "M13.5 11 V8.5 A1.5 1.5 0 0 1 15 7 H16 A1.5 1.5 0 0 1 17.5 8.5 V11"
+  ],
+  "synonyms": [
+    "bed",
+    "double room",
+    "couple",
+    "queen size",
+    "king size",
+    "sleep",
+    "bedroom",
+    "hotel",
+    "accommodation",
+    "room type",
+    "booking",
+    "two pillows",
+    "mattress",
+    "airbnb",
+    "guest room",
+    "lodging",
+    "honeymoon",
+    "stay",
+    "double bed"
+  ]
+}

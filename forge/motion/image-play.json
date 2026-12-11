@@ -1,0 +1,44 @@
+{
+  "name": "image-play",
+  "intent": "the play button pulses like a clip about to start",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop",
+    "amount": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "pulse",
+      "origin": [
+        18,
+        17.5
+      ],
+      "amount": 0.8,
+      "duration": 1.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "zoom"
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "image",
+      "effect": "fade"
+    },
+    {
+      "to": "play",
+      "effect": "morph"
+    }
+  ]
+}

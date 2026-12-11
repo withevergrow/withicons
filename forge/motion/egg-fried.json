@@ -1,0 +1,48 @@
+{
+  "name": "egg-fried",
+  "intent": "sizzles in the pan with a gentle wobble of the yolk",
+  "loop": {
+    "preset": "jelly",
+    "amount": 0.35,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "origin": [
+        11,
+        12.25
+      ],
+      "amount": 0.6,
+      "duration": 2.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "wiggle",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "press"
+    }
+  ],
+  "swap": [
+    {
+      "to": "egg",
+      "effect": "flip"
+    },
+    {
+      "to": "egg-fried@solid",
+      "effect": "scale"
+    }
+  ]
+}

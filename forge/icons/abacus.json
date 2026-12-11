@@ -1,0 +1,69 @@
+{
+  "name": "abacus",
+  "category": "education",
+  "description": "An abacus frame with two rods of sliding beads, for counting, arithmetic, early maths and calculation.",
+  "aliases": [
+    "counting-frame",
+    "soroban",
+    "suanpan",
+    "counter",
+    "counting",
+    "bead-counter",
+    "tally"
+  ],
+  "synonyms": [
+    "beads",
+    "count",
+    "numbers",
+    "maths",
+    "math",
+    "calculate",
+    "calculation",
+    "add",
+    "sum",
+    "kids",
+    "preschool",
+    "kindergarten",
+    "learning",
+    "school",
+    "numeracy",
+    "toy",
+    "ancient",
+    "accounting",
+    "mental math",
+    "abbacus",
+    "abakus",
+    "arithmetic"
+  ],
+  "tags": [
+    "education",
+    "math",
+    "counting",
+    "school",
+    "kids"
+  ],
+  "paths": [
+    {
+      "d": "M4 3.5 H20 A2 2 0 0 1 22 5.5 V18.5 A2 2 0 0 1 20 20.5 H4 A2 2 0 0 1 2 18.5 V5.5 A2 2 0 0 1 4 3.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M2 9 H22 M2 15 H22",
+      "plate": "K"
+    },
+    {
+      "d": "M7.75 9 A1.25 1.25 0 1 1 5.25 9 A1.25 1.25 0 1 1 7.75 9 Z M12.25 9 A1.25 1.25 0 1 1 9.75 9 A1.25 1.25 0 1 1 12.25 9 Z M18.75 9 A1.25 1.25 0 1 1 16.25 9 A1.25 1.25 0 1 1 18.75 9 Z M7.75 15 A1.25 1.25 0 1 1 5.25 15 A1.25 1.25 0 1 1 7.75 15 Z M14.25 15 A1.25 1.25 0 1 1 11.75 15 A1.25 1.25 0 1 1 14.25 15 Z M18.75 15 A1.25 1.25 0 1 1 16.25 15 A1.25 1.25 0 1 1 18.75 15 Z",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M7.75 9 A1.25 1.25 0 1 1 5.25 9 A1.25 1.25 0 1 1 7.75 9 Z",
+    "M12.25 9 A1.25 1.25 0 1 1 9.75 9 A1.25 1.25 0 1 1 12.25 9 Z",
+    "M18.75 9 A1.25 1.25 0 1 1 16.25 9 A1.25 1.25 0 1 1 18.75 9 Z",
+    "M7.75 15 A1.25 1.25 0 1 1 5.25 15 A1.25 1.25 0 1 1 7.75 15 Z",
+    "M14.25 15 A1.25 1.25 0 1 1 11.75 15 A1.25 1.25 0 1 1 14.25 15 Z",
+    "M18.75 15 A1.25 1.25 0 1 1 16.25 15 A1.25 1.25 0 1 1 18.75 15 Z",
+    "M3 8.25 H21 V9.75 H3 Z M3 14.25 H21 V15.75 H3 Z"
+  ],
+  "cutouts": []
+}

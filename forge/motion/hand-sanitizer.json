@@ -1,0 +1,38 @@
+{
+  "name": "hand-sanitizer",
+  "intent": "gets a quick pump and a droplet squeezes out",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "press",
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "nod",
+      "amount": 0.8,
+      "delay": 0.05
+    }
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "hand-sanitizer@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "droplet",
+      "effect": "fade"
+    }
+  ]
+}

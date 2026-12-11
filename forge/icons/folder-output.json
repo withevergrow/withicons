@@ -1,0 +1,65 @@
+{
+  "name": "folder-output",
+  "category": "files",
+  "description": "A folder with an arrow leaving through its right wall for exporting from a directory or moving files out.",
+  "aliases": [
+    "folder-out",
+    "export-folder",
+    "move-out-of-folder",
+    "folder-exit",
+    "out-of-folder",
+    "folder-outgoing",
+    "outgoing-folder",
+    "folder-send",
+    "extract-folder"
+  ],
+  "tags": [
+    "folder",
+    "export",
+    "output",
+    "arrow",
+    "move",
+    "outgoing"
+  ],
+  "paths": [
+    {
+      "d": "M16 11 V9 A2 2 0 0 0 14 7 H10 L8 5 H4.5 A2 2 0 0 0 2.5 7 V18 A2 2 0 0 0 4.5 20 H14 A2 2 0 0 0 16 18 V16",
+      "plate": "K"
+    },
+    {
+      "d": "M8.5 13.5 H21.5",
+      "plate": "A"
+    },
+    {
+      "d": "M19 11 L21.5 13.5 L19 16",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4.5 5 H8 L10 7 H14 A2 2 0 0 1 16 9 V18 A2 2 0 0 1 14 20 H4.5 A2 2 0 0 1 2.5 18 V7 A2 2 0 0 1 4.5 5 Z"
+  ],
+  "cutouts": [
+    "M8.5 13.5 H16"
+  ],
+  "synonyms": [
+    "export",
+    "move out",
+    "take out",
+    "extract",
+    "unpack",
+    "send",
+    "share folder",
+    "publish",
+    "outgoing",
+    "outbox",
+    "output",
+    "deliver",
+    "release",
+    "build output",
+    "dist",
+    "dump",
+    "save out",
+    "outbound",
+    "eject"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "file-badge",
+  "intent": "a certificate whose seal gleams now and then, celebrates on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "tada"
+  },
+  "parts": {
+    "A": {
+      "preset": "twinkle",
+      "origin": [
+        12,
+        12.75
+      ],
+      "amount": 0.5,
+      "duration": 2.4
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "gleam"
+    }
+  ],
+  "swap": [
+    {
+      "to": "badge-check",
+      "effect": "morph"
+    },
+    {
+      "to": "file-check",
+      "effect": "fade"
+    },
+    {
+      "to": "file",
+      "effect": "fade"
+    }
+  ]
+}

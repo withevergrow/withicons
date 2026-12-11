@@ -1,0 +1,81 @@
+{
+  "name": "folder-sync",
+  "category": "files",
+  "description": "A folder with two circling arrows for syncing, refreshing and backing up a directory.",
+  "aliases": [
+    "sync-folder",
+    "folder-refresh",
+    "refresh-folder",
+    "folder-sync-arrows",
+    "synced-folder",
+    "folder-update",
+    "folder-reload",
+    "backup-folder",
+    "folder-backup",
+    "shared-sync"
+  ],
+  "tags": [
+    "folder",
+    "sync",
+    "refresh",
+    "backup",
+    "update",
+    "cloud"
+  ],
+  "paths": [
+    {
+      "d": "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M 8.43 13.08 A 3.57 3.57 0 0 1 14.94 11.61",
+      "plate": "A"
+    },
+    {
+      "d": "M 14.94 9.51 L 14.94 11.61 L 12.84 11.61",
+      "plate": "A"
+    },
+    {
+      "d": "M 15.57 13.92 A 3.57 3.57 0 0 1 9.06 15.39",
+      "plate": "A"
+    },
+    {
+      "d": "M 9.06 17.49 L 9.06 15.39 L 11.16 15.39",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z"
+  ],
+  "cutouts": [
+    "M 8.43 13.08 A 3.57 3.57 0 0 1 14.94 11.61",
+    "M 14.94 9.51 L 14.94 11.61 L 12.84 11.61",
+    "M 15.57 13.92 A 3.57 3.57 0 0 1 9.06 15.39",
+    "M 9.06 17.49 L 9.06 15.39 L 11.16 15.39"
+  ],
+  "synonyms": [
+    "sync",
+    "synchronize",
+    "synchronise",
+    "syncing",
+    "synced",
+    "refresh",
+    "reload",
+    "update",
+    "backup",
+    "back up",
+    "mirror",
+    "replicate",
+    "cloud sync",
+    "dropbox",
+    "onedrive",
+    "google drive",
+    "icloud",
+    "offline files",
+    "auto sync",
+    "two way sync",
+    "rsync",
+    "restore",
+    "in progress"
+  ]
+}

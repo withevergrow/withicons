@@ -1,0 +1,77 @@
+{
+  "name": "forklift",
+  "category": "commerce",
+  "description": "A forklift truck with a lifting mast and forks for warehouse logistics.",
+  "aliases": [
+    "fork-truck",
+    "lift-truck",
+    "warehouse-truck",
+    "pallet-truck",
+    "forklift-truck",
+    "lifter",
+    "hoist",
+    "stacker"
+  ],
+  "tags": [
+    "warehouse",
+    "logistics",
+    "vehicle",
+    "lifting",
+    "pallet",
+    "industry"
+  ],
+  "synonyms": [
+    "warehouse",
+    "logistics",
+    "pallet",
+    "lifting",
+    "loading",
+    "inventory",
+    "stock",
+    "storage",
+    "shipping",
+    "freight",
+    "distribution center",
+    "supply chain",
+    "industrial",
+    "factory",
+    "construction",
+    "heavy machinery",
+    "material handling",
+    "depot",
+    "fulfilment",
+    "fulfillment"
+  ],
+  "paths": [
+    {
+      "d": "M3 15 V11.5 A1.5 1.5 0 0 1 4.5 10 H14 V15 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6 10 V5.5 A1 1 0 0 1 7 4.5 H13 A1 1 0 0 1 14 5.5 V10",
+      "plate": "K"
+    },
+    {
+      "d": "M8 19 A2 2 0 1 1 4 19 A2 2 0 1 1 8 19 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M14 19 A2 2 0 1 1 10 19 A2 2 0 1 1 14 19 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M17.5 3 V20 H21.5",
+      "plate": "A"
+    },
+    {
+      "d": "M14 12.5 H17.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 15 V11.5 A1.5 1.5 0 0 1 4.5 10 H14 V15 Z",
+    "M8 19 A2 2 0 1 1 4 19 A2 2 0 1 1 8 19 Z",
+    "M14 19 A2 2 0 1 1 10 19 A2 2 0 1 1 14 19 Z"
+  ],
+  "cutouts": []
+}

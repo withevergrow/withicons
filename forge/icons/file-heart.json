@@ -1,0 +1,69 @@
+{
+  "name": "file-heart",
+  "category": "files",
+  "description": "A page with a heart for favourite, liked or saved documents.",
+  "aliases": [
+    "favorite-file",
+    "favourite-file",
+    "file-favorite",
+    "file-favourite",
+    "liked-file",
+    "file-like",
+    "loved-file",
+    "saved-file",
+    "document-heart",
+    "file-love"
+  ],
+  "tags": [
+    "file",
+    "heart",
+    "favorite",
+    "like",
+    "saved",
+    "love"
+  ],
+  "paths": [
+    {
+      "d": "M14 2.5 H7 A2 2 0 0 0 5 4.5 V19.5 A2 2 0 0 0 7 21.5 H17 A2 2 0 0 0 19 19.5 V7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M14 2.5 V6 A1.5 1.5 0 0 0 15.5 7.5 H19",
+      "plate": "A"
+    },
+    {
+      "d": "M 12 18.05 C 12 18.05 8.4 15.93 8.4 13.41 C 8.4 12.33 9.24 11.45 10.32 11.45 C 11.04 11.45 11.64 11.85 12 12.45 C 12.36 11.85 12.96 11.45 13.68 11.45 C 14.76 11.45 15.6 12.33 15.6 13.41 C 15.6 15.93 12 18.05 12 18.05 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M14 2.5 H7 A2 2 0 0 0 5 4.5 V19.5 A2 2 0 0 0 7 21.5 H17 A2 2 0 0 0 19 19.5 V7.5 Z"
+  ],
+  "cutouts": [
+    "M14 2.5 V6 A1.5 1.5 0 0 0 15.5 7.5 H19",
+    "M 12 18.05 C 12 18.05 8.4 15.93 8.4 13.41 C 8.4 12.33 9.24 11.45 10.32 11.45 C 11.04 11.45 11.64 11.85 12 12.45 C 12.36 11.85 12.96 11.45 13.68 11.45 C 14.76 11.45 15.6 12.33 15.6 13.41 C 15.6 15.93 12 18.05 12 18.05 Z"
+  ],
+  "synonyms": [
+    "favorite",
+    "favourite",
+    "favorites",
+    "favourites",
+    "like",
+    "liked",
+    "love",
+    "loved",
+    "saved",
+    "bookmarked",
+    "starred",
+    "wishlist",
+    "love letter",
+    "health record",
+    "medical file",
+    "care plan",
+    "wellness",
+    "donation form",
+    "charity",
+    "my documents",
+    "personal"
+  ]
+}

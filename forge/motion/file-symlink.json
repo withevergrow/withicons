@@ -1,0 +1,46 @@
+{
+  "name": "file-symlink",
+  "intent": "a shortcut page; its arrow points the way on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.5,
+      "duration": 1.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "lean",
+      "dir": 0
+    }
+  ],
+  "swap": [
+    {
+      "to": "file",
+      "effect": "fade"
+    },
+    {
+      "to": "external-link",
+      "effect": "morph"
+    },
+    {
+      "to": "link",
+      "effect": "fade"
+    }
+  ]
+}

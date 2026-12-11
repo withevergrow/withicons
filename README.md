@@ -4,13 +4,13 @@
 
 <h3>Free, open-source icons that can’t sit still.</h3>
 
-**1,000 icons x 34 styles = 34,000 icons.** Every one animated. Plus 50 live icons in every style: over 35,000 free icons. MIT, no sign-up.<br>
+**1,200 icons x 34 styles = 40,800 icons.** Every one animated. Plus 50 live icons in every style: over 42,000 free icons. MIT, no sign-up.<br>
 For slides, Canva, Figma, websites, apps and AI agents.
 
 [![npm](https://img.shields.io/npm/v/@withicons/react?label=npm&color=2F5BFF&logo=npm)](https://www.npmjs.com/package/@withicons/react)
 [![License: MIT](https://img.shields.io/badge/license-MIT-22A861)](LICENSE)
 [![npm provenance](https://img.shields.io/badge/npm-provenance-7252FF?logo=githubactions&logoColor=white)](https://www.npmjs.com/package/@withicons/react#provenance)
-[![Icons](https://img.shields.io/badge/icons-35%2C000%2B-FF5A36)](https://withicons.com/icons.html)
+[![Icons](https://img.shields.io/badge/icons-42%2C000%2B-FF5A36)](https://withicons.com/icons.html)
 [![Iconify](https://img.shields.io/badge/Iconify-11%20sets-1769AA)](https://icon-sets.iconify.design/?query=withicons)
 [![Web component](https://img.shields.io/badge/web%20component-7%20KB%20gzipped-FF4FA3)](https://withicons.com/developers.html)
 [![MCP](https://img.shields.io/badge/MCP-ready-111318)](https://withicons.com/ai.html)
@@ -30,6 +30,11 @@ For slides, Canva, Figma, websites, apps and AI agents.
 
 > **Now on Iconify:** with icons is on [Iconify](https://icon-sets.iconify.design/?query=withicons) as 11 icon sets, so it works
 > in every Iconify tool (`<iconify-icon>`, unplugin-icons, UnoCSS, Tailwind, Figma). [How to use them](#iconify).
+>
+> **Coming next:** 200 new icons (1,200 in all), the most-requested ones still missing, among them `plumbob` (a faceted
+> floating crystal), `chart-radar`, `folder-git`, `message-circle-reply`, `person-walking`, `castle`, `avocado` and `whale`.
+> Every style was re-reviewed icon by icon and about 1,700 weak drawings were redrawn by hand; Soft 3D got a renderer
+> upgrade plus about 170 hand-drawn objects, and slashes and badges in 3D styles no longer cut the object apart.
 >
 > **New in v0.6.0:** 250 new icons (1,000 in all), 50 animated loaders in every style (`@withicons/loaders`), and about 3,300
 > hand-drawn touch-ups where a generated drawing read badly. [Full changelog](CHANGELOG.md)
@@ -329,7 +334,7 @@ or package, with pure CSS. Every icon has a tuned continuous loop and hover effe
 ```
 
 `motion.css` (the presets) is about 10 KB gzipped and each icon's own moves are a 0.3 KB file; in a bundled app,
-`import '@withicons/motion/icons.css'` has all 1,000. With `<with-icon motion="loop">` the element
+`import '@withicons/motion/icons.css'` has all 1,200. With `<with-icon motion="loop">` the element
 links each icon's file for you. `prefers-reduced-motion` switches everything off. Agents get exact code from the MCP tool `animate_icon` or
 `npx withicons animate bell --trigger hover --format react`. Spec: [`forge/MOTION.md`](forge/MOTION.md).
 

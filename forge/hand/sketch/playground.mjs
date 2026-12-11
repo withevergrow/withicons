@@ -1,80 +1,61 @@
-// forge/hand/sketch/playground.mjs — a playground slide: ladder posts with rungs, a flat deck, and a broad
-// two-edged chute (ribbed with hachure) sweeping down to a run-out, replacing a single thin curve beside an arched
-// ladder that read as the letter A at 16px.
-import { parsePath, rng, resample, pointInRing, distToPolyline, V } from '../../kernel/geom.mjs'
-
-const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? '0' : String(r) }
-const wave = (r, amp) => { const a = [0, 1, 2].map(() => [r() * 6.28, 0.3 + r() * 0.5, r() - 0.5]); return s => a.reduce((t, [p, k, w]) => t + Math.sin(s * k + p) * w, 0) * amp }
-function spline(Q, cont) {
-  let d = `${cont ? 'L' : 'M'}${f(Q[0][0])} ${f(Q[0][1])}`
-  for (let i = 1; i < Q.length - 1; i++) d += `Q${f(Q[i][0])} ${f(Q[i][1])} ${f((Q[i][0] + Q[i + 1][0]) / 2)} ${f((Q[i][1] + Q[i + 1][1]) / 2)}`
-  return d + `L${f(Q.at(-1)[0])} ${f(Q.at(-1)[1])}`
-}
-// one stroke along pts: overshoot [start, end] (0 = pinned exactly at a joined corner), wobble, optional drifting tail
-function run(pts, r, amp, over, drift = 0, cont = false) {
-  const t0 = V.norm(V.sub(pts[0], pts[1])), t1 = V.norm(V.sub(pts.at(-1), pts.at(-2)))
-  const P = [...(over[0] ? [V.add(pts[0], V.mul(t0, over[0]))] : []), ...pts, ...(over[1] ? [V.add(pts.at(-1), V.mul(t1, over[1]))] : [])]
-  const S = resample(P, 0.8), w = wave(r, amp), L = S.length ? S.at(-1).s : 0
-  const tot = S.length ? L + V.dist(S.at(-1).p, P.at(-1)) : 0
-  const env = s => Math.min(over[0] ? 1 : Math.min(1, s / 1.2), over[1] ? 1 : Math.min(1, (tot - s) / 1.2))
-  const at = (p, t, s) => { const k = w(s) * env(s) + drift * Math.max(0, (s - tot + 1.6) / 1.6); return [p[0] - t[1] * k, p[1] + t[0] * k] }
-  const out = S.map(({ p, t, s }) => at(p, t, s))
-  if (!S.length || V.dist(S.at(-1).p, P.at(-1)) > 0.05) out.push(at(P.at(-1), t1, tot))
-  if (out.length < 2) out.unshift(at(P[0], V.mul(t0, -1), 0))
-  return spline(out, cont)
-}
-// one hand-drawn ink line per skeleton subpath: lifts the pen at sharp corners between long edges (strokes cross a
-// little), keeps short corners sharp and joined, loops close with an overshooting tail, free ends overshoot
-function ink(d, seed, { amp = 0.1, over = 0.3, lift = 50, liftLen = 2.5 } = {}) {
-  const r = rng('sketch-hand-' + seed); let out = ''
-  for (const { pts, closed } of parsePath(d, 0.2)) {
-    const n = pts.length, turn = i => { const a = V.norm(V.sub(pts[i], pts[(i - 1 + n) % n])), b = V.norm(V.sub(pts[(i + 1) % n], pts[i])); return Math.acos(Math.max(-1, Math.min(1, V.dot(a, b)))) * 57.3 }
-    const cs = []; for (let i = closed ? 0 : 1; i < (closed ? n : n - 1); i++) if (turn(i) > 28) cs.push(i)
-    if (closed && !cs.length) {
-      let s = 0; pts.forEach((p, i) => { if (p[0] + p[1] < pts[s][0] + pts[s][1]) s = i })
-      const loop = [...pts.slice(s), ...pts.slice(0, s)], tail = []; let L = 0
-      for (let i = 0; L < 1.4 && i < n; i++) { tail.push(loop[i]); L += V.dist(loop[i], loop[(i + 1) % n]) }
-      out += run([...loop, ...tail], r, amp, [0.15, 0], 0.3); continue
-    }
-    const seq = closed ? [...pts.slice(cs[0]), ...pts.slice(0, cs[0] + 1)] : pts
-    const idx = closed ? [...cs.map(c => (c - cs[0] + n) % n), n] : [0, ...cs, n - 1]
-    const segs = []; for (let k = 0; k < idx.length - 1; k++) segs.push(seq.slice(idx[k], idx[k + 1] + 1))
-    const len = s => s.reduce((t, p, i) => i ? t + V.dist(p, s[i - 1]) : 0, 0)
-    // joint k sits between segs[k-1] and segs[k]; lifted when sharp and both edges long
-    const lifted = k => { if (!closed && (k === 0 || k === segs.length)) return true; const a = segs[(k - 1 + segs.length) % segs.length], b = segs[k % segs.length], i = idx[k % (idx.length - 1)]; return turn(closed ? (i + cs[0]) % n : i) > lift && len(a) >= liftLen && len(b) >= liftLen }
-    segs.forEach((s, k) => {
-      const l0 = lifted(k), l1 = lifted(k + 1)
-      const o0 = l0 ? (!closed && k === 0 ? over : over * 0.7) : 0, o1 = l1 ? (!closed && k === segs.length - 1 ? over : over * 0.7) : 0
-      if (s.length > 1) out += run(s, r, amp, [o0, o1], 0, !l0 && k > 0)
-    })
+// forge/hand/sketch/playground.mjs — a simple slide: a two-rail ladder with two rungs and one smooth curved ramp that
+// runs out flat, with a single hachure band under the ramp (no snake-like stripes).
+// ---- pen: the sketch recipe in miniature (ink 1.3 from the root, pencil 0.5 @50%, hachure 0.8 @50%) ----
+const R2 = v => Math.round(v * 100) / 100
+const wob = (i, s, a) => a * (0.6 * Math.sin(0.8 * i + s) + 0.4 * Math.sin(2.1 * i + s * 1.7))
+// densify a polyline to ~1u steps, push the samples sideways by a slow wobble and draw a quadratic B-spline through
+// the midpoints; a closed loop runs on past its start with a drifting tail
+function ink(pts, { closed = false, seed = 1, amp = 0.16, tail = 1 } = {}) {
+  const P = closed ? [...pts, pts[0]] : pts, q = []
+  for (let k = 0; k < P.length - 1; k++) {
+    const [x0, y0] = P[k], [x1, y1] = P[k + 1], L = Math.hypot(x1 - x0, y1 - y0), n = Math.max(1, Math.round(L))
+    if (L < 0.01) continue
+    for (let j = 0; j < n; j++) q.push([x0 + (x1 - x0) * j / n, y0 + (y1 - y0) * j / n, -(y1 - y0) / L, (x1 - x0) / L])
   }
-  return out
+  const last = P[P.length - 1], pen = q[q.length - 1]
+  q.push([last[0], last[1], pen[2], pen[3]])
+  if (closed) for (let j = 1; j <= Math.round(tail); j++) { const o = q[j]; q.push([o[0] + 0.12 * j, o[1] - 0.1 * j, o[2], o[3]]) }
+  const w = q.map(([x, y, nx, ny], i) => { const o = wob(i, seed, amp); return [x + nx * o, y + ny * o] })
+  let d = `M${R2(w[0][0])} ${R2(w[0][1])}`
+  for (let i = 1; i < w.length - 1; i++) d += `Q${R2(w[i][0])} ${R2(w[i][1])} ${R2((w[i][0] + w[i + 1][0]) / 2)} ${R2((w[i][1] + w[i + 1][1]) / 2)}`
+  const z = w[w.length - 1]
+  return d + `L${R2(z[0])} ${R2(z[1])}`
 }
-// hachure at -38deg inside a ring, clear of its edge, only where keep(p) says
-function hatch(ringD, keep, { pitch = 2.2, clear = 1.1, min = 1.3 } = {}) {
-  const ring = parsePath(ringD, 0.2)[0].pts, dir = [Math.cos(-0.663), Math.sin(-0.663)], nrm = [-dir[1], dir[0]]
-  let d = ''
-  for (let c = -40; c <= 40; c += pitch) {
-    let cur = null
-    for (let u = -40; u <= 40; u += 0.1) {
-      const p = [12 + nrm[0] * c + dir[0] * u, 12 + nrm[1] * c + dir[1] * u]
-      const ok = pointInRing(p, ring) && distToPolyline(p, ring, true) > clear && keep(p)
-      if (ok) { if (!cur) cur = [p, p]; else cur[1] = p }
-      if ((!ok || u + 0.1 > 40) && cur) { if (V.dist(cur[0], cur[1]) > min) d += `M${f(cur[0][0])} ${f(cur[0][1])}L${f(cur[1][0])} ${f(cur[1][1])}`; cur = null }
+const arc = (cx, cy, r, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)] })
+// rounded rect, clockwise from the top-left corner's end
+const rrect = (x0, y0, x1, y1, r) => [...arc(x1 - r, y0 + r, r, -90, 0, 2), ...arc(x1 - r, y1 - r, r, 0, 90, 2), ...arc(x0 + r, y1 - r, r, 90, 180, 2), ...arc(x0 + r, y0 + r, r, 180, 270, 2)]
+// cubic bezier sampled into n segments (drops the first point so runs can be chained)
+const bez = (a, b, c, d, n = 6) => Array.from({ length: n }, (_, i) => { const t = (i + 1) / n, u = 1 - t; return [u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0], u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]] })
+// pencil under-pass: the same path nudged up-right
+const ghost = (d, dx = 0.3, dy = -0.3) => d.replace(/(-?\d*\.?\d+)\s+(-?\d*\.?\d+)/g, (_, x, y) => `${R2(+x + dx)} ${R2(+y + dy)}`)
+// hachure at -38deg inside a closed polygon: strokes every `step`, only where the stroke's offset lies in [lo, hi]
+// (0..1 across the shape), each inset by `pad` from the outline
+function hachure(poly, { step = 1.6, lo = 0, hi = 1, pad = 0.9 } = {}) {
+  const ux = 0.788, uy = -0.616, nx = 0.616, ny = 0.788, off = poly.map(([x, y]) => x * nx + y * ny)
+  const mn = Math.min(...off), mx = Math.max(...off), out = []
+  for (let c = mn + step / 2; c < mx; c += step) {
+    const f = (c - mn) / (mx - mn); if (f < lo || f > hi) continue
+    const ts = []
+    for (let k = 0; k < poly.length; k++) {
+      const a = poly[k], b = poly[(k + 1) % poly.length], oa = off[k], ob = off[(k + 1) % poly.length]
+      if ((oa - c) * (ob - c) < 0) { const t = (c - oa) / (ob - oa), x = a[0] + (b[0] - a[0]) * t, y = a[1] + (b[1] - a[1]) * t; ts.push(x * ux + y * uy) }
+    }
+    ts.sort((p, q) => p - q)
+    for (let k = 0; k + 1 < ts.length; k += 2) {
+      const s0 = ts[k] + pad, s1 = ts[k + 1] - pad; if (s1 - s0 < 0.6) continue
+      out.push(`M${R2(c * nx + s0 * ux)} ${R2(c * ny + s0 * uy)}L${R2(c * nx + s1 * ux)} ${R2(c * ny + s1 * uy)}`)
     }
   }
-  return d
+  return out.join('')
 }
-const TOP = 'M3.5 8H9.75C13 8 14 11 15.25 14.5C16.5 18 18 19.25 21.5 19.25V21.25'
-const UNDER = 'M8 10.75C10.75 10.75 11.6 13 12.75 16.25C14 19.75 16.5 21.25 21.5 21.25'
-const CHUTE = 'M8 8H9.75C13 8 14 11 15.25 14.5C16.5 18 18 19.25 21.5 19.25V21.25C16.5 21.25 14 19.75 12.75 16.25C11.6 13 10.75 10.75 8 10.75Z'
-const LADDER = 'M3.5 21V4.75M8 21V4.75'
-const RUNGS = 'M3.5 12.75H8M3.5 16.75H8'
-
+const PENCIL = { 'stroke-width': 0.5, 'stroke-opacity': 0.5 }, SHADE = { 'stroke-width': 0.8, 'stroke-opacity': 0.5 }
 export default function render() {
+  const ramp = [[8, 5], ...bez([8, 5], [12, 5.2], [13, 15.5], [17, 19]), ...bez([17, 19], [18.3, 20.2], [19.5, 20.5], [21.5, 20.5], 3)]
+  const band = [[9.5, 6.4], ...bez([9.5, 6.4], [12.4, 8], [12.6, 16], [16.6, 19.8]), [14.6, 20.6], ...bez([14.6, 20.6], [11.6, 17], [11, 9], [8.6, 8.2])]
   return [
-    ['path', { d: hatch(CHUTE, p => p[0] > 9.6, { pitch: 1.7, clear: 0.85, min: 0.5 }), 'stroke-width': 0.8, 'stroke-opacity': 0.55, class: 'wm-k' }],
-    ['path', { d: ink('M2.6 21.75H9', 'pg-pencil', { amp: 0.2, over: 0.6 }), 'stroke-width': 0.5, 'stroke-opacity': 0.5, class: 'wm-k' }],
-    ['path', { d: ink(LADDER, 'pg-ladder', { over: 0.3 }) + ink(RUNGS, 'pg-rungs', { over: 0.1 }) + ink(TOP, 'pg-top', { liftLen: 1.5 }) + ink(UNDER, 'pg-under', { over: 0.1 }), class: 'wm-k' }],
+    ['path', { d: hachure(band, { step: 1.5, lo: 0.1, hi: 0.95, pad: 0.35 }), ...SHADE, class: 'wm-k' }],
+    ['path', { d: ghost(ink(ramp, { seed: 2, amp: 0.08 })), ...PENCIL, class: 'wm-k' }],
+    ['path', { d: ink([[3.5, 3.5], [3.55, 21.5]], { seed: 1, amp: 0.08 }) + ink([[8, 3.5], [8.05, 21.5]], { seed: 3, amp: 0.08 }) + ink([[3.7, 10.25], [7.8, 10.25]], { seed: 4, amp: 0.05 }) + ink([[3.7, 15.75], [7.8, 15.75]], { seed: 5, amp: 0.05 }), class: 'wm-k' }],
+    ['path', { d: ink(ramp, { seed: 2, amp: 0.08 }), class: 'wm-k' }],
   ]
 }

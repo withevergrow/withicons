@@ -1,62 +1,84 @@
-// forge/hand/pixel/jalebi.mjs: a jalebi: a thick syrup-fried ribbon coiled in two turns from the centre out, ending in a short tail flicked to the right (matching the line spiral).
-const ROWS = [
+// forge/hand/pixel/jalebi.mjs — a jalebi: one thick 2px orange syrup ribbon (palette fill, orange by default) coiled in two rounded turns from the centre out, ink-outlined with a gap between the turns.
+import { useGrid, grid, ix } from '../../styles/_pixel-core.mjs'
+import { finish } from '../../styles/_pixel-render.mjs'
+
+const MAP = [
   '........................',
   '........................',
-  '.........#######........',
-  '.......##oooooox##......',
-  '.....##ooxxxxxxoox##....',
-  '....#o*ox######xxoox#...',
-  '...#o*ox#......##xoox#..',
-  '...#oox#...###...#xox#..',
-  '..#oox#..##oox##..#xox#.',
-  '..#ox#..#oooxoox#..#xx#.',
-  '..#ox#..#oox#xoox#.####.',
-  '..#ox#.#oox#.#xox#......',
-  '..#ox#.#ooox#.#xx#......',
-  '..#ox#.#xoox#..#ox#.....',
-  '..#ox#..#xxx#..#x#......',
-  '..#xox#..###..#ox#......',
-  '...#oox#.....#oox#......',
-  '...#xoox#####ooox#......',
-  '....#xxoooooooxx#.......',
-  '.....##xxxxxxx##........',
-  '.......#######..........',
+  '......#############.....',
+  '.....##oo+++++++++##....',
+  '....##+++++++++++++##...',
+  '...##++###########++##..',
+  '...#++##.........##++#..',
+  '...#++#....###....#++#..',
+  '...#++#...##+##...#++#..',
+  '...#++#..##o++##..#++#..',
+  '...#++#.##++#++##.#++#..',
+  '...#++#.#++###++#.#++#..',
+  '...#++#.#++#.#++#.#++#..',
+  '...#++#.#++#.#++#.#++#..',
+  '...#++#.####.#++#.#++#..',
+  '...#++#......#++#.#++#..',
+  '...#++##....##++#.#++#..',
+  '...##++######++##.####..',
+  '....##++++++++##........',
+  '.....##++++++##.........',
+  '......########..........',
   '........................',
   '........................',
   '........................',
 ]
-const F = 'var(--with-pixel-fill, currentColor)'
-const W = 'var(--with-pixel-shine, #FFFFFF)'
-// one paint per grid character, emitted back to front
+
+// legend: X body (ink on its edge, tone inside), # ink, + tone, = shade, o shine, w light tint;
+// Y/A/a/b the moving part (auto, ink, tone, shade: wm-a), Z/S/s/t the badge part (auto, ink, tone, shade: wm-s);
+// q/Q second colour (palette c2) at shade / full strength (r/R = same, wm-a; p/P = same, wm-s).
+// With no hand-placed shade or shine, the style's own lighting (finish) places them, as on generated sprites.
+const F = 'var(--with-pixel-fill, currentColor)', C2 = 'var(--with-pixel-c2, currentColor)'
 const PAINT = [
-  ['o', { fill: F, 'fill-opacity': '0.28' }],
-  ['x', { fill: F, 'fill-opacity': '0.55' }],
-  ['#', {}],
-  ['a', { fill: F, 'fill-opacity': '0.28', class: 'wm-a' }],
-  ['X', { fill: F, 'fill-opacity': '0.55', class: 'wm-a' }],
-  ['A', { class: 'wm-a' }],
-  ['s', { fill: F, 'fill-opacity': '0.28', class: 'wm-s' }],
-  ['S', { class: 'wm-s' }],
-  ['d', { class: 'wm-deco' }],
-  ['*', { fill: W, class: 'wm-shine' }],
+  ['+', { fill: 'var(--with-pixel-fill, #F5A01E)' }], ['=', { fill: 'var(--with-pixel-shadow, #C2580F)' }],
+  ['w', { fill: 'var(--with-pixel-tint, #FFFFFF)' }], ['q', { fill: C2, 'fill-opacity': 0.55 }], ['Q', { fill: C2 }], ['#', {}],
+  ['a', { fill: F, 'fill-opacity': 0.28 }, 'wm-a'], ['b', { fill: F, 'fill-opacity': 0.55 }, 'wm-a'],
+  ['r', { fill: C2, 'fill-opacity': 0.55 }, 'wm-a'], ['R', { fill: C2 }, 'wm-a'], ['A', {}, 'wm-a'],
+  ['s', { fill: F, 'fill-opacity': 0.28 }, 'wm-s'], ['t', { fill: F, 'fill-opacity': 0.55 }, 'wm-s'],
+  ['p', { fill: C2, 'fill-opacity': 0.55 }, 'wm-s'], ['P', { fill: C2 }, 'wm-s'], ['S', {}, 'wm-s'],
+  ['o', { fill: 'var(--with-pixel-shine, #FFFFFF)' }, 'wm-shine'],
 ]
-function cells(rows) {
+const AUTO = { X: ['#', '+'], Y: ['A', 'a'], Z: ['S', 's'] }
+const SHADE = { '+': '=', a: 'b', s: 't' }
+
+export default function render() {
+  useGrid(24)
+  const at = (i, j) => (MAP[j] || '')[i] || '.'
+  const rows = MAP.map((row, j) => [...row].map((c, i) => {
+    if (!AUTO[c]) return c
+    const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => at(i + a, j + b) === '.')
+    return AUTO[c][edge ? 0 : 1]
+  }))
+  if (!MAP.some(r => /[=bto]/.test(r))) {
+    const ink = grid(), tone = grid()
+    rows.forEach((row, j) => row.forEach((c, i) => {
+      if ('#AS'.includes(c)) ink[ix(i, j)] = 1
+      else if (c !== '.' && c !== 'w') tone[ix(i, j)] = 1
+    }))
+    const L = finish(ink, tone)
+    rows.forEach((row, j) => row.forEach((c, i) => {
+      if (L.shine[ix(i, j)] && SHADE[c]) row[i] = 'o'
+      else if (L.shade[ix(i, j)] && SHADE[c]) row[i] = SHADE[c]
+    }))
+  }
   const out = []
-  for (const [ch, attrs] of PAINT) {
+  for (const [ch, attrs, cls] of PAINT) {
     let d = ''
-    rows.forEach((row, y) => {
-      for (let x = 0; x < row.length; x++) {
-        if (row[x] !== ch) continue
-        let n = 1
-        while (row[x + n] === ch) n++
-        d += 'M' + x + ' ' + y + 'h' + n + 'v1h-' + n + 'z'
-        x += n - 1
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length;) {
+        if (row[i] !== ch) { i++; continue }
+        let k = i
+        while (row[k] === ch) k++
+        d += `M${i} ${j}h${k - i}v1h${i - k}z`
+        i = k
       }
     })
-    if (d) out.push(['path', { d, ...attrs }])
+    if (d) out.push(['path', cls ? { d, ...attrs, class: cls } : { d, ...attrs }])
   }
   return out
-}
-export default function render() {
-  return cells(ROWS)
 }

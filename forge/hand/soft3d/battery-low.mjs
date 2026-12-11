@@ -1,30 +1,67 @@
-// forge/hand/soft3d/battery-low.mjs: the horizontal soft3d battery (dark rounded body, right nub) with one short red charge cell at
-// the left and the other cells shown as empty dark wells, so it reads as nearly flat instead of healthy.
+// forge/hand/soft3d/battery-low.mjs — a pale soft3d battery with a metal cap: one big glossy red cell at the left, the other two slots sunk empty (roles: body c1, cell c2, cap c3).
 const N = 'battery-low'
+const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#3A404C'), c2: v('c2', '#E5483F'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
-const g = `url(#wg-soft3d-${N}-0)`
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
 const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const BODY = 'M5 6.5H17A3 3 0 0 1 20 9.5V14.5A3 3 0 0 1 17 17.5H5A3 3 0 0 1 2 14.5V9.5A3 3 0 0 1 5 6.5Z'
-const SIDE = 'M5 7.4H17A3 3 0 0 1 20 10.4V15.4A3 3 0 0 1 17 18.4H5A3 3 0 0 1 2 15.4V10.4A3 3 0 0 1 5 7.4Z'
-const LOW = 'M4.8 10.1H7.4A0.6 0.6 0 0 1 8 10.7V13.3A0.6 0.6 0 0 1 7.4 13.9H4.8A0.6 0.6 0 0 1 4.2 13.3V10.7A0.6 0.6 0 0 1 4.8 10.1Z'
-export default function render() {
-  return [
-    ['defs', {}, [['linearGradient', { id: `wg-soft3d-${N}-0`, x1: 0, y1: 0, x2: 1, y2: 1 }, [
-      stop(0, C.shine, 0.34), stop(0.42, C.shine, 0), stop(0.62, C.shadow, 0), stop(1, C.shadow, 0.22)]]]],
-    ['ellipse', { cx: 12, cy: 21.2, rx: 10.2, ry: 1.6, fill: C.shadow, 'fill-opacity': 0.08, class: 'wm-shadow' }],
-    ['ellipse', { cx: 12, cy: 21.2, rx: 7.4, ry: 1.1, fill: C.shadow, 'fill-opacity': 0.1, class: 'wm-shadow' }],
-    ['path', { d: 'M20 10.4H21.3A1.2 1.2 0 0 1 22.5 11.6V13.6A1.2 1.2 0 0 1 21.3 14.8H20Z', fill: C.c1, class: 'wm-k' }],
-    ['path', { d: 'M20 9.6H21.3A1.2 1.2 0 0 1 22.5 10.8V12.8A1.2 1.2 0 0 1 21.3 14H20Z', fill: C.c1, class: 'wm-k' }],
-    ['path', { d: SIDE, fill: C.c1, class: 'wm-k' }],
-    ['path', { d: SIDE, fill: C.shadow, 'fill-opacity': 0.4, class: 'wm-k' }],
-    ['path', { d: BODY, fill: C.c1, class: 'wm-k' }],
-    ['path', { d: BODY, fill: g, class: 'wm-k' }],
-    ['path', { d: 'M4.8 7.7H17.2', stroke: C.shine, 'stroke-width': 0.7, 'stroke-opacity': 0.5, 'stroke-linecap': 'round', fill: 'none', class: 'wm-shine' }],
-    ['path', { d: 'M4.3 9.2H17.7A1.6 1.6 0 0 1 19.3 10.8V13.2A1.6 1.6 0 0 1 17.7 14.8H4.3A1.6 1.6 0 0 1 2.7 13.2V10.8A1.6 1.6 0 0 1 4.3 9.2Z', fill: C.shadow, 'fill-opacity': 0.5, class: 'wm-k' }],
-    ['path', { d: 'M8.8 10.3H10.2V13.7H8.8ZM11.4 10.3H12.8V13.7H11.4ZM14 10.3H15.4V13.7H14Z', fill: C.shine, 'fill-opacity': 0.12, class: 'wm-a' }],
-    ['path', { d: LOW, fill: C.c2, class: 'wm-a' }],
-    ['path', { d: LOW, fill: g, class: 'wm-a' }],
-    ['path', { d: 'M4.9 10.7H7.3', stroke: C.shine, 'stroke-width': 0.5, 'stroke-opacity': 0.6, 'stroke-linecap': 'round', fill: 'none', class: 'wm-shine' }],
-  ]
+const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
+const S = (d, c, w, o, cls, x = {}) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...x }, cls)
+const F = (d, c, o, cls, x = {}) => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}), ...x }, cls)
+const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+const dot = (x, y, r) => ell(x, y, r, r)
+// move an absolute path (M L H V C S Q T A Z) by dx, dy
+function off(d, dx = 0, dy = 0) {
+  const out = []
+  for (const [, c, a] of d.matchAll(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g)) {
+    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+    out.push(c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' '))
+  }
+  return out.join('')
 }
+// a rounded rectangle
+const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z` }
+// the extruded wall: copies of the face stepping back to (vx, vy), one path
+const sweep = (d, vx, vy, k = 4) => Array.from({ length: k }, (_, i) => off(d, vx * (i + 1) / k, vy * (i + 1) / k)).join('')
+const WALL = (d, vx, vy, col, cls, dark = 0.3) => { const w = sweep(d, vx, vy); return [F(w, col, 1, cls), F(w, SH, dark, cls)] }
+// the lit face: colour, the shared light, a thin contact rim so it holds on white and on a dark page
+const FACE = (d, col, g, cls, rim = 0.4) => [F(d, col, 1, cls), F(d, url(g), 1, cls), ...(rim ? [S(d, SH, 0.5, rim, cls)] : [])]
+// a round tube: contact shade, body, dark lower core, lit ridge
+const TUBE = (d, col, w, cls, sh = 'wm-shadow') => [S(off(d, 0.3, 0.45), SH, w + 0.3, 0.2, sh), S(d, col, w, 1, cls), S(off(d, 0.22, 0.32), SH, w * 0.42, 0.2, cls), S(off(d, -0.2, -0.3), SN, w * 0.26, 0.6, 'wm-shine')]
+const GROUND = (cx, cy, rx, ry = 1) => [1, 0.78, 0.56].map((k, i) => F(ell(cx, cy, rx * k, ry * k), SH, [0.06, 0.08, 0.11][i], 'wm-shadow'))
+// 0 the object face light (corner to corner), 1 the soft dome
+const GRADS = () => ['defs', {}, [
+  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
+  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
+]]
+// drop the shared gradients this drawing does not use
+const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
+const pol = (cx, cy, deg, r) => [f(cx + r * Math.cos(deg * Math.PI / 180)), f(cy + r * Math.sin(deg * Math.PI / 180))]
+const pt = p => `${p[0]} ${p[1]}`
+// the shared soft3d battery: pale rounded body with a lower-right wall, a metal cap on the right, cell slots
+// sunk into the face, and bright glossy charge cells sitting in the filled slots
+function battery(slots, filled, BODYC, CELL, CAP) {
+  const n = [GRADS(), ...GROUND(12, 21, 10, 1.3)]
+  const CAPD = rr(18.6, 9.3, 3.6, 5.4, 1.3)
+  n.push(...WALL(CAPD, 0.35, 0.8, CAP, 'wm-k', 0.35), ...FACE(CAPD, CAP, 0, 'wm-k', 0.45))
+  n.push(S('M20.4 10.3H21.2', SN, 0.6, 0.7, 'wm-shine'))
+  const BODY = rr(1.8, 6.2, 17.6, 11.2, 3)
+  n.push(...WALL(BODY, 0.45, 0.95, BODYC, 'wm-k', 0.32), ...FACE(BODY, BODYC, 0, 'wm-k', 0.45))
+  n.push(S('M4.6 7.25H16.6', SN, 0.7, 0.75, 'wm-shine'))
+  const x0 = 3.5, x1 = 17.7, y0 = 8.2, h = 7.2, gap = slots === 4 ? 0.6 : 0.85
+  const w = (x1 - x0 - gap * (slots - 1)) / slots
+  for (let i = 0; i < slots; i++) {
+    const x = x0 + i * (w + gap), slot = rr(x, y0, w, h, 1.2)
+    // sunken slot: dark well, a darker upper inner edge, a lit lower lip
+    n.push(F(slot, SH, 0.5, 'wm-k'))
+    n.push(S(`M${f(x + 0.9)} ${f(y0 + 0.45)}H${f(x + w - 0.9)}`, SH, 0.55, 0.35, 'wm-k'))
+    n.push(S(`M${f(x + 0.9)} ${f(y0 + h + 0.35)}H${f(x + w - 0.9)}`, SN, 0.5, 0.7, 'wm-shine'))
+    if (i < filled) {
+      const c = rr(x + 0.3, y0 + 0.3, w - 0.6, h - 0.6, 1)
+      n.push(...FACE(c, CELL, 1, 'wm-a', 0.3))
+      n.push(S(`M${f(x + 1.15)} ${f(y0 + 1.5)}V${f(y0 + h - 2.2)}`, SN, 0.6, 0.75, 'wm-shine'))
+    }
+  }
+  return done(n)
+}
+export default function render() { return battery(3, 1, v('c1', '#DCE2EA'), v('c2', '#EC4A45'), v('c3', '#9AA5B6')) }

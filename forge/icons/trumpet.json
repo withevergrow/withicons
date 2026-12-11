@@ -1,0 +1,59 @@
+{
+  "name": "trumpet",
+  "category": "media",
+  "description": "A trumpet with a flared bell, valves and mouthpiece, for brass music, jazz and fanfares.",
+  "aliases": [
+    "horn",
+    "brass",
+    "bugle",
+    "cornet",
+    "brass-instrument",
+    "fanfare",
+    "trumpet-instrument",
+    "flugelhorn"
+  ],
+  "synonyms": [
+    "music",
+    "jazz",
+    "band",
+    "orchestra",
+    "announcement",
+    "celebration",
+    "instrument",
+    "marching band",
+    "herald",
+    "toot",
+    "blow"
+  ],
+  "tags": [
+    "music",
+    "instrument",
+    "brass",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M15 10 C18 10 20 8 21.5 5.5 V18.5 C20 16 18 14 15 14 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3.5 10 H15 M15 14 H8 A2 2 0 0 1 6 12 V10",
+      "plate": "K"
+    },
+    {
+      "d": "M2.5 8.5 V11.5",
+      "plate": "A"
+    },
+    {
+      "d": "M7.5 10 V6.5 M10.5 10 V6.5 M13.5 10 V6.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M15 10 C18 10 20 8 21.5 5.5 V18.5 C20 16 18 14 15 14 Z",
+    "M6 10 H15 V14 H8 A2 2 0 0 1 6 12 Z"
+  ],
+  "cutouts": [
+    "M8.5 12 H14"
+  ]
+}

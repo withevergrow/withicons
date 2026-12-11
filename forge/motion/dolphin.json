@@ -1,0 +1,43 @@
+{
+  "name": "dolphin",
+  "intent": "leaps out of the water in a playful arc",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      13
+    ],
+    "amount": 0.7,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "bounce",
+    "amount": 0.9
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "float"
+    },
+    {
+      "preset": "flip"
+    },
+    {
+      "preset": "lift"
+    }
+  ],
+  "swap": [
+    {
+      "to": "whale",
+      "effect": "fade"
+    },
+    {
+      "to": "dolphin@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "fish",
+      "effect": "morph"
+    }
+  ]
+}

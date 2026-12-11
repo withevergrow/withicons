@@ -1,0 +1,59 @@
+{
+  "name": "message-circle-warning",
+  "category": "communication",
+  "description": "A round speech bubble with an exclamation mark, for urgent chats, flagged replies and conversation alerts.",
+  "aliases": [
+    "chat-circle-warning",
+    "chat-circle-alert",
+    "message-circle-alert",
+    "bubble-alert",
+    "bubble-warning",
+    "urgent-chat",
+    "chat-exclamation",
+    "flagged-chat",
+    "round-bubble-alert"
+  ],
+  "synonyms": [
+    "urgent message",
+    "important message",
+    "alert",
+    "attention",
+    "report message",
+    "flag",
+    "moderation",
+    "spam warning",
+    "message error",
+    "exclamation",
+    "caution",
+    "notice",
+    "heads up"
+  ],
+  "tags": [
+    "chat",
+    "message",
+    "warning",
+    "alert",
+    "exclamation"
+  ],
+  "paths": [
+    {
+      "d": "M8 19.29 A9 9 0 1 0 4.71 16 L2.5 21.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12.5 7.5 V11.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12.5 15 V15.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8 19.29 A9 9 0 1 0 4.71 16 L2.5 21.5 Z"
+  ],
+  "cutouts": [
+    "M12.5 7.5 V11.5",
+    "M13.75 15.25 A1.25 1.25 0 1 1 11.25 15.25 A1.25 1.25 0 1 1 13.75 15.25 Z"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "name": "send-to-back",
+  "intent": "the squares settle back as the middle layer sinks behind them",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "press",
+    "duration": 0.7
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "bring-to-front",
+      "effect": "flip"
+    },
+    {
+      "to": "layers",
+      "effect": "fade"
+    }
+  ]
+}

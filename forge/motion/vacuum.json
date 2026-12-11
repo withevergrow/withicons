@@ -1,0 +1,52 @@
+{
+  "name": "vacuum",
+  "intent": "glides back and forth like vacuuming a rug",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.7,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.5
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        10.5,
+        12
+      ],
+      "amount": 0.8,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "jelly",
+      "origin": [
+        12,
+        21
+      ]
+    },
+    {
+      "preset": "pass",
+      "dir": 0
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "sparkles",
+      "effect": "fade"
+    },
+    {
+      "to": "vacuum@solid",
+      "effect": "fade"
+    }
+  ]
+}

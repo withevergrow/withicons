@@ -1,0 +1,40 @@
+{
+  "name": "rotate-3d",
+  "intent": "the cube turns in space while the arrow circles around it",
+  "loop": {
+    "preset": "spin",
+    "duration": 4
+  },
+  "hover": {
+    "preset": "spin-once",
+    "duration": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "flip",
+      "duration": 4
+    }
+  },
+  "deco": "still",
+  "alt": [
+    {
+      "preset": "turn"
+    },
+    {
+      "preset": "flip"
+    },
+    {
+      "preset": "wobble"
+    }
+  ],
+  "swap": [
+    {
+      "to": "rotate-cw",
+      "effect": "fade"
+    },
+    {
+      "to": "cube",
+      "effect": "morph"
+    }
+  ]
+}

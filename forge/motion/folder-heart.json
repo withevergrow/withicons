@@ -1,0 +1,45 @@
+{
+  "name": "folder-heart",
+  "intent": "a favourites folder whose heart keeps beating",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "beat"
+  },
+  "parts": {
+    "A": {
+      "preset": "beat",
+      "origin": [
+        12,
+        13.6
+      ],
+      "duration": 1.4
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "pump"
+    }
+  ],
+  "swap": [
+    {
+      "to": "folder",
+      "effect": "fade"
+    },
+    {
+      "to": "heart",
+      "effect": "morph"
+    },
+    {
+      "to": "folder-heart@solid",
+      "effect": "scale"
+    }
+  ]
+}

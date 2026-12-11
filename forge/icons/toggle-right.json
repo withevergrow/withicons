@@ -1,0 +1,58 @@
+{
+  "name": "toggle-right",
+  "category": "actions",
+  "description": "A switch with its knob pushed to the right and an on mark, for a setting that is switched on.",
+  "aliases": [
+    "switch-right",
+    "on-switch",
+    "enabled-toggle",
+    "toggle-enabled",
+    "turn-on",
+    "active-switch",
+    "toggle-active"
+  ],
+  "synonyms": [
+    "on",
+    "enabled",
+    "active",
+    "switch",
+    "toggle",
+    "setting",
+    "preference",
+    "true",
+    "yes",
+    "activate",
+    "power on",
+    "checked",
+    "option",
+    "toggle on",
+    "switch on"
+  ],
+  "tags": [
+    "toggle",
+    "switch",
+    "on",
+    "settings",
+    "control"
+  ],
+  "paths": [
+    {
+      "d": "M9 5.5 H15 A6.5 6.5 0 0 1 15 18.5 H9 A6.5 6.5 0 0 1 9 5.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17.5 12 A2.5 2.5 0 1 1 12.5 12 A2.5 2.5 0 1 1 17.5 12 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M7.5 10.5 V13.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M9 5.5 H15 A6.5 6.5 0 0 1 15 18.5 H9 A6.5 6.5 0 0 1 9 5.5 Z M18.5 12 A3.5 3.5 0 1 1 11.5 12 A3.5 3.5 0 1 1 18.5 12 Z"
+  ],
+  "cutouts": [
+    "M7.5 10.5 V13.5"
+  ]
+}

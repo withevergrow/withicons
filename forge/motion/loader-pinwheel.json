@@ -1,0 +1,44 @@
+{
+  "name": "loader-pinwheel",
+  "intent": "the pinwheel blades whirl round while something loads",
+  "loop": {
+    "preset": "spin",
+    "origin": [
+      12,
+      12
+    ],
+    "duration": 1.4
+  },
+  "hover": {
+    "preset": "spin-once",
+    "origin": [
+      12,
+      12
+    ],
+    "duration": 0.8
+  },
+  "deco": "still",
+  "alt": [
+    {
+      "preset": "tick",
+      "origin": [
+        12,
+        12
+      ],
+      "steps": 6
+    },
+    {
+      "preset": "breathe"
+    }
+  ],
+  "swap": [
+    {
+      "to": "check",
+      "effect": "morph"
+    },
+    {
+      "to": "loader-circle",
+      "effect": "fade"
+    }
+  ]
+}

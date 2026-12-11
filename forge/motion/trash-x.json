@@ -1,0 +1,52 @@
+{
+  "name": "trash-x",
+  "intent": "the bin rattles as it is emptied for good",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      21
+    ],
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8,
+    "duration": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "pulse",
+      "origin": [
+        12,
+        14
+      ],
+      "amount": 0.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "wiggle",
+      "origin": [
+        12,
+        21
+      ]
+    },
+    {
+      "preset": "bounce",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "trash",
+      "effect": "fade"
+    },
+    {
+      "to": "check",
+      "effect": "morph"
+    }
+  ]
+}

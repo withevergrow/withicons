@@ -1,0 +1,42 @@
+{
+  "name": "arrow-down-up",
+  "intent": "the arrows bob up and down as the order flips",
+  "loop": {
+    "preset": "nudge",
+    "dir": 90,
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "flip",
+    "duration": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 270,
+      "amount": 0.6,
+      "duration": 2.4,
+      "delay": 0.08
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nod"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "arrow-right-left",
+      "effect": "rotate"
+    },
+    {
+      "to": "arrow-up-down",
+      "effect": "fade"
+    }
+  ]
+}

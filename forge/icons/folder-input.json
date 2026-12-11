@@ -1,0 +1,67 @@
+{
+  "name": "folder-input",
+  "category": "files",
+  "description": "A folder with an arrow entering through its left wall for importing into a directory or moving files in.",
+  "aliases": [
+    "folder-in",
+    "import-folder",
+    "move-to-folder",
+    "folder-enter",
+    "into-folder",
+    "folder-incoming",
+    "incoming-folder",
+    "file-to-folder",
+    "folder-receive"
+  ],
+  "tags": [
+    "folder",
+    "import",
+    "input",
+    "arrow",
+    "move",
+    "incoming"
+  ],
+  "paths": [
+    {
+      "d": "M8 11 V7 A2 2 0 0 1 10 5 H13.5 L15.5 7 H19.5 A2 2 0 0 1 21.5 9 V18 A2 2 0 0 1 19.5 20 H10 A2 2 0 0 1 8 18 V16",
+      "plate": "K"
+    },
+    {
+      "d": "M2.5 13.5 H15",
+      "plate": "A"
+    },
+    {
+      "d": "M12.5 11 L15 13.5 L12.5 16",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M10 5 H13.5 L15.5 7 H19.5 A2 2 0 0 1 21.5 9 V18 A2 2 0 0 1 19.5 20 H10 A2 2 0 0 1 8 18 V7 A2 2 0 0 1 10 5 Z"
+  ],
+  "cutouts": [
+    "M8.5 13.5 H15",
+    "M12.5 11 L15 13.5 L12.5 16"
+  ],
+  "synonyms": [
+    "import",
+    "move in",
+    "move to",
+    "put in",
+    "add to folder",
+    "save to folder",
+    "file away",
+    "archive into",
+    "drop in",
+    "incoming",
+    "inbox",
+    "receive",
+    "ingest",
+    "load",
+    "upload to folder",
+    "sort into",
+    "organize",
+    "organise",
+    "collect",
+    "inbound"
+  ]
+}

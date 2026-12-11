@@ -1,0 +1,57 @@
+{
+  "name": "iron",
+  "category": "home",
+  "description": "A clothes iron with a pointed soleplate, handle and steam puffs, for ironing, laundry and garment care.",
+  "aliases": [
+    "clothes-iron",
+    "steam-iron",
+    "ironing",
+    "flat-iron",
+    "pressing",
+    "garment-care"
+  ],
+  "tags": [
+    "home",
+    "laundry",
+    "appliance",
+    "clothing",
+    "housework"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 17.5 C3 13 6.5 10.5 11 10.5 H19.5 A2 2 0 0 1 21.5 12.5 V17.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M9.5 10.5 V8.5 A2.5 2.5 0 0 1 12 6 H19.5 A2 2 0 0 1 21.5 8 V10.5",
+      "plate": "K"
+    },
+    {
+      "d": "M6 20.5 H8 M11 20.5 H13 M16 20.5 H18",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M2.5 17.5 C3 13 6.5 10.5 11 10.5 H19.5 A2 2 0 0 1 21.5 12.5 V17.5 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "iron clothes",
+    "laundry",
+    "wrinkles",
+    "crease",
+    "steam",
+    "ironing board",
+    "dry cleaning",
+    "housework",
+    "chores",
+    "shirt",
+    "clothing care",
+    "laundry symbol",
+    "smooth",
+    "appliance",
+    "tailor",
+    "dry cleaner",
+    "press"
+  ]
+}

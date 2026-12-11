@@ -1,0 +1,43 @@
+{
+  "name": "hot-dog",
+  "intent": "the sausage shuffles in its bun, ready to serve",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.35,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 325,
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "wiggle"
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "burger",
+      "effect": "fade"
+    },
+    {
+      "to": "hot-dog@solid",
+      "effect": "scale"
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "name": "cassette-tape",
+  "category": "media",
+  "description": "A cassette tape with two reels and a tape window, for mixtapes, audio recordings and retro music.",
+  "aliases": [
+    "cassette",
+    "mixtape",
+    "audio-tape",
+    "compact-cassette",
+    "tape-cassette",
+    "audio-cassette",
+    "mix-tape"
+  ],
+  "synonyms": [
+    "music",
+    "retro",
+    "recording",
+    "audio",
+    "playlist",
+    "eighties",
+    "80s",
+    "90s",
+    "walkman",
+    "analog",
+    "vintage",
+    "tape deck",
+    "podcast"
+  ],
+  "tags": [
+    "music",
+    "audio",
+    "retro",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M4 4 H20 A2 2 0 0 1 22 6 V18 A2 2 0 0 1 20 20 H4 A2 2 0 0 1 2 18 V6 A2 2 0 0 1 4 4 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M10 10 A2 2 0 1 1 6 10 A2 2 0 1 1 10 10 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M18 10 A2 2 0 1 1 14 10 A2 2 0 1 1 18 10 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M6 20 L7.5 16 H16.5 L18 20",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4 4 H20 A2 2 0 0 1 22 6 V18 A2 2 0 0 1 20 20 H4 A2 2 0 0 1 2 18 V6 A2 2 0 0 1 4 4 Z"
+  ],
+  "cutouts": [
+    "M10.75 10 A2.75 2.75 0 1 1 5.25 10 A2.75 2.75 0 1 1 10.75 10 Z M9.25 10 A1.25 1.25 0 1 1 6.75 10 A1.25 1.25 0 1 1 9.25 10 Z",
+    "M18.75 10 A2.75 2.75 0 1 1 13.25 10 A2.75 2.75 0 1 1 18.75 10 Z M17.25 10 A1.25 1.25 0 1 1 14.75 10 A1.25 1.25 0 1 1 17.25 10 Z",
+    "M6 20 L7.5 16 H16.5 L18 20"
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "a-arrow-down",
+  "intent": "the letter shrinks as the arrow pushes down",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 90
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "a-arrow-up",
+      "effect": "flip"
+    },
+    {
+      "to": "type",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 90,
+      "amount": 1.2
+    }
+  }
+}

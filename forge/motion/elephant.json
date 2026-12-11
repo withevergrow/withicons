@@ -1,0 +1,35 @@
+{
+  "name": "elephant",
+  "intent": "sways its trunk heavily from side to side",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.5,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "bounce",
+    "amount": 0.6
+  },
+  "alt": [
+    {
+      "preset": "tada"
+    },
+    {
+      "preset": "breathe"
+    }
+  ],
+  "swap": [
+    {
+      "to": "elephant@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "whale",
+      "effect": "fade"
+    }
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "name": "rat",
+  "category": "nature",
+  "description": "A rat in side view with a round ear, pointed nose and long curling tail, for rodents, pests, pets and the zodiac.",
+  "aliases": [
+    "rodent",
+    "mice",
+    "pest",
+    "vermin",
+    "year-of-the-rat",
+    "rat-zodiac",
+    "hamster",
+    "pet-rat"
+  ],
+  "synonyms": [
+    "rats",
+    "mouse trap",
+    "pest control",
+    "exterminator",
+    "infestation",
+    "sewer",
+    "lab rat",
+    "test subject",
+    "experiment",
+    "gerbil",
+    "guinea pig",
+    "pet",
+    "chinese zodiac",
+    "lunar new year",
+    "squeak",
+    "cheese",
+    "snitch",
+    "animal",
+    "wildlife",
+    "ratt",
+    "mouce"
+  ],
+  "tags": [
+    "animal",
+    "rodent",
+    "pest",
+    "pet",
+    "zodiac"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 16.5 C3.5 12 7 9 11.5 9 C14.5 9 17 10.5 19 12.75 L21.5 14.75 C21.5 15.75 20.75 16.5 19.5 16.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M11 9.1 A2.6 2.6 0 1 1 15.75 10.4",
+      "plate": "A"
+    },
+    {
+      "d": "M3.5 16.5 C2.5 19 4 21 6.5 20.25 C8.5 19.5 10 19 12.5 19.5",
+      "plate": "A"
+    },
+    {
+      "d": "M17.25 12.75 V13.25",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 16.5 C3.5 12 7 9 11.5 9 C14.5 9 17 10.5 19 12.75 L21.5 14.75 C21.5 15.75 20.75 16.5 19.5 16.5 Z",
+    "M11 9.1 A2.6 2.6 0 1 1 15.75 10.4 Z"
+  ],
+  "cutouts": [
+    "M18 13 A0.75 0.75 0 1 1 16.5 13 A0.75 0.75 0 1 1 18 13 Z"
+  ]
+}

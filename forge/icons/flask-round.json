@@ -1,0 +1,61 @@
+{
+  "name": "flask-round",
+  "category": "development",
+  "description": "A round-bottomed laboratory flask half filled with liquid, for chemistry, experiments and testing.",
+  "aliases": [
+    "round-flask",
+    "round-bottom-flask",
+    "florence-flask",
+    "boiling-flask",
+    "potion-bottle",
+    "chemistry-flask"
+  ],
+  "tags": [
+    "science",
+    "laboratory",
+    "chemistry",
+    "experiment",
+    "test",
+    "lab"
+  ],
+  "paths": [
+    {
+      "d": "M10 3 V8.8 A6.5 6.5 0 1 0 14 8.8 V3",
+      "plate": "K"
+    },
+    {
+      "d": "M8.5 3 H15.5",
+      "plate": "K"
+    },
+    {
+      "d": "M5.5 15 H18.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M10 3 H14 V8.8 A6.5 6.5 0 1 1 10 8.8 Z"
+  ],
+  "cutouts": [
+    "M4.5 15 H19.5"
+  ],
+  "synonyms": [
+    "chemistry",
+    "lab",
+    "laboratory",
+    "science",
+    "scientist",
+    "experiment",
+    "research",
+    "test",
+    "testing",
+    "beta",
+    "labs feature",
+    "potion",
+    "brew",
+    "alchemy",
+    "liquid",
+    "chemical",
+    "reaction",
+    "beaker"
+  ]
+}

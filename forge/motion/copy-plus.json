@@ -1,0 +1,51 @@
+{
+  "name": "copy-plus",
+  "intent": "a new copy slides out and the plus pops in",
+  "loop": {
+    "preset": "nudge",
+    "dir": 45,
+    "amount": 0.25,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "pop",
+    "duration": 0.5
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 225,
+      "amount": 0.25,
+      "duration": 2.6,
+      "delay": 0.06
+    },
+    "S": {
+      "preset": "pulse",
+      "origin": [
+        15,
+        15
+      ],
+      "amount": 0.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "nudge",
+      "dir": 45
+    }
+  ],
+  "swap": [
+    {
+      "to": "copy-check",
+      "effect": "scale"
+    },
+    {
+      "to": "copy",
+      "effect": "fade"
+    }
+  ]
+}

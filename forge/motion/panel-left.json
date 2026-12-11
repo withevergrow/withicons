@@ -1,0 +1,36 @@
+{
+  "name": "panel-left",
+  "intent": "the side panel slides in and out",
+  "loop": {
+    "preset": "nudge",
+    "dir": 180,
+    "amount": 0.5,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "sidebar",
+      "effect": "fade"
+    },
+    {
+      "to": "panel-right",
+      "effect": "flip"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 180,
+      "amount": 1.2
+    }
+  }
+}

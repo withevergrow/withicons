@@ -1,0 +1,68 @@
+{
+  "name": "book-heart",
+  "category": "education",
+  "description": "A closed book with a heart on its cover, for favourite reads, romance novels, wishlists and books you love.",
+  "aliases": [
+    "book-love",
+    "love-book",
+    "romance-novel",
+    "liked-books",
+    "book-favorite"
+  ],
+  "synonyms": [
+    "book",
+    "novel",
+    "love story",
+    "romantic",
+    "favorites",
+    "favourites",
+    "saved books",
+    "wishlist",
+    "bookmark",
+    "library",
+    "reading",
+    "reader",
+    "bookworm",
+    "book club",
+    "diary",
+    "journal",
+    "valentine",
+    "poetry",
+    "love letters",
+    "guestbook",
+    "heart",
+    "like",
+    "bok heart",
+    "favorite book",
+    "favourite book",
+    "romance",
+    "reading list"
+  ],
+  "tags": [
+    "book",
+    "education",
+    "love",
+    "favorite",
+    "reading"
+  ],
+  "paths": [
+    {
+      "d": "M4.5 19 V5 A2.5 2.5 0 0 1 7 2.5 H18 A1.5 1.5 0 0 1 19.5 4 V20 A1.5 1.5 0 0 1 18 21.5 H7 A2.5 2.5 0 0 1 4.5 19 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M19.5 16.5 H7 A2.5 2.5 0 0 0 4.5 19",
+      "plate": "K"
+    },
+    {
+      "d": "M12 13.05 C12 13.05 8.4 10.93 8.4 8.41 C8.4 7.33 9.24 6.45 10.32 6.45 C11.04 6.45 11.64 6.85 12 7.45 C12.36 6.85 12.96 6.45 13.68 6.45 C14.76 6.45 15.6 7.33 15.6 8.41 C15.6 10.93 12 13.05 12 13.05 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4.5 19 V5 A2.5 2.5 0 0 1 7 2.5 H18 A1.5 1.5 0 0 1 19.5 4 V16.5 H7 A2.5 2.5 0 0 0 4.5 19 Z"
+  ],
+  "cutouts": [
+    "M12 13.05 C12 13.05 8.4 10.93 8.4 8.41 C8.4 7.33 9.24 6.45 10.32 6.45 C11.04 6.45 11.64 6.85 12 7.45 C12.36 6.85 12.96 6.45 13.68 6.45 C14.76 6.45 15.6 7.33 15.6 8.41 C15.6 10.93 12 13.05 12 13.05 Z"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "banknote-arrow-up",
+  "category": "commerce",
+  "description": "A banknote with an upward arrow for sending money, withdrawals or rising income.",
+  "aliases": [
+    "send-money",
+    "withdraw",
+    "cash-withdrawal",
+    "money-up",
+    "income-up",
+    "banknote-up",
+    "money-out",
+    "withdrawal"
+  ],
+  "tags": [
+    "money",
+    "cash",
+    "banknote",
+    "arrow",
+    "finance",
+    "transfer"
+  ],
+  "synonyms": [
+    "send money",
+    "withdraw cash",
+    "cash out",
+    "transfer out",
+    "income",
+    "raise",
+    "salary increase",
+    "profit",
+    "earnings up",
+    "price up",
+    "inflation",
+    "deposit",
+    "upload money",
+    "payment sent",
+    "outgoing payment",
+    "growth",
+    "revenue",
+    "bill",
+    "currency"
+  ],
+  "paths": [
+    {
+      "d": "M12.5 17 H4 A2 2 0 0 1 2 15 V6 A2 2 0 0 1 4 4 H20 A2 2 0 0 1 22 6 V11",
+      "plate": "K"
+    },
+    {
+      "d": "M14.5 10.5 A2.5 2.5 0 1 1 9.5 10.5 A2.5 2.5 0 1 1 14.5 10.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M5.75 10.5 H6.25",
+      "plate": "A"
+    },
+    {
+      "d": "M18.5 21.5 V14.5",
+      "plate": "S"
+    },
+    {
+      "d": "M15.5 17.5 L18.5 14.5 L21.5 17.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 4 H20 A2 2 0 0 1 22 6 V11 C17.5 11 13.5 13 12.5 17 H4 A2 2 0 0 1 2 15 V6 A2 2 0 0 1 4 4 Z"
+  ],
+  "cutouts": [
+    "M15.25 10.5 A3.25 3.25 0 1 1 8.75 10.5 A3.25 3.25 0 1 1 15.25 10.5 Z M13.75 10.5 A1.75 1.75 0 1 1 10.25 10.5 A1.75 1.75 0 1 1 13.75 10.5 Z",
+    "M5.75 10.5 H6.25"
+  ]
+}

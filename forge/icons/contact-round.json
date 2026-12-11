@@ -1,0 +1,62 @@
+{
+  "name": "contact-round",
+  "category": "users",
+  "description": "A contact card with a round-headed person, sitting on a stack of cards, for contacts and address books.",
+  "aliases": [
+    "contact-card-round",
+    "round-contact",
+    "person-card-round",
+    "vcard-round",
+    "contact-person-round",
+    "contact-entry",
+    "address-card"
+  ],
+  "synonyms": [
+    "contacts",
+    "address book",
+    "phonebook",
+    "directory",
+    "rolodex",
+    "people",
+    "person",
+    "vcard",
+    "business card",
+    "contact details",
+    "contact info",
+    "profile",
+    "member card",
+    "customer"
+  ],
+  "tags": [
+    "contact",
+    "card",
+    "person",
+    "address-book",
+    "profile"
+  ],
+  "paths": [
+    {
+      "d": "M6.5 6.5 H17.5 A3.5 3.5 0 0 1 21 10 V18 A3.5 3.5 0 0 1 17.5 21.5 H6.5 A3.5 3.5 0 0 1 3 18 V10 A3.5 3.5 0 0 1 6.5 6.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6.5 2.5 H17.5",
+      "plate": "K"
+    },
+    {
+      "d": "M14.5 12 A2.5 2.5 0 1 1 9.5 12 A2.5 2.5 0 1 1 14.5 12 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M7 21.5 A5 4 0 0 1 17 21.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M6.5 6.5 H17.5 A3.5 3.5 0 0 1 21 10 V18 A3.5 3.5 0 0 1 17.5 21.5 H6.5 A3.5 3.5 0 0 1 3 18 V10 A3.5 3.5 0 0 1 6.5 6.5 Z"
+  ],
+  "cutouts": [
+    "M15.25 12 A3.25 3.25 0 1 1 8.75 12 A3.25 3.25 0 1 1 15.25 12 Z",
+    "M6 21.5 A6 5 0 0 1 18 21.5 Z"
+  ]
+}

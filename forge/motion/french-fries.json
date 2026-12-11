@@ -1,0 +1,52 @@
+{
+  "name": "french-fries",
+  "intent": "the fries poke up out of the carton like they are fresh",
+  "loop": {
+    "preset": "breathe",
+    "origin": [
+      12,
+      21.5
+    ],
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      21.5
+    ],
+    "amount": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "rise",
+      "amount": 0.3,
+      "duration": 1.8,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "tada",
+      "amount": 0.6
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "burger",
+      "effect": "slide-left"
+    },
+    {
+      "to": "french-fries@solid",
+      "effect": "scale"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "name": "abacus",
+  "intent": "beads click along the rods like counting",
+  "loop": {
+    "preset": "type",
+    "amount": 0.8,
+    "duration": 1.2
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.8,
+    "duration": 0.6
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "tick",
+      "steps": 4
+    }
+  ],
+  "swap": [
+    {
+      "to": "calculator",
+      "effect": "fade"
+    },
+    {
+      "to": "abacus@solid",
+      "effect": "scale"
+    }
+  ]
+}

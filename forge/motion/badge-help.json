@@ -1,0 +1,40 @@
+{
+  "name": "badge-help",
+  "intent": "the seal tilts curiously, wondering what this is",
+  "loop": {
+    "preset": "tilt",
+    "amount": 0.5,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "wiggle",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nod",
+      "amount": 0.6,
+      "duration": 3.2,
+      "delay": 0.2
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "swivel"
+    }
+  ],
+  "swap": [
+    {
+      "to": "badge-info",
+      "effect": "flip"
+    },
+    {
+      "to": "badge-check",
+      "effect": "scale"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "person-walking",
+  "intent": "strolls along at an easy pace, steps forward on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.35,
+    "duration": 1.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.8,
+    "duration": 0.8
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pass",
+      "dir": 0
+    },
+    {
+      "preset": "sway",
+      "origin": [
+        12,
+        21
+      ],
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "person-running",
+      "effect": "fade"
+    },
+    {
+      "to": "person-standing",
+      "effect": "fade"
+    },
+    {
+      "to": "person-walking@solid",
+      "effect": "scale"
+    }
+  ]
+}

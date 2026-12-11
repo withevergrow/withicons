@@ -1,0 +1,36 @@
+{
+  "name": "monitor-speaker",
+  "intent": "the speaker thumps to the beat beside the screen",
+  "loop": {
+    "preset": "pulse",
+    "amount": 0.6,
+    "duration": 1.2
+  },
+  "hover": {
+    "preset": "beat"
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "monitor",
+      "effect": "fade"
+    },
+    {
+      "to": "speaker",
+      "effect": "slide-left"
+    }
+  ],
+  "parts": {
+    "S": {
+      "preset": "beat",
+      "amount": 1.3
+    }
+  }
+}

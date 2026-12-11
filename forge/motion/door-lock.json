@@ -1,0 +1,60 @@
+{
+  "name": "door-lock",
+  "intent": "the door stays shut, the padlock jiggles when you try it",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.25,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.55
+  },
+  "parts": {
+    "S": {
+      "preset": "nod",
+      "amount": 0.4,
+      "origin": [
+        17.5,
+        21
+      ],
+      "duration": 3.4,
+      "delay": 0.15
+    },
+    "A": {
+      "preset": "nod",
+      "amount": 0.4,
+      "origin": [
+        17.5,
+        21
+      ],
+      "duration": 3.4,
+      "delay": 0.15
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pulse",
+      "amount": 0.5
+    },
+    {
+      "preset": "wiggle",
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "door-closed",
+      "effect": "fade"
+    },
+    {
+      "to": "door-open",
+      "effect": "flip"
+    },
+    {
+      "to": "unlock",
+      "effect": "morph"
+    }
+  ]
+}

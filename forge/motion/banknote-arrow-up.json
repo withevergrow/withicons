@@ -1,0 +1,46 @@
+{
+  "name": "banknote-arrow-up",
+  "intent": "the arrow lifts the money up and away",
+  "loop": {
+    "preset": "float",
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 270,
+    "amount": 1
+  },
+  "parts": {
+    "S": {
+      "preset": "rise",
+      "origin": [
+        18.5,
+        18
+      ],
+      "amount": 0.8,
+      "delay": 0.05
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "rise",
+      "amount": 0.6
+    },
+    {
+      "preset": "flip",
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "banknote",
+      "effect": "fade"
+    },
+    {
+      "to": "banknote-arrow-up@solid",
+      "effect": "scale"
+    }
+  ]
+}

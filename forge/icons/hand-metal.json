@@ -1,0 +1,65 @@
+{
+  "name": "hand-metal",
+  "category": "users",
+  "description": "A hand making the rock-on horns sign with the index and little finger raised.",
+  "aliases": [
+    "rock-on",
+    "horns",
+    "devil-horns",
+    "metal-hand",
+    "rock-hand",
+    "sign-of-the-horns",
+    "rock-and-roll",
+    "heavy-metal"
+  ],
+  "tags": [
+    "hand",
+    "gesture",
+    "music",
+    "rock",
+    "concert",
+    "emoji"
+  ],
+  "synonyms": [
+    "rock",
+    "metal",
+    "rock n roll",
+    "concert",
+    "gig",
+    "festival",
+    "music",
+    "band",
+    "headbang",
+    "awesome",
+    "cool",
+    "party",
+    "gesture",
+    "hand sign",
+    "emoji",
+    "horns up",
+    "mano cornuta",
+    "punk",
+    "guitar",
+    "fan"
+  ],
+  "paths": [
+    {
+      "d": "M10.5 11.5 L9 4.5 A2.1 2.1 0 0 0 5 5.5 L6.5 12.5 V16 A5.5 5.5 0 0 0 12 21.5 H13 A5 5 0 0 0 18 16.5 V13.5 L19 6.5 A2.1 2.1 0 0 0 15 5.5 L13.5 12",
+      "plate": "K"
+    },
+    {
+      "d": "M10.5 11.5 A1.6 1.6 0 0 1 13.5 12",
+      "plate": "A"
+    },
+    {
+      "d": "M6.5 15.5 H11.5 A2 2 0 0 0 13.5 13.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5 5.5 A2.1 2.1 0 0 1 9 4.5 L10.5 11.5 A1.6 1.6 0 0 1 13.5 12 L15 5.5 A2.1 2.1 0 0 1 19 6.5 L18 13.5 V16.5 A5 5 0 0 1 13 21.5 H12 A5.5 5.5 0 0 1 6.5 16 V12.5 Z"
+  ],
+  "cutouts": [
+    "M6.5 15.5 H11.5 A2 2 0 0 0 13.5 13.5"
+  ]
+}

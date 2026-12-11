@@ -1,0 +1,64 @@
+{
+  "name": "shoe",
+  "category": "objects",
+  "description": "A sneaker seen from the side with laces and a thick sole, for footwear, fashion, shops and walking.",
+  "aliases": [
+    "sneaker",
+    "sneakers",
+    "trainer",
+    "trainers",
+    "footwear",
+    "running-shoe",
+    "kicks",
+    "shoes"
+  ],
+  "tags": [
+    "objects",
+    "clothing",
+    "fashion",
+    "footwear",
+    "shopping"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 5.5 H7.5 A1 1 0 0 1 8.5 6.5 C8.5 8.5 10 10 12 11 L17.5 13 C20 13.5 21.5 15 21.5 17 V18 A1.5 1.5 0 0 1 20 19.5 H4 A1.5 1.5 0 0 1 2.5 18 V6.5 A1 1 0 0 1 3.5 5.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M2.5 16 H21.5",
+      "plate": "A"
+    },
+    {
+      "d": "M11.5 11 L10.25 13 M14.75 12.25 L13.75 14",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 5.5 H7.5 A1 1 0 0 1 8.5 6.5 C8.5 8.5 10 10 12 11 L17.5 13 C20 13.5 21.5 15 21.5 17 V18 A1.5 1.5 0 0 1 20 19.5 H4 A1.5 1.5 0 0 1 2.5 18 V6.5 A1 1 0 0 1 3.5 5.5 Z"
+  ],
+  "cutouts": [
+    "M2.5 16 H21.5",
+    "M11.5 11 L10.25 13",
+    "M14.75 12.25 L13.75 14"
+  ],
+  "synonyms": [
+    "sneeker",
+    "shoe store",
+    "shoe shop",
+    "fashion",
+    "clothing",
+    "apparel",
+    "walk",
+    "walking",
+    "running",
+    "jogging",
+    "steps",
+    "gym shoes",
+    "tennis shoes",
+    "boot",
+    "laces",
+    "sole",
+    "streetwear",
+    "sport shoe"
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "scan-line",
+  "intent": "the laser line sweeps through the frame",
+  "loop": {
+    "preset": "pulse",
+    "amount": 0.6,
+    "duration": 1.8
+  },
+  "hover": {
+    "preset": "zoom",
+    "amount": 0.6,
+    "duration": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 270,
+      "amount": 1.6,
+      "duration": 1.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "breathe"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "scan",
+      "effect": "fade"
+    },
+    {
+      "to": "check",
+      "effect": "morph"
+    }
+  ]
+}

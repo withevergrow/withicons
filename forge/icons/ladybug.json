@@ -1,0 +1,78 @@
+{
+  "name": "ladybug",
+  "category": "nature",
+  "description": "A ladybug seen from above with a spotted shell, head and antennae, for gardens, luck, spring and little bugs.",
+  "aliases": [
+    "ladybird",
+    "lady-beetle",
+    "ladybird-beetle",
+    "lucky-bug",
+    "coccinellid",
+    "bug-spots"
+  ],
+  "synonyms": [
+    "ladybugs",
+    "ladybirds",
+    "lady bug",
+    "lady bird",
+    "bugs",
+    "spots",
+    "spotted",
+    "red beetle",
+    "good luck",
+    "lucky",
+    "garden",
+    "gardening",
+    "aphids",
+    "spring",
+    "summer",
+    "nature",
+    "kids",
+    "cute",
+    "debug",
+    "ladybig",
+    "ladybugg",
+    "beetle",
+    "insect"
+  ],
+  "tags": [
+    "animal",
+    "insect",
+    "garden",
+    "nature",
+    "spring"
+  ],
+  "paths": [
+    {
+      "d": "M19.5 13.5 A7.5 7.5 0 1 1 4.5 13.5 A7.5 7.5 0 1 1 19.5 13.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8.5 7 A3.5 3.5 0 0 1 15.5 7",
+      "plate": "A"
+    },
+    {
+      "d": "M10 4 L8.5 2.5 M14 4 L15.5 2.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12 7 V21",
+      "plate": "A"
+    },
+    {
+      "d": "M9.25 12 A1.25 1.25 0 1 1 6.75 12 A1.25 1.25 0 1 1 9.25 12 Z M17.25 12 A1.25 1.25 0 1 1 14.75 12 A1.25 1.25 0 1 1 17.25 12 Z M9.25 17 A1 1 0 1 1 7.25 17 A1 1 0 1 1 9.25 17 Z M16.75 17 A1 1 0 1 1 14.75 17 A1 1 0 1 1 16.75 17 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M19.5 13.5 A7.5 7.5 0 1 1 4.5 13.5 A7.5 7.5 0 1 1 19.5 13.5 Z",
+    "M8.5 7 A3.5 3.5 0 0 1 15.5 7 Z"
+  ],
+  "cutouts": [
+    "M12 6.5 V21",
+    "M9.25 12 A1.25 1.25 0 1 1 6.75 12 A1.25 1.25 0 1 1 9.25 12 Z",
+    "M17.25 12 A1.25 1.25 0 1 1 14.75 12 A1.25 1.25 0 1 1 17.25 12 Z",
+    "M9.25 17 A1 1 0 1 1 7.25 17 A1 1 0 1 1 9.25 17 Z",
+    "M16.75 17 A1 1 0 1 1 14.75 17 A1 1 0 1 1 16.75 17 Z"
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "camera-plus",
+  "intent": "the plus badge pops, inviting you to snap a new photo",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop",
+    "amount": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "pulse",
+      "origin": [
+        17.5,
+        17.5
+      ],
+      "amount": 0.7,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "flicker"
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "camera",
+      "effect": "scale"
+    },
+    {
+      "to": "check",
+      "effect": "morph"
+    }
+  ]
+}

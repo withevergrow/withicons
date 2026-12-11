@@ -1,0 +1,52 @@
+{
+  "name": "forklift",
+  "intent": "rolls along the warehouse floor, lifts its forks on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.8,
+    "duration": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 270,
+      "amount": 0.4,
+      "delay": 0.05
+    }
+  },
+  "deco": "still",
+  "alt": [
+    {
+      "preset": "rock",
+      "origin": [
+        9,
+        21
+      ],
+      "amount": 0.4
+    },
+    {
+      "preset": "bounce",
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "package",
+      "effect": "slide-up"
+    },
+    {
+      "to": "truck",
+      "effect": "slide-left"
+    },
+    {
+      "to": "forklift@solid",
+      "effect": "scale"
+    }
+  ]
+}

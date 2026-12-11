@@ -1,0 +1,41 @@
+{
+  "name": "hand-helping",
+  "intent": "reaches out gently, offers a hand on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.5,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 0.8
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "rock",
+      "amount": 0.5,
+      "origin": [
+        3,
+        14
+      ]
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "hand-heart",
+      "effect": "fade"
+    },
+    {
+      "to": "handshake",
+      "effect": "morph"
+    },
+    {
+      "to": "hand-helping@solid",
+      "effect": "scale"
+    }
+  ]
+}

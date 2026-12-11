@@ -1,0 +1,49 @@
+{
+  "name": "git-cherry-pick",
+  "intent": "a picked commit drops along the arrow onto the main branch",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.25,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 90,
+    "amount": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "nudge",
+      "dir": 90,
+      "amount": 0.6,
+      "duration": 2.8,
+      "delay": 0.1
+    },
+    "A": {
+      "preset": "pulse",
+      "amount": 0.5,
+      "duration": 2.8,
+      "delay": 0
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "draw",
+      "duration": 1
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "git-commit",
+      "effect": "fade"
+    },
+    {
+      "to": "git-merge",
+      "effect": "morph"
+    }
+  ]
+}

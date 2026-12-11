@@ -1,0 +1,48 @@
+{
+  "name": "spray-can",
+  "intent": "shakes like a can being rattled before it sprays",
+  "loop": {
+    "preset": "wiggle",
+    "origin": [
+      8,
+      21
+    ],
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8,
+    "duration": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "twinkle",
+      "amount": 0.8,
+      "duration": 1.6
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "tilt",
+      "origin": [
+        8,
+        21
+      ]
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "paintbrush",
+      "effect": "fade"
+    },
+    {
+      "to": "spray-can@solid",
+      "effect": "scale"
+    }
+  ]
+}

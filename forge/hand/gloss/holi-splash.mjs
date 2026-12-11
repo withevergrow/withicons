@@ -1,91 +1,39 @@
-// forge/hand/gloss/holi-splash.mjs — a fat colour splat: a stretched, lumpy core thrown out into uneven tapered arms (some
-// beaded, some blunt), a three-lobed inner splat in a groove, and three teardrops flying off: the earlier round core with
-// evenly spaced ball-tipped tendrils read as a germ or a sun, and its round inner splat as an eyeball.
-import { N, NN, gx, contours, ringsToD } from '../../styles/_gloss-field.mjs'
-const LX = -0.55 / Math.hypot(0.55, 0.835), LY = -0.835 / Math.hypot(0.55, 0.835)   // the style's one light
-const sstep = (a, b, x) => { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t) }
-const segD = (x, y, ax, ay, bx, by) => { const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy || 1e-9; const t = Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)); return [Math.hypot(x - ax - t * dx, y - ay - t * dy), t] }
-const circ = (cx, cy, r) => (x, y) => Math.hypot(x - cx, y - cy) - r
-const cap = (ax, ay, bx, by, r) => (x, y) => segD(x, y, ax, ay, bx, by)[0] - r
-const poly = (P, r = 0) => (x, y) => {
-  let d = Infinity, s = false
-  for (let i = 0; i < P.length; i++) {
-    const a = P[i], b = P[(i + 1) % P.length]
-    d = Math.min(d, segD(x, y, a[0], a[1], b[0], b[1])[0])
-    if ((a[1] > y) !== (b[1] > y) && x < (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + a[0]) s = !s
-  }
-  return (s ? -d : d) - r
-}
-const smin = (a, b, k) => { const h = Math.max(k - Math.abs(a - b), 0) / k; return Math.min(a, b) - h * h * k / 4 }
-const join = (k, ...fs) => (x, y) => fs.reduce((v, f) => smin(v, f(x, y), k), Infinity)
-// a tapered highlight stroke along a polyline: round tips, widest in the middle
-const bean = (pts, w, tip = 0.1) => {
-  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
-  const T = L[L.length - 1]
-  return (x, y) => { let d = Infinity; for (let i = 1; i < pts.length; i++) { const [q, t] = segD(x, y, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]); const u = (L[i - 1] + t * (L[i] - L[i - 1])) / T; d = Math.min(d, q - (tip + (w - tip) * Math.sin(Math.PI * u))) } return d }
-}
-// the rim light: a hairline groove just inside the edges that face away from the light
-const rim = (f, depth = 0.6, half = 0.13, gate = () => 1) => (x, y) => {
-  const b = f(x, y); if (b > 0.2 || b < -1.4) return 9
-  const e = 0.05, nx = f(x + e, y) - f(x - e, y), ny = f(x, y + e) - f(x, y - e), l = Math.hypot(nx, ny) || 1
-  const w = half * sstep(0.3, 0.8, -(nx * LX + ny * LY) / l) * gate(x, y)
-  return w < 0.03 ? 9 : Math.abs(-b - depth) - w
-}
-const mass = (body, holes) => {
-  const F = new Float32Array(NN)
-  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) {
-    const x = gx(i), y = gx(j), b = body(x, y)
-    let v = -b
-    if (b < 0.3) for (const h of holes) v = Math.min(v, h(x, y))
-    F[j * N + i] = v
-  }
-  return ringsToD(contours(F, 0))
+// forge/hand/gloss/holi-splash.mjs — one bold colour splat: a lobed blob with three clean drips running down and two round
+// droplets flying off (wm-s, they twinkle); no interior detail. The splat itself (wm-a) carries the spin. The earlier
+// ragged splat with beaded tendrils and an inner splat was too busy at 24px.
+import { parsePath, circle } from '../../kernel/geom.mjs'
+import { setOf, unionSets, differenceSets, dilate, roundStrokeSet } from '../../kernel/bool.mjs'
+import gloss from '../../styles/gloss.mjs'
+
+// ---- kit: region sets lit by the gloss renderer itself (same vinyl mass, same carved light) ----------------
+const f2 = v => Math.round(v * 100) / 100
+const dedupe = r => r.filter((p, i) => { const q = r[(i + r.length - 1) % r.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-3 })
+const S = d => setOf(parsePath(d, 0.1).map(s => dedupe(s.pts)).filter(r => r.length > 2))
+const disc = (x, y, r) => setOf([circle(x, y, r, 0.1)])
+const bar = (pts, w) => roundStrokeSet(pts, w)
+const U = (...s) => unionSets(s.filter(x => x && x.length))
+const minus = (a, b, gap = 0) => differenceSets(a, gap ? dilate(b, gap) : b)
+const rot = (p, c, deg) => { const a = deg * Math.PI / 180, x = p[0] - c[0], y = p[1] - c[1]; return [f2(c[0] + x * Math.cos(a) - y * Math.sin(a)), f2(c[1] + x * Math.sin(a) + y * Math.cos(a))] }
+// one plate: region sets as fills, optional stroke paths (2.7u tubes), closed/open cutouts as path data or sets
+// (ring vertices are nudged off the field's grid rows: a vertex exactly on a scanline flips its even-odd fill)
+const nudge = set => set.map(r => r.map(p => [p[0] + 0.0031, p[1] + 0.0037]))
+function lit(name, cls, fills, { lines = [], cuts = [] } = {}) {
+  const F = fills.filter(s => s && s.length).map(nudge).map(set => ({ d: '', subs: set.map(r => ({ pts: r, closed: true })), set }))
+  const P = lines.map((d, i) => ({ id: 'p' + i, d, plate: 'K', subs: parsePath(d) }))
+  const C = cuts.map(c => typeof c === 'string' ? { d: c, subs: parsePath(c, 0.1) } : { d: '', subs: nudge(c).map(r => ({ pts: r, closed: true })) })
+  const sk = { name, paths: P, fills: F, cutouts: C, lines: P.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: 'K', pathId: p.id }))), fillSet: U(...F.map(f => f.set)) }
+  return gloss.render(sk).map(([t, a]) => [t, { ...a, class: cls }])
 }
 
-const tube = (pts, r0, r1) => {
-  const L = [0]; for (let i = 1; i < pts.length; i++) L.push(L[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]))
-  const T = L[L.length - 1]
-  return (x, y) => { let d = Infinity; for (let i = 1; i < pts.length; i++) { const [q, t] = segD(x, y, pts[i - 1][0], pts[i - 1][1], pts[i][0], pts[i][1]); const u = (L[i - 1] + t * (L[i] - L[i - 1])) / T; d = Math.min(d, q - (r0 + (r1 - r0) * u)) } return d }
-}
-const arc = (cx, cy, r, a0, a1, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)] })
-const at = (deg, r) => [12 + r * Math.cos(deg * Math.PI / 180), 12 + r * Math.sin(deg * Math.PI / 180)]
+const LOBES = [[12, 10.5, 6.4], [6.9, 8.6, 2.6], [10.6, 4.4, 2.3], [16.6, 5.9, 2.5], [18.2, 11.4, 2.3], [5.6, 13.4, 2.2], [15.9, 15.2, 2.4]]
+const DRIPS = [[8.5, 15.5, 19.25, 1.35], [12.25, 15.5, 21.25, 1.5], [15, 17, 18.6, 1.15]]
+const DOTS = [[3, 4.6, 1.2], [21.1, 17.1, 1.05], [20.75, 3.75, 0.8]]
 
-const tear = (cx, cy, r, tx, ty) => join(0.6, circ(cx, cy, r), tube([[tx, ty], [cx, cy]], 0.12, r * 0.92))
-const ell = (cx, cy, r, sx) => (x, y) => (Math.hypot((x - cx) / sx, y - cy) - r) * Math.min(sx, 1)
-
-// ---- the drawing -------------------------------------------------------------------------------------------
-// the core: an ellipse stretched ~10% wide with bumps of unequal size, so it never reads as a coin or a sun
-const BUMPS = [[-70, 5.0, 1.7], [-8, 5.4, 1.45], [70, 5.0, 2.0], [150, 5.3, 1.5], [228, 5.1, 1.85]]
-const core = join(1.1, ell(12, 12, 5.25, 1.1), circ(12.6, 11.5, 4.9), ...BUMPS.map(([a, r, b]) => { const c = at(a, r); return circ(c[0], c[1], b) }))
-// splash arms: [angle, tip radius, root half-width, bead radius or 0 for a blunt tip]; unequal lengths at uneven angles
-const ARMS = [[-112, 9.9, 1.35, 0.95], [-46, 8.1, 1.15, 0], [8, 10.0, 1.3, 0.85], [52, 7.9, 1.05, 0], [112, 9.6, 1.3, 0.9], [168, 8.0, 1.1, 0], [205, 9.7, 1.25, 0.8]]
-const TUBES = ARMS.map(([a, r, w, b]) => tube([at(a, 4.0), at(a, b ? r - b * 0.9 : r)], w, b ? 0.32 : 0.55))
-const body = join(0.9, core, ...TUBES, ...ARMS.filter(q => q[3]).map(([a, r, , b]) => { const q = at(a, r - b * 0.35); return circ(q[0], q[1], b) }))
-// flying drops: teardrops in the gaps between the arms, tails pointing back at the core
-const DROPS = [[-79, 10.0, 0.95], [-17, 9.9, 0.8], [84, 10.2, 0.9]]
-const dropF = DROPS.map(([g, r, b]) => { const c = at(g, r), t = at(g, r - b - 1.1); return tear(c[0], c[1], b, t[0], t[1]) })
-const drops = (x, y) => Math.min(...dropF.map(f => f(x, y)))
-// the inner splat: an irregular three-lobed blob, off-centre on a round heart that spins about (12, 12)
-const inner = join(0.6, circ(12, 12, 2.4), circ(14.15, 10.3, 1.5), circ(9.85, 14.25, 1.3), circ(14.75, 13.7, 0.95))
-// a groove parts the inner splat from the core all the way round (an echo of the splash), widest on the shadow side
-const emboss = (x, y) => {
-  const d = inner(x, y); if (d < -0.2 || d > 1.2) return 9
-  const e = 0.05, nx = inner(x + e, y) - inner(x - e, y), ny = inner(x, y + e) - inner(x, y - e), l = Math.hypot(nx, ny) || 1
-  const w = 0.2 + 0.12 * sstep(-0.5, 0.5, -(nx * LX + ny * LY) / l)   // all the way round, wider on the shadow side
-  return w < 0.03 ? 9 : Math.abs(d - 0.34) - w
-}
-
-export default function render() {
-  const k = mass(body, [
-    emboss,
-    circ(12, 12, 2.05),   // a round well under the inner splat: the splat covers it at every angle, so its sheen shows and never doubles
-    ...ARMS.filter(([a, , , b]) => b && (a < -90 || a > 180)).map(([a, r, , b]) => { const q = at(a, r - b * 0.35); return circ(q[0] - 0.3, q[1] - 0.3, 0.25) }),   // glints on the lit beads
-  ])
-  const a = mass(inner, [bean([[10.55, 12.55], [10.75, 11.3], [11.55, 10.5]], 0.38)])   // the inner sheen lives on the spinning part only
-  const s = mass(drops, DROPS.map(([g, r, b]) => { const c = at(g, r); return bean(arc(c[0], c[1], b * 0.55, 185, 262, 8), 0.17) }))
+export default function render(icon) {
+  const name = (icon && icon.name) || 'holi-splash'
+  const splat = U(...LOBES.map(([x, y, r]) => disc(x, y, r)), ...DRIPS.flatMap(([x, y0, y1, r]) => [bar([[x, y0], [x, y1]], r * 1.2), disc(x, y1, r)]))
   return [
-    ['path', { d: k, 'fill-rule': 'evenodd', class: 'wm-k' }],
-    ['path', { d: a, 'fill-rule': 'evenodd', class: 'wm-a' }],
-    ['path', { d: s, 'fill-rule': 'evenodd', class: 'wm-s' }],
+    ...lit(name, 'wm-a', [splat]),
+    ...lit(name, 'wm-s', DOTS.map(([x, y, r]) => disc(x, y, r))),
   ]
 }

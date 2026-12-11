@@ -1,0 +1,39 @@
+{
+  "name": "signal-zero",
+  "intent": "empty bar slots fade softly while searching for a signal",
+  "loop": {
+    "preset": "fill",
+    "origin": [
+      12,
+      19.5
+    ],
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.5
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "breathe"
+    },
+    {
+      "preset": "blink",
+      "origin": [
+        12,
+        19.5
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "signal-high",
+      "effect": "slide-up"
+    },
+    {
+      "to": "signal",
+      "effect": "fade"
+    }
+  ]
+}

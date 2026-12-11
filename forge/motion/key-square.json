@@ -1,0 +1,44 @@
+{
+  "name": "key-square",
+  "intent": "rests in its tile, the key turns as if in a lock on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "wiggle",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "rock",
+      "amount": 0.5,
+      "origin": [
+        9.5,
+        14.5
+      ],
+      "duration": 3.2,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "flip"
+    }
+  ],
+  "swap": [
+    {
+      "to": "key",
+      "effect": "scale"
+    },
+    {
+      "to": "lock",
+      "effect": "fade"
+    }
+  ]
+}

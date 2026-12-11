@@ -1,0 +1,51 @@
+{
+  "name": "calendar-fold",
+  "intent": "the page corner lifts like a sheet about to turn",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      21
+    ],
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "flip",
+    "amount": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        18,
+        18
+      ],
+      "amount": 0.6,
+      "delay": 0.05
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "calendar",
+      "effect": "fade"
+    },
+    {
+      "to": "calendar-days",
+      "effect": "slide-left"
+    },
+    {
+      "to": "calendar-fold@solid",
+      "effect": "scale"
+    }
+  ]
+}

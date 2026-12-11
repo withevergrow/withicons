@@ -1,0 +1,62 @@
+{
+  "name": "chili",
+  "category": "food",
+  "description": "A curved chili pepper with its stem, for spicy food, hot sauce and heat levels.",
+  "aliases": [
+    "chili-pepper",
+    "chilli",
+    "hot-pepper",
+    "spicy",
+    "jalapeno",
+    "cayenne",
+    "pepper",
+    "chile"
+  ],
+  "tags": [
+    "food",
+    "spicy",
+    "vegetable",
+    "hot"
+  ],
+  "paths": [
+    {
+      "d": "M4 9.5 C4 15.5 8.5 21 15 21 C17 21 19 20.5 20.5 19.5 C16 19 11.5 17 10 13.5 C9.25 11.75 9 10.5 9 9.5 A2.5 2.5 0 0 0 4 9.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M4.1 10.75 C5.75 11.75 7.25 11.75 8.9 10.75",
+      "plate": "A"
+    },
+    {
+      "d": "M6.5 7 C6.5 5 7.5 3.5 9.5 3",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4 9.5 C4 15.5 8.5 21 15 21 C17 21 19 20.5 20.5 19.5 C16 19 11.5 17 10 13.5 C9.25 11.75 9 10.5 9 9.5 A2.5 2.5 0 0 0 4 9.5 Z"
+  ],
+  "cutouts": [
+    "M4.1 10.75 C5.75 11.75 7.25 11.75 8.9 10.75",
+    "M6.5 14 C7.25 16.25 8.75 17.75 10.75 18.75"
+  ],
+  "synonyms": [
+    "spice",
+    "hot",
+    "heat level",
+    "hot sauce",
+    "capsicum",
+    "red pepper",
+    "mexican",
+    "thai",
+    "indian",
+    "sichuan",
+    "chilli pepper",
+    "chillies",
+    "chilies",
+    "scoville",
+    "fiery",
+    "vegetable",
+    "menu",
+    "mild medium hot"
+  ]
+}

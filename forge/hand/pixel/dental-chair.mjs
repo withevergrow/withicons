@@ -1,41 +1,84 @@
-// forge/hand/pixel/dental-chair.mjs — a reclined dentist's chair (headrest, backrest, seat, leg rest) on a pedestal
-// and base, with the overhead lamp as a clean stem, shade and bulb; replaces the generated, scattered sprite.
+// forge/hand/pixel/dental-chair.mjs — a reclined dental chair as one chunky block (headrest, back, seat, leg rest) on a pedestal and base, with a domed lamp hanging clear above it (the lamp sways).
 import { useGrid, grid, ix } from '../../styles/_pixel-core.mjs'
-import { fromMap, nodes } from '../../styles/_pixel-render.mjs'
+import { finish } from '../../styles/_pixel-render.mjs'
 
 const MAP = [
   '........................',
-  '...............##.......',
-  '...XXX.........##.......',
-  '...XXXX.......XXXX......',
-  '...XXXXX.....XXXXXX.....',
-  '....XXXXX...XXXXXXXX....',
-  '....XXXXX...XXXXXXXX....',
-  '.....XXXXX..............',
-  '.....XXXXX..............',
-  '......XXXXXXXXXX........',
-  '......XXXXXXXXXXX.......',
-  '.......XXXXXXXXXXX......',
-  '........XXXXXXXXXXX.....',
-  '...........##...XXXX....',
-  '...........##....XXXX...',
-  '...........##.....XXXX..',
-  '...........##......XX...',
-  '...........##...........',
-  '...........##...........',
-  '.......XXXXXXXXXX.......',
-  '.......XXXXXXXXXX.......',
-  '.......XXXXXXXXXX.......',
-  '........................',
+  '...............AA.......',
+  '...............AA.......',
+  '.............YYYYYY.....',
+  '............YYYYYYYY....',
+  '...........YYYYYYYYYY...',
+  '...........AAAAAAAAAA...',
+  '...............AA.......',
+  '.XXX....................',
+  '.XXXX...................',
+  '.XXXXX..................',
+  '..XXXXX.................',
+  '...XXXXXX...............',
+  '....XXXXXXXXXXXXX.......',
+  '....XXXXXXXXXXXXXXX.....',
+  '.....XXXXXXXXXXXXXXXX...',
+  '......XXXXXXXXXXXXXXXX..',
+  '.........##.......XXXX..',
+  '.........##........XXX..',
+  '.........##.............',
+  '.........##.............',
+  '.....##########.........',
+  '.....##########.........',
   '........................',
 ]
 
+// legend: X body (ink on its edge, tone inside), # ink, + tone, = shade, o shine, w light tint;
+// Y/A/a/b the moving part (auto, ink, tone, shade: wm-a), Z/S/s/t the badge part (auto, ink, tone, shade: wm-s);
+// q/Q second colour (palette c2) at shade / full strength (r/R = same, wm-a; p/P = same, wm-s).
+// With no hand-placed shade or shine, the style's own lighting (finish) places them, as on generated sprites.
+const F = 'var(--with-pixel-fill, currentColor)', C2 = 'var(--with-pixel-c2, currentColor)'
+const PAINT = [
+  ['+', { fill: F, 'fill-opacity': 0.28 }], ['=', { fill: F, 'fill-opacity': 0.55 }],
+  ['w', { fill: 'var(--with-pixel-tint, #FFFFFF)' }], ['q', { fill: C2, 'fill-opacity': 0.55 }], ['Q', { fill: C2 }], ['#', {}],
+  ['a', { fill: F, 'fill-opacity': 0.28 }, 'wm-a'], ['b', { fill: F, 'fill-opacity': 0.55 }, 'wm-a'],
+  ['r', { fill: C2, 'fill-opacity': 0.55 }, 'wm-a'], ['R', { fill: C2 }, 'wm-a'], ['A', {}, 'wm-a'],
+  ['s', { fill: F, 'fill-opacity': 0.28 }, 'wm-s'], ['t', { fill: F, 'fill-opacity': 0.55 }, 'wm-s'],
+  ['p', { fill: C2, 'fill-opacity': 0.55 }, 'wm-s'], ['P', { fill: C2 }, 'wm-s'], ['S', {}, 'wm-s'],
+  ['o', { fill: 'var(--with-pixel-shine, #FFFFFF)' }, 'wm-shine'],
+]
+const AUTO = { X: ['#', '+'], Y: ['A', 'a'], Z: ['S', 's'] }
+const SHADE = { '+': '=', a: 'b', s: 't' }
+
 export default function render() {
   useGrid(24)
-  const L = fromMap(MAP)
-  // the lamp (stem, shade, bulb: rows 1-7, right of the backrest) is the A part that sways
-  const k = grid(), a = grid(), s = grid()
-  for (let j = 0; j < 24; j++) for (let i = 0; i < 24; i++) (j <= 7 && i >= 11 ? a : k)[ix(i, j)] = 1
-  L.plates = { k, a, s }
-  return nodes(L)
+  const at = (i, j) => (MAP[j] || '')[i] || '.'
+  const rows = MAP.map((row, j) => [...row].map((c, i) => {
+    if (!AUTO[c]) return c
+    const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => at(i + a, j + b) === '.')
+    return AUTO[c][edge ? 0 : 1]
+  }))
+  if (!MAP.some(r => /[=bto]/.test(r))) {
+    const ink = grid(), tone = grid()
+    rows.forEach((row, j) => row.forEach((c, i) => {
+      if ('#AS'.includes(c)) ink[ix(i, j)] = 1
+      else if (c !== '.' && c !== 'w') tone[ix(i, j)] = 1
+    }))
+    const L = finish(ink, tone)
+    rows.forEach((row, j) => row.forEach((c, i) => {
+      if (L.shine[ix(i, j)] && SHADE[c]) row[i] = 'o'
+      else if (L.shade[ix(i, j)] && SHADE[c]) row[i] = SHADE[c]
+    }))
+  }
+  const out = []
+  for (const [ch, attrs, cls] of PAINT) {
+    let d = ''
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length;) {
+        if (row[i] !== ch) { i++; continue }
+        let k = i
+        while (row[k] === ch) k++
+        d += `M${i} ${j}h${k - i}v1h${i - k}z`
+        i = k
+      }
+    })
+    if (d) out.push(['path', cls ? { d, ...attrs, class: cls } : { d, ...attrs }])
+  }
+  return out
 }

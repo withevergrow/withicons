@@ -1,0 +1,74 @@
+{
+  "name": "folder-kanban",
+  "category": "files",
+  "description": "A folder with three kanban columns for project boards, sprints and task workspaces.",
+  "aliases": [
+    "kanban-folder",
+    "folder-board",
+    "board-folder",
+    "folder-project",
+    "folder-tasks",
+    "tasks-folder",
+    "folder-sprint",
+    "workspace-folder",
+    "folder-columns"
+  ],
+  "tags": [
+    "folder",
+    "kanban",
+    "board",
+    "project",
+    "tasks",
+    "workflow"
+  ],
+  "paths": [
+    {
+      "d": "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8 10.5 V16.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12 10.5 V13.5",
+      "plate": "A"
+    },
+    {
+      "d": "M16 10.5 V15",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z"
+  ],
+  "cutouts": [
+    "M8 10.5 V16.5",
+    "M12 10.5 V13.5",
+    "M16 10.5 V15"
+  ],
+  "synonyms": [
+    "kanban",
+    "board",
+    "project board",
+    "project",
+    "projects",
+    "workspace",
+    "tasks",
+    "sprint",
+    "backlog",
+    "roadmap",
+    "trello",
+    "jira",
+    "asana",
+    "agile",
+    "scrum",
+    "to do",
+    "in progress",
+    "done",
+    "pipeline",
+    "planning",
+    "team space",
+    "columns"
+  ]
+}

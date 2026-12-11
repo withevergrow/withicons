@@ -1,0 +1,32 @@
+{
+  "name": "chart-bubble",
+  "intent": "the bubbles bob gently above the axes",
+  "loop": {
+    "preset": "float",
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pulse",
+      "amount": 0.6
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "chart-scatter",
+      "effect": "morph"
+    },
+    {
+      "to": "chart-bar",
+      "effect": "fade"
+    }
+  ]
+}

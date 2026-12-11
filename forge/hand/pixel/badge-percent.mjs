@@ -1,55 +1,53 @@
-// forge/hand/pixel/badge-percent.mjs: scalloped 8-lobe rosette badge (same stepped silhouette as badge-check) with a bold stair-stepped slash and two square 2x2 dots.
-// Map: # ink  + tone  = shade  o shine  @ ink of the moving part (wm-a)  % badge ink (wm-s)  . paper
-const MAP = [
-  '........................',
-  '........................',
-  '.........######.........',
-  '.....##.#++++++#.##.....',
-  '....#++#++++++++#++#....',
-  '...#++o+++++++++++++#...',
-  '...#+oo+++++++++++++#...',
-  '....#+++++++++++@@@#....',
-  '...#++@@+++++++@@@+=#...',
-  '..#+++@@++++++@@@+++=#..',
-  '..#++++++++++@@@++++=#..',
-  '..#+++++++++@@@+++++=#..',
-  '..#++++++++@@@++++++=#..',
-  '..#+++++++@@@+++++++=#..',
-  '..#++++++@@@+++@@+++=#..',
-  '...#++++@@@++++@@++=#...',
-  '....#++@@@++++++++=#....',
-  '...#+++++++++++++++=#...',
-  '...#++++++++++++=++=#...',
-  '....#++#=++++++=#==#....',
-  '.....##.#======#.##.....',
-  '.........######.........',
-  '........................',
-  '........................',
+// forge/hand/pixel/badge-percent.mjs: a clean eight-lobe pixel rosette (V notches between round lobes, shaded rim, shine arc) carrying a bold percent: two solid 3x3 dots and a three-pixel diagonal bar (wm-a, pulses).
+// Cell-aligned pixel art on the 24 grid (one row of ART per pixel row, cell i spans [i, i + 1]).
+const ART = [
+  '........................', // 0
+  '.......####..####.......', // 1
+  '......#++++##++++#......', // 2
+  '.....#+o++++++++++#.....', // 3
+  '.....#o+++++++++++#.....', // 4
+  '...###++++++++++++###...', // 5
+  '..#+o+++++++++++++++=#..', // 6
+  '.#+o+++@@@+++++@@++++=#.', // 7
+  '.#+++++@@@++++@@@++++=#.', // 8
+  '.#+++++@@@+++@@@+++++=#.', // 9
+  '.#++++++++++@@@++++++=#.', // 10
+  '..#++++++++@@@++++++=#..', // 11
+  '..#+++++++@@@+++++++=#..', // 12
+  '.#+++++++@@@+++++++++=#.', // 13
+  '.#++++++@@@+++@@@++++=#.', // 14
+  '.#+++++@@@++++@@@++++=#.', // 15
+  '.#+++++@@+++++@@@++++=#.', // 16
+  '..#+++++++++++++++===#..', // 17
+  '...###+++++++++++=###...', // 18
+  '.....#+++++++++++=#.....', // 19
+  '.....#=++++==++++=#.....', // 20
+  '......#====##====#......', // 21
+  '.......####..####.......', // 22
+  '........................', // 23
 ]
-const TONE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.18 }
-const SHADE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.4 }
-// one path per tone: each horizontal run of a character becomes a 1u-tall rectangle
-function runs(ch) {
+// legend: # ink, + tone, = shade, o shine, @ percent ink (wm-a)
+const FILL = 'var(--with-pixel-fill, currentColor)'
+const LAYERS = [
+  ['+', { fill: FILL, 'fill-opacity': '0.28' }], ['=', { fill: FILL, 'fill-opacity': '0.55' }], ['#', {}],
+  ['@', { class: 'wm-a' }],
+  ['o', { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-shine' }],
+]
+function cells(ch) {
   let d = ''
-  MAP.forEach((row, y) => {
+  ART.forEach((row, y) => {
     for (let x = 0; x < row.length; x++) {
       if (row[x] !== ch) continue
-      let w = 1
-      while (row[x + w] === ch) w++
-      d += `M${x} ${y}h${w}v1h-${w}z`
-      x += w - 1
+      let n = 1
+      while (row[x + n] === ch) n++
+      d += `M${x} ${y}h${n}v1h-${n}z`
+      x += n - 1
     }
   })
   return d
 }
 export default function render() {
   const out = []
-  const add = (ch, attrs) => { const d = runs(ch); if (d) out.push(['path', { d, ...attrs }]) }
-  add('+', TONE)
-  add('=', SHADE)
-  add('#', {})
-  add('@', { class: 'wm-a' })
-  add('%', { class: 'wm-s' })
-  add('o', { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-shine' })
+  for (const [ch, attrs] of LAYERS) { const d = cells(ch); if (d) out.push(['path', { d, ...attrs }]) }
   return out
 }

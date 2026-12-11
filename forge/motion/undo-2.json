@@ -1,0 +1,56 @@
+{
+  "name": "undo-2",
+  "intent": "swings back along its arc, the arrowhead leading",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12.5,
+      17
+    ],
+    "amount": 0.4,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "spin-once",
+    "origin": [
+      12.5,
+      15
+    ],
+    "amount": 0.4,
+    "duration": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 135,
+      "amount": 0.6,
+      "duration": 2.6,
+      "delay": 0.06
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 180,
+      "amount": 0.6
+    },
+    {
+      "preset": "tilt",
+      "origin": [
+        12,
+        17
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "redo-2",
+      "effect": "flip"
+    },
+    {
+      "to": "undo",
+      "effect": "fade"
+    }
+  ]
+}

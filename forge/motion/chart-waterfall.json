@@ -1,0 +1,33 @@
+{
+  "name": "chart-waterfall",
+  "intent": "the steps rise and fall to the total like a running tally",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 0.8
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "draw",
+      "duration": 1
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "chart-bar",
+      "effect": "fade"
+    },
+    {
+      "to": "chart-column-stacked",
+      "effect": "morph"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "name": "person-cycling",
+  "category": "users",
+  "description": "A person riding a bicycle.",
+  "aliases": [
+    "cyclist-person",
+    "cycling-person",
+    "biker",
+    "bicyclist",
+    "bike-rider",
+    "rider",
+    "person-biking",
+    "bicycle-rider"
+  ],
+  "tags": [
+    "person",
+    "bicycle",
+    "cycling-person",
+    "sport",
+    "commute",
+    "fitness"
+  ],
+  "synonyms": [
+    "bike",
+    "bicycle",
+    "ride",
+    "riding",
+    "cycle",
+    "commute",
+    "bike lane",
+    "cycle path",
+    "spin class",
+    "exercise",
+    "fitness",
+    "sport",
+    "tour de france",
+    "mountain bike",
+    "road bike",
+    "pedal",
+    "workout",
+    "delivery rider",
+    "active travel",
+    "triathlon"
+  ],
+  "paths": [
+    {
+      "d": "M9 17.5 A3.5 3.5 0 1 1 2 17.5 A3.5 3.5 0 1 1 9 17.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M22 17.5 A3.5 3.5 0 1 1 15 17.5 A3.5 3.5 0 1 1 22 17.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17.5 4.5 A2 2 0 1 1 13.5 4.5 A2 2 0 1 1 17.5 4.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M12 17.5 L12.5 13.5 L8.5 12 L12 8 L16 11.5 H18",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M9 17.5 A3.5 3.5 0 1 1 2 17.5 A3.5 3.5 0 1 1 9 17.5 Z",
+    "M22 17.5 A3.5 3.5 0 1 1 15 17.5 A3.5 3.5 0 1 1 22 17.5 Z",
+    "M17.5 4.5 A2 2 0 1 1 13.5 4.5 A2 2 0 1 1 17.5 4.5 Z"
+  ],
+  "cutouts": [
+    "M7.25 17.5 A1.75 1.75 0 1 1 3.75 17.5 A1.75 1.75 0 1 1 7.25 17.5 Z",
+    "M20.25 17.5 A1.75 1.75 0 1 1 16.75 17.5 A1.75 1.75 0 1 1 20.25 17.5 Z"
+  ]
+}

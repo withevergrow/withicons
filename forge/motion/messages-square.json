@@ -1,0 +1,39 @@
+{
+  "name": "messages-square",
+  "intent": "two bubbles bob in turn, a conversation going back and forth",
+  "loop": {
+    "preset": "float",
+    "amount": 0.4,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly"
+  },
+  "parts": {
+    "A": {
+      "preset": "float",
+      "amount": 0.6,
+      "duration": 2.8,
+      "delay": 0.4
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "type"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-square",
+      "effect": "slide-left"
+    },
+    {
+      "to": "messages",
+      "effect": "morph"
+    }
+  ]
+}

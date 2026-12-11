@@ -1,0 +1,30 @@
+{
+  "name": "castle",
+  "intent": "the castle stands proud with a little flourish",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.5
+  },
+  "hover": {
+    "preset": "tada",
+    "amount": 0.8
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "glow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "church",
+      "effect": "fade"
+    },
+    {
+      "to": "landmark",
+      "effect": "fade"
+    }
+  ]
+}

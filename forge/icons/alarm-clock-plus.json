@@ -1,0 +1,82 @@
+{
+  "name": "alarm-clock-plus",
+  "category": "time",
+  "description": "An alarm clock with a plus for adding a new alarm.",
+  "aliases": [
+    "add-alarm",
+    "new-alarm",
+    "alarm-add",
+    "create-alarm",
+    "set-alarm",
+    "alarm-new",
+    "add-wake-up",
+    "add-reminder-alarm"
+  ],
+  "tags": [
+    "alarm",
+    "clock",
+    "add",
+    "plus",
+    "wake",
+    "reminder"
+  ],
+  "synonyms": [
+    "add alarm",
+    "new alarm",
+    "set alarm",
+    "wake up",
+    "morning",
+    "reminder",
+    "timer",
+    "schedule",
+    "bedtime",
+    "snooze",
+    "clock",
+    "create alarm",
+    "alarm list",
+    "ring",
+    "bell",
+    "get up",
+    "routine",
+    "wake up time"
+  ],
+  "paths": [
+    {
+      "d": "M19 12.5 A7 7 0 1 1 5 12.5 A7 7 0 1 1 19 12.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3 7 A2.83 2.83 0 0 1 7 3 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M17 3 A2.83 2.83 0 0 1 21 7 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M7 17.5 L4.5 20.5",
+      "plate": "A"
+    },
+    {
+      "d": "M17 17.5 L19.5 20.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12 9.5 V15.5",
+      "plate": "S"
+    },
+    {
+      "d": "M9 12.5 H15",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M19 12.5 A7 7 0 1 1 5 12.5 A7 7 0 1 1 19 12.5 Z",
+    "M3 7 A2.83 2.83 0 0 1 7 3 Z",
+    "M17 3 A2.83 2.83 0 0 1 21 7 Z"
+  ],
+  "cutouts": [
+    "M12 9.5 V15.5",
+    "M9 12.5 H15"
+  ]
+}

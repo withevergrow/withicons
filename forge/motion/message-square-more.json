@@ -1,0 +1,44 @@
+{
+  "name": "message-square-more",
+  "intent": "the dots tick inside the bubble, someone is typing",
+  "loop": {
+    "preset": "type",
+    "duration": 1.2
+  },
+  "hover": {
+    "preset": "type",
+    "amount": 1.2
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "origin": [
+        12,
+        10.5
+      ],
+      "amount": 0.6,
+      "duration": 1.2,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "float",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-square-text",
+      "effect": "fade"
+    },
+    {
+      "to": "message-square",
+      "effect": "scale"
+    }
+  ]
+}

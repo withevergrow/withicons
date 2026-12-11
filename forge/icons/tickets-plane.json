@@ -1,0 +1,83 @@
+{
+  "name": "tickets-plane",
+  "category": "maps",
+  "description": "A ticket with a plane on it, for flight bookings, boarding passes and air travel.",
+  "aliases": [
+    "plane-ticket",
+    "flight-ticket",
+    "air-ticket",
+    "airline-ticket",
+    "flight-booking",
+    "airfare"
+  ],
+  "tags": [
+    "travel",
+    "flight",
+    "ticket",
+    "airport",
+    "booking",
+    "airline"
+  ],
+  "paths": [
+    {
+      "d": "M4 5 H20 A2 2 0 0 1 22 7 V9.5 A2.5 2.5 0 0 0 22 14.5 V17 A2 2 0 0 1 20 19 H4 A2 2 0 0 1 2 17 V14.5 A2.5 2.5 0 0 0 2 9.5 V7 A2 2 0 0 1 4 5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M16.5 8.5 V8.5",
+      "plate": "A"
+    },
+    {
+      "d": "M16.5 12 V12",
+      "plate": "A"
+    },
+    {
+      "d": "M16.5 15.5 V15.5",
+      "plate": "A"
+    },
+    {
+      "d": "M6.5 12 H13.5",
+      "plate": "S"
+    },
+    {
+      "d": "M9.5 7.5 L11.5 12 L9.5 16.5",
+      "plate": "S"
+    },
+    {
+      "d": "M6.5 9.5 L7.5 12 L6.5 14.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 5 H20 A2 2 0 0 1 22 7 V9.5 A2.5 2.5 0 0 0 22 14.5 V17 A2 2 0 0 1 20 19 H4 A2 2 0 0 1 2 17 V14.5 A2.5 2.5 0 0 0 2 9.5 V7 A2 2 0 0 1 4 5 Z"
+  ],
+  "cutouts": [
+    "M16.5 8.25 V8.75",
+    "M16.5 11.75 V12.25",
+    "M16.5 15.25 V15.75",
+    "M6.5 12 H13.5",
+    "M9.5 7.5 L11.5 12 L9.5 16.5",
+    "M6.5 9.5 L7.5 12 L6.5 14.5"
+  ],
+  "synonyms": [
+    "boarding pass",
+    "flight",
+    "airline",
+    "airport",
+    "boarding",
+    "check-in",
+    "trip",
+    "vacation",
+    "holiday",
+    "itinerary",
+    "reservation",
+    "e-ticket",
+    "fly",
+    "departure",
+    "gate",
+    "pass",
+    "air travel",
+    "book a flight",
+    "travel booking"
+  ]
+}

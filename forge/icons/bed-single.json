@@ -1,0 +1,66 @@
+{
+  "name": "bed-single",
+  "category": "home",
+  "description": "A single bed seen from the foot with a headboard and one pillow, for single rooms, dorms, hostels and kids rooms.",
+  "aliases": [
+    "twin-bed",
+    "single-room",
+    "cot",
+    "dorm-bed",
+    "day-bed"
+  ],
+  "tags": [
+    "home",
+    "furniture",
+    "sleep",
+    "hotel",
+    "travel"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 11 V5.5 A2 2 0 0 1 5.5 3.5 H18.5 A2 2 0 0 1 20.5 5.5 V11",
+      "plate": "K"
+    },
+    {
+      "d": "M2.5 13 A2 2 0 0 1 4.5 11 H19.5 A2 2 0 0 1 21.5 13 V17 H2.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3.5 17 V20 M20.5 17 V20",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 11 V8.5 A1.5 1.5 0 0 1 9 7 H15 A1.5 1.5 0 0 1 16.5 8.5 V11",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 11 V5.5 A2 2 0 0 1 5.5 3.5 H18.5 A2 2 0 0 1 20.5 5.5 V11 Z",
+    "M2.5 13 A2 2 0 0 1 4.5 11 H19.5 A2 2 0 0 1 21.5 13 V17 H2.5 Z"
+  ],
+  "cutouts": [
+    "M7.5 11 V8.5 A1.5 1.5 0 0 1 9 7 H15 A1.5 1.5 0 0 1 16.5 8.5 V11"
+  ],
+  "synonyms": [
+    "bed",
+    "single",
+    "one person",
+    "sleep",
+    "bedroom",
+    "hostel",
+    "dorm",
+    "dormitory",
+    "hotel",
+    "accommodation",
+    "room type",
+    "booking",
+    "kids room",
+    "guest bed",
+    "mattress",
+    "pillow",
+    "stay",
+    "lodging",
+    "single bed",
+    "bunk"
+  ]
+}

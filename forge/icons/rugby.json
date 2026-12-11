@@ -1,0 +1,57 @@
+{
+  "name": "rugby",
+  "category": "sports",
+  "description": "An oval rugby ball with stripe bands, for rugby union, rugby league and team ball sports.",
+  "aliases": [
+    "rugby-ball",
+    "oval-ball",
+    "rugby-union",
+    "rugby-league",
+    "american-football",
+    "gridiron",
+    "nfl"
+  ],
+  "tags": [
+    "sports",
+    "ball",
+    "rugby",
+    "team",
+    "game"
+  ],
+  "paths": [
+    {
+      "d": "M4.5 19.5 A12 12 0 0 1 19.5 4.5 A12 12 0 0 1 4.5 19.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M4.75 12.53 L11.47 19.25 M12.53 4.75 L19.25 11.47",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4.5 19.5 A12 12 0 0 1 19.5 4.5 A12 12 0 0 1 4.5 19.5 Z"
+  ],
+  "cutouts": [
+    "M4.75 12.53 L11.47 19.25",
+    "M12.53 4.75 L19.25 11.47"
+  ],
+  "synonyms": [
+    "rugger",
+    "football",
+    "ball",
+    "try",
+    "scrum",
+    "touchdown",
+    "super bowl",
+    "team sport",
+    "match",
+    "league",
+    "kick",
+    "pitch",
+    "stadium",
+    "six nations",
+    "sport",
+    "sports",
+    "game"
+  ]
+}

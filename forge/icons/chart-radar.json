@@ -1,0 +1,56 @@
+{
+  "name": "chart-radar",
+  "category": "charts",
+  "description": "A pentagon radar chart with a data shape plotted inside, for spider charts and skill comparisons.",
+  "aliases": [
+    "radar-chart",
+    "spider-chart",
+    "web-chart",
+    "star-chart",
+    "polar-chart",
+    "skills-chart"
+  ],
+  "tags": [
+    "chart",
+    "radar",
+    "analytics",
+    "comparison",
+    "data",
+    "statistics"
+  ],
+  "paths": [
+    {
+      "d": "M12 3.5 L20.5 9.75 L17.25 19.75 L6.75 19.75 L3.5 9.75 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 6.5 L15.5 11.5 L15.25 17 L9.5 15.75 L7.25 11 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M12 12.5 V12.51",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 3.5 L20.5 9.75 L17.25 19.75 L6.75 19.75 L3.5 9.75 Z M12 5.25 L18.75 10.25 L16.25 18.25 L7.75 18.25 L5.25 10.25 Z M12 6.5 L15.5 11.5 L15.25 17 L9.5 15.75 L7.25 11 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "spider",
+    "spiderweb",
+    "polygon chart",
+    "skills",
+    "attributes",
+    "stats",
+    "comparison",
+    "profile",
+    "performance review",
+    "kiviat",
+    "multivariate",
+    "dimensions",
+    "analytics",
+    "report",
+    "dashboard"
+  ]
+}

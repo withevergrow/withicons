@@ -20,10 +20,13 @@
 //          right), ambient occlusion where parts meet, a soft elliptical contact shadow under the object.
 // COLOUR   every paint is a role variable --with-soft3d-<role> (palette roles ink c1-c4 tint accent shadow shine edge),
 //          shades are the same role under a shine / shadow overlay, so per-icon palettes recolour everything.
-import { area, simplify, fmt, arclen, circle, pointInRing } from '../kernel/geom.mjs'
+import { area, simplify, fmt, arclen, circle, pointInRing, distToPolyline } from '../kernel/geom.mjs'
 import { model, U, D_, I_, cleanSet, ringArea, bboxOf, depths, mapSet, insideFrac } from './_soft3d-model.mjs'
 import { pathD } from './_soft3d-path.mjs'
 import { modeOf, depthOf, paletteFor, capOf, isLens, tuneOf } from './_soft3d-tune.mjs'
+import { dilate, erode } from '../kernel/bool.mjs'
+import { classify, paintMods, modExtents, isModName, heal, modAccent } from './_soft3d-mods.mjs'
+import { pathSet, N_ } from './_soft3d-model.mjs'
 
 export const V = {
   YAW: 30, PITCH: 18, F: 44,        // object camera: turn (degrees, right side shown), raise (top shown), focal distance (u)
@@ -92,28 +95,65 @@ function components(set) {
   })
   return outs.map(o => [o.ring, ...o.holes])
 }
+// how thick the body is: the 80th percentile of the distance from inside points to its outline (a rod of width w gives
+// 0.4 w, a box of side s about 0.28 s); cached on the model
+function thickOf(M) {
+  if (M.__thick != null) return M.__thick
+  let t = 99
+  try {
+    const rs = (M.mass || []).map(r => simplify(r, 0.05, true)).filter(r => r.length > 2), b = bboxOf([rs]), ds = []
+    if (b) for (let y = b[1] + 0.2; y < b[3]; y += 0.4) for (let x = b[0] + 0.2; x < b[2]; x += 0.4) {
+      let ins = false
+      for (const r of rs) if (pointInRing([x, y], r)) ins = !ins
+      if (!ins) continue
+      let m = Infinity
+      for (const r of rs) m = Math.min(m, distToPolyline([x, y], r, true))
+      ds.push(m)
+    }
+    if (ds.length > 8) { ds.sort((a, c) => a - c); t = ds[Math.floor(ds.length * 0.8)] }
+  } catch { t = 99 }
+  M.__thick = t
+  return t
+}
 const centroid = set => { const b = bboxOf([set]); return b ? [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2] : [12, 12] }
 const roundness = ring => { const a = Math.abs(area(ring)), p = arclen(ring, true); return p > 0 ? 4 * Math.PI * a / (p * p) : 0 }
 
 // ---------------------------------------------------------------------------
-export function build(icon, lite = 0) {
+// opts (the soft3d renderer passes them; hand overrides that call build() directly keep the classic behaviour):
+//   mods  draw a modifier icon's S plate as 3D objects in front of the body (_soft3d-mods.mjs) instead of a raised slab
+//   heal  close the gaps the skeleton cut into the body around its S plate
+export function build(icon, lite = 0, opts = {}) {
   LITE = lite
-  const mode = modeOf(icon) === 'object' ? 'object' : 'front'
-  const T = tuneOf(icon)
+  // a modifier drawn on its whole base (_soft3d-mods.mjs wholeIcon): mode, depth and colours follow the base
+  const as = icon.__as ? { ...icon, name: icon.__as } : icon
+  const mode = modeOf(as) === 'object' ? 'object' : 'front'
+  const T = tuneOf(as)
   let M0 = MODELS.get(icon)
-  if (!M0) { M0 = model(icon, T); MODELS.set(icon, M0) }
+  if (!M0) {
+    M0 = model(icon, T)
+    // modifier items (slash rods, badge tokens, lenses): painted after the solids; 'object' items stay raised solids
+    let items = []
+    if (opts.mods && M0.S.length && isModName(icon.name)) { try { items = classify(icon, M0.mass) } catch { items = [] } }
+    if (opts.heal && M0.S.length) M0 = { ...M0, mass: heal(M0.mass, M0.S, dilate, erode, items.length ? items : null) }
+    M0.mods = items
+    MODELS.set(icon, M0)
+  }
   const M = { ...M0 }
   if (!M.mass.length && !M.S.length && !M.ground.length && !M.parts.length) return null
-  const pal = paletteFor(icon, mode)
-  const lens = isLens(icon)
+  const pal = paletteFor(as, mode)
+  const mods = M0.mods || []
+  if (mods.length) { const ma = modAccent(icon.name, pal.c1); if (ma && mods.some(m => m.kind !== 'object')) pal.accent = ma }
+  const lens = isLens(as)
   const col = r => `var(--with-soft3d-${r}, ${pal[r]})`
   const id = n => `wg-soft3d-${icon.name || 'icon'}-${n}`
 
   // ---- solids (object space: skeleton x, y; depth z away from the viewer)
   const mb = bboxOf([M.mass]) || bboxOf([M.ground]) || [6, 6, 18, 18]
   const mw = mb[2] - mb[0], mh = mb[3] - mb[1]
-  const dk = depthOf(icon)
-  const D = mode === 'object' ? Math.max(dk < 0.2 ? 0.9 : 1.4, Math.min(dk * mw, 1.25 * Math.max(mw, mh), 14)) : V.DF
+  const dk = depthOf(as)
+  // a thin object (a rod, a blade, a stem, a wire) is about as deep as it is thick, not as deep as it is wide: extruding a
+  // stroke by a share of the whole drawing's width turns it into a lumpy wall of side faces
+  const D = mode === 'object' ? Math.max(dk < 0.2 ? 0.9 : 1.4, Math.min(dk * mw, 1.25 * Math.max(mw, mh), 14, thickOf(M0) * 3 + 0.8)) : V.DF
   const solids = []
   let mass = M.mass
   // front mode: big windows are knocked through (a chart's gaps, a frame's opening), not glass
@@ -122,7 +162,7 @@ export function build(icon, lite = 0) {
     if (m2.length) { mass = m2; M.screen = []; M.wells = M.wells.length ? D_(M.wells, kn) : [] }
   }
   // a cap: the part of the body above capY in its second colour (a roof, an awning, a lid)
-  const capY = capOf(icon)
+  const capY = capOf(as)
   // wheels: small round rings at the bottom of the body are their own short cylinders, a front and a back pair
   const wheels = []
   if (mode === 'object' && D > 3) {
@@ -191,10 +231,19 @@ export function build(icon, lite = 0) {
   }
   for (const r of Object.keys(byRole)) solids.push({ set: U(byRole[r]), z0: mode === 'object' ? -V.RAISE : -0.9, z1: 0.05, role: r, cls: 'wm-a', raised: true, order: 4 })
   if (seams.length) { const sm = I_(U(seams.map(s => shrinkY(s))), M.mass); const body = solids.find(s => s.body); if (body && sm.length) body.wells = U([body.wells || [], sm]) }
-  if (M.S.length) {
-    const sz = mode === 'object' ? -2.6 : -1.9
-    solids.push({ set: M.S, z0: sz, z1: sz + (mode === 'object' ? 1.2 : 1.1), role: 'accent', cls: 'wm-s', badge: true, order: 6 })
+  // the S plate: modifier items are painted at the end; anything else is a raised slab floating in front
+  let sSet = M.S
+  if (mods.length) {
+    const objs = mods.filter(m => m.kind === 'object')
+    sSet = objs.length ? U(objs.flatMap(m => m.g.map(s => s.dot ? N_(circle(s.pts[0][0], s.pts[0][1], 1.15, 0.25)) : pathSet([s], 2, true)))) : []
+    // on a healed body the glyph is a little bolder, so it covers the notch the skeleton cut around it
+    if (opts.heal && sSet.length) { try { sSet = U([dilate(sSet, 0.8)]) } catch { /* as drawn */ } }
   }
+  if (sSet.length) {
+    const sz = mode === 'object' ? -2.6 : -1.9
+    solids.push({ set: sSet, z0: sz, z1: sz + (mode === 'object' ? 1.2 : 1.1), role: 'accent', cls: 'wm-s', badge: true, order: 6 })
+  }
+  const zMods = mode === 'object' ? -1.8 : -0.7
   solids.sort((a, b) => a.order - b.order)
 
   // ---- camera + fit
@@ -211,6 +260,7 @@ export function build(icon, lite = 0) {
   const sh = { cx: (sb[0] + sb[2]) / 2, cy: (sb[1] + sb[3]) / 2, rx: (sb[2] - sb[0]) / 2 * 0.98 + 0.3, ry: Math.max((sb[3] - sb[1]) / 2, 0.7) * 1.05 + 0.25 }
   if (mode === 'front') { sh.cy += 0.55; sh.ry = Math.max(0.9, (all[2] - all[0]) * 0.09); sh.rx = (all[2] - all[0]) * 0.5 }
   sample.push([sh.cx - sh.rx, sh.cy - sh.ry], [sh.cx + sh.rx, sh.cy + sh.ry])
+  for (const q of modExtents(mods)) sample.push(cam.P(q[0], q[1], zMods))
   // loader parts (forge/LOADERS.md) share one fixed frame, the whole 24 grid, so parts drawn one by one line up
   const fb = icon && icon.category === 'loader' ? (() => {
     const ref = []
@@ -235,11 +285,11 @@ export function build(icon, lite = 0) {
   const glass = () => grad('gl', i => ['linearGradient', { id: i, x1: 0, y1: 0, x2: 0.4, y2: 1 }, [stop(0, 'tint'), stop(1, 'ink')]])
   const P_ = (d, a, cls) => { if (d && /[lhvcaLHVCA]/.test(d)) out.push(['path', { d, ...a, class: cls }]) }
 
-  // contact shadow: three soft nested ellipses on the floor, pushed a little away from the light
+  // contact shadow: one soft ellipse on the floor (a radial falloff, no hard rims), pushed a little away from the light
   {
-    const cx = sh.cx * k + ox + 0.35, cy = sh.cy * k + oy + 0.1, rx = sh.rx * k, ry = sh.ry * k
-    const ell = (s, op) => P_(arcEll(cx, cy, rx * s, ry * s), { fill: col('shadow'), 'fill-opacity': op }, 'wm-shadow')
-    ell(1, 0.06); ell(0.8, 0.08); ell(0.58, 0.11)
+    const cx = sh.cx * k + ox + 0.35, cy = sh.cy * k + oy + 0.1, rx = sh.rx * k * 1.04, ry = sh.ry * k * 1.08
+    const fill = grad('sh', i => ['radialGradient', { id: i, cx: 0.5, cy: 0.5, r: 0.5 }, [stop(0, 'shadow', 0.3), stop(0.45, 'shadow', 0.2), stop(1, 'shadow', 0)]])
+    P_(arcEll(cx, cy, rx, ry), { fill }, 'wm-shadow')
   }
 
   const sFront = shadeOf(cam, [0, 0, -1])
@@ -386,6 +436,8 @@ export function build(icon, lite = 0) {
       out.push(['path', { d, fill: 'none', stroke: col(lit ? 'shine' : 'shadow'), 'stroke-width': fmt(bw), 'stroke-opacity': fmt(Math.min(lit ? 0.85 : 0.6, Math.abs(lv) * lstep * (lit ? 2.1 : 1.5))), 'stroke-linejoin': 'round', class: lit && so.body ? 'wm-shine' : cls }])
     }
   }
+
+  if (mods.length) { try { paintMods(mods, { P, k, zs: zMods, col, grad, stop, out, lite: LITE }) } catch { /* the body alone */ } }
 
   const refs = new Set()
   for (const [, a] of out) for (const v of [a.fill, a.stroke]) { const m = /^url\(#(.+)\)$/.exec(String(v || '')); if (m) refs.add(m[1]) }

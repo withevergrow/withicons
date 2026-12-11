@@ -1,0 +1,56 @@
+{
+  "name": "signal-high",
+  "category": "status",
+  "description": "Three of four ascending bars lit, for strong but not full cellular reception.",
+  "aliases": [
+    "signal-strong",
+    "three-bars",
+    "good-signal",
+    "high-reception",
+    "signal-3",
+    "strong-reception",
+    "signal-good"
+  ],
+  "synonyms": [
+    "cellular",
+    "reception",
+    "network",
+    "mobile",
+    "bars",
+    "strength",
+    "coverage",
+    "connection quality",
+    "strong"
+  ],
+  "tags": [
+    "signal",
+    "network",
+    "cellular",
+    "status"
+  ],
+  "paths": [
+    {
+      "d": "M4.5 19.5 V16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M9.5 19.5 V12.5",
+      "plate": "K"
+    },
+    {
+      "d": "M14.5 19.5 V8.5",
+      "plate": "K"
+    },
+    {
+      "d": "M19.5 19.5 H19.51",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4 15.5 H5 A1 1 0 0 1 6 16.5 V19.5 A1 1 0 0 1 5 20.5 H4 A1 1 0 0 1 3 19.5 V16.5 A1 1 0 0 1 4 15.5 Z",
+    "M9 11.5 H10 A1 1 0 0 1 11 12.5 V19.5 A1 1 0 0 1 10 20.5 H9 A1 1 0 0 1 8 19.5 V12.5 A1 1 0 0 1 9 11.5 Z",
+    "M14 7.5 H15 A1 1 0 0 1 16 8.5 V19.5 A1 1 0 0 1 15 20.5 H14 A1 1 0 0 1 13 19.5 V8.5 A1 1 0 0 1 14 7.5 Z",
+    "M20.75 19.5 A1.25 1.25 0 1 1 18.25 19.5 A1.25 1.25 0 1 1 20.75 19.5 Z"
+  ],
+  "cutouts": []
+}

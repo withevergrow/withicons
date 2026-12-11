@@ -1,0 +1,61 @@
+{
+  "name": "ticket-check",
+  "category": "commerce",
+  "description": "An admission ticket with a check mark for a validated or confirmed booking.",
+  "aliases": [
+    "ticket-confirmed",
+    "ticket-valid",
+    "validated-ticket",
+    "booking-ticket-ok",
+    "ticket-checked",
+    "ticket-approved",
+    "ticket-ok",
+    "verified-ticket"
+  ],
+  "tags": [
+    "ticket",
+    "check",
+    "confirmed",
+    "event",
+    "booking",
+    "admission"
+  ],
+  "synonyms": [
+    "confirmed",
+    "valid",
+    "validate",
+    "scan ticket",
+    "check in",
+    "entry",
+    "admission",
+    "booking confirmed",
+    "reservation confirmed",
+    "boarding pass",
+    "event ticket",
+    "concert ticket",
+    "purchased",
+    "paid",
+    "redeemed",
+    "approved",
+    "access granted",
+    "e-ticket",
+    "pass",
+    "ticket scanned"
+  ],
+  "paths": [
+    {
+      "d": "M4 5 H20 A2 2 0 0 1 22 7 V9.5 A2.5 2.5 0 0 0 22 14.5 V17 A2 2 0 0 1 20 19 H4 A2 2 0 0 1 2 17 V14.5 A2.5 2.5 0 0 0 2 9.5 V7 A2 2 0 0 1 4 5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8 12 L10.75 14.75 L16 9.25",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 5 H20 A2 2 0 0 1 22 7 V9.5 A2.5 2.5 0 0 0 22 14.5 V17 A2 2 0 0 1 20 19 H4 A2 2 0 0 1 2 17 V14.5 A2.5 2.5 0 0 0 2 9.5 V7 A2 2 0 0 1 4 5 Z"
+  ],
+  "cutouts": [
+    "M8 12 L10.75 14.75 L16 9.25"
+  ]
+}

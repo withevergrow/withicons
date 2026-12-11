@@ -1,0 +1,44 @@
+{
+  "name": "signal-high",
+  "intent": "bars fill up from the base, three strong and one to go",
+  "loop": {
+    "preset": "fill",
+    "origin": [
+      12,
+      19.5
+    ],
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "fill",
+    "origin": [
+      12,
+      19.5
+    ],
+    "duration": 0.8
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pulse",
+      "origin": [
+        12,
+        19.5
+      ],
+      "amount": 0.5
+    },
+    {
+      "preset": "glow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "signal",
+      "effect": "fade"
+    },
+    {
+      "to": "signal-zero",
+      "effect": "slide-down"
+    }
+  ]
+}

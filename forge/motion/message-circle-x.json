@@ -1,0 +1,44 @@
+{
+  "name": "message-circle-x",
+  "intent": "the bubble shakes its head, the message is dismissed",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.3,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "pop",
+      "origin": [
+        12.5,
+        11.5
+      ],
+      "amount": 1,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "swivel"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-circle",
+      "effect": "fade"
+    },
+    {
+      "to": "message-circle-plus",
+      "effect": "rotate"
+    }
+  ]
+}

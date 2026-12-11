@@ -1,0 +1,67 @@
+{
+  "name": "cloud-moon-rain",
+  "category": "weather",
+  "description": "A crescent moon behind a rain cloud, for rainy nights, night showers and overnight forecasts.",
+  "aliases": [
+    "night-rain",
+    "rainy-night",
+    "night-showers",
+    "moon-rain",
+    "cloudy-night-rain",
+    "evening-rain",
+    "overnight-showers"
+  ],
+  "tags": [
+    "weather",
+    "night",
+    "rain",
+    "cloud",
+    "forecast"
+  ],
+  "paths": [
+    {
+      "d": "M11.85 14.5 A3.15 3.15 0 0 1 11.29 8.27 A4.34 4.34 0 0 1 19.62 8.62 A2.97 2.97 0 0 1 19.02 14.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M5.58 12.1 A4.75 4.75 0 0 1 6.75 3.06 A4 4 0 0 0 6.98 7.3",
+      "plate": "A"
+    },
+    {
+      "d": "M12 18 L10.5 21",
+      "plate": "S"
+    },
+    {
+      "d": "M16 18 L14.5 21",
+      "plate": "S"
+    },
+    {
+      "d": "M20 18 L18.5 21",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M11.85 14.5 A3.15 3.15 0 0 1 11.29 8.27 A4.34 4.34 0 0 1 19.62 8.62 A2.97 2.97 0 0 1 19.02 14.5 Z",
+    "M8.69 8.7L8.42 9.11L8.19 9.55L8.01 10.01L7.89 10.49L7.81 10.98L7.79 11.48L7.82 11.97L7.91 12.48L7.5 12.5L7 12.47L6.61 12.42L6.13 12.3L5.75 12.17L5.3 11.96L4.95 11.76L4.55 11.47L4.18 11.14L3.84 10.78L3.6 10.46L3.34 10.04L3.12 9.59L2.95 9.12L2.83 8.64L2.78 8.25L2.75 7.75L2.78 7.25L2.83 6.86L2.95 6.38L3.08 6L3.29 5.55L3.49 5.2L3.78 4.8L4.04 4.5L4.4 4.15L4.79 3.85L5.13 3.64L5.48 3.45L5.94 3.26L6.75 3.06L6.56 3.45L6.43 3.82L6.27 4.6L6.25 5.1L6.28 5.5L6.46 6.27L6.65 6.74L6.84 7.09L7.32 7.72L7.92 8.25Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "rain",
+    "rainy",
+    "showers",
+    "night",
+    "nighttime",
+    "evening",
+    "overnight",
+    "moon",
+    "crescent",
+    "drizzle",
+    "wet night",
+    "forecast",
+    "weather app",
+    "stormy night",
+    "precipitation",
+    "sleep sounds",
+    "rain sounds"
+  ]
+}

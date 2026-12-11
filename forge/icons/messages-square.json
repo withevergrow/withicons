@@ -1,0 +1,56 @@
+{
+  "name": "messages-square",
+  "category": "communication",
+  "description": "Two square speech bubbles, one behind the other, for conversations, group chats and comment threads.",
+  "aliases": [
+    "chat-boxes",
+    "comment-boxes",
+    "square-chats",
+    "conversation-boxes",
+    "comments-thread",
+    "chat-squares",
+    "group-comments",
+    "message-boxes",
+    "square-dialogue"
+  ],
+  "synonyms": [
+    "conversation",
+    "chats",
+    "group chat",
+    "forum",
+    "discussion",
+    "dialogue",
+    "dialog",
+    "comments",
+    "thread",
+    "replies",
+    "inbox",
+    "talk",
+    "community",
+    "support chat",
+    "live chat",
+    "messenger"
+  ],
+  "tags": [
+    "chat",
+    "messages",
+    "comments",
+    "conversation",
+    "bubbles"
+  ],
+  "paths": [
+    {
+      "d": "M7 9 A2 2 0 0 1 9 7 H19 A2 2 0 0 1 21 9 V21 L18 18 H9 A2 2 0 0 1 7 16 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17 4.5 A1.5 1.5 0 0 0 15.5 3 H4.5 A1.5 1.5 0 0 0 3 4.5 V15.5 L5 13.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M7 9 A2 2 0 0 1 9 7 H19 A2 2 0 0 1 21 9 V21 L18 18 H9 A2 2 0 0 1 7 16 Z",
+    "M17 4.5 A1.5 1.5 0 0 0 15.5 3 H4.5 A1.5 1.5 0 0 0 3 4.5 V15.5 L5 13.5 V7 H17 Z"
+  ],
+  "cutouts": []
+}

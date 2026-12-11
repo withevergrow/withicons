@@ -9,6 +9,11 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 Planned as 0.6.0.
 
 ### Added
+- 200 icons (1,200 in all), each with motion and 20-30 palettes: the most popular icons still missing, for example
+  `plumbob` (a faceted floating crystal), `arrow-big-down`, `badge-plus`, `chart-radar`, `chart-treemap`, `folder-git`,
+  `message-circle-reply`, `person-walking`, `castle`, `ferris-wheel`, `avocado`, `taco`, `whale`, `octopus`, `skateboard`.
+- Review pass over every icon in every style: about 1,700 weak drawings redrawn by hand (`forge/hand/<style>/<icon>.mjs`);
+  `plumbob` is drawn by hand in every colour style.
 - 250 icons (1,000 in all), each with motion and palettes: the everyday UI, file, chart, text-editing, weather, food and sport
   icons people reach for most (for example `airplay`, `calendar-search`, `chart-spline`, `clipboard-pen`, `file-diff`,
   `git-graph`, `list-tree`, `panel-right-close`, `spell-check`, `wifi-low`).
@@ -19,6 +24,9 @@ Planned as 0.6.0.
   (`forge/hand/<style>/<icon>.mjs`, contract in `forge/HAND.md`, checked in CI by `node forge/tools/hand.mjs check --all`).
 
 ### Changed
+- Soft 3D: depth follows the drawing's thickness (thin parts are no longer blown into slabs), rounder volume for organic
+  objects, and about 170 icons redrawn by hand. In the 3D styles, slashes (`-off`) and badges sit in front of an intact
+  object instead of cutting it apart (`bluetooth-off`, `calendar-off`, `calendar-search`, `candy-bucket`, `certificate`, ...).
 - The class files of `glass`, `skeuo` and `gothic` moved from `@withicons/classes` to `@withicons/classes-plus` to keep every package under
   jsDelivr's 150 MB limit (one 145 MB budget everywhere). `with-loader.js` finds them automatically; direct CSS links change package.
 - 85 icons redrawn (skeleton reworks), among them the avatars, `black-cat`, `salad`, `oven`, `firecracker`, `jalebi`,

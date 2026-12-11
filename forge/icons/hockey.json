@@ -1,0 +1,57 @@
+{
+  "name": "hockey",
+  "category": "sports",
+  "description": "An ice hockey stick with a curved blade beside a puck, for hockey, ice sports, games and teams.",
+  "aliases": [
+    "ice-hockey",
+    "hockey-stick",
+    "puck",
+    "nhl",
+    "field-hockey",
+    "stick-and-puck"
+  ],
+  "tags": [
+    "sports",
+    "hockey",
+    "winter",
+    "game",
+    "team"
+  ],
+  "paths": [
+    {
+      "d": "M16 2.5 L8.5 16",
+      "plate": "K"
+    },
+    {
+      "d": "M8.5 16 L7 19 A1.75 1.75 0 0 0 8.5 21.5 H13 V18.5 H10 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17 17 H20 A1.5 1.5 0 0 1 21.5 18.5 V19 A1.5 1.5 0 0 1 20 20.5 H17 A1.5 1.5 0 0 1 15.5 19 V18.5 A1.5 1.5 0 0 1 17 17 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8.5 16 L7 19 A1.75 1.75 0 0 0 8.5 21.5 H13 V18.5 H10 Z",
+    "M17 17 H20 A1.5 1.5 0 0 1 21.5 18.5 V19 A1.5 1.5 0 0 1 20 20.5 H17 A1.5 1.5 0 0 1 15.5 19 V18.5 A1.5 1.5 0 0 1 17 17 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "hockey game",
+    "ice rink",
+    "rink",
+    "skating",
+    "winter sport",
+    "team sport",
+    "slap shot",
+    "goal",
+    "goalie",
+    "stick",
+    "match",
+    "league",
+    "sport",
+    "sports",
+    "canada",
+    "game"
+  ]
+}

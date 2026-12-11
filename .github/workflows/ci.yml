@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       WITH_RENDER_THREADS: 2   # the render pool: fewer workers, each holds a copy of the rendered icons
-    timeout-minutes: 120   # 1,000 icons x 34 styles: the full build alone is ~45-60 min on a hosted runner
+    timeout-minutes: 120   # 1,200 icons x 34 styles: the full build alone is ~45-60 min on a hosted runner
     steps:
       - uses: actions/checkout@v5
 
@@ -50,25 +50,11 @@ jobs:
       - name: Build every icon x style, packages and site
         run: node forge/build.mjs
 
-      - name: Lint skeletons and render through every style
-        run: node forge/tools/check.mjs
-
-      - name: Hand-drawn overrides (forge/hand/**, forge/HAND.md)
-        run: node forge/tools/hand.mjs check --all --quiet
-
-      - name: Lint animation specs (forge/motion/*.json)
-        if: hashFiles('forge/tools/check-motion.mjs') != ''
-        run: node forge/tools/check-motion.mjs
-
       - name: Agent skill up to date (names, palettes, animated icons)
         run: node scripts/skill-sync.mjs --check
 
       - name: Package tests (all workspaces that define "test")
         run: npm test --workspaces --if-present
-
-      - name: Search engine tests (packages/search)
-        if: hashFiles('packages/search/package.json') != ''
-        run: npm test --workspace packages/search
 
       - name: Pack every package (npm publish --dry-run)
         run: node scripts/publish.mjs --dry-run
@@ -86,6 +72,48 @@ jobs:
       - name: Resource log
         if: always()
         run: tail -n 60 "$RUNNER_TEMP/resources.log" || true
+  lint:
+    # The icon checks need no build, so they run beside it in 4 parallel shards (by style) and fail in minutes,
+    # not after the ~45-60 min build.
+    name: Lint icons (${{ matrix.name }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: essentials
+            styles: line,solid,duo,gloss,engrave,blueprint,sketch,glass,kawaii
+            extra: true
+          - name: palette
+            styles: sticker,pixel,retro,luxe,bauhaus,skeuo,anime,gothic,pastel
+          - name: rich
+            styles: coquette,plush,clay,bento,suite,dock,liquid,chrome
+          - name: 3d-holiday
+            styles: soft3d,brutal,utsav,rangoli,halloween,christmas,lunar,valentine
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint skeletons and render through these styles
+        run: node forge/tools/check.mjs --styles ${{ matrix.styles }}
+      - name: Hand-drawn overrides of these styles (forge/hand/**, forge/HAND.md)
+        run: |
+          fail=0
+          for s in $(echo "${{ matrix.styles }}" | tr ',' ' '); do node forge/tools/hand.mjs check "$s" --quiet || fail=1; done
+          exit $fail
+      - name: Lint animation specs (forge/motion/*.json)
+        if: matrix.extra && hashFiles('forge/tools/check-motion.mjs') != ''
+        run: node forge/tools/check-motion.mjs
+      - name: Lint palettes (forge/palettes/*.json)
+        if: matrix.extra
+        run: node forge/tools/check-palettes.mjs --quiet
+      - name: Search engine tests (packages/search)
+        if: matrix.extra && hashFiles('packages/search/package.json') != ''
+        run: npm test --workspace packages/search
   infra:
     name: Lint CloudFormation
     runs-on: ubuntu-latest

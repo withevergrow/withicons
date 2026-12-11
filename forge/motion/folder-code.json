@@ -1,0 +1,44 @@
+{
+  "name": "folder-code",
+  "intent": "rests open for work, the code brackets pop when you hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.6,
+      "duration": 3.4,
+      "delay": 0.15
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "draw",
+      "duration": 0.9
+    }
+  ],
+  "swap": [
+    {
+      "to": "folder",
+      "effect": "fade"
+    },
+    {
+      "to": "code",
+      "effect": "scale"
+    },
+    {
+      "to": "folder-open",
+      "effect": "flip"
+    }
+  ]
+}

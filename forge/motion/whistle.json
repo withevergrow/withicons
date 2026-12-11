@@ -1,0 +1,50 @@
+{
+  "name": "whistle",
+  "intent": "gives a sharp blast like a referee signalling",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      9,
+      14
+    ],
+    "amount": 0.6,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "sway",
+      "origin": [
+        6,
+        8
+      ],
+      "amount": 1.2,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "wiggle"
+    },
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "glow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "flag",
+      "effect": "slide-up"
+    },
+    {
+      "to": "whistle@solid",
+      "effect": "fade"
+    }
+  ]
+}

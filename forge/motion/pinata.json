@@ -1,0 +1,61 @@
+{
+  "name": "pinata",
+  "intent": "swings on its string, waiting to be hit",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      9,
+      2.5
+    ],
+    "amount": 1,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "ring",
+    "origin": [
+      9,
+      2.5
+    ],
+    "amount": 1.2
+  },
+  "parts": {
+    "A": {
+      "preset": "sway",
+      "origin": [
+        9,
+        2.5
+      ],
+      "amount": 0.5
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "tada"
+    },
+    {
+      "preset": "shake"
+    },
+    {
+      "preset": "chime",
+      "origin": [
+        9,
+        2.5
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "party-popper",
+      "effect": "scale"
+    },
+    {
+      "to": "candy",
+      "effect": "slide-down"
+    },
+    {
+      "to": "pinata@solid",
+      "effect": "fade"
+    }
+  ]
+}

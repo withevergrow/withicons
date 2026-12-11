@@ -1,0 +1,61 @@
+{
+  "name": "message-square-quote",
+  "category": "communication",
+  "description": "A square speech bubble with quotation marks, for quoting a reply, testimonials and cited comments.",
+  "aliases": [
+    "quote-comment",
+    "comment-quote",
+    "quote-reply",
+    "quote-bubble",
+    "blockquote-bubble",
+    "cite-message",
+    "quoted-message",
+    "citation-bubble",
+    "review-quote"
+  ],
+  "synonyms": [
+    "quote",
+    "quotation",
+    "quotation marks",
+    "citation",
+    "cite",
+    "testimonial",
+    "customer review",
+    "review",
+    "said",
+    "speech",
+    "reply with quote",
+    "blockquote",
+    "excerpt",
+    "saying",
+    "inverted commas"
+  ],
+  "tags": [
+    "chat",
+    "comment",
+    "quote",
+    "testimonial",
+    "citation"
+  ],
+  "paths": [
+    {
+      "d": "M3 21 V5.5 A2 2 0 0 1 5 3.5 H19 A2 2 0 0 1 21 5.5 V15.5 A2 2 0 0 1 19 17.5 H6.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 7.5 H10 V9.5 C10 11.25 9.25 12.5 7.5 13.5",
+      "plate": "A"
+    },
+    {
+      "d": "M13.5 7.5 H16 V9.5 C16 11.25 15.25 12.5 13.5 13.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 21 V5.5 A2 2 0 0 1 5 3.5 H19 A2 2 0 0 1 21 5.5 V15.5 A2 2 0 0 1 19 17.5 H6.5 Z"
+  ],
+  "cutouts": [
+    "M7.5 7.5 H10 V9.5 C10 11.25 9.25 12.5 7.5 13.5",
+    "M13.5 7.5 H16 V9.5 C16 11.25 15.25 12.5 13.5 13.5"
+  ]
+}

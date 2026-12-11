@@ -1,0 +1,40 @@
+{
+  "name": "chart-radar",
+  "intent": "the data shape swells and settles inside the web",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.25,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.8,
+      "duration": 3,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "spin-once"
+    },
+    {
+      "preset": "draw",
+      "duration": 1
+    }
+  ],
+  "swap": [
+    {
+      "to": "chart-pie",
+      "effect": "morph"
+    },
+    {
+      "to": "chart-donut",
+      "effect": "fade"
+    }
+  ]
+}

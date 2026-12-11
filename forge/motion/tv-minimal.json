@@ -1,0 +1,32 @@
+{
+  "name": "tv-minimal",
+  "intent": "the screen flickers softly like it is on, nods hello on hover",
+  "loop": {
+    "preset": "flicker",
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "bow"
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "float",
+      "amount": 0.4
+    },
+    {
+      "preset": "glow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "tv",
+      "effect": "fade"
+    },
+    {
+      "to": "monitor",
+      "effect": "morph"
+    }
+  ]
+}

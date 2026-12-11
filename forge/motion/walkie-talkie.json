@@ -1,0 +1,47 @@
+{
+  "name": "walkie-talkie",
+  "intent": "the radio crackles and wobbles, push to talk",
+  "loop": {
+    "preset": "wiggle",
+    "origin": [
+      12,
+      21.5
+    ],
+    "amount": 0.4,
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.5
+  },
+  "parts": {
+    "A": {
+      "preset": "flicker",
+      "origin": [
+        12,
+        14.5
+      ],
+      "duration": 1.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "type"
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "radio",
+      "effect": "morph"
+    },
+    {
+      "to": "phone",
+      "effect": "fade"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "lamp-ceiling",
+  "category": "home",
+  "description": "A pendant ceiling lamp hanging on a cord with a dome shade and a glowing bulb, for room lighting, interiors and smart lights.",
+  "aliases": [
+    "ceiling-lamp",
+    "pendant-lamp",
+    "pendant-light",
+    "ceiling-light",
+    "hanging-lamp",
+    "overhead-light"
+  ],
+  "tags": [
+    "home",
+    "light",
+    "interior",
+    "decor",
+    "smart-home"
+  ],
+  "paths": [
+    {
+      "d": "M9.5 2.5 H14.5 M12 2.5 V8",
+      "plate": "K"
+    },
+    {
+      "d": "M4.5 15 A7.5 7 0 0 1 19.5 15 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M9.5 15 A2.5 2.5 0 0 0 14.5 15",
+      "plate": "A"
+    },
+    {
+      "d": "M12 20.5 V21.5 M7 19.5 L6 21 M17 19.5 L18 21",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4.5 15 A7.5 7 0 0 1 19.5 15 Z",
+    "M9.5 15 A2.5 2.5 0 0 0 14.5 15 Z"
+  ],
+  "cutouts": [
+    "M9.5 15 A2.5 2.5 0 0 0 14.5 15"
+  ],
+  "synonyms": [
+    "lamp",
+    "light",
+    "lighting",
+    "chandelier",
+    "pendant",
+    "kitchen light",
+    "dining room",
+    "smart light",
+    "lights on",
+    "room light",
+    "interior",
+    "decor",
+    "bulb",
+    "fixture",
+    "illumination",
+    "industrial lamp",
+    "light fixture"
+  ]
+}

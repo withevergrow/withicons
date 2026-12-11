@@ -1,0 +1,79 @@
+{
+  "name": "octopus",
+  "category": "nature",
+  "description": "An octopus with a domed head, two eyes and curling tentacles, for the sea, marine life, multitasking and GitHub-like mascots.",
+  "aliases": [
+    "squid",
+    "kraken",
+    "cephalopod",
+    "tentacles",
+    "calamari",
+    "cuttlefish",
+    "octopi",
+    "sea-creature"
+  ],
+  "synonyms": [
+    "octopuses",
+    "octopodes",
+    "tentacle",
+    "ink",
+    "ocean",
+    "sea",
+    "deep sea",
+    "marine",
+    "marine life",
+    "aquarium",
+    "seafood",
+    "takoyaki",
+    "tako",
+    "multitask",
+    "multitasking",
+    "many arms",
+    "octocat",
+    "sea monster",
+    "animal",
+    "cute",
+    "octopous",
+    "octapus"
+  ],
+  "tags": [
+    "animal",
+    "ocean",
+    "marine",
+    "sea",
+    "nature"
+  ],
+  "paths": [
+    {
+      "d": "M5.5 12 V9.5 A6.5 6.5 0 0 1 18.5 9.5 V12 C18.5 13.5 17 14 12 14 C7 14 5.5 13.5 5.5 12 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6.5 13.5 C6.5 17 3 16.5 3 19.5 C3 21 4.5 21.5 5.5 20.5",
+      "plate": "A"
+    },
+    {
+      "d": "M10 14 C10 17 8 18 8.5 21",
+      "plate": "A"
+    },
+    {
+      "d": "M14 14 C14 17 16 18 15.5 21",
+      "plate": "A"
+    },
+    {
+      "d": "M17.5 13.5 C17.5 17 21 16.5 21 19.5 C21 21 19.5 21.5 18.5 20.5",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 9.25 V10.25 M14.5 9.25 V10.25",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5.5 12 V9.5 A6.5 6.5 0 0 1 18.5 9.5 V12 C18.5 13.5 17 14 12 14 C7 14 5.5 13.5 5.5 12 Z"
+  ],
+  "cutouts": [
+    "M10.25 9.75 A0.75 1.1 0 1 1 8.75 9.75 A0.75 1.1 0 1 1 10.25 9.75 Z",
+    "M15.25 9.75 A0.75 1.1 0 1 1 13.75 9.75 A0.75 1.1 0 1 1 15.25 9.75 Z"
+  ]
+}

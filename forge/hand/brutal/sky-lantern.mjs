@@ -1,62 +1,59 @@
-// forge/hand/brutal/sky-lantern.mjs — an akash kandil in neo-brutalism: a hexagonal lantern with a glowing yellow middle
-// band between two big pink paper caps, split by two bold ink frame bars, hanging from a small ink ring on a short cord,
-// with one central tassel (bead knot near the end) and two shorter cords hanging straight down.
-// Replaces the generated drawing (rib cutouts filled into a black squid shape) and the earlier hand drawing, whose
-// splayed tassels read as lander legs and whose stub hook did not say "hanging".
-// Roles: glow c1, caps c2, outline, frame, cords and hard shadow ink (var(--with-brutal-ink, #16130F)). Motion: the spec sways the whole
-// icon from the ring (12 2); the tassels are wm-a (parts.A sway about 12 14).
-import { K } from '../../styles/_brutal-core.mjs'
+// forge/hand/brutal/sky-lantern.mjs — a sky lantern: a pink paper body, broad and domed at the top and tapering to its open base,
+// a yellow base ring, one ink seam and a yellow flame hanging under the opening; thick ink with the paper keyline so it stays on dark pages
+// (the generated drawing was a floating gem-like hexagon on dark). Motion: whole lantern sways from 12 2 (wm-k), the
+// flame is parts.A (wm-a, sways about 12 14).
 
-const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
-const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
-const W = K.W, S = K.SHIFT, O = K.OFF
-const f = n => +n.toFixed(2)
-const AR = { M: 2, L: 2, H: 1, V: 1, Z: 0 }
-function sh(d, dx, dy) {
+const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
+const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
+const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
+const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
+const f = n => +(+n).toFixed(2)
+// move an absolute M L C Q A H V Z path by (dx, dy)
+function mv(d, dx, dy) {
   let out = ''
-  for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
-    const n = (args.match(/-?\d*\.?\d+/g) || []).map(Number), k = AR[cmd]
-    out += cmd
-    for (let i = 0; i < n.length; i++) {
-      const j = k ? i % k : 0
-      let v = n[i]
-      if (cmd === 'H') v += dx
-      else if (cmd === 'V') v += dy
-      else v += j % 2 ? dy : dx
-      out += (i ? ' ' : '') + f(v)
+  for (const [, c, a] of d.matchAll(/([MLCQAHVZ])([^MLCQAHVZ]*)/g)) {
+    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+    out += c + n.map((v, i) => {
+      if (c === 'H') return f(v + dx)
+      if (c === 'V') return f(v + dy)
+      if (c === 'A') { const j = i % 7; return j === 5 ? f(v + dx) : j === 6 ? f(v + dy) : v }
+      return f(v + (i % 2 ? dy : dx))
+    }).join(' ')
+  }
+  return out
+}
+const LJ = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
+const put = (s, o, a) => s.c ? ['circle', { cx: f(s.c[0] + o), cy: f(s.c[1] + o), r: s.c[2], ...a }] : ['path', { d: mv(s.d, o, o), ...a }]
+const weight = s => s.line || (s.w ?? W)
+const under = s => s.cls && s.cls !== 'wm-k' ? s.cls : 'wm-shadow'
+// house recipe, as the generated brutal icons: a paper keyline under object + shadow (keeps the ink edge on dark pages),
+// then per group the hard ink shadows down-right, then the flat fills ringed in ink. A shape is {d | c:[x,y,r]} with
+// fill, or line (an open ink stroke of that weight); inner shapes (details on a body) get no halo and no shadow,
+// flat ones no shadow; echo swaps the ink shadow for a colour echo (thin line work, as on sun)
+function build(groups) {
+  const out = [], all = groups.flat()
+  for (const s of all) if (!s.inner) for (const o of s.flat ? [S] : [S + O, S]) {
+    out.push(put(s, o, { fill: s.line ? 'none' : PAPER, stroke: PAPER, 'stroke-width': f(weight(s) + HALO), ...LJ, class: under(s) }))
+  }
+  for (const g of groups) {
+    for (const s of g) if (!s.inner && !s.flat) out.push(put(s, S + O, { fill: s.line ? 'none' : s.echo || INK, stroke: s.echo || INK, 'stroke-width': weight(s), ...LJ, class: under(s) }))
+    for (const s of g) {
+      const a = { fill: s.line ? 'none' : s.fill }
+      if (weight(s) > 0) Object.assign(a, { stroke: s.stroke || INK, 'stroke-width': weight(s), ...LJ })
+      a.class = s.cls || 'wm-k'
+      out.push(put(s, S, a))
     }
   }
   return out
 }
-const at = d => sh(d, S, S), sd = d => sh(d, S + O, S + O)
-const LINE = { stroke: INK, 'stroke-width': W, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
-
-// skeleton space (24 grid)
-const BODY = 'M12 4.5 L18.5 8.5 V14 L12 18 L5.5 14 V8.5 Z'
-const TOP = 'M12 4.5 L18.5 8.5 V9.5 H5.5 V8.5 Z'
-const BOT = 'M5.5 13 H18.5 V14 L12 18 L5.5 14 Z'
-const BARS = 'M5.5 9.5 H18.5 M5.5 13 H18.5'
-const CORD = 'M12 3.5 V4.5'
-const RING = [12, 2.5, 1]
-// straight-down cords: one central tassel from the apex, two shorter side cords from the lower cap
-const TASSELS = 'M12 18 V21.75 M8.5 16 V19.75 M15.5 16 V19.75'
-const BEAD = [12, 20, 1.1]
-const TW = 1.6
-
+const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
+const BODY = 'M4.75 5.5C4.75 3 8 1.75 12 1.75C16 1.75 19.25 3 19.25 5.5L16.25 15.25H7.75Z'
+const RING = 'M7.25 14.75H16.75V16.75H7.25Z'
+const SEAMS = 'M12 2.5V14'
+const FLAME = 'M12 16.25C13.9 17.9 14.2 19 14.2 19.9A2.2 2.2 0 0 1 9.8 19.9C9.8 19 10.1 17.9 12 16.25Z'
 export default function render() {
-  return [
-    // the hard shadow: the lantern in solid ink, down-right (ring, cords and tassels cast none, so they never double up)
-    ['path', { d: sd(BODY), fill: INK, ...LINE, class: 'wm-shadow' }],
-    // tassels hang straight down behind the lantern, with a bead knot on the central one
-    ['path', { d: at(TASSELS), fill: 'none', stroke: INK, 'stroke-width': TW, 'stroke-linecap': 'round', class: 'wm-a' }],
-    ['circle', { cx: f(BEAD[0] + S), cy: f(BEAD[1] + S), r: BEAD[2], fill: INK, class: 'wm-a' }],
-    // hanging ring on a short cord
-    ['path', { d: at(CORD), fill: 'none', stroke: INK, 'stroke-width': TW, 'stroke-linecap': 'round', class: 'wm-k' }],
-    ['circle', { cx: f(RING[0] + S), cy: f(RING[1] + S), r: RING[2], fill: 'none', stroke: INK, 'stroke-width': 1.4, class: 'wm-k' }],
-    // glowing body, paper caps, frame bars, rim
-    ['path', { d: at(BODY), fill: C1, class: 'wm-k' }],
-    ['path', { d: at(TOP) + at(BOT), fill: C2, class: 'wm-k' }],
-    ['path', { d: at(BARS), fill: 'none', stroke: INK, 'stroke-width': 1.8, 'stroke-linecap': 'round', class: 'wm-k' }],
-    ['path', { d: at(BODY), fill: 'none', ...LINE, class: 'wm-k' }],
-  ]
+  return build([
+    [{ d: FLAME, fill: C1, cls: 'wm-a' }],
+    [{ d: BODY, fill: C2 }, { d: RING, fill: C1 }, { d: SEAMS, line: 1.5, inner: true }],
+  ])
 }

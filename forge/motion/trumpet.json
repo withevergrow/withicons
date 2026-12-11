@@ -1,0 +1,45 @@
+{
+  "name": "trumpet",
+  "intent": "the trumpet blasts a fanfare with a joyful toot",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      3,
+      10
+    ],
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "tada",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "type",
+      "amount": 0.6,
+      "duration": 1,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pulse"
+    },
+    {
+      "preset": "lean",
+      "dir": 0
+    }
+  ],
+  "swap": [
+    {
+      "to": "megaphone",
+      "effect": "morph"
+    },
+    {
+      "to": "music-note",
+      "effect": "fade"
+    }
+  ]
+}

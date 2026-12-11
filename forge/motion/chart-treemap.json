@@ -1,0 +1,39 @@
+{
+  "name": "chart-treemap",
+  "intent": "the blocks breathe as their share of the whole shifts",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.4,
+      "duration": 3.2,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "flip"
+    }
+  ],
+  "swap": [
+    {
+      "to": "layout-grid",
+      "effect": "morph"
+    },
+    {
+      "to": "chart-pie",
+      "effect": "fade"
+    }
+  ]
+}

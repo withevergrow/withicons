@@ -1,0 +1,55 @@
+{
+  "name": "taco",
+  "intent": "the taco wobbles as its lettuce ruffles",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      19.5
+    ],
+    "amount": 0.35,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      19.5
+    ],
+    "amount": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        12,
+        9
+      ],
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "tada",
+      "amount": 0.6
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "taco@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "sandwich",
+      "effect": "fade"
+    }
+  ]
+}

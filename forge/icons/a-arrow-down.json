@@ -1,0 +1,52 @@
+{
+  "name": "a-arrow-down",
+  "category": "text",
+  "description": "A letter A with an arrow pointing down, for decreasing the font size or making text smaller.",
+  "aliases": [
+    "font-size-decrease",
+    "text-smaller",
+    "decrease-font",
+    "text-size-down",
+    "font-smaller",
+    "shrink-text"
+  ],
+  "synonyms": [
+    "smaller text",
+    "reduce font",
+    "shrink",
+    "accessibility",
+    "font size",
+    "text size",
+    "compact",
+    "scale down",
+    "typography",
+    "a minus"
+  ],
+  "tags": [
+    "text",
+    "font",
+    "size",
+    "decrease",
+    "typography"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 20 L7.5 5 L12.5 20",
+      "plate": "K"
+    },
+    {
+      "d": "M4.5 15 H10.5",
+      "plate": "K"
+    },
+    {
+      "d": "M18.5 5 V20",
+      "plate": "A"
+    },
+    {
+      "d": "M15 16.5 L18.5 20 L22 16.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

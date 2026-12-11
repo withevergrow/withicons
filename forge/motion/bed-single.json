@@ -1,0 +1,54 @@
+{
+  "name": "bed-single",
+  "intent": "breathes slowly like someone sound asleep, the pillow rising",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.35,
+    "duration": 4.2
+  },
+  "hover": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "float",
+      "amount": 0.25,
+      "delay": 0.2
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "breathe"
+    },
+    {
+      "preset": "press"
+    }
+  ],
+  "swap": [
+    {
+      "to": "bed-double",
+      "effect": "morph"
+    },
+    {
+      "to": "moon",
+      "effect": "slide-up"
+    },
+    {
+      "to": "bed-single@solid",
+      "effect": "fade"
+    }
+  ]
+}

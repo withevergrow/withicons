@@ -1,0 +1,60 @@
+{
+  "name": "fishing-rod",
+  "category": "sports",
+  "description": "A fishing rod with a reel and a line ending in a hook, for fishing, angling, outdoors and catching.",
+  "aliases": [
+    "angling",
+    "fishing-pole",
+    "rod",
+    "angler",
+    "fish-hook"
+  ],
+  "tags": [
+    "sports",
+    "fishing",
+    "outdoor",
+    "hobby",
+    "water"
+  ],
+  "paths": [
+    {
+      "d": "M3 21 L19.5 3.5",
+      "plate": "K"
+    },
+    {
+      "d": "M12 17.5 A2 2 0 1 1 8 17.5 A2 2 0 1 1 12 17.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M19.5 3.5 V16.5 A2 2 0 0 1 15.5 16.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 17.5 A2 2 0 1 1 8 17.5 A2 2 0 1 1 12 17.5 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "fisherman",
+    "fish",
+    "catch",
+    "bait",
+    "lure",
+    "hook",
+    "line",
+    "tackle",
+    "fly fishing",
+    "lake",
+    "river",
+    "pond",
+    "outdoors",
+    "camping",
+    "hobby",
+    "patience",
+    "hooked",
+    "sports",
+    "fishing",
+    "reel",
+    "cast"
+  ]
+}

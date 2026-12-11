@@ -1,0 +1,66 @@
+{
+  "name": "trash-x",
+  "category": "actions",
+  "description": "A lidded waste bin with an x on its front, for delete permanently, clear and remove.",
+  "aliases": [
+    "delete-x",
+    "trash-delete",
+    "delete-forever",
+    "remove-forever",
+    "bin-x",
+    "permanent-delete",
+    "trash-cancel",
+    "clear-bin",
+    "destroy"
+  ],
+  "synonyms": [
+    "delete",
+    "remove",
+    "permanently delete",
+    "erase",
+    "wipe",
+    "clear all",
+    "discard",
+    "garbage",
+    "rubbish",
+    "empty trash",
+    "purge",
+    "cannot undo"
+  ],
+  "tags": [
+    "trash",
+    "delete",
+    "remove",
+    "bin",
+    "x"
+  ],
+  "paths": [
+    {
+      "d": "M3 7 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M5 7 L6 19 A2 2 0 0 0 8 21 H16 A2 2 0 0 0 18 19 L19 7",
+      "plate": "K"
+    },
+    {
+      "d": "M9 7 V4.5 A1.5 1.5 0 0 1 10.5 3 H13.5 A1.5 1.5 0 0 1 15 4.5 V7",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 11.5 L14.5 16.5",
+      "plate": "S"
+    },
+    {
+      "d": "M14.5 11.5 L9.5 16.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M5 7 L6 19 A2 2 0 0 0 8 21 H16 A2 2 0 0 0 18 19 L19 7 Z"
+  ],
+  "cutouts": [
+    "M9.5 11.5 L14.5 16.5",
+    "M14.5 11.5 L9.5 16.5"
+  ]
+}

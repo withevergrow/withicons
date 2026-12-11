@@ -1,0 +1,40 @@
+{
+  "name": "ferris-wheel",
+  "intent": "the wheel turns slowly round",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "rock"
+  },
+  "alt": [
+    {
+      "preset": "float"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "roller-coaster",
+      "effect": "fade"
+    },
+    {
+      "to": "tent",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "spin",
+      "origin": [
+        12,
+        9.5
+      ],
+      "duration": 6
+    }
+  }
+}

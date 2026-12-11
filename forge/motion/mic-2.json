@@ -1,0 +1,40 @@
+{
+  "name": "mic-2",
+  "intent": "the desk mic sways gently as if picking up a voice",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      20.5
+    ],
+    "amount": 0.5,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 0.7
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pulse"
+    },
+    {
+      "preset": "bow",
+      "origin": [
+        12,
+        20.5
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "microphone",
+      "effect": "fade"
+    },
+    {
+      "to": "microphone-off",
+      "effect": "blur"
+    }
+  ]
+}

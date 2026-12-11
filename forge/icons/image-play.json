@@ -1,0 +1,60 @@
+{
+  "name": "image-play",
+  "category": "media",
+  "description": "A framed picture with a play triangle, for video thumbnails, animated images and slideshows.",
+  "aliases": [
+    "video-thumbnail",
+    "play-image",
+    "image-video",
+    "photo-play",
+    "animated-image",
+    "gif",
+    "media-thumbnail",
+    "live-photo"
+  ],
+  "synonyms": [
+    "video",
+    "play",
+    "thumbnail",
+    "clip",
+    "reel",
+    "animation",
+    "movie",
+    "preview",
+    "media",
+    "motion photo",
+    "story"
+  ],
+  "tags": [
+    "image",
+    "video",
+    "play",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M22 12 V6 A2 2 0 0 0 20 4 H4 A2 2 0 0 0 2 6 V18 A2 2 0 0 0 4 20 H11.5",
+      "plate": "K"
+    },
+    {
+      "d": "M2 17 L7 12 A1.41 1.41 0 0 1 9 12 L11 14",
+      "plate": "A"
+    },
+    {
+      "d": "M14 9 A1.5 1.5 0 1 1 11 9 A1.5 1.5 0 1 1 14 9 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M15 14.5 A1 1 0 0 1 16.5 13.63 L21 16.63 A1 1 0 0 1 21 18.37 L16.5 21.37 A1 1 0 0 1 15 20.5 Z",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 4 H20 A2 2 0 0 1 22 6 V12 H14 A1.5 1.5 0 0 0 12.5 13.5 V20 H4 A2 2 0 0 1 2 18 V6 A2 2 0 0 1 4 4 Z",
+    "M15 14.5 A1 1 0 0 1 16.5 13.63 L21 16.63 A1 1 0 0 1 21 18.37 L16.5 21.37 A1 1 0 0 1 15 20.5 Z"
+  ],
+  "cutouts": [
+    "M14.25 9 A1.75 1.75 0 1 1 10.75 9 A1.75 1.75 0 1 1 14.25 9 Z",
+    "M3.25 15.75 L7 12 A1.41 1.41 0 0 1 9 12 L10.75 13.75 V18.75 H3.25 Z"
+  ]
+}

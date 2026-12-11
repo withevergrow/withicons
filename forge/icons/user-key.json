@@ -1,0 +1,71 @@
+{
+  "name": "user-key",
+  "category": "users",
+  "description": "A person with a key, for user credentials, account access, passkeys and permissions.",
+  "aliases": [
+    "user-credentials",
+    "account-key",
+    "user-access",
+    "person-key",
+    "user-password",
+    "user-passkey",
+    "access-key-user",
+    "user-auth",
+    "login-user"
+  ],
+  "synonyms": [
+    "credentials",
+    "login",
+    "sign in",
+    "password",
+    "passkey",
+    "api key",
+    "access",
+    "permission",
+    "authentication",
+    "authorization",
+    "admin access",
+    "owner",
+    "security",
+    "account access",
+    "sso",
+    "keys"
+  ],
+  "tags": [
+    "person",
+    "user",
+    "key",
+    "access",
+    "credentials"
+  ],
+  "paths": [
+    {
+      "d": "M12.25 7.5 A3.75 3.75 0 1 1 4.75 7.5 A3.75 3.75 0 1 1 12.25 7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M2 21 V19.5 A4.5 4.5 0 0 1 6.5 15 H9.5",
+      "plate": "K"
+    },
+    {
+      "d": "M18 17.5 A2.5 2.5 0 1 1 13 17.5 A2.5 2.5 0 1 1 18 17.5 Z",
+      "plate": "S"
+    },
+    {
+      "d": "M18 17.5 H21.5",
+      "plate": "S"
+    },
+    {
+      "d": "M20.5 17.5 V20",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M12.25 7.5 A3.75 3.75 0 1 1 4.75 7.5 A3.75 3.75 0 1 1 12.25 7.5 Z",
+    "M2 21 V19.5 A4.5 4.5 0 0 1 6.5 15 H9.5 V21 Z",
+    "M18 17.5 A2.5 2.5 0 1 1 13 17.5 A2.5 2.5 0 1 1 18 17.5 Z"
+  ],
+  "cutouts": [
+    "M16.5 17.5 A1 1 0 1 1 14.5 17.5 A1 1 0 1 1 16.5 17.5 Z"
+  ]
+}

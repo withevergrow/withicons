@@ -1,0 +1,38 @@
+{
+  "name": "message-circle-off",
+  "intent": "the muted bubble dims and settles, the chat is turned off",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.3,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "draw",
+      "duration": 1.2
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "swivel"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-circle",
+      "effect": "draw"
+    },
+    {
+      "to": "bell-off",
+      "effect": "fade"
+    }
+  ]
+}

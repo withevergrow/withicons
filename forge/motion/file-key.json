@@ -1,0 +1,52 @@
+{
+  "name": "file-key",
+  "intent": "a credential page; its key wiggles as if turning in a lock on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "wiggle",
+    "origin": [
+      10,
+      16
+    ],
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "rock",
+      "origin": [
+        10,
+        16
+      ],
+      "amount": 0.4,
+      "duration": 2.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "shake",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "file-lock",
+      "effect": "morph"
+    },
+    {
+      "to": "key",
+      "effect": "flip"
+    },
+    {
+      "to": "file",
+      "effect": "fade"
+    }
+  ]
+}

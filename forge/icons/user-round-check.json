@@ -1,0 +1,57 @@
+{
+  "name": "user-round-check",
+  "category": "users",
+  "description": "A round-headed person with a checkmark, for verified accounts, approved members and accepted friends.",
+  "aliases": [
+    "user-round-verified",
+    "verified-person",
+    "approved-person",
+    "person-check",
+    "round-user-check",
+    "member-verified",
+    "account-verified",
+    "friend-accepted",
+    "person-approved"
+  ],
+  "synonyms": [
+    "verified",
+    "approved",
+    "confirmed",
+    "accepted",
+    "checked in",
+    "attendee",
+    "present",
+    "trusted",
+    "authenticated",
+    "valid account",
+    "following",
+    "friend",
+    "kyc"
+  ],
+  "tags": [
+    "person",
+    "user",
+    "check",
+    "verified",
+    "approved"
+  ],
+  "paths": [
+    {
+      "d": "M12.25 7.5 A3.75 3.75 0 1 1 4.75 7.5 A3.75 3.75 0 1 1 12.25 7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M2 21 A6.5 5.5 0 0 1 15 21",
+      "plate": "K"
+    },
+    {
+      "d": "M16 10 L18 12 L21.5 8.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M12.25 7.5 A3.75 3.75 0 1 1 4.75 7.5 A3.75 3.75 0 1 1 12.25 7.5 Z",
+    "M2 21 A6.5 5.5 0 0 1 15 21 Z"
+  ],
+  "cutouts": []
+}

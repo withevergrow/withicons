@@ -1,0 +1,47 @@
+{
+  "name": "message-square-quote",
+  "intent": "the quote marks nod inside the bubble, words worth repeating",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      12,
+      10.5
+    ]
+  },
+  "parts": {
+    "A": {
+      "preset": "nod",
+      "origin": [
+        12,
+        10.5
+      ],
+      "amount": 0.6,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "type"
+    },
+    {
+      "preset": "bow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-square",
+      "effect": "fade"
+    },
+    {
+      "to": "message-square-text",
+      "effect": "slide-up"
+    }
+  ]
+}

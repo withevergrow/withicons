@@ -1,0 +1,43 @@
+{
+  "name": "trending-up-down",
+  "intent": "the rising and falling lines trade places like a volatile market",
+  "loop": {
+    "preset": "jelly",
+    "amount": 0.4,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.6,
+    "duration": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.6,
+      "delay": 0.08
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "draw",
+      "duration": 0.9
+    },
+    {
+      "preset": "pass",
+      "dir": 0
+    }
+  ],
+  "swap": [
+    {
+      "to": "trending-up",
+      "effect": "morph"
+    },
+    {
+      "to": "trending-down",
+      "effect": "morph"
+    }
+  ]
+}

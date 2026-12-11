@@ -1,0 +1,40 @@
+{
+  "name": "leafy-green",
+  "intent": "rustles gently from its stem like fresh greens",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      4,
+      20
+    ],
+    "amount": 0.7,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 0.9
+  },
+  "alt": [
+    {
+      "preset": "breathe"
+    },
+    {
+      "preset": "wiggle",
+      "origin": [
+        4,
+        20
+      ],
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "leaf",
+      "effect": "morph"
+    },
+    {
+      "to": "salad",
+      "effect": "fade"
+    }
+  ]
+}

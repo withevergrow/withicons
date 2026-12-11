@@ -1,0 +1,48 @@
+{
+  "name": "skateboard",
+  "intent": "rolls along and pops a little ollie",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.6,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "bounce",
+    "origin": [
+      12,
+      19.5
+    ],
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "spin",
+      "duration": 0.8
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "rock",
+      "origin": [
+        12,
+        19.5
+      ],
+      "amount": 0.8
+    },
+    {
+      "preset": "pass",
+      "dir": 0
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "skateboard@solid",
+      "effect": "flip"
+    }
+  ]
+}

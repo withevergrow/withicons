@@ -1,6 +1,6 @@
-// forge/hand/gloss/chinese-knot.mjs — a gloss lucky knot: a rounded diamond woven into a 3 x 3 lattice of windows, two big ring
-// loops at its side corners and a beaded tassel (wm-a) with a split fringe. The generated drawing carved one
-// white cross into the diamond, which read as an X or a plus; the window lattice reads as a woven knot.
+// forge/hand/gloss/chinese-knot.mjs — a bold glossy lucky knot: a thick rounded diamond on a short cord with four big diamond
+// windows woven through it, then a bead on the cord, a cap and a two-strand tassel (wm-a) that splays apart.
+// The earlier drawing's fine 3 x 3 lattice turned to noise at 24px and its side loops read as earrings.
 import { N, NN, gx, contours, ringsToD } from '../../styles/_gloss-field.mjs'
 
 // ---- gloss field toolkit (signed distance, + inside), lit like forge/styles/gloss.mjs ----------------------
@@ -66,41 +66,31 @@ function part({ body, hl = [], rim = null }, cls) {
 // ------------------------------------------------------------------------------------------------------------
 
 const ellipse = (cx, cy, rx, ry, n = 72) => Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * i / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] })
-// round cone: a circle ra at A and a circle rb at B joined by tangent sides
-const UC = (A, B, ra, rb) => sh([Math.min(A[0] - ra, B[0] - rb), Math.min(A[1] - ra, B[1] - rb), Math.max(A[0] + ra, B[0] + rb), Math.max(A[1] + ra, B[1] + rb)], (x, y) => {
-  const px = x - A[0], py = y - A[1], bx = B[0] - A[0], by = B[1] - A[1], h = bx * bx + by * by
-  const qx = Math.abs(px * by - py * bx) / h, qy = (px * bx + py * by) / h
-  const b = ra - rb, cx = Math.sqrt(h - b * b), cy = b
-  const k = cx * qy - cy * qx, m = cx * qx + cy * qy, n = qx * qx + qy * qy
-  if (k < 0) return ra - Math.sqrt(h * n)
-  if (k > cx) return rb - Math.sqrt(h * (n + 1 - 2 * qy))
-  return ra - m
-})
-// a groove whose half-width runs from w0 at its first point to w1 at its last
+const E = (cx, cy, rx, ry) => P(ellipse(cx, cy, rx, ry))
+// exact rounded box
+const RR = (x0, y0, x1, y1, r) => { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2 - r, hy = (y1 - y0) / 2 - r
+  return sh([x0, y0, x1, y1], (x, y) => { const qx = Math.abs(x - cx) - hx, qy = Math.abs(y - cy) - hy; return -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r) }) }
+const cubic = (p0, p1, p2, p3, n = 18) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]) })
+// tapered line: radius w0 at the first point, w1 at the last
 const TL = (pts, w0, w1) => { const b = bbOf(pts), w = Math.max(w0, w1); return sh([b[0] - w, b[1] - w, b[2] + w, b[3] + w], (x, y) => { const [d, t, L] = segDist(x, y, pts, false); return w0 + (w1 - w0) * t / L - d }) }
+// outward offset of a shape by g (exact outside the shape)
+const grow = (s, g) => sh(s.bb, (x, y) => s.f(x, y) + g)
+
 
 export default function render() {
-  // ---- the knot: a rounded diamond woven into a 3 x 3 lattice of square windows ----------------------------
-  const diamond = RP([[12, 2.3], [18.7, 9], [12, 15.7], [5.3, 9]], 0.7)
-  const S2 = Math.SQRT1_2, win = []
-  for (const u of [-2.25, 0, 2.25]) for (const v of [-2.25, 0, 2.25]) {
-    const cx = 12 + (u + v) * S2, cy = 9 + (u - v) * S2, h = 0.66 * Math.SQRT2
-    win.push(RP([[cx, cy - h], [cx + h, cy], [cx, cy + h], [cx - h, cy]], 0.18))
-  }
-  // ---- two big side loops, each a ring tucked against the diamond's side corner ----------------------------
-  const loop = cx => D(P(ellipse(cx, 9, 2.3, 4.25)), P(ellipse(cx, 9, 0.7, 2.15)))
-  const knot = U(D(diamond, ...win), loop(3.3), loop(20.7))
-  const hl = [
-    streak([[6.95, 8.35], [11.35, 3.95]], 0.36),
-    streak(arc(3.3, 9, 1.5, 200, 262, 8), 0.3),
-    streak(arc(20.7, 9, 1.5, 200, 250, 8), 0.26),
-  ]
-  // ---- the tassel (plate A): cord, bead, flared fringe split into strands ----------------------------------
-  const fringe = RP([[10.95, 18.35], [13.05, 18.35], [14.25, 22.05], [9.75, 22.05]], 0.4)
-  const tassel = D(U(T([[12, 15.2], [12, 18.6]], 0.42), C(12, 16.95, 1.0), fringe),
-    TL([[11.35, 19.75], [11.05, 22.6]], 0.14, 0.24), TL([[12.65, 19.75], [12.95, 22.6]], 0.14, 0.24))
+  const c = [12, 8.9], h = 6.6
+  const dia = (x, y, r, rr) => RP([[x, y - r], [x + r, y], [x, y + r], [x - r, y]], rr)
+  const knot = dia(...c, h, 1.2)
+  const w = 1.6, o = h / 2 + 0.05
+  const wins = [[0, -o], [o, 0], [0, o], [-o, 0]].map(([dx, dy]) => dia(c[0] + dx, c[1] + dy, w, 0.35))
+  const cord = T([[12, 0.9], [12, 3.0]], 0.75)
+  const neck = T([[12, 14.6], [12, 17.6]], 0.7)
+  const bead = C(12, 16.6, 1.3)
+  const body = U(D(knot, ...wins), cord, neck, bead)
+  const tassel = D(U(RR(10.0, 18.5, 14.0, 19.9, 0.6), RP([[10.6, 19.4], [13.4, 19.4], [14.8, 23.1], [9.2, 23.1]], 0.5)), RR(11.6, 20.9, 12.4, 23.6, 0.4), RR(9.6, 19.9, 14.4, 20.5, 0))
+  const hl = [streak([[7.0, 8.5], [9.0, 6.1], [11.0, 4.1]], 0.38)]
   return [
-    ...part({ body: knot, hl, rim: knot }, 'wm-k'),
-    ...part({ body: tassel, hl: [C(11.6, 16.55, 0.3)] }, 'wm-a'),
+    ...part({ body, hl, rim: knot }, 'wm-k'),
+    ...part({ body: D(tassel, grow(U(neck, bead), 0.5)) }, 'wm-a'),
   ]
 }

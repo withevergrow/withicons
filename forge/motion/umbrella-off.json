@@ -1,0 +1,48 @@
+{
+  "name": "umbrella-off",
+  "intent": "the struck-out umbrella shakes no: no cover here",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      19
+    ],
+    "amount": 0.4,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.6,
+    "duration": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "draw",
+      "duration": 0.8,
+      "delay": 0.1
+    }
+  },
+  "alt": [
+    {
+      "preset": "swivel"
+    },
+    {
+      "preset": "sway",
+      "origin": [
+        12,
+        19
+      ],
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "umbrella",
+      "effect": "fade"
+    },
+    {
+      "to": "cloud-rain",
+      "effect": "blur"
+    }
+  ]
+}

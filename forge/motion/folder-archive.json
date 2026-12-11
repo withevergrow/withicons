@@ -1,0 +1,52 @@
+{
+  "name": "folder-archive",
+  "intent": "the archive box settles into the folder, stored away",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "bounce",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "drop",
+      "origin": [
+        12,
+        13.5
+      ],
+      "amount": 0.5,
+      "duration": 2.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "press"
+    },
+    {
+      "preset": "pop",
+      "origin": [
+        12,
+        13.5
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "folder",
+      "effect": "slide-down"
+    },
+    {
+      "to": "archive",
+      "effect": "morph"
+    }
+  ]
+}

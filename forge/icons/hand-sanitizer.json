@@ -1,0 +1,74 @@
+{
+  "name": "hand-sanitizer",
+  "category": "health",
+  "description": "A pump bottle of hand sanitizer with a droplet label, for hygiene, clean hands, disinfecting and germ protection.",
+  "aliases": [
+    "sanitizer",
+    "sanitiser",
+    "hand-sanitiser",
+    "pump-bottle",
+    "hand-gel",
+    "disinfectant",
+    "soap-dispenser",
+    "hand-wash",
+    "antibacterial"
+  ],
+  "synonyms": [
+    "hand gel",
+    "alcohol gel",
+    "hand rub",
+    "liquid soap",
+    "soap",
+    "lotion",
+    "pump",
+    "dispenser",
+    "hygiene",
+    "clean hands",
+    "wash hands",
+    "germs",
+    "germ free",
+    "virus",
+    "covid",
+    "pandemic",
+    "disinfect",
+    "sanitize",
+    "sanitise",
+    "cleaning",
+    "bathroom",
+    "skincare",
+    "sanitizor",
+    "sanatizer"
+  ],
+  "tags": [
+    "health",
+    "hygiene",
+    "clean",
+    "bottle",
+    "medical"
+  ],
+  "paths": [
+    {
+      "d": "M8 10 H16 A2 2 0 0 1 18 12 V19.5 A2 2 0 0 1 16 21.5 H8 A2 2 0 0 1 6 19.5 V12 A2 2 0 0 1 8 10 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M9.5 10 V7.5 H14.5 V10",
+      "plate": "K"
+    },
+    {
+      "d": "M12 7.5 V3.5 M9 3.5 H16.5 A1.5 1.5 0 0 1 18 5 V5.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12 13 C13.25 14.5 14.25 15.6 14.25 16.75 A2.25 2.25 0 0 1 9.75 16.75 C9.75 15.6 10.75 14.5 12 13 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8 10 H16 A2 2 0 0 1 18 12 V19.5 A2 2 0 0 1 16 21.5 H8 A2 2 0 0 1 6 19.5 V12 A2 2 0 0 1 8 10 Z",
+    "M9.5 10 V7.5 H14.5 V10 Z"
+  ],
+  "cutouts": [
+    "M12 13 C13.25 14.5 14.25 15.6 14.25 16.75 A2.25 2.25 0 0 1 9.75 16.75 C9.75 15.6 10.75 14.5 12 13 Z"
+  ]
+}

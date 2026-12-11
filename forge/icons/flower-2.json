@@ -1,0 +1,72 @@
+{
+  "name": "flower-2",
+  "category": "nature",
+  "description": "A tulip on a stem with two leaves, for spring, gardens, gifts and growing things.",
+  "aliases": [
+    "tulip",
+    "flower-stem",
+    "stem-flower",
+    "garden-flower",
+    "single-flower",
+    "bud"
+  ],
+  "synonyms": [
+    "flower",
+    "flowers",
+    "tulips",
+    "petals",
+    "stem",
+    "leaves",
+    "plant",
+    "garden",
+    "gardening",
+    "spring",
+    "springtime",
+    "florist",
+    "bouquet",
+    "gift",
+    "mothers day",
+    "easter",
+    "holland",
+    "netherlands",
+    "botanical",
+    "nature",
+    "grow",
+    "tulipe",
+    "flowr",
+    "bloom",
+    "blossom",
+    "spring flower"
+  ],
+  "tags": [
+    "nature",
+    "flower",
+    "spring",
+    "garden",
+    "plant"
+  ],
+  "paths": [
+    {
+      "d": "M7.5 4 L9.75 6.5 L12 3 L14.25 6.5 L16.5 4 V9 A4.5 4.5 0 0 1 7.5 9 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 13.5 V21.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12 21 C8.75 21 6 18.75 6 15.5 C9.25 15.5 12 17.75 12 21 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M12 19 C12 15.75 14.75 13.75 18 13.75 C18 16.75 15.25 19 12 19 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M7.5 4 L9.75 6.5 L12 3 L14.25 6.5 L16.5 4 V9 A4.5 4.5 0 0 1 7.5 9 Z",
+    "M12 21 C8.75 21 6 18.75 6 15.5 C9.25 15.5 12 17.75 12 21 Z",
+    "M12 19 C12 15.75 14.75 13.75 18 13.75 C18 16.75 15.25 19 12 19 Z"
+  ],
+  "cutouts": []
+}

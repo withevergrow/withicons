@@ -1,0 +1,52 @@
+{
+  "name": "list-video",
+  "intent": "the play button pulses while the list waits, it nudges forward on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "origin": [
+        17.5,
+        15
+      ],
+      "amount": 0.6,
+      "duration": 1.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop",
+      "origin": [
+        17.5,
+        15
+      ]
+    },
+    {
+      "preset": "type"
+    }
+  ],
+  "swap": [
+    {
+      "to": "list-music",
+      "effect": "fade"
+    },
+    {
+      "to": "list",
+      "effect": "morph"
+    },
+    {
+      "to": "square-play",
+      "effect": "scale"
+    }
+  ]
+}
