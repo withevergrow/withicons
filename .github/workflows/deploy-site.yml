@@ -83,9 +83,9 @@ jobs:
           path: |
             .tmp/render-cache
             node_modules/.cache/withicons-seo
-          key: withicons-renders-${{ runner.os }}-${{ github.sha }}
+          key: withicons-site-renders-${{ runner.os }}-${{ github.sha }}
           restore-keys: |
-            withicons-renders-${{ runner.os }}-
+            withicons-site-renders-${{ runner.os }}-
 
       - uses: aws-actions/configure-aws-credentials@v5
         with:

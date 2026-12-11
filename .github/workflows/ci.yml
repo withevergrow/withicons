@@ -13,13 +13,112 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Layout (wall clock = the slowest job, not the sum):
+#   changes        decides whether anything but docs changed; docs-only pushes skip every heavy job
+#   lint (x8)      icon lint + hand-override checks per style group: no build needed, fails in minutes
+#   packages       build the npm packages, agent skill check, npm pack dry-run
+#   site           full build (packages + site), package tests (some read site copies), deploy plan, generated-files check
+#   infra          CloudFormation lint
+# packages and site restore the content-hash render caches, so only renders whose inputs changed are redrawn.
+
 jobs:
-  build:
-    name: Build, lint icons, test packages
+  changes:
+    name: What changed
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.diff.outputs.code }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - id: diff
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          # Docs-only: blog/, docs/, issue templates and top-level *.md (README, CHANGELOG, ...). Anything else, an
+          # unknown base (manual run, new branch) or an empty diff runs everything.
+          if [ -z "$BASE" ] || [ "$BASE" = "0000000000000000000000000000000000000000" ] || ! git cat-file -e "$BASE^{commit}" 2>/dev/null; then
+            echo "code=true" >> "$GITHUB_OUTPUT"; echo "no usable base: run everything"; exit 0
+          fi
+          files=$(git diff --name-only "$BASE" HEAD)
+          code=false
+          [ -z "$files" ] && code=true
+          while IFS= read -r f; do
+            [ -z "$f" ] && continue
+            case "$f" in
+              blog/*|docs/*|.github/ISSUE_TEMPLATE/*) ;;
+              */*) code=true ;;
+              *.md) ;;
+              *) code=true ;;
+            esac
+          done <<< "$files"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          echo "changed files: $(echo "$files" | wc -l), code changes: $code"
+
+  lint:
+    # The icon checks need no build, so they run beside it in 8 parallel shards (by style) and fail in minutes.
+    name: Lint icons (${{ matrix.name }})
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: line-solid-duo-gloss
+            styles: line,solid,duo,gloss
+            extra: true
+          - name: engrave-blueprint-sketch-glass
+            styles: engrave,blueprint,sketch,glass
+          - name: kawaii-sticker-pixel-retro
+            styles: kawaii,sticker,pixel,retro
+          - name: luxe-bauhaus-skeuo-anime
+            styles: luxe,bauhaus,skeuo,anime
+          - name: gothic-pastel-coquette-plush
+            styles: gothic,pastel,coquette,plush
+          - name: clay-bento-suite-dock
+            styles: clay,bento,suite,dock
+          - name: liquid-chrome-soft3d-brutal
+            styles: liquid,chrome,soft3d,brutal
+          - name: holidays
+            styles: utsav,rangoli,halloween,christmas,lunar,valentine
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Lint skeletons and render through these styles
+        run: node forge/tools/check.mjs --styles ${{ matrix.styles }}
+      - name: Hand-drawn overrides of these styles (forge/hand/**, forge/HAND.md)
+        run: |
+          fail=0
+          for s in $(echo "${{ matrix.styles }}" | tr ',' ' '); do node forge/tools/hand.mjs check "$s" --quiet || fail=1; done
+          # forge/hand holds only <style>/ folders, one per known style
+          for e in forge/hand/*; do
+            n=$(basename "$e")
+            if [ ! -d "$e" ] || [ ! -f "forge/styles/$n.mjs" ]; then echo "::error::stray forge/hand entry: $e"; fail=1; fi
+          done
+          exit $fail
+      - name: Lint animation specs (forge/motion/*.json)
+        if: matrix.extra && hashFiles('forge/tools/check-motion.mjs') != ''
+        run: node forge/tools/check-motion.mjs
+      - name: Lint palettes (forge/palettes/*.json)
+        if: matrix.extra
+        run: node forge/tools/check-palettes.mjs --quiet
+      # search tests need packages/search/dist, so they run after the build in the site job (npm test --workspaces)
+
+  packages:
+    name: Build packages, pack
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
     runs-on: ubuntu-latest
     env:
       WITH_RENDER_THREADS: 2   # the render pool: fewer workers, each holds a copy of the rendered icons
-    timeout-minutes: 120   # 1,200 icons x 34 styles: the full build alone is ~45-60 min on a hosted runner
+    timeout-minutes: 120   # cold cache: every icon x style is drawn (~45-60 min); warm: minutes
     steps:
       - uses: actions/checkout@v5
 
@@ -28,7 +127,7 @@ jobs:
           node-version: 22
           cache: npm
 
-      # 1,000 icons x 34 styles outgrew the runner (16 GB RAM, ~14 GB disk): runs were cancelled mid-build.
+      # 1,200 icons x 34 styles outgrew the runner (16 GB RAM, ~14 GB disk): runs were cancelled mid-build.
       # Free preinstalled toolchains, add swap, and log memory/disk every 20 s (printed at the end, even on failure).
       - name: Make room (disk, swap, resource log)
         run: |
@@ -48,29 +147,81 @@ jobs:
       - run: npm ci
 
       # Renders are cached by content hash (forge/lib/render-pool.mjs: renderer + helpers + loader, skeleton, hand
-      # override + its imports; forge/tools/site-seo.mjs likewise), so restoring the last run's caches only skips work
-      # whose inputs are unchanged. ~45-60 min cold, a few minutes when few icons changed. After npm ci (it clears node_modules).
+      # override + its imports), so restoring the last run's cache only skips work whose inputs are unchanged.
+      # After npm ci (it clears node_modules).
+      - name: Restore render cache (icon x style renders)
+        uses: actions/cache@v4
+        with:
+          path: .tmp/render-cache
+          key: withicons-pkg-renders-${{ runner.os }}-${{ github.sha }}
+          restore-keys: |
+            withicons-pkg-renders-${{ runner.os }}-
+            withicons-site-renders-${{ runner.os }}-
+
+      - name: Build every icon x style and the packages (no site)
+        run: node forge/build.mjs --no-site
+
+      - name: Agent skill up to date (names, palettes, animated icons)
+        run: node scripts/skill-sync.mjs --check
+
+      - name: Pack every package (npm publish --dry-run)
+        run: node scripts/publish.mjs --dry-run
+
+      - name: Resource log
+        if: always()
+        run: tail -n 60 "$RUNNER_TEMP/resources.log" || true
+
+  site:
+    name: Build site, package tests, deploy plan
+    needs: changes
+    if: needs.changes.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    env:
+      WITH_RENDER_THREADS: 2
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Make room (disk, swap, resource log)
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          sudo swapoff -a || true
+          sudo fallocate -l 10G /mnt/withicons.swap && sudo chmod 600 /mnt/withicons.swap
+          sudo mkswap /mnt/withicons.swap && sudo swapon /mnt/withicons.swap
+          free -m; df -h / /mnt
+          cat > "$RUNNER_TEMP/mon.sh" <<'SH'
+          while true; do
+            echo "$(date +%T) $(free -m | awk '/Mem/{printf "mem %s/%sMB ", $3, $2} /Swap/{printf "swap %sMB ", $3}') $(df -h / | awk 'NR==2{print "disk free " $4}')"
+            sleep 20
+          done
+          SH
+          nohup bash "$RUNNER_TEMP/mon.sh" > "$RUNNER_TEMP/resources.log" 2>&1 &
+
+      - run: npm ci
+
+      # The site also renders every icon page and OG image (forge/tools/site-seo.mjs, content-hash cached in
+      # node_modules/.cache/withicons-seo). Same key prefix as deploy-site.yml, so deploys start warm too.
       - name: Restore render caches (icon x style renders, site page renders)
         uses: actions/cache@v4
         with:
           path: |
             .tmp/render-cache
             node_modules/.cache/withicons-seo
-          key: withicons-renders-${{ runner.os }}-${{ github.sha }}
+          key: withicons-site-renders-${{ runner.os }}-${{ github.sha }}
           restore-keys: |
-            withicons-renders-${{ runner.os }}-
+            withicons-site-renders-${{ runner.os }}-
 
       - name: Build every icon x style, packages and site
         run: node forge/build.mjs
 
-      - name: Agent skill up to date (names, palettes, animated icons)
-        run: node scripts/skill-sync.mjs --check
-
-      - name: Package tests (all workspaces that define "test")
+      # some package tests read the generated site copies (site/vendor/*, site/data/*), so they run after the full build
+      - name: Package tests (all workspaces that define "test", incl. packages/search)
         run: npm test --workspaces --if-present
-
-      - name: Pack every package (npm publish --dry-run)
-        run: node scripts/publish.mjs --dry-run
 
       - name: Deploy plan (no AWS credentials, prints what would upload)
         run: node scripts/deploy.mjs --dry-run --skip-build
@@ -85,46 +236,7 @@ jobs:
       - name: Resource log
         if: always()
         run: tail -n 60 "$RUNNER_TEMP/resources.log" || true
-  lint:
-    # The icon checks need no build, so they run beside it in 4 parallel shards (by style) and fail in minutes,
-    # not after the ~45-60 min build.
-    name: Lint icons (${{ matrix.name }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: essentials
-            styles: line,solid,duo,gloss,engrave,blueprint,sketch,glass,kawaii
-            extra: true
-          - name: palette
-            styles: sticker,pixel,retro,luxe,bauhaus,skeuo,anime,gothic,pastel
-          - name: rich
-            styles: coquette,plush,clay,bento,suite,dock,liquid,chrome
-          - name: 3d-holiday
-            styles: soft3d,brutal,utsav,rangoli,halloween,christmas,lunar,valentine
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - name: Lint skeletons and render through these styles
-        run: node forge/tools/check.mjs --styles ${{ matrix.styles }}
-      - name: Hand-drawn overrides of these styles (forge/hand/**, forge/HAND.md)
-        run: |
-          fail=0
-          for s in $(echo "${{ matrix.styles }}" | tr ',' ' '); do node forge/tools/hand.mjs check "$s" --quiet || fail=1; done
-          exit $fail
-      - name: Lint animation specs (forge/motion/*.json)
-        if: matrix.extra && hashFiles('forge/tools/check-motion.mjs') != ''
-        run: node forge/tools/check-motion.mjs
-      - name: Lint palettes (forge/palettes/*.json)
-        if: matrix.extra
-        run: node forge/tools/check-palettes.mjs --quiet
-      # search tests need packages/search/dist, so they run in the build job (npm test --workspaces)
+
   infra:
     name: Lint CloudFormation
     runs-on: ubuntu-latest
