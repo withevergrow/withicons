@@ -62,11 +62,9 @@ const SEEDS = [[8, 10.5], [12, 10.25], [16, 10.5], [10, 13.75], [14, 13.75]]
 function seed([x, y]) {
   const ux0 = x - 12, uy0 = y - 7, L = Math.hypot(ux0, uy0), ux = ux0 / L, uy = uy0 / L
   const tip = [x - ux * 0.9, y - uy * 0.9], b = [x + ux * 0.45, y + uy * 0.45], nx = -uy * 0.55, ny = ux * 0.55
-  const p = (q) => rp(q[0], q[1]).map(v => `${v}`).join(' ')
   const q = (a, c) => rp(a, c)
   const [tx, ty] = q(...tip), [l1x, l1y] = q(b[0] + nx - ux * 0.4, b[1] + ny - uy * 0.4), [l2x, l2y] = q(b[0] + nx + ux * 0.35, b[1] + ny + uy * 0.35)
   const [r1x, r1y] = q(b[0] - nx + ux * 0.35, b[1] - ny + uy * 0.35), [r2x, r2y] = q(b[0] - nx - ux * 0.4, b[1] - ny - uy * 0.4)
-  void p
   return `M${fx(tx)} ${fy(ty)}C${fx(l1x)} ${fy(l1y)} ${fx(l2x)} ${fy(l2y)} ${fx((l2x + r1x) / 2)} ${fy((l2y + r1y) / 2)}` +
     `C${fx(r1x)} ${fy(r1y)} ${fx(r2x)} ${fy(r2y)} ${fx(tx)} ${fy(ty)}Z`
 }

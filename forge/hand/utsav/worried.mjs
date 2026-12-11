@@ -55,11 +55,11 @@ const poly = pts => 'M' + pts.map(p => `${num(p[0])} ${num(p[1])}`).join('L') + 
 function face() {
   const M = F.region([parsePath(discD(12, 12, 9.5), 0.1)[0].pts], 1)
   const H = F.strokes([
-    { pts: [[7.5, 8.6], [10, 7.5]] }, { pts: [[14, 7.5], [16.5, 8.6]] },
+    { pts: [[7.25, 8.4], [9.85, 7.2]] }, { pts: [[14.15, 7.2], [16.6, 8.3]] },
   ], 1.4, 1)
-  F.region([parsePath('M8.1 11.75A1 1.3 0 1 0 10.1 11.75A1 1.3 0 1 0 8.1 11.75Z', 0.1)[0].pts, parsePath('M13.9 11.75A1 1.3 0 1 0 15.9 11.75A1 1.3 0 1 0 13.9 11.75Z', 0.1)[0].pts], 1, H)
+  F.region([parsePath('M8 12A1.1 1.5 0 1 0 10.2 12A1.1 1.5 0 1 0 8 12Z', 0.1)[0].pts, parsePath('M13.8 12A1.1 1.5 0 1 0 16 12A1.1 1.5 0 1 0 13.8 12Z', 0.1)[0].pts], 1, H)
   const wave = []
-  for (let i = 0; i <= 32; i++) { const t = i / 32; wave.push([8.5 + 7 * t, 16.5 - 0.6 * Math.sin(t * Math.PI * 3)]) }
+  for (let i = 0; i <= 32; i++) { const t = i / 32; wave.push([8.5 + 7 * t, 16.9 - 0.6 * Math.sin(t * Math.PI * 3)]) }
   F.strokes([{ pts: wave }], 1.3, 1, H)
   F.subtract(M, H)
   return loopsD(F.trace(M, 0.03))
