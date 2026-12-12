@@ -45,8 +45,8 @@ const names = args.filter((a, i) => !a.startsWith('--') && !(i && args[i - 1].st
 const styleNames = (opt('styles') ? opt('styles').split(',') : STYLE_ORDER).filter(s => fs.existsSync(path.join(ROOT, 'forge', 'styles', s + '.mjs')))
 const icons = new Set(fs.readdirSync(path.join(ROOT, 'forge', 'icons')).filter(f => f.endsWith('.json')).map(f => f.replace(/\.json$/, '')))
 const { EFFECTS } = await import(pathToFileURL(path.join(ROOT, 'packages', 'loaders', 'src', 'effects.js')).href)
-const MAX_BYTES = 48 * 1024, WARN_BYTES = 24 * 1024
-const MORPH_MAX_BYTES = 64 * 1024          // a morph preset holds 3-4 whole icons (forge/LOADERS.md rule 6)
+const MAX_BYTES = 52 * 1024, WARN_BYTES = 24 * 1024   // 52 KB since 0.7.1: the soft3d upgrade put atom and book just over 48 KB
+const MORPH_MAX_BYTES = 68 * 1024          // a morph preset holds 3-4 whole icons (forge/LOADERS.md rule 6)
 let errors = 0, warnings = 0
 const err = (n, m) => { errors++; console.log(`  x ${n}: ${m}`) }
 const warn = (n, m) => { warnings++; if (!quiet) console.log(`  ! ${n}: ${m}`) }

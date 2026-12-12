@@ -6,6 +6,14 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
+## 0.7.2 - 2026-12-12
+
+### Fixed
+- Loader size caps are 52 KB (morph presets 68 KB): the Soft 3D upgrade put the `atom` and `book` loaders and the
+  `morph-ai` preset just over the old 48 / 64 KB caps, which failed the 0.7.1 release run. 0.7.1 was tagged but never
+  published, so this is the first release with the 0.7.0 and 0.7.1 changes below.
+- CI now runs the loader check (`check-loaders`) on every pull request, not only at release.
+
 ## 0.7.1 - 2026-12-12
 
 ### Fixed

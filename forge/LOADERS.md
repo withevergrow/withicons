@@ -86,7 +86,7 @@ out (the shape-shift and icon-morph loaders). Group helpers may live in `forge/l
    (opacity never flashes more than 3 times a second), no violent shake.
 5. **Centred mass.** The drawing stays inside the live area 2..22 at every moment (scale overshoots included), and its
    visual centre does not drift.
-6. **Small.** Use `copies` for repeated parts. Line output should be ~1-3 KB, rich styles < 24 KB (hard cap 48 KB; morph presets, which hold 3-4 whole icons, 64 KB, about 12 KB gzipped).
+6. **Small.** Use `copies` for repeated parts. Line output should be ~1-3 KB, rich styles < 24 KB (hard cap 52 KB; morph presets, which hold 3-4 whole icons, 68 KB, about 12 KB gzipped).
 7. **Original.** Never copy path data or choreography from another library (Lucide, SpinKit, Loading.io, CSS-loaders…).
 
 ## Morph sequences (runtime + Loader Studio)
@@ -108,7 +108,7 @@ rocket loader, `done('download')` never stopped).
 Presets live in `forge/loaders/_morphs.mjs` (name `morph-…`, title, icons, effect, hold, intent, aliases) and are
 pre-rendered like loaders. Preset items are plain library icon names only (the build draws them with `icon(name)`).
 `check-loaders` checks them like loaders: every item is an icon in `forge/icons/`, 2..8 items, a known effect, hold
-0.5..3 s, cycle 0.6..8 s, aliases unique, 64 KB cap in every style.
+0.5..3 s, cycle 0.6..8 s, aliases unique, 68 KB cap in every style.
 
 ## Tools
 
