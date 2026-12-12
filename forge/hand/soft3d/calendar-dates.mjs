@@ -1,8 +1,8 @@
-// forge/hand/soft3d/calendar-range.mjs — the soft 3D desk calendar of calendar-clock (pale page with a wall, blue header
+// forge/hand/soft3d/calendar-dates.mjs — the soft 3D desk calendar of calendar-clock (pale page with a wall, blue header
 // band, two dark binder rings) whose middle row holds a date range: two raised amber day cells joined by a lighter amber
 // bar, the other days as quiet grey dots. The generated one was washed out with an unclear red bar. Roles
-// (calendar-range palettes): header c1, page c2, rings c4, range accent. Motion: the range wm-a (pulses at 12 15.5).
-const N = 'calendar-range'
+// (calendar-dates palettes): header c1, page c2, rings c4, range accent. Motion: the range wm-a (pulses at 12 15.5).
+const N = 'calendar-dates'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
 const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')

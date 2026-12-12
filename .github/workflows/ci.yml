@@ -103,6 +103,8 @@ jobs:
             if [ ! -d "$e" ] || [ ! -f "forge/styles/$n.mjs" ]; then echo "::error::stray forge/hand entry: $e"; fail=1; fi
           done
           exit $fail
+      - name: Live icons through these styles (forge/dynamic/*.mjs; also catches live/static name clashes)
+        run: node forge/tools/check-dynamic.mjs --styles ${{ matrix.styles }}
       - name: Lint animation specs (forge/motion/*.json)
         if: matrix.extra && hashFiles('forge/tools/check-motion.mjs') != ''
         run: node forge/tools/check-motion.mjs

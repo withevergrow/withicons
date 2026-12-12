@@ -1,6 +1,6 @@
 {
   "name": "@withicons/soft3d",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "The soft3d style of with icons (1200 icons): standalone SVGs, IconNode data and CSS class icons, <with-icon> data and SVG sprites. Companion of @withicons/core.",
   "license": "MIT",
   "author": {
@@ -82,7 +82,7 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@withicons/core": "0.7.0"
+    "@withicons/core": "0.7.1"
   },
   "peerDependenciesMeta": {
     "@withicons/core": {
