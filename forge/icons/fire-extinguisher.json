@@ -1,0 +1,68 @@
+{
+  "name": "fire-extinguisher",
+  "category": "objects",
+  "description": "A fire extinguisher with a valve, lever, hose and nozzle, for fire safety, emergencies and building equipment.",
+  "aliases": [
+    "extinguisher",
+    "fire-safety",
+    "fire-equipment",
+    "fire-protection",
+    "fire-suppression",
+    "firefighting"
+  ],
+  "tags": [
+    "objects",
+    "safety",
+    "fire",
+    "emergency",
+    "equipment"
+  ],
+  "paths": [
+    {
+      "d": "M7 10 A4 4 0 0 1 15 10 V19.5 A2 2 0 0 1 13 21.5 H9 A2 2 0 0 1 7 19.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M11 6 V3.5 M7.5 2.5 L12 3.5",
+      "plate": "K"
+    },
+    {
+      "d": "M11 4 H16 A3.5 3.5 0 0 1 19.5 7.5 V15.5",
+      "plate": "A"
+    },
+    {
+      "d": "M19.5 15.5 L21 19 H18 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M7 13 H15",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M7 10 A4 4 0 0 1 15 10 V19.5 A2 2 0 0 1 13 21.5 H9 A2 2 0 0 1 7 19.5 Z",
+    "M19.5 15.5 L21 19 H18 Z"
+  ],
+  "cutouts": [
+    "M7 13 H15"
+  ],
+  "synonyms": [
+    "fire",
+    "fire extinguisher",
+    "extinguish",
+    "put out fire",
+    "emergency",
+    "safety",
+    "hazard",
+    "firefighter",
+    "fire brigade",
+    "fire department",
+    "co2",
+    "foam",
+    "evacuation",
+    "building safety",
+    "fire exit",
+    "health and safety",
+    "equipment"
+  ]
+}

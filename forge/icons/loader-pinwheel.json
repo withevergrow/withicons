@@ -1,0 +1,60 @@
+{
+  "name": "loader-pinwheel",
+  "category": "status",
+  "description": "A pinwheel of three curved blades inside a ring that turns while something loads.",
+  "aliases": [
+    "pinwheel",
+    "spinner-pinwheel",
+    "loading-pinwheel",
+    "swirl-loader",
+    "pinwheel-spinner",
+    "whirl",
+    "busy-pinwheel",
+    "windmill-loader"
+  ],
+  "synonyms": [
+    "loading",
+    "spinner",
+    "busy",
+    "wait",
+    "processing",
+    "progress",
+    "pending",
+    "working",
+    "swirl",
+    "spin",
+    "toy windmill"
+  ],
+  "tags": [
+    "loader",
+    "spinner",
+    "progress",
+    "status"
+  ],
+  "paths": [
+    {
+      "d": "M21.5 12 A9.5 9.5 0 1 1 2.5 12 A9.5 9.5 0 1 1 21.5 12 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 12 A4.75 4.75 0 0 1 21.5 12",
+      "plate": "A"
+    },
+    {
+      "d": "M12 12 A4.75 4.75 0 0 1 7.25 20.23",
+      "plate": "A"
+    },
+    {
+      "d": "M12 12 A4.75 4.75 0 0 1 7.25 3.77",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M21.5 12 A9.5 9.5 0 1 1 2.5 12 A9.5 9.5 0 1 1 21.5 12 Z"
+  ],
+  "cutouts": [
+    "M12 12 A4.75 4.75 0 0 1 21.5 12",
+    "M12 12 A4.75 4.75 0 0 1 7.25 20.23",
+    "M12 12 A4.75 4.75 0 0 1 7.25 3.77"
+  ]
+}

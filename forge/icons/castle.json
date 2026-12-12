@@ -1,0 +1,64 @@
+{
+  "name": "castle",
+  "category": "maps",
+  "description": "A castle with two pointed towers, crenellated walls and an arched gate, for landmarks, fairy tales and fortresses.",
+  "aliases": [
+    "fortress",
+    "palace",
+    "fort",
+    "citadel",
+    "chateau",
+    "kingdom",
+    "stronghold"
+  ],
+  "synonyms": [
+    "fairy tale",
+    "medieval",
+    "landmark",
+    "tower",
+    "royal",
+    "king",
+    "queen",
+    "princess",
+    "theme park",
+    "security",
+    "defense",
+    "sandcastle",
+    "history",
+    "tourism",
+    "game"
+  ],
+  "tags": [
+    "building",
+    "landmark",
+    "medieval",
+    "fairy-tale",
+    "travel"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 21 V8.5 H8 V11 H10 V13 H14 V11 H16 V8.5 H20.5 V21 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M2.5 8.5 L5.75 2.5 L9 8.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M15 8.5 L18.25 2.5 L21.5 8.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M10 21 V18 A2 2 0 0 1 14 18 V21",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3.5 21 V8.5 H8 V11 H10 V13 H14 V11 H16 V8.5 H20.5 V21 Z",
+    "M2.5 8.5 L5.75 2.5 L9 8.5 Z",
+    "M15 8.5 L18.25 2.5 L21.5 8.5 Z"
+  ],
+  "cutouts": [
+    "M10 21 V18 A2 2 0 0 1 14 18 V21 Z"
+  ]
+}

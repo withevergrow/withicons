@@ -1,0 +1,41 @@
+{
+  "name": "image-up",
+  "intent": "the arrow lifts the picture up to upload it",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "rise",
+    "amount": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "rise",
+      "amount": 0.7,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 270
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "image",
+      "effect": "slide-up"
+    },
+    {
+      "to": "check",
+      "effect": "morph"
+    }
+  ]
+}

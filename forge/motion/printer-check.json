@@ -1,0 +1,43 @@
+{
+  "name": "printer-check",
+  "intent": "the printed page slides out with a done check",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      12,
+      17.5
+    ],
+    "amount": 0.25,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 90,
+      "amount": 0.5,
+      "delay": 0.05
+    }
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "printer",
+      "effect": "fade"
+    },
+    {
+      "to": "printer-check@solid",
+      "effect": "scale"
+    }
+  ]
+}

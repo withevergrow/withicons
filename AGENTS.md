@@ -41,8 +41,12 @@ forge/build.mjs             renders everything once, runs every emitter, then si
 packages/*                  npm packages @withicons/{core,core-plus,soft3d,holiday,react,vue,svelte,angular,solid,web,web-plus,classes,classes-plus,static,static-plus,search,mcp,motion,dynamic,loaders} + CLI `withicons`
                             companions (jsDelivr: 150 MB per package): the newest styles' core files (svg, nodes) and class files
                             live in core-plus / classes-plus / web-plus / static-plus, the styles in STYLE_PACKAGE in their own packages (@withicons/soft3d,
-                            @withicons/holiday: dist/ + dist/classes/); core and classes keep the older styles, except the class files of CLASSES_PLUS_STYLES (glass, skeuo, gothic: classes-plus). Every package stays under 145 MB (scripts/package-budget.mjs). Build every CDN URL with cdnPkg/cdnDir/cdnSvgUrl
-                            (forge/lib/emit-core.mjs), never with a hard-coded core@ or classes@ path per style
+                            @withicons/holiday: dist/ + dist/classes/; OWN_WEB_STATIC_STYLES (soft3d) also dist/web/ + dist/static/ instead of
+                            web-plus / static-plus); core and classes keep the older styles, except the class files of CLASSES_PLUS_STYLES (glass, gothic: classes-plus).
+                            Every package stays under 149.9 MB (scripts/package-budget.mjs). Build every CDN URL with cdnPkg/cdnDir/cdnSvgUrl
+                            (forge/lib/emit-core.mjs), never with a hard-coded core@, classes@, web@ or static@ path per style.
+                            Component typings: one dist/style-icons.d.ts (.d.cts) per package, re-exported by each <style>/index.d.ts.
+                            @withicons/mcp ships its data as dist/data/*.json.gz (the uncompressed .json stay for the Lambda, off npm)
 site/                       zero-build static website (vanilla HTML/CSS/JS), deployed to withicons.com
 skills/with-icons/          the agent skill for USERS of the library (reference/icons.md is generated)
 infra/                      AWS CloudFormation (S3 + CloudFront + Lambda API + OIDC role + budget)

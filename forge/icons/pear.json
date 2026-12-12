@@ -1,0 +1,57 @@
+{
+  "name": "pear",
+  "category": "food",
+  "description": "A ripe pear with a stem and leaf, for fruit, healthy eating and orchards.",
+  "aliases": [
+    "pears",
+    "pear-fruit",
+    "bartlett",
+    "nashi",
+    "williams-pear"
+  ],
+  "tags": [
+    "food",
+    "fruit",
+    "healthy",
+    "nature"
+  ],
+  "paths": [
+    {
+      "d": "M12 6.5 C13.75 6.5 14.75 8 15.25 9.75 C15.75 11.75 19 13 19 16.5 C19 19.75 16 21.5 12 21.5 C8 21.5 5 19.75 5 16.5 C5 13 8.25 11.75 8.75 9.75 C9.25 8 10.25 6.5 12 6.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 6.5 C12 5 12.25 4 13 3",
+      "plate": "A"
+    },
+    {
+      "d": "M14.5 4.75 C15.25 3 17 2.25 19 2.75 C18.25 4.5 16.5 5.25 14.5 4.75 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 6.5 C13.75 6.5 14.75 8 15.25 9.75 C15.75 11.75 19 13 19 16.5 C19 19.75 16 21.5 12 21.5 C8 21.5 5 19.75 5 16.5 C5 13 8.25 11.75 8.75 9.75 C9.25 8 10.25 6.5 12 6.5 Z",
+    "M14.5 4.75 C15.25 3 17 2.25 19 2.75 C18.25 4.5 16.5 5.25 14.5 4.75 Z"
+  ],
+  "cutouts": [
+    "M7.75 17 A3.5 3.5 0 0 0 9.5 19.25"
+  ],
+  "synonyms": [
+    "fruit",
+    "fresh fruit",
+    "orchard",
+    "healthy",
+    "healthy snack",
+    "autumn",
+    "harvest",
+    "green fruit",
+    "grocery",
+    "produce",
+    "vegan",
+    "diet",
+    "nutrition",
+    "pear shaped",
+    "body shape",
+    "smoothie"
+  ]
+}

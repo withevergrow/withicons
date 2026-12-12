@@ -12,9 +12,10 @@ const size = f => fs.statSync(path.join(dist, f)).size
 const skip = !has('cdn.js') && 'dist/ not built (node forge/build.mjs web --no-site)'
 const meta = skip ? null : (await import(pathToFileURL(path.join(dist, 'data/meta.js')).href)).default
 const styles = skip ? [] : (await import(pathToFileURL(path.join(dist, 'cdn.js')).href)).styleNames
-// the newest styles' files are in @withicons/web-plus (STYLE_HOME in the entry)
+// the newest styles' files are in @withicons/web-plus or a style's own package (STYLE_HOME + HOME_DIR in the entry)
 const HOME = skip ? {} : JSON.parse(/const STYLE_HOME = (\{[^\n]*\})/.exec(fs.readFileSync(path.join(dist, 'cdn.js'), 'utf8'))[1])
-const hasFor = (s, f) => fs.existsSync(path.join(dist, '..', '..', HOME[s] || 'web', 'dist', f))
+const HOME_DIR = skip ? {} : JSON.parse(/const HOME_DIR = (\{[^\n]*\})/.exec(fs.readFileSync(path.join(dist, 'cdn.js'), 'utf8'))[1])
+const hasFor = (s, f) => fs.existsSync(path.join(dist, '..', '..', HOME[s] || 'web', HOME_DIR[HOME[s]] || 'dist/', f))
 
 test('one file per icon and style, small entry, no file a CDN would refuse', { skip }, () => {
   for (const s of styles) for (const n of meta.names) assert.ok(hasFor(s, `icons/${s}/${n}.js`), `icons/${s}/${n}.js`)

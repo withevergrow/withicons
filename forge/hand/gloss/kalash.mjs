@@ -1,8 +1,6 @@
-// forge/hand/gloss/kalash.mjs — a round-bellied gloss kalash: an egg-round belly (13u x 10.3u, widest just
-// below the middle) rising through real 6u neck fillets to a 9.5u mouth lip, no band (a groove there read as a burger layer),
-// and a crown of a tufted coconut between two broad mango leaves angled up ~38 degrees from behind it.
-// The generated drawing fused leaves, coconut, lip and pot into one lump that read as a bell or a teapot; here
-// pot, neck and lip are one smooth mass and the crown (wm-a, swaying about 12,10.5) is held clear of the lip.
+// forge/hand/gloss/kalash.mjs — a glossy kalash: a round-bellied pot with a flared neck rim parted by a white seam and a tied
+// band, a smooth coconut seated in the mouth, and a fan of three mango leaves (wm-a) standing clear behind it.
+// The generated drawing fused coconut and leaves into one dense blob.
 import { N, NN, gx, contours, ringsToD } from '../../styles/_gloss-field.mjs'
 
 // ---- gloss field toolkit (signed distance, + inside), lit like forge/styles/gloss.mjs ----------------------
@@ -68,43 +66,31 @@ function part({ body, hl = [], rim = null }, cls) {
 // ------------------------------------------------------------------------------------------------------------
 
 const ellipse = (cx, cy, rx, ry, n = 72) => Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * i / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] })
-// an egg: taller above its widest line than below (finely sampled so the rim light stays smooth)
-const egg = (cx, cy, rx, ryT, ryB, n = 200) => Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * i / n, sn = Math.sin(a), cs = Math.cos(a), e = sn < 0 ? 0.85 : 1; return [cx + rx * Math.sign(cs) * Math.pow(Math.abs(cs), e), cy + (sn < 0 ? ryT : ryB) * sn] })
-// a mango leaf: curved spine base -> tip (bulging by `bend`), sin-profile width, a rounded (not hooked) tip
-function leaf(B, Tp, hw, bend, tipR = 0.3) {
-  const m = [(B[0] + Tp[0]) / 2, (B[1] + Tp[1]) / 2], L = Math.hypot(Tp[0] - B[0], Tp[1] - B[1])
-  const nrm = [-(Tp[1] - B[1]) / L, (Tp[0] - B[0]) / L]
-  const c = [m[0] + nrm[0] * bend, m[1] + nrm[1] * bend]
-  const at = t => [(1 - t) * (1 - t) * B[0] + 2 * (1 - t) * t * c[0] + t * t * Tp[0], (1 - t) * (1 - t) * B[1] + 2 * (1 - t) * t * c[1] + t * t * Tp[1]]
-  const n = 40, side = s => Array.from({ length: n + 1 }, (_, i) => {
-    const t = i / n, p = at(t), q = at(Math.min(1, t + 0.01)), o = at(Math.max(0, t - 0.01)), dx = q[0] - o[0], dy = q[1] - o[1], l = Math.hypot(dx, dy) || 1
-    const w = Math.max(0.02, (0.5 + (hw - 0.5) * Math.pow(Math.sin(Math.PI * Math.min(1, t * 1.1)), 0.7)) * (1 - Math.pow(t, 4)) - tipR)
-    return [p[0] - dy / l * w * s, p[1] + dx / l * w * s]
-  })
-  return { shape: P([...side(1), ...side(-1).reverse()], tipR), at }
-}
+const E = (cx, cy, rx, ry) => P(ellipse(cx, cy, rx, ry))
+// exact rounded box
+const RR = (x0, y0, x1, y1, r) => { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2 - r, hy = (y1 - y0) / 2 - r
+  return sh([x0, y0, x1, y1], (x, y) => { const qx = Math.abs(x - cx) - hx, qy = Math.abs(y - cy) - hy; return -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r) }) }
+const cubic = (p0, p1, p2, p3, n = 18) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]) })
+// tapered line: radius w0 at the first point, w1 at the last
+const TL = (pts, w0, w1) => { const b = bbOf(pts), w = Math.max(w0, w1); return sh([b[0] - w, b[1] - w, b[2] + w, b[3] + w], (x, y) => { const [d, t, L] = segDist(x, y, pts, false); return w0 + (w1 - w0) * t / L - d }) }
+// outward offset of a shape by g (exact outside the shape)
+const grow = (s, g) => sh(s.bb, (x, y) => s.f(x, y) + g)
+
 
 export default function render() {
-  // ---- pot: egg belly, 6u neck with smooth fillets, 9.5u lip on the neck: one mass -------------------------
-  const belly = P(egg(12, 16.8, 6.5, 5.6, 4.7))
-  const neck = RP([[9, 9.4], [15, 9.4], [15, 12.4], [9, 12.4]], 0.3)
-  const lip = RP([[7.25, 8.1], [16.75, 8.1], [16.75, 9.8], [7.25, 9.8]], 0.8)
-  const pot = SU(0.9, SU(1.6, belly, neck), lip)
-  const BA = t => { const a = t * Math.PI / 180; return [12 + 4.9 * Math.cos(a), 16.8 + 4.1 * Math.sin(a)] }
-  const potHl = [
-    streak(Array.from({ length: 25 }, (_, i) => BA(212 + 44 * i / 24)), 0.55),
-    C(...BA(269), 0.36),
-    streak([[8.6, 8.95], [11.2, 8.95]], 0.26),
-  ]
-  // ---- crown: a round tufted coconut in front of two broad mango leaves angled up from behind it ---------
-  const coconut = SU(0.7, P(ellipse(12, 5.2, 2.6, 2.4, 96)), RP([[10.95, 3.2], [12, 1.5], [13.05, 3.2]], 0.25))
-  const L = leaf([10.4, 6.3], [3.9, 1.6], 1.65, 0.9, 0.45), Rt = leaf([13.6, 6.3], [20.1, 1.6], 1.65, -0.9, 0.45)
-  const rib = lf => T([0.2, 0.35, 0.5, 0.65, 0.78].map(t => lf.at(t)), 0.22)
-  const cocoMoat = C(12, 5.2, 3.15)
-  const crown = U(coconut, D(L.shape, rib(L), cocoMoat), D(Rt.shape, rib(Rt), cocoMoat))
-  const crownHl = [streak(arc(12, 5.2, 1.5, 196, 252, 16), 0.4)]
+  const belly = E(12, 17.0, 6.2, 4.9)
+  const neck = RR(9.0, 12.0, 15.0, 14.6, 0.6)
+  const rim = RR(7.4, 10.6, 16.6, 12.6, 1.0)
+  const pot = SU(0.8, belly, neck)
+  const band = D(E(12, 15.6, 7.5, 2.0), E(12, 14.9, 7.5, 2.0))
+  const potBody = U(D(pot, grow(rim, 0.6), band), rim)
+  const nut = E(12, 7.7, 2.8, 2.8)
+  const leaf = (a, b, w) => { const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy), nx = -dy / l * w, ny = dx / l * w
+    return P([...cubic(a, [m[0] + nx, m[1] + ny], [m[0] + nx, m[1] + ny], b, 14), ...cubic(b, [m[0] - nx, m[1] - ny], [m[0] - nx, m[1] - ny], a, 14).slice(1, -1)]) }
+  const leaves = D(U(leaf([10.4, 10.0], [2.4, 4.6], 2.4), leaf([13.6, 10.0], [21.6, 4.6], 2.4), leaf([12, 7.0], [12, 0.6], 2.1)), grow(nut, 0.7), grow(rim, 0.6))
+  const hl = [streak([[7.3, 18.6], [7.4, 16.2], [8.6, 14.2]], 0.55), C(8.9, 20.2, 0.3), streak(arc(12, 7.7, 1.75, 200, 250, 8), 0.34)]
   return [
-    ...part({ body: pot, hl: potHl, rim: P(egg(12, 16.8, 6.9, 6, 5.1)) }, 'wm-k'),
-    ...part({ body: crown, hl: crownHl }, 'wm-a'),
+    ...part({ body: U(potBody, nut), hl, rim: belly }, 'wm-k'),
+    ...part({ body: leaves }, 'wm-a'),
   ]
 }

@@ -1,0 +1,41 @@
+{
+  "name": "volcano",
+  "intent": "rumbles quietly while ash and sparks rise from the crater",
+  "loop": {
+    "preset": "pulse",
+    "amount": 0.25,
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "rise",
+      "amount": 0.6,
+      "duration": 1.6,
+      "delay": 0
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "flicker"
+    },
+    {
+      "preset": "tada",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "mountain",
+      "effect": "fade"
+    },
+    {
+      "to": "flame",
+      "effect": "slide-up"
+    }
+  ]
+}

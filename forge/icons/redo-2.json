@@ -1,0 +1,46 @@
+{
+  "name": "redo-2",
+  "category": "arrows",
+  "description": "A curved arrow arcing forward to the right, an alternative redo for reapplying an undone change.",
+  "aliases": [
+    "redo-curve",
+    "curved-redo",
+    "arc-redo",
+    "step-forward-curve",
+    "redo-alt",
+    "reapply-arc",
+    "forward-arc",
+    "do-over"
+  ],
+  "synonyms": [
+    "redo",
+    "reapply",
+    "repeat",
+    "ctrl y",
+    "cmd shift z",
+    "do again",
+    "restore change",
+    "history forward",
+    "again",
+    "forward"
+  ],
+  "tags": [
+    "arrow",
+    "redo",
+    "edit",
+    "history",
+    "curved"
+  ],
+  "paths": [
+    {
+      "d": "M3 17 A8.5 8.5 0 0 1 17.5 11 L20.5 14",
+      "plate": "K"
+    },
+    {
+      "d": "M20.5 8 V14 H14.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

@@ -1,0 +1,74 @@
+{
+  "name": "keyboard-off",
+  "category": "devices",
+  "description": "A keyboard with a slash for a disabled or hidden keyboard.",
+  "aliases": [
+    "keyboard-disabled",
+    "no-keyboard",
+    "hide-keyboard",
+    "keyboard-hidden",
+    "keyboard-slash",
+    "disable-typing",
+    "keyboard-unavailable",
+    "keyboard-disconnected"
+  ],
+  "tags": [
+    "keyboard",
+    "off",
+    "disabled",
+    "hide",
+    "input",
+    "typing"
+  ],
+  "synonyms": [
+    "hide keyboard",
+    "dismiss keyboard",
+    "disable typing",
+    "no input",
+    "keyboard disconnected",
+    "keyboard off",
+    "virtual keyboard",
+    "on screen keyboard",
+    "input disabled",
+    "read only",
+    "locked input",
+    "shortcuts off",
+    "no typing",
+    "keyboard unavailable"
+  ],
+  "paths": [
+    {
+      "d": "M8.5 4.5 H20 A2 2 0 0 1 22 6.5 V17",
+      "plate": "K"
+    },
+    {
+      "d": "M15.5 19.5 H4 A2 2 0 0 1 2 17.5 V7",
+      "plate": "K"
+    },
+    {
+      "d": "M13.75 8.5 H14.25 M17.75 8.5 H18.25",
+      "plate": "A"
+    },
+    {
+      "d": "M7.75 12 H8.25 M15.75 12 H16.25",
+      "plate": "A"
+    },
+    {
+      "d": "M8 15.5 H11.5",
+      "plate": "A"
+    },
+    {
+      "d": "M3 3 L21 21",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M8.5 4.5 H20 A2 2 0 0 1 22 6.5 V17 Z",
+    "M15.5 19.5 H4 A2 2 0 0 1 2 17.5 V7 Z"
+  ],
+  "cutouts": [
+    "M15 8.5 A1 1 0 1 1 13 8.5 A1 1 0 1 1 15 8.5 Z M19 8.5 A1 1 0 1 1 17 8.5 A1 1 0 1 1 19 8.5 Z",
+    "M9 12 A1 1 0 1 1 7 12 A1 1 0 1 1 9 12 Z M17 12 A1 1 0 1 1 15 12 A1 1 0 1 1 17 12 Z",
+    "M8 15.5 H11.5"
+  ]
+}

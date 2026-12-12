@@ -1,17 +1,21 @@
-// forge/hand/sketch/rakhi.mjs — a round medallion with a centre dot and shade hatch on a diagonal thread that ends in a simple fan of
-// tassel strands, wobbly pencil strokes with a ghost pass; fewer, bigger parts than the scalloped star so it reads at 16px.
-const r2 = n => Math.round(n * 100) / 100
-const ghost = (d, dx, dy, k = 0.012) => d.replace(/(-?\d*\.?\d+)\s+(-?\d*\.?\d+)/g, (_, x, y) =>
-  `${r2(+x + dx + (+y - 12) * k)} ${r2(+y + dy - (+x - 12) * k)}`)
-const RING = 'M16 12A4 4 0 1 1 8 12A4 4 0 1 1 16 12'
-const THREAD = 'M10.05 15.65L6.35 19.35L4.65 17.65L8.35 13.95M13.95 8.35L17.65 4.65L19.35 6.35L15.65 10.05'
-const TASSEL = 'M5.5 18.5L2.7 18.7M5.5 18.5L3.6 20.9M5.5 18.5L5.3 21.3M18.5 5.5L21.3 5.3M18.5 5.5L20.4 3.1M18.5 5.5L18.7 2.7'
+// forge/hand/sketch/rakhi.mjs: a rakhi in pencil: a large round flower medallion (ring of eight petals around a
+// round heart with a bead) tied on a twisted thread that runs out to a bead at each side.
+const R = v => Math.round(v * 100) / 100
+const C = [12, 11.6]
+const pol = (r, a) => `${R(C[0] + r * Math.cos(a))} ${R(C[1] + r * Math.sin(a))}`
 export default function render() {
+  let petals = ''
+  for (let k = 0; k < 8; k++) {
+    const a0 = (k / 8) * 2 * Math.PI - Math.PI / 2, a1 = ((k + 1) / 8) * 2 * Math.PI - Math.PI / 2, am = (a0 + a1) / 2
+    petals += (k ? '' : `M${pol(4.4, a0)}`) + `C${pol(6.6, a0 + 0.06)} ${pol(7.4, am - 0.3)} ${pol(7.4, am)}C${pol(7.4, am + 0.3)} ${pol(6.6, a1 - 0.06)} ${pol(4.4, a1)}`
+  }
   return [
-    ['path', { d: 'M15.9 11.1L11.1 15.9M15.8 13.2L13.2 15.8', 'stroke-width': 0.8, 'stroke-opacity': 0.5, class: 'wm-deco' }],
-    ['path', { d: ghost(RING + THREAD, 0.3, -0.3), 'stroke-width': 0.5, 'stroke-opacity': 0.5, class: 'wm-k' }],
-    ['path', { d: RING + THREAD, class: 'wm-k' }],
-    ['path', { d: TASSEL, class: 'wm-a' }],
-    ['circle', { cx: 12, cy: 12, r: 1.2, fill: 'currentColor', stroke: 'none', class: 'wm-s' }],
+    ['path', { d: 'M14.2 17.2l1.9-1.6M16.6 15.3l1.2-1.1M17.4 13.2l.6-.6', 'stroke-width': 0.8, 'stroke-opacity': 0.5, class: 'wm-k' }],
+    // twisted two-strand thread running out to a bead at each side
+    ['path', { d: 'M4.8 10.9Q3.6 10.2 2.4 11.4M4.8 12.3Q3.6 13 2.4 11.8M19.2 10.9Q20.4 10.2 21.6 11.4M19.2 12.3Q20.4 13 21.6 11.8', 'stroke-width': 1, class: 'wm-k' }],
+    ['path', { d: 'M2.1 11.6l.01 0M21.9 11.6l.01 0', 'stroke-width': 2, class: 'wm-k' }],
+    ['path', { d: petals + 'Z', class: 'wm-k' }],
+    ['path', { d: `M${pol(2.4, -2.2)}A2.4 2.4 0 1 1 ${pol(2.4, -2.21)}`, class: 'wm-k' }],
+    ['path', { d: `M12 11.6l.01 0`, 'stroke-width': 2.2, class: 'wm-s' }],
   ]
 }

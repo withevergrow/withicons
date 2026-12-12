@@ -1,0 +1,50 @@
+{
+  "name": "ticket-check",
+  "intent": "the check stamps the ticket like it was just validated",
+  "loop": {
+    "preset": "pulse",
+    "amount": 0.25,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      12,
+      12
+    ]
+  },
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "origin": [
+        12,
+        12
+      ],
+      "amount": 0.6,
+      "delay": 0.1
+    }
+  },
+  "alt": [
+    {
+      "preset": "nod"
+    },
+    {
+      "preset": "flip",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "ticket",
+      "effect": "fade"
+    },
+    {
+      "to": "ticket-percent",
+      "effect": "morph"
+    },
+    {
+      "to": "ticket-check@solid",
+      "effect": "scale"
+    }
+  ]
+}

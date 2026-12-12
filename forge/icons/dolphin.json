@@ -1,0 +1,71 @@
+{
+  "name": "dolphin",
+  "category": "nature",
+  "description": "A dolphin leaping in an arc with its dorsal fin, beak and flukes, for the ocean, marine life, play and intelligence.",
+  "aliases": [
+    "porpoise",
+    "bottlenose",
+    "sea-mammal",
+    "cetacean",
+    "flipper",
+    "marine-mammal",
+    "dolphin-jump",
+    "mysql"
+  ],
+  "synonyms": [
+    "dolphins",
+    "ocean",
+    "sea",
+    "marine",
+    "marine life",
+    "swim",
+    "swimming",
+    "jump",
+    "leap",
+    "aquarium",
+    "dolphinarium",
+    "beach",
+    "tropical",
+    "friendly",
+    "smart",
+    "intelligent",
+    "play",
+    "playful",
+    "conservation",
+    "animal",
+    "dolfin",
+    "dolphine"
+  ],
+  "tags": [
+    "animal",
+    "ocean",
+    "marine",
+    "mammal",
+    "nature"
+  ],
+  "paths": [
+    {
+      "d": "M4.5 18 C5.5 11.5 9.5 6.5 15 6.5 C16.75 6.5 18.25 7.25 19.25 8.5 L21.5 9.5 L19.5 10.75 C18 11 16.5 10.75 15 10.5 C11.5 10.5 9 13.5 7.5 17.5 L8.5 21 L5.5 19.5 L2.5 20.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M11 7.5 L11 4 L14 6.6",
+      "plate": "A"
+    },
+    {
+      "d": "M13.5 10.6 L12.5 13.5 L15.25 11",
+      "plate": "A"
+    },
+    {
+      "d": "M16.75 8.25 V8.75",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4.5 18 C5.5 11.5 9.5 6.5 15 6.5 C16.75 6.5 18.25 7.25 19.25 8.5 L21.5 9.5 L19.5 10.75 C18 11 16.5 10.75 15 10.5 C11.5 10.5 9 13.5 7.5 17.5 L8.5 21 L5.5 19.5 L2.5 20.5 Z",
+    "M11 7.5 L11 4 L14 6.6 Z"
+  ],
+  "cutouts": [
+    "M17.45 8.5 A0.7 0.7 0 1 1 16.05 8.5 A0.7 0.7 0 1 1 17.45 8.5 Z"
+  ]
+}

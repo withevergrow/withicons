@@ -1,2 +1,11 @@
-// old (pre-rework) drawing restored on request
-export default function render() { return [["path",{"d":"M6 21 C6 18 5.5 15 6 12.5 C7 9 9 6.5 11.5 6.5 C13 6.5 14 7.25 14.75 8 C14.75 6.5 15 5.25 15.5 4 L17.25 5.75 H18.75 L20.5 4 C21 5.25 21.25 6.5 21.25 8 C21.25 10.5 20 12 18 12.25 C17.5 12.5 17.25 13 17.25 13.75 L17.5 21 H15.25 L15 16.25 C13.5 14.25 10 14.25 8.25 16.25 L8 21 Z"}],["path",{"d":"M6 13.5 C3.25 12.5 2.5 9 3.5 6.5 C4 5.25 3.75 4 2.5 3.5","class":"wm-a"}]] }
+// forge/hand/line/black-cat.mjs — a sitting black cat in three-quarter view: one closed silhouette with pointed ears,
+// two eyes and a front-leg line, the tail attached at the base and curling up the left side (was an open body, no face).
+export default function render() {
+  return [
+    ['path', { d: 'M18.5 21.5C19 17.25 18.25 14 15.75 11.75C16.75 10.75 17.25 9.5 17.25 8L17 2.75L14.5 4.75H12.25L9.75 2.75L9.5 8C9.5 9.5 10 10.75 11 11.5C8.5 13.25 7.25 16.5 7.5 21.5Z', class: 'wm-k' }],
+    ['circle', { cx: 11.85, cy: 7.75, r: 0.85, fill: 'currentColor', stroke: 'none' }],
+    ['circle', { cx: 14.9, cy: 7.75, r: 0.85, fill: 'currentColor', stroke: 'none' }],
+    ['path', { d: 'M13.25 16.5V21.5' }],
+    ['path', { d: 'M7.5 21.5H6C3.75 21.5 2.5 19.75 3 17.5C3.5 15.5 5.25 15 5.25 13', class: 'wm-a' }],
+  ]
+}

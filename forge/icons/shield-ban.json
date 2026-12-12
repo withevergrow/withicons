@@ -1,0 +1,63 @@
+{
+  "name": "shield-ban",
+  "category": "security",
+  "description": "A shield with a no-entry sign, for blocked access, banned users and forbidden actions.",
+  "aliases": [
+    "shield-block",
+    "shield-forbidden",
+    "access-blocked",
+    "shield-prohibited",
+    "shield-no-entry",
+    "security-block"
+  ],
+  "tags": [
+    "security",
+    "shield",
+    "ban",
+    "blocked",
+    "forbidden",
+    "protection"
+  ],
+  "paths": [
+    {
+      "d": "M12 21.5 C7.5 19.8 4.5 16.5 4.5 12 V5.5 L12 2.5 L19.5 5.5 V12 C19.5 16.5 16.5 19.8 12 21.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M15.75 11.5 A3.75 3.75 0 1 1 8.25 11.5 A3.75 3.75 0 1 1 15.75 11.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M9.35 8.85 L14.65 14.15",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 21.5 C7.5 19.8 4.5 16.5 4.5 12 V5.5 L12 2.5 L19.5 5.5 V12 C19.5 16.5 16.5 19.8 12 21.5 Z"
+  ],
+  "cutouts": [
+    "M9.88 8.11 L15.39 13.62 A4 4 0 0 0 9.88 8.11 Z",
+    "M8.61 9.38 L14.12 14.89 A4 4 0 0 1 8.61 9.38 Z"
+  ],
+  "synonyms": [
+    "blocked",
+    "forbidden",
+    "ban",
+    "banned",
+    "block",
+    "blocklist",
+    "blacklist",
+    "deny",
+    "denied",
+    "prohibited",
+    "not allowed",
+    "restricted",
+    "firewall",
+    "access denied",
+    "no entry",
+    "spam filter",
+    "moderation",
+    "suspend",
+    "protection"
+  ]
+}

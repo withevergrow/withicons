@@ -1,0 +1,31 @@
+{
+  "name": "keyboard-off",
+  "intent": "the keys go still as the keyboard is switched off",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.7
+  },
+  "alt": [
+    {
+      "preset": "wiggle"
+    },
+    {
+      "preset": "fill"
+    }
+  ],
+  "swap": [
+    {
+      "to": "keyboard",
+      "effect": "fade"
+    },
+    {
+      "to": "keyboard-off@solid",
+      "effect": "scale"
+    }
+  ]
+}

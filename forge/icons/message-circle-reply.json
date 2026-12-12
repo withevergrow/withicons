@@ -1,0 +1,58 @@
+{
+  "name": "message-circle-reply",
+  "category": "communication",
+  "description": "A round speech bubble with a curved back arrow, for replying to a message or answering in a thread.",
+  "aliases": [
+    "reply-message",
+    "chat-reply",
+    "reply-chat",
+    "answer-message",
+    "message-reply",
+    "bubble-reply",
+    "reply-bubble",
+    "thread-reply",
+    "reply-to"
+  ],
+  "synonyms": [
+    "reply",
+    "answer",
+    "respond",
+    "response",
+    "write back",
+    "return message",
+    "reply in thread",
+    "quote reply",
+    "back",
+    "conversation",
+    "comment reply",
+    "threaded"
+  ],
+  "tags": [
+    "chat",
+    "message",
+    "reply",
+    "arrow",
+    "answer"
+  ],
+  "paths": [
+    {
+      "d": "M8 19.29 A9 9 0 1 0 4.71 16 L2.5 21.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M11 8 L8 11 L11 14",
+      "plate": "A"
+    },
+    {
+      "d": "M8 11 H13.5 A3 3 0 0 1 16.5 14 V15",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8 19.29 A9 9 0 1 0 4.71 16 L2.5 21.5 Z"
+  ],
+  "cutouts": [
+    "M11 8 L8 11 L11 14",
+    "M8 11 H13.5 A3 3 0 0 1 16.5 14 V15"
+  ]
+}

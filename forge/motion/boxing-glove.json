@@ -1,0 +1,46 @@
+{
+  "name": "boxing-glove",
+  "intent": "jabs forward in quick punches",
+  "loop": {
+    "preset": "nudge",
+    "dir": 315,
+    "amount": 0.6,
+    "duration": 1.1
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 315,
+    "amount": 1.4,
+    "duration": 0.5
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "shake"
+    },
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "lean",
+      "dir": 315
+    }
+  ],
+  "swap": [
+    {
+      "to": "trophy",
+      "effect": "slide-up"
+    },
+    {
+      "to": "boxing-glove@solid",
+      "effect": "scale"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "arrow-big-down",
+  "category": "arrows",
+  "description": "A wide block arrow pointing down, for strong downward emphasis, downvotes and moving down.",
+  "aliases": [
+    "block-arrow-down",
+    "thick-arrow-down",
+    "big-down",
+    "fat-arrow-down",
+    "heavy-arrow-down",
+    "arrow-fat-down",
+    "solid-arrow-down"
+  ],
+  "synonyms": [
+    "down",
+    "lower",
+    "decrease",
+    "dislike",
+    "vote down",
+    "descend",
+    "drop",
+    "sink",
+    "south",
+    "go down",
+    "reduce",
+    "move down",
+    "downvote"
+  ],
+  "tags": [
+    "arrow",
+    "down",
+    "vote",
+    "direction",
+    "emphasis"
+  ],
+  "paths": [
+    {
+      "d": "M12 21.5 L21 12.5 H15.5 V4.5 A1.5 1.5 0 0 0 14 3 H10 A1.5 1.5 0 0 0 8.5 4.5 V12.5 H3 Z",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M12 21.5 L21 12.5 H15.5 V4.5 A1.5 1.5 0 0 0 14 3 H10 A1.5 1.5 0 0 0 8.5 4.5 V12.5 H3 Z"
+  ],
+  "cutouts": []
+}

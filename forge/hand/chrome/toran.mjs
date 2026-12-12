@@ -1,36 +1,55 @@
-﻿// forge/hand/chrome/toran.mjs: a door garland: a chrome bar as wide as the row of three equal teardrop leaves hanging
-// from it (chrome, accent, chrome).
-const v = (r, h) => `var(--with-chrome-${r}, ${h})`
-const SH = v('shadow', '#1A1E2A'), SHINE = v('shine', '#FFFFFF')
-const f = x => Math.round(x * 100) / 100
-function defs(n, y0, y1, ya0, ya1) {
-  const g = (i, a, b, stops) => ['linearGradient', { id: `wg-chrome-${n}-${i}`, x1: 0, y1: a, x2: 0, y2: b, gradientUnits: 'userSpaceOnUse' },
-    stops.map(([o, r, h]) => ['stop', { offset: o, 'stop-color': v(r, h) }])]
-  return ['defs', {}, [
-    g(0, y0, y1, [[0, 'edge', '#F4F7FC'], [0.42, 'tint', '#DCE5F2'], [0.56, 'c1', '#8794AA'], [0.78, 'c4', '#CDB9A4'], [1, 'edge', '#F4F7FC']]),
-    g(1, y0, y1, [[0, 'shine', '#FFFFFF'], [0.3, 'tint', '#DCE5F2'], [0.52, 'c1', '#8794AA'], [0.56, 'c2', '#B7C2D4'], [1, 'c4', '#CDB9A4']]),
-    g(2, ya0, ya1, [[0, 'shine', '#FFFFFF'], [0.3, 'accent', '#FF3E9E'], [1, 'accent', '#FF3E9E']]),
-  ]]
+// forge/hand/chrome/toran.mjs: a festive door hanging, a chrome rail with three strings, each ending in a hot-pink enamel
+// marigold and a mango leaf below (a long chrome leaf in the middle, gunmetal leaves either side). The earlier drawing's
+// three dark teardrops on a bar read as claws or fangs.
+import { parsePath, simplify } from '../../kernel/geom.mjs'
+import * as F from '../../styles/_chrome-field.mjs'
+import { layers, emit } from '../../styles/_chrome-core.mjs'
+
+// the style's placement (drawing scaled about the centre, lifted for the shadow) and its model widths
+const SC = 0.88, OX = -0.2, OY = -0.55, M0 = 0.7
+const r2 = v => Math.round(v * 100) / 100
+const tf = p => [(p[0] - 12) * SC + 12 + OX, (p[1] - 12) * SC + 12 + OY]
+const subs = d => parsePath(d).map(s => ({ pts: s.pts.map(tf), closed: s.closed }))
+const reg = (d, into = null) => F.region(subs(d).map(s => s.pts), M0, into)
+const tube = (d, w, into = null) => F.strokes(subs(d), w, M0, into)
+const minus = (A, B) => F.subtract(F.copy(A), B)
+const grow = (A, e) => F.offset(F.copy(A), -e)
+const exact = A => F.redistance(A, F.contour(F.copy(A)).map(l => simplify(l, 0.006, true)), 1.6)
+const disc = (cx, cy, r) => `M${r2(cx + r)} ${cy}A${r} ${r} 0 1 1 ${r2(cx - r)} ${cy}A${r} ${r} 0 1 1 ${r2(cx + r)} ${cy}Z`
+// a polygon with its corners rounded by radius r (quadratic corners)
+function rpoly(P, r) {
+  const n = P.length, q = []
+  for (let i = 0; i < n; i++) {
+    const p = P[i], a = P[(i + n - 1) % n], b = P[(i + 1) % n]
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1])
+    const k = Math.min(r, da / 2, db / 2)
+    q.push([[p[0] + (a[0] - p[0]) * k / da, p[1] + (a[1] - p[1]) * k / da], p, [p[0] + (b[0] - p[0]) * k / db, p[1] + (b[1] - p[1]) * k / db]])
+  }
+  return q.map(([s, c, e], i) => `${i ? 'L' : 'M'}${r2(s[0])} ${r2(s[1])}Q${r2(c[0])} ${r2(c[1])} ${r2(e[0])} ${r2(e[1])}`).join('') + 'Z'
 }
-const glint = (x, y) => ['path', { d: `M${x} ${f(y - 1.5)}Q${f(x + 0.3)} ${f(y - 0.3)} ${f(x + 1.5)} ${y}Q${f(x + 0.3)} ${f(y + 0.3)} ${x} ${f(y + 1.5)}Q${f(x - 0.3)} ${f(y + 0.3)} ${f(x - 1.5)} ${y}Q${f(x - 0.3)} ${f(y - 0.3)} ${x} ${f(y - 1.5)}Z`, fill: SHINE, class: 'wm-shine' }]
-const hi = (d, w = 0.9) => ['path', { d, stroke: SHINE, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-opacity': 0.85, fill: 'none', class: 'wm-shine' }]
-function metal(n, tag, a, shadowAttrs, cls = 'wm-k', g = 1, rim = 1.7) {
-  return [
-    [tag, { ...shadowAttrs, fill: SH, 'fill-opacity': 0.2, class: 'wm-shadow' }],
-    [tag, { ...a, fill: 'none', stroke: `url(#wg-chrome-${n}-0)`, 'stroke-width': rim, 'stroke-linejoin': 'round', class: cls }],
-    [tag, { ...a, fill: `url(#wg-chrome-${n}-${g})`, stroke: SH, 'stroke-width': 0.6, 'stroke-linejoin': 'round', class: cls }],
-  ]
+const size = n => n.reduce((a, x) => a + (x[0] === 'defs' ? 0 : x[1].d.length + 70), 0)
+// paint like the generator: K chrome body, Af gunmetal set in front on a dark parting seam, Ab gunmetal behind,
+// S an enamel jewel in a chrome bezel, cleared from everything by a moat; convex corners rounded (inflation)
+function chrome(name, { K, Af = null, Ab = null, S = null }) {
+  let seam = null
+  if (Af) { const g = grow(Af, 0.42); seam = F.intersect(F.copy(g), K); K = minus(K, g) }
+  if (S) { S = exact(S); const m = grow(S, 0.55); K = minus(K, m); if (Af) Af = minus(Af, m); if (Ab) Ab = minus(Ab, m); if (seam) seam = minus(seam, m) }
+  const rnd = A => A && F.any(A) ? F.open(A, 0.32) : null
+  K = rnd(K); Af = rnd(Af); Ab = rnd(Ab)
+  const sil = F.field(1); for (const A of [K, Af, Ab, S]) if (A) F.union(sil, A)
+  const Ls = layers({ T: {}, K, Af, Ab, S, sil, txt: null, seam })
+  let out = emit(Ls, name, 0)
+  for (let t = 1; t < 3 && size(out) > 9000; t++) out = emit(Ls, name, t)
+  return out
 }
 export default function render(icon) {
-  const n = 'toran'
-  const leaf = (cx, dy = 0) => `M${cx} ${f(19.8 + dy)}C${f(cx - 1.1)} ${f(17.4 + dy)} ${f(cx - 2.6)} ${f(14 + dy)} ${f(cx - 2.6)} ${f(9 + dy)}A2.6 2.6 0 0 1 ${f(cx + 2.6)} ${f(9 + dy)}C${f(cx + 2.6)} ${f(14 + dy)} ${f(cx + 1.1)} ${f(17.4 + dy)} ${cx} ${f(19.8 + dy)}Z`
-  const out = [defs(n, 2.4, 20.6, 6, 20)]
-  for (const [cx, g] of [[6.2, 1], [12, 2], [17.8, 1]]) {
-    out.push(...metal(n, 'path', { d: leaf(cx) }, { d: leaf(cx, 0.6) }, 'wm-k', g, 1.5))
-    out.push(['path', { d: `M${cx} 7.8V16`, stroke: SH, 'stroke-width': 0.7, 'stroke-linecap': 'round', 'stroke-opacity': 0.55, fill: 'none' }])
-    out.push(hi(`M${f(cx - 1.4)} 10.6Q${f(cx - 1.4)} 8.2 ${cx} 7.6`, 0.8))
-  }
-  out.push(...metal(n, 'rect', { x: 3.6, y: 3, width: 16.8, height: 2.8, rx: 1.4 }, { x: 3.6, y: 3.6, width: 16.8, height: 2.8, rx: 1.4 }, 'wm-a'))
-  out.push(hi('M5.4 4.1H11', 0.8), glint(19.6, 3.8))
-  return out
+  const name = (icon && icon.name) || 'toran'
+  const K = reg(rpoly([[2, 2.5], [22, 2.5], [22, 5], [2, 5]], 1.25))
+  tube('M12 4.5V8', 1.2, K)
+  reg('M12 10.5C16 12.75 16 16.75 12 21.25C8 16.75 8 12.75 12 10.5Z', K)
+  const Ab = tube('M5.5 4.5V7.5M18.5 4.5V7.5', 1.2)
+  reg('M5.5 9.75C9 11.75 9 14.75 5.5 18.5C2 14.75 2 11.75 5.5 9.75Z', Ab)
+  reg('M18.5 9.75C22 11.75 22 14.75 18.5 18.5C15 14.75 15 11.75 18.5 9.75Z', Ab)
+  const S = reg(disc(12, 9, 1.6)); reg(disc(5.5, 8.25, 1.5), S); reg(disc(18.5, 8.25, 1.5), S)
+  return chrome(name, { K, Ab, S })
 }

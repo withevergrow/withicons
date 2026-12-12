@@ -1,0 +1,32 @@
+{
+  "name": "square-split-horizontal",
+  "intent": "the halves part and close again",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6
+  },
+  "hover": {
+    "preset": "jelly"
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "columns",
+      "effect": "fade"
+    },
+    {
+      "to": "square",
+      "effect": "scale"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.8
+    }
+  }
+}

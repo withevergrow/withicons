@@ -1,23 +1,26 @@
-// forge/hand/pastel/hotel.mjs — the pastel hotel in the line design: a lavender tower with a blush sign bar across the
-// top and a bed on the ground floor (peach headboard and base, a paper pillow, a butter blanket), with a deeper 0.8 hue
-// rim; the old H-sign window-grid block read as any building.
+// forge/hand/pastel/hotel.mjs — the pastel hotel: a tall lavender tower with a sky window grid and a butter door, under
+// a wide blush roof sign carrying a little bed (headboard, pillow, mattress); the old drawing was a headboard-like slab.
 import * as Prim from '../../styles/_pastel-prim.mjs'
 import { entriesOf } from '../../styles/_pastel-compose.mjs'
-import { HUES, paintEntries } from '../../styles/_pastel-paint.mjs'
+import { HUES, swatch, paintEntries } from '../../styles/_pastel-paint.mjs'
 
 const hx = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
 const mix = (a, b, t) => '#' + hx(a).map((c, i) => Math.round(c + (hx(b)[i] - c) * t).toString(16).padStart(2, '0')).join('').toUpperCase()
-const deeper = (names, t = 0.9) => Object.fromEntries(names.map(n => [n, { ...HUES[n], rim: mix(HUES[n].base, HUES[n].deep, t) }]))
+const deeper = (names, t = 0.85) => Object.fromEntries(names.map(n => [n, { ...HUES[n], rim: mix(HUES[n].base, HUES[n].deep, t) }]))
+const hue = (base, deep, ink) => ({ base, deep, ink, rim: mix(base, deep, 0.9), light: mix(base, '#FFFFFF', 0.62) })
 
 export default function render(icon) {
-  const { rr, circle } = Prim
+  const { rr, stroke, circle } = Prim
+  const win = []
+  for (const y of [10.25, 13.25]) for (const x of [7.75, 11, 14.25]) win.push(rr(x, y, x + 2, y + 1.9, 0.6))
   const E = entriesOf([
-    ['lavender@K', rr(3.5, 2.5, 20.5, 21.5, [2.5, 2.5, 1.5, 1.5])],
-    ['blush@A', rr(7.5, 5.25, 16.5, 8.25, 1.5)],
-    ['peach@A', rr(5.75, 11.25, 8, 21.5, 1.1), rr(5.75, 17, 18.25, 19.75, 1.1), rr(16, 17, 18.25, 21.5, 1.1)],
-    ['butter@A', rr(11.5, 13.75, 18.25, 17.5, [2, 2, 0.9, 0.9])],
-    ['paper.flat@A', circle(9.9, 14.75, 1.5)],
+    ['lavender@K', rr(5.5, 7, 18.5, 21.75, [1.5, 1.5, 1, 1])],
+    ['sky.well@K', win],
+    ['butter@A', rr(10, 16.75, 14, 21.75, [1.75, 1.75, 0, 0])],
+    ['blush@K', rr(3.5, 1.5, 20.5, 7.75, 1.75)],
+    ['ink@K', stroke('M7.25 3.4 V6.1 M7.25 5.15 H16.75 V6.1', 1)],
+    ['ink@K', rr(10.25, 3.6, 16.75, 4.75, 0.6), circle(8.85, 4.2, 0.8)],
   ], icon)
   for (const e of E) if (e.mode !== 'ink') e.rim = 0.8
-  return paintEntries(E, { hues: deeper(['lavender', 'blush', 'peach', 'butter', 'paper']), glint: true })
+  return paintEntries(E, { hues: deeper(['lavender', 'blush', 'butter', 'sky'], 0.9), roles: { lavender: 'c1' }, glint: true })
 }

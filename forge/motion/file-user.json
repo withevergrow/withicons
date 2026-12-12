@@ -1,0 +1,47 @@
+{
+  "name": "file-user",
+  "intent": "a profile page; the person nods hello on hover",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nod",
+      "origin": [
+        12,
+        18
+      ],
+      "amount": 0.4,
+      "duration": 3.2
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "bow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "user",
+      "effect": "morph"
+    },
+    {
+      "to": "file",
+      "effect": "fade"
+    },
+    {
+      "to": "id-card",
+      "effect": "flip"
+    }
+  ]
+}

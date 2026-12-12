@@ -1,0 +1,55 @@
+{
+  "name": "avocado",
+  "intent": "the avocado half rocks gently and its pit pops",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      21.5
+    ],
+    "amount": 0.35,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      21.5
+    ],
+    "amount": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "origin": [
+        12,
+        15
+      ],
+      "amount": 0.7,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "bounce",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "avocado@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "pear",
+      "effect": "fade"
+    }
+  ]
+}

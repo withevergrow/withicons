@@ -1,0 +1,42 @@
+{
+  "name": "tickets-plane",
+  "intent": "the boarding pass floats while the plane taxis forward",
+  "loop": {
+    "preset": "float",
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "flip",
+    "duration": 0.9
+  },
+  "parts": {
+    "S": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.6,
+      "duration": 3,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "tilt",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "ticket",
+      "effect": "fade"
+    },
+    {
+      "to": "plane-takeoff",
+      "effect": "slide-up"
+    }
+  ]
+}

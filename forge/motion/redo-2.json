@@ -1,0 +1,56 @@
+{
+  "name": "redo-2",
+  "intent": "swings forward along its arc, the arrowhead leading",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      11.5,
+      17
+    ],
+    "amount": 0.4,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "spin-once",
+    "origin": [
+      11.5,
+      15
+    ],
+    "amount": 0.4,
+    "duration": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 45,
+      "amount": 0.6,
+      "duration": 2.6,
+      "delay": 0.06
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.6
+    },
+    {
+      "preset": "tilt",
+      "origin": [
+        12,
+        17
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "undo-2",
+      "effect": "flip"
+    },
+    {
+      "to": "redo",
+      "effect": "fade"
+    }
+  ]
+}

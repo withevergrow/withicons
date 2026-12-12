@@ -1,0 +1,35 @@
+{
+  "name": "cable-car",
+  "intent": "the cabin sways gently on its cable",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      4
+    ],
+    "amount": 0.8
+  },
+  "hover": {
+    "preset": "ring",
+    "origin": [
+      12,
+      4
+    ],
+    "amount": 0.6
+  },
+  "alt": [
+    {
+      "preset": "float"
+    }
+  ],
+  "swap": [
+    {
+      "to": "tram-front",
+      "effect": "fade"
+    },
+    {
+      "to": "mountain",
+      "effect": "slide-up"
+    }
+  ]
+}

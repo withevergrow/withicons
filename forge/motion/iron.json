@@ -1,0 +1,50 @@
+{
+  "name": "iron",
+  "intent": "glides over fabric while puffs of steam rise",
+  "loop": {
+    "preset": "nudge",
+    "dir": 180,
+    "amount": 0.6,
+    "duration": 1.8
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 180,
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "rise",
+      "amount": 0.6,
+      "delay": 0.15
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "rock",
+      "origin": [
+        12,
+        18
+      ],
+      "amount": 0.5
+    },
+    {
+      "preset": "pass",
+      "dir": 180
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "shirt",
+      "effect": "slide-left"
+    },
+    {
+      "to": "iron@solid",
+      "effect": "fade"
+    }
+  ]
+}

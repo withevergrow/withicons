@@ -1,0 +1,57 @@
+{
+  "name": "surfboard",
+  "category": "sports",
+  "description": "A surfboard seen from above with a pointed nose, rounded tail and centre stringer, for surfing, beaches and summer.",
+  "aliases": [
+    "surfing",
+    "shortboard",
+    "paddleboard",
+    "bodyboard"
+  ],
+  "tags": [
+    "sports",
+    "beach",
+    "ocean",
+    "summer",
+    "water"
+  ],
+  "paths": [
+    {
+      "d": "M19.75 4.25 C18.16 8.32 16.09 12.5 13.27 15.33 C9.73 18.87 6.19 21.69 4.25 19.75 C2.31 17.81 5.13 14.27 8.67 10.73 C11.5 7.91 15.68 5.84 19.75 4.25 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6.37 17.63 L16.57 7.43",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M19.75 4.25 C18.16 8.32 16.09 12.5 13.27 15.33 C9.73 18.87 6.19 21.69 4.25 19.75 C2.31 17.81 5.13 14.27 8.67 10.73 C11.5 7.91 15.68 5.84 19.75 4.25 Z"
+  ],
+  "cutouts": [
+    "M6.37 17.63 L16.57 7.43"
+  ],
+  "synonyms": [
+    "surfer",
+    "waves",
+    "wave",
+    "beach",
+    "ocean",
+    "sea",
+    "summer",
+    "hawaii",
+    "california",
+    "coast",
+    "paddle",
+    "sup",
+    "stand up paddle",
+    "holiday",
+    "vacation",
+    "water sport",
+    "extreme sport",
+    "sports",
+    "surf",
+    "board",
+    "longboard"
+  ]
+}

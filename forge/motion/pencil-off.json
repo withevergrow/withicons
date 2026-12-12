@@ -1,0 +1,38 @@
+{
+  "name": "pencil-off",
+  "intent": "the struck-out pencil shakes its head: no editing here",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      6,
+      18
+    ],
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8,
+    "duration": 0.6
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "wiggle",
+      "amount": 0.6
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "pencil",
+      "effect": "fade"
+    },
+    {
+      "to": "lock",
+      "effect": "morph"
+    }
+  ]
+}

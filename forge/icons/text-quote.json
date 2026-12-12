@@ -1,0 +1,52 @@
+{
+  "name": "text-quote",
+  "category": "text",
+  "description": "Lines of text marked by a vertical bar, for block quotes and quoted passages in an editor.",
+  "aliases": [
+    "block-quote",
+    "quote-text",
+    "quoted-text"
+  ],
+  "synonyms": [
+    "quotation",
+    "cite",
+    "excerpt",
+    "markdown quote",
+    "indent",
+    "testimonial",
+    "reply quote",
+    "passage",
+    "rich text",
+    "editor",
+    "blockquote",
+    "citation",
+    "pull quote"
+  ],
+  "tags": [
+    "text",
+    "quote",
+    "editor",
+    "format",
+    "blockquote"
+  ],
+  "paths": [
+    {
+      "d": "M10 6 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M10 12 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M10 18 H17",
+      "plate": "K"
+    },
+    {
+      "d": "M4 5 V19",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

@@ -1,0 +1,43 @@
+{
+  "name": "folder-kanban",
+  "intent": "the columns fill up like work moving across a board",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "fill",
+      "duration": 2
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nod",
+      "amount": 0.5
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "kanban",
+      "effect": "morph"
+    },
+    {
+      "to": "folder",
+      "effect": "fade"
+    },
+    {
+      "to": "folder-check",
+      "effect": "fade"
+    }
+  ]
+}

@@ -1,0 +1,488 @@
+{
+  "name": "megaphone-off",
+  "palettes": [
+    {
+      "id": "muted-red",
+      "name": "Muted red",
+      "tags": [
+        "true-to-life"
+      ],
+      "colors": {
+        "ink": "#2B0A0A",
+        "c1": "#F87171",
+        "c2": "#4B5563",
+        "c3": "#FECACA",
+        "c4": "#FFF5F5",
+        "tint": "#FEE3E3",
+        "accent": "#4B5563",
+        "shadow": "#703333",
+        "shine": "#FEEAEA",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "promo-paused",
+      "name": "Promo paused",
+      "tags": [
+        "true-to-life"
+      ],
+      "colors": {
+        "ink": "#2F2406",
+        "c1": "#FACC15",
+        "c2": "#DC2626",
+        "c3": "#78350F",
+        "c4": "#FEF9C3",
+        "tint": "#FEF5D0",
+        "accent": "#DC2626",
+        "shadow": "#705C09",
+        "shine": "#FEF7DC",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "quiet-gray",
+      "name": "Quiet gray",
+      "tags": [
+        "true-to-life",
+        "grayscale"
+      ],
+      "colors": {
+        "ink": "#111827",
+        "c1": "#D1D5DB",
+        "c2": "#EF4444",
+        "c3": "#6B7280",
+        "c4": "#F9FAFB",
+        "tint": "#F6F7F8",
+        "accent": "#EF4444",
+        "shadow": "#5E6063",
+        "shine": "#F8F9FA",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "campaign-off",
+      "name": "Campaign off",
+      "tags": [
+        "true-to-life",
+        "corporate"
+      ],
+      "colors": {
+        "ink": "#0B1F44",
+        "c1": "#60A5FA",
+        "c2": "#E11D48",
+        "c3": "#1E3A8A",
+        "c4": "#EFF6FF",
+        "tint": "#DFEDFE",
+        "accent": "#E11D48",
+        "shadow": "#2B4A70",
+        "shine": "#E7F2FE",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "citrus-pop",
+      "name": "Citrus pop",
+      "tags": [
+        "vivid"
+      ],
+      "colors": {
+        "ink": "#2F2A06",
+        "c1": "#F9C80E",
+        "c2": "#F86624",
+        "c3": "#8BC34A",
+        "c4": "#FFF1A8",
+        "tint": "#FEF4CF",
+        "accent": "#F86624",
+        "shadow": "#705A06",
+        "shine": "#FEF7DB",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "corporate-blue",
+      "name": "Corporate blue",
+      "tags": [
+        "corporate"
+      ],
+      "colors": {
+        "ink": "#0A1A33",
+        "c1": "#2563EB",
+        "c2": "#93C5FD",
+        "c3": "#F59E0B",
+        "c4": "#DBEAFE",
+        "tint": "#D3E0FB",
+        "accent": "#F59E0B",
+        "shadow": "#112D6A",
+        "shine": "#DEE8FC",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "deep-ocean",
+      "name": "Deep ocean",
+      "tags": [
+        "ocean"
+      ],
+      "colors": {
+        "ink": "#0B2D3F",
+        "c1": "#1E88B4",
+        "c2": "#E6FFFB",
+        "c3": "#4FD1C5",
+        "c4": "#0F4C75",
+        "tint": "#D2E7F0",
+        "accent": "#4FD1C5",
+        "shadow": "#0E3D51",
+        "shine": "#DDEDF4",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "neon-night",
+      "name": "Neon night",
+      "tags": [
+        "neon",
+        "on-dark"
+      ],
+      "colors": {
+        "ink": "#00F5D4",
+        "c1": "#FF2BD6",
+        "c2": "#FFE600",
+        "c3": "#7B2CFF",
+        "c4": "#39FF88",
+        "tint": "#FFD9F8",
+        "accent": "#FFE600",
+        "shadow": "#731360",
+        "shine": "#FFE6FA",
+        "edge": "#14141F"
+      }
+    },
+    {
+      "id": "high-contrast",
+      "name": "High contrast",
+      "tags": [
+        "accessible"
+      ],
+      "colors": {
+        "ink": "#000000",
+        "c1": "#FFD400",
+        "c2": "#0057B8",
+        "c3": "#D10000",
+        "c4": "#FFFFFF",
+        "tint": "#FFF6CC",
+        "accent": "#D10000",
+        "shadow": "#735F00",
+        "shine": "#FFF9D9",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "winter-frost",
+      "name": "Winter frost",
+      "tags": [
+        "seasonal"
+      ],
+      "colors": {
+        "ink": "#1B2A41",
+        "c1": "#9CC9E8",
+        "c2": "#FFFFFF",
+        "c3": "#5B7FA6",
+        "c4": "#C7D2FE",
+        "tint": "#EBF4FA",
+        "accent": "#D94F70",
+        "shadow": "#465A68",
+        "shine": "#F0F7FC",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "autumn-leaf",
+      "name": "Autumn leaf",
+      "tags": [
+        "seasonal",
+        "earthy"
+      ],
+      "colors": {
+        "ink": "#2E1A0C",
+        "c1": "#D9822B",
+        "c2": "#8C3B1F",
+        "c3": "#F2C46D",
+        "c4": "#6B4F2A",
+        "tint": "#F7E6D5",
+        "accent": "#8C3B1F",
+        "shadow": "#623A13",
+        "shine": "#F9ECDF",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "sky-ramp",
+      "name": "Sky ramp",
+      "tags": [
+        "mono"
+      ],
+      "colors": {
+        "ink": "#042A40",
+        "c1": "#1FA0E0",
+        "c2": "#0B6699",
+        "c3": "#8AD3F5",
+        "c4": "#D6EFFB",
+        "tint": "#D2ECF9",
+        "accent": "#0B6699",
+        "shadow": "#0E4865",
+        "shine": "#DDF1FA",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "dark-mode",
+      "name": "Dark mode",
+      "tags": [
+        "dark",
+        "on-dark"
+      ],
+      "colors": {
+        "ink": "#E6E8F0",
+        "c1": "#3B3F5C",
+        "c2": "#7C83FD",
+        "c3": "#22D3EE",
+        "c4": "#1E2033",
+        "tint": "#DCDCE2",
+        "accent": "#F472B6",
+        "shadow": "#1B1C29",
+        "shine": "#6B6F8C",
+        "edge": "#14141F"
+      }
+    },
+    {
+      "id": "faded-print",
+      "name": "Faded print",
+      "tags": [
+        "vintage"
+      ],
+      "colors": {
+        "ink": "#33302B",
+        "c1": "#8FA79A",
+        "c2": "#F3E9D6",
+        "c3": "#B5655A",
+        "c4": "#D9B58C",
+        "tint": "#E9EDEB",
+        "accent": "#B5655A",
+        "shadow": "#404B45",
+        "shine": "#EEF2F0",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "sage-cream",
+      "name": "Sage & cream",
+      "tags": [
+        "earthy",
+        "pastel"
+      ],
+      "colors": {
+        "ink": "#26301F",
+        "c1": "#A8BF8F",
+        "c2": "#F4EBD0",
+        "c3": "#6E8B5A",
+        "c4": "#E3B87A",
+        "tint": "#EEF2E9",
+        "accent": "#E3B87A",
+        "shadow": "#4C5640",
+        "shine": "#F2F5EE",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "lavender-haze",
+      "name": "Lavender haze",
+      "tags": [
+        "pastel"
+      ],
+      "colors": {
+        "ink": "#2E2445",
+        "c1": "#C7B8F5",
+        "c2": "#F8D7E8",
+        "c3": "#9BE3DE",
+        "c4": "#FFF1B8",
+        "tint": "#F4F1FD",
+        "accent": "#F49AC1",
+        "shadow": "#5A536E",
+        "shine": "#F7F4FE",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "mint-fresh",
+      "name": "Mint fresh",
+      "tags": [
+        "pastel",
+        "nature"
+      ],
+      "colors": {
+        "ink": "#103229",
+        "c1": "#8EE3C8",
+        "c2": "#FFFFFF",
+        "c3": "#3FB68B",
+        "c4": "#FFD6A5",
+        "tint": "#E8F9F4",
+        "accent": "#FF8C69",
+        "shadow": "#40665A",
+        "shine": "#EEFBF7",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "y2k-chrome",
+      "name": "Y2K chrome",
+      "tags": [
+        "y2k"
+      ],
+      "colors": {
+        "ink": "#1D1F3A",
+        "c1": "#C0C8E0",
+        "c2": "#FF7AD9",
+        "c3": "#7DF9FF",
+        "c4": "#9D8CFF",
+        "tint": "#F2F4F9",
+        "accent": "#FF7AD9",
+        "shadow": "#565A65",
+        "shine": "#F6F7FA",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "boho-clay",
+      "name": "Boho clay",
+      "tags": [
+        "earthy"
+      ],
+      "colors": {
+        "ink": "#3B2A20",
+        "c1": "#C9734A",
+        "c2": "#F2D3AE",
+        "c3": "#7D8F69",
+        "c4": "#D9A441",
+        "tint": "#F4E3DB",
+        "accent": "#7D8F69",
+        "shadow": "#5A3421",
+        "shine": "#F7EAE4",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "candy-shop",
+      "name": "Candy shop",
+      "tags": [
+        "candy"
+      ],
+      "colors": {
+        "ink": "#3B1240",
+        "c1": "#FF7BC0",
+        "c2": "#7AD7F0",
+        "c3": "#FFD23F",
+        "c4": "#B388FF",
+        "tint": "#FFE5F2",
+        "accent": "#7AD7F0",
+        "shadow": "#733756",
+        "shine": "#FFEBF6",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "vintage-ink",
+      "name": "Vintage ink",
+      "tags": [
+        "vintage",
+        "retro"
+      ],
+      "colors": {
+        "ink": "#2B2622",
+        "c1": "#D8C3A5",
+        "c2": "#8E3B2E",
+        "c3": "#3F5E5A",
+        "c4": "#F2E8D5",
+        "tint": "#F7F3ED",
+        "accent": "#8E3B2E",
+        "shadow": "#61584A",
+        "shine": "#F9F6F2",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "black-gold",
+      "name": "Black & gold",
+      "tags": [
+        "luxe"
+      ],
+      "colors": {
+        "ink": "#F3E2A9",
+        "c1": "#1C1C1C",
+        "c2": "#D4AF37",
+        "c3": "#3A3A3A",
+        "c4": "#8C6D1F",
+        "tint": "#3A3A3A",
+        "accent": "#D4AF37",
+        "shadow": "#000000",
+        "shine": "#5A5A5A",
+        "edge": "#F3E2A9"
+      }
+    },
+    {
+      "id": "forest-walk",
+      "name": "Forest walk",
+      "tags": [
+        "nature"
+      ],
+      "colors": {
+        "ink": "#1E3020",
+        "c1": "#3E7B4F",
+        "c2": "#F1F7E4",
+        "c3": "#A3C76D",
+        "c4": "#7A5C3A",
+        "tint": "#D8E5DC",
+        "accent": "#E0A43A",
+        "shadow": "#1C3724",
+        "shine": "#E2EBE5",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "berry-crush",
+      "name": "Berry crush",
+      "tags": [
+        "vivid"
+      ],
+      "colors": {
+        "ink": "#2E0F24",
+        "c1": "#A23B72",
+        "c2": "#FFE3EE",
+        "c3": "#E05A8D",
+        "c4": "#5B2A86",
+        "tint": "#ECD8E3",
+        "accent": "#F28FB5",
+        "shadow": "#491B33",
+        "shine": "#F1E2EA",
+        "edge": "#FFFFFF"
+      }
+    },
+    {
+      "id": "pastel-dream",
+      "name": "Pastel dream",
+      "tags": [
+        "pastel"
+      ],
+      "colors": {
+        "ink": "#3A3550",
+        "c1": "#BFD7FF",
+        "c2": "#FFB3C7",
+        "c3": "#B9F0D8",
+        "c4": "#FFE7A3",
+        "tint": "#F2F7FF",
+        "accent": "#FF8FAB",
+        "shadow": "#566173",
+        "shine": "#F5F9FF",
+        "edge": "#FFFFFF"
+      }
+    }
+  ]
+}

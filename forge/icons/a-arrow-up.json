@@ -1,0 +1,53 @@
+{
+  "name": "a-arrow-up",
+  "category": "text",
+  "description": "A letter A with an arrow pointing up, for increasing the font size or making text bigger.",
+  "aliases": [
+    "font-size-increase",
+    "text-bigger",
+    "increase-font",
+    "text-size-up",
+    "font-larger",
+    "grow-text",
+    "zoom-text"
+  ],
+  "synonyms": [
+    "bigger text",
+    "larger font",
+    "enlarge text",
+    "accessibility",
+    "font size",
+    "text size",
+    "readability",
+    "scale up",
+    "typography",
+    "a plus"
+  ],
+  "tags": [
+    "text",
+    "font",
+    "size",
+    "increase",
+    "typography"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 20 L7.5 5 L12.5 20",
+      "plate": "K"
+    },
+    {
+      "d": "M4.5 15 H10.5",
+      "plate": "K"
+    },
+    {
+      "d": "M18.5 20 V5",
+      "plate": "A"
+    },
+    {
+      "d": "M15 8.5 L18.5 5 L22 8.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

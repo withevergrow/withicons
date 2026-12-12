@@ -1,0 +1,49 @@
+{
+  "name": "calendar-cog",
+  "intent": "the gear turns slowly as the schedule gets set up",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.4,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      17,
+      17
+    ],
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "spin",
+      "origin": [
+        17,
+        17
+      ],
+      "duration": 4
+    }
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "wiggle"
+    }
+  ],
+  "swap": [
+    {
+      "to": "calendar",
+      "effect": "fade"
+    },
+    {
+      "to": "settings",
+      "effect": "morph"
+    },
+    {
+      "to": "calendar-cog@solid",
+      "effect": "scale"
+    }
+  ]
+}

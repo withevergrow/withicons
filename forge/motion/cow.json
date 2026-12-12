@@ -1,0 +1,35 @@
+{
+  "name": "cow",
+  "intent": "nods its head like a contented cow chewing",
+  "loop": {
+    "preset": "nod",
+    "amount": 0.5,
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "swivel",
+    "amount": 1
+  },
+  "alt": [
+    {
+      "preset": "tada"
+    },
+    {
+      "preset": "bounce",
+      "amount": 0.5
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "milk",
+      "effect": "fade"
+    },
+    {
+      "to": "cow@solid",
+      "effect": "scale"
+    }
+  ]
+}

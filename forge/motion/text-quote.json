@@ -1,0 +1,31 @@
+{
+  "name": "text-quote",
+  "intent": "lines of the quote type themselves out",
+  "loop": {
+    "preset": "type",
+    "amount": 0.8
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.6
+  },
+  "alt": [
+    {
+      "preset": "draw"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "quote",
+      "effect": "fade"
+    },
+    {
+      "to": "text-cursor",
+      "effect": "fade"
+    }
+  ]
+}

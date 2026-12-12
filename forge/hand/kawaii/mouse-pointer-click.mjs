@@ -48,6 +48,6 @@ export default function render() {
     ['path', { d: disc(ex - gap, ey, 0.56) + disc(ex + gap, ey, 0.56), fill: FACE, stroke: 'none' }],
     ['path', { d: `M${f(ex - 0.42)} ${f(ey + 0.5)}Q${f(ex)} ${f(ey + 1.02)} ${f(ex + 0.42)} ${f(ey + 0.5)}`, stroke: FACE, 'stroke-width': 0.45 }],
     // click burst
-    ['path', { d: rays(), 'stroke-width': 2, class: 'wm-s' }],
+    ['path', { d: rays(), 'stroke-width': 1.6, class: 'wm-s' }],
   ]
 }

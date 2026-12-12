@@ -1,0 +1,55 @@
+{
+  "name": "pear",
+  "intent": "the pear sways from its stem like ripe fruit on a branch",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12.5,
+      3
+    ],
+    "amount": 0.5,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "ring",
+    "origin": [
+      12.5,
+      3
+    ],
+    "amount": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "sway",
+      "origin": [
+        13,
+        3
+      ],
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "bounce",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "apple",
+      "effect": "fade"
+    },
+    {
+      "to": "pear@solid",
+      "effect": "scale"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "name": "lighthouse",
+  "category": "maps",
+  "description": "A lighthouse tower with a lantern sending out beams, for coasts, guidance and navigation.",
+  "aliases": [
+    "light-tower",
+    "lighthouse-beacon",
+    "guiding-light",
+    "coast-light",
+    "pharos",
+    "lighthouse-tower"
+  ],
+  "tags": [
+    "coast",
+    "sea",
+    "navigation",
+    "beacon",
+    "tower",
+    "maritime"
+  ],
+  "paths": [
+    {
+      "d": "M8.5 21 L10 11.5 H14 L15.5 21",
+      "plate": "K"
+    },
+    {
+      "d": "M3 21 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M10.5 11.5 V8.5 H13.5 V11.5",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 8.5 H14.5 L12 5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M17.5 7 L21.5 5.5",
+      "plate": "S"
+    },
+    {
+      "d": "M17.5 10 L21.5 11.5",
+      "plate": "S"
+    },
+    {
+      "d": "M6.5 7 L2.5 5.5",
+      "plate": "S"
+    },
+    {
+      "d": "M6.5 10 L2.5 11.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M8.5 21 L10 11.5 H14 L15.5 21 Z",
+    "M10.5 11.5 V8.5 H13.5 V11.5 Z",
+    "M9.5 8.5 H14.5 L12 5 Z"
+  ],
+  "cutouts": [
+    "M9.25 16 H14.75"
+  ],
+  "synonyms": [
+    "beacon",
+    "coast",
+    "coastal",
+    "shore",
+    "seaside",
+    "harbor",
+    "harbour",
+    "port",
+    "maritime",
+    "nautical",
+    "ocean",
+    "guide",
+    "guidance",
+    "warning light",
+    "safe harbour",
+    "vision",
+    "leadership",
+    "direction",
+    "light beam"
+  ]
+}

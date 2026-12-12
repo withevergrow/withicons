@@ -1,0 +1,43 @@
+{
+  "name": "contact-round",
+  "intent": "the contact card flips like a page in an address book",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "flip"
+  },
+  "parts": {
+    "A": {
+      "preset": "nod",
+      "origin": [
+        12,
+        14
+      ],
+      "amount": 0.6,
+      "duration": 2,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "turn-once"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "contact",
+      "effect": "fade"
+    },
+    {
+      "to": "user-round",
+      "effect": "scale"
+    }
+  ]
+}

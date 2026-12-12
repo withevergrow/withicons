@@ -1,0 +1,53 @@
+{
+  "name": "bluetooth-connected",
+  "category": "status",
+  "description": "The Bluetooth rune flanked by two dots, for a paired and connected Bluetooth device.",
+  "aliases": [
+    "bluetooth-paired",
+    "bt-connected",
+    "paired",
+    "bluetooth-linked",
+    "bluetooth-active",
+    "ble-connected",
+    "bluetooth-on",
+    "device-paired"
+  ],
+  "synonyms": [
+    "bluetooth",
+    "wireless",
+    "connected",
+    "pair",
+    "linked",
+    "headphones connected",
+    "speaker connected",
+    "earbuds",
+    "online"
+  ],
+  "tags": [
+    "bluetooth",
+    "wireless",
+    "connection",
+    "status"
+  ],
+  "paths": [
+    {
+      "d": "M6.5 7.5 L17.5 16.5 L12 21 V3 L17.5 7.5 L6.5 16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M3 12 H3.01",
+      "plate": "A"
+    },
+    {
+      "d": "M21 12 H21.01",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 3 L17.5 7.5 L12 12 Z",
+    "M12 12 L17.5 16.5 L12 21 Z",
+    "M4.25 12 A1.25 1.25 0 1 1 1.75 12 A1.25 1.25 0 1 1 4.25 12 Z",
+    "M22.25 12 A1.25 1.25 0 1 1 19.75 12 A1.25 1.25 0 1 1 22.25 12 Z"
+  ],
+  "cutouts": []
+}

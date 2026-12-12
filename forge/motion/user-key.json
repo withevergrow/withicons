@@ -1,0 +1,47 @@
+{
+  "name": "user-key",
+  "intent": "the key turns beside the person, access granted",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      12,
+      21
+    ]
+  },
+  "parts": {
+    "S": {
+      "preset": "wiggle",
+      "origin": [
+        15.5,
+        17.5
+      ],
+      "amount": 1.2,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "nod"
+    },
+    {
+      "preset": "gleam"
+    }
+  ],
+  "swap": [
+    {
+      "to": "user-lock",
+      "effect": "morph"
+    },
+    {
+      "to": "key",
+      "effect": "scale"
+    }
+  ]
+}

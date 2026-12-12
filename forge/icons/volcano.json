@@ -1,0 +1,63 @@
+{
+  "name": "volcano",
+  "category": "maps",
+  "description": "A volcano with an open crater and an eruption bursting from the top, for volcanoes and natural hazards.",
+  "aliases": [
+    "eruption",
+    "erupting-volcano",
+    "lava",
+    "magma",
+    "volcanic",
+    "volcano-crater"
+  ],
+  "tags": [
+    "nature",
+    "mountain",
+    "eruption",
+    "lava",
+    "geology",
+    "disaster"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 20.5 L8.5 10.5 H10 L12 12.5 L14 10.5 H15.5 L21.5 20.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 8 V5",
+      "plate": "A"
+    },
+    {
+      "d": "M8.5 7.5 L7 5",
+      "plate": "A"
+    },
+    {
+      "d": "M15.5 7.5 L17 5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M2.5 20.5 L8.5 10.5 H10 L12 12.5 L14 10.5 H15.5 L21.5 20.5 Z"
+  ],
+  "cutouts": [
+    "M12 12.5 V15.5"
+  ],
+  "synonyms": [
+    "volcanoes",
+    "erupt",
+    "lava flow",
+    "ash",
+    "crater",
+    "geology",
+    "hot spot",
+    "natural disaster",
+    "hazard",
+    "explosion",
+    "hawaii",
+    "iceland",
+    "mount etna",
+    "vesuvius",
+    "island",
+    "hiking"
+  ]
+}

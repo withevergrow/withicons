@@ -1,0 +1,54 @@
+{
+  "name": "bring-to-front",
+  "category": "actions",
+  "description": "A square layered in front of two squares behind it, for bring to front and raising a layer to the top.",
+  "aliases": [
+    "bring-forward",
+    "move-to-front",
+    "layer-to-front",
+    "arrange-front",
+    "raise-layer",
+    "layer-up",
+    "to-front",
+    "front-layer",
+    "z-index-up"
+  ],
+  "synonyms": [
+    "arrange",
+    "layer order",
+    "stacking order",
+    "on top",
+    "z order",
+    "raise",
+    "foreground",
+    "overlap",
+    "depth",
+    "layers",
+    "move forward"
+  ],
+  "tags": [
+    "layers",
+    "arrange",
+    "order",
+    "front",
+    "design"
+  ],
+  "paths": [
+    {
+      "d": "M9 7 H15 A2 2 0 0 1 17 9 V15 A2 2 0 0 1 15 17 H9 A2 2 0 0 1 7 15 V9 A2 2 0 0 1 9 7 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3 11 V5 A2 2 0 0 1 5 3 H11",
+      "plate": "A"
+    },
+    {
+      "d": "M21 13 V19 A2 2 0 0 1 19 21 H13",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M9 7 H15 A2 2 0 0 1 17 9 V15 A2 2 0 0 1 15 17 H9 A2 2 0 0 1 7 15 V9 A2 2 0 0 1 9 7 Z"
+  ],
+  "cutouts": []
+}

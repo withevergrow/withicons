@@ -1,0 +1,56 @@
+{
+  "name": "message-square-heart",
+  "intent": "the heart beats inside the comment, a loving reply",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      12,
+      10.5
+    ],
+    "amount": 0.25,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "beat",
+    "origin": [
+      12,
+      10.5
+    ],
+    "duration": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "beat",
+      "origin": [
+        12,
+        10.75
+      ],
+      "amount": 1.2,
+      "duration": 1.2,
+      "delay": 0.08
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "pump"
+    }
+  ],
+  "swap": [
+    {
+      "to": "message-square",
+      "effect": "fade"
+    },
+    {
+      "to": "heart",
+      "effect": "scale"
+    },
+    {
+      "to": "message-square-heart@solid",
+      "effect": "scale"
+    }
+  ]
+}

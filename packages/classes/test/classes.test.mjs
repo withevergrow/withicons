@@ -35,7 +35,8 @@ test('every style file, every per-icon file, base, all, loader, runtime', { skip
   const all = read('with-all.css')
   for (const s of styles) assert.equal(all.includes(`@import url("with-${s}.css")`), styleDir(s) === dist, s)
   assert.ok(size('with-all.css') < 4096)
-  assert.ok(size('with-loader.js') < 24 * 1024, 'with-loader.js stays a few KB: ' + size('with-loader.js'))
+  // the loader embeds every icon name (STYLE_HOME / names list), so it grows with the set: 28 KB covers ~1,300 icons
+  assert.ok(size('with-loader.js') < 28 * 1024, 'with-loader.js stays a few KB: ' + size('with-loader.js'))
 })
 
 test('a per-icon file holds exactly the rule of its style file', { skip }, () => {

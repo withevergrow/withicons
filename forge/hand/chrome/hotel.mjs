@@ -1,34 +1,53 @@
-// forge/hand/chrome/hotel.mjs: a rounded chrome hotel on a wide base slab: a dark sign bar up top and a bed (headboard,
-// mattress, pillow) set into the front, instead of a window grid.
-const v = (r, h) => `var(--with-chrome-${r}, ${h})`
-const INK = v('ink', '#10131B'), SH = v('shadow', '#1A1E2A'), SHINE = v('shine', '#FFFFFF')
-const f = x => Math.round(x * 100) / 100
-function defs(n, y0, y1) {
-  const g = (i, a, b, stops) => ['linearGradient', { id: `wg-chrome-${n}-${i}`, x1: 0, y1: a, x2: 0, y2: b, gradientUnits: 'userSpaceOnUse' },
-    stops.map(([o, r, h]) => ['stop', { offset: o, 'stop-color': v(r, h) }])]
-  return ['defs', {}, [
-    g(0, y0, y1, [[0, 'edge', '#F4F7FC'], [0.42, 'tint', '#DCE5F2'], [0.56, 'c1', '#8794AA'], [0.78, 'c4', '#CDB9A4'], [1, 'edge', '#F4F7FC']]),
-    g(1, y0, y1, [[0, 'shine', '#FFFFFF'], [0.3, 'tint', '#DCE5F2'], [0.52, 'c1', '#8794AA'], [0.56, 'c2', '#B7C2D4'], [1, 'c4', '#CDB9A4']]),
-  ]]
+// forge/hand/chrome/hotel.mjs: a tall chrome hotel block with a hot-pink enamel "H" sign across its top, two rows of
+// window cut-outs and a gunmetal door set in at the foot. The earlier drawing (a bed in a squat box on a slab) read as a
+// floppy disk or a vending machine.
+import { parsePath, simplify } from '../../kernel/geom.mjs'
+import * as F from '../../styles/_chrome-field.mjs'
+import { layers, emit } from '../../styles/_chrome-core.mjs'
+
+// the style's placement (drawing scaled about the centre, lifted for the shadow) and its model widths
+const SC = 0.88, OX = -0.2, OY = -0.55, M0 = 0.7
+const r2 = v => Math.round(v * 100) / 100
+const tf = p => [(p[0] - 12) * SC + 12 + OX, (p[1] - 12) * SC + 12 + OY]
+const subs = d => parsePath(d).map(s => ({ pts: s.pts.map(tf), closed: s.closed }))
+const reg = (d, into = null) => F.region(subs(d).map(s => s.pts), M0, into)
+const tube = (d, w, into = null) => F.strokes(subs(d), w, M0, into)
+const minus = (A, B) => F.subtract(F.copy(A), B)
+const grow = (A, e) => F.offset(F.copy(A), -e)
+const exact = A => F.redistance(A, F.contour(F.copy(A)).map(l => simplify(l, 0.006, true)), 1.6)
+const disc = (cx, cy, r) => `M${r2(cx + r)} ${cy}A${r} ${r} 0 1 1 ${r2(cx - r)} ${cy}A${r} ${r} 0 1 1 ${r2(cx + r)} ${cy}Z`
+// a polygon with its corners rounded by radius r (quadratic corners)
+function rpoly(P, r) {
+  const n = P.length, q = []
+  for (let i = 0; i < n; i++) {
+    const p = P[i], a = P[(i + n - 1) % n], b = P[(i + 1) % n]
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1])
+    const k = Math.min(r, da / 2, db / 2)
+    q.push([[p[0] + (a[0] - p[0]) * k / da, p[1] + (a[1] - p[1]) * k / da], p, [p[0] + (b[0] - p[0]) * k / db, p[1] + (b[1] - p[1]) * k / db]])
+  }
+  return q.map(([s, c, e], i) => `${i ? 'L' : 'M'}${r2(s[0])} ${r2(s[1])}Q${r2(c[0])} ${r2(c[1])} ${r2(e[0])} ${r2(e[1])}`).join('') + 'Z'
 }
-const glint = (x, y) => ['path', { d: `M${x} ${f(y - 1.5)}Q${f(x + 0.3)} ${f(y - 0.3)} ${f(x + 1.5)} ${y}Q${f(x + 0.3)} ${f(y + 0.3)} ${x} ${f(y + 1.5)}Q${f(x - 0.3)} ${f(y + 0.3)} ${f(x - 1.5)} ${y}Q${f(x - 0.3)} ${f(y - 0.3)} ${x} ${f(y - 1.5)}Z`, fill: SHINE, class: 'wm-shine' }]
-const hi = (d, w = 0.9) => ['path', { d, stroke: SHINE, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-opacity': 0.85, fill: 'none', class: 'wm-shine' }]
-function metal(n, tag, a, shadowAttrs, cls = 'wm-k', g = 1, rim = 1.7) {
-  return [
-    [tag, { ...shadowAttrs, fill: SH, 'fill-opacity': 0.2, class: 'wm-shadow' }],
-    [tag, { ...a, fill: 'none', stroke: `url(#wg-chrome-${n}-0)`, 'stroke-width': rim, 'stroke-linejoin': 'round', class: cls }],
-    [tag, { ...a, fill: `url(#wg-chrome-${n}-${g})`, stroke: SH, 'stroke-width': 0.6, 'stroke-linejoin': 'round', class: cls }],
-  ]
+const size = n => n.reduce((a, x) => a + (x[0] === 'defs' ? 0 : x[1].d.length + 70), 0)
+// paint like the generator: K chrome body, Af gunmetal set in front on a dark parting seam, Ab gunmetal behind,
+// S an enamel jewel in a chrome bezel, cleared from everything by a moat; convex corners rounded (inflation)
+function chrome(name, { K, Af = null, Ab = null, S = null }) {
+  let seam = null
+  if (Af) { const g = grow(Af, 0.42); seam = F.intersect(F.copy(g), K); K = minus(K, g) }
+  if (S) { S = exact(S); const m = grow(S, 0.55); K = minus(K, m); if (Af) Af = minus(Af, m); if (Ab) Ab = minus(Ab, m); if (seam) seam = minus(seam, m) }
+  const rnd = A => A && F.any(A) ? F.open(A, 0.32) : null
+  K = rnd(K); Af = rnd(Af); Ab = rnd(Ab)
+  const sil = F.field(1); for (const A of [K, Af, Ab, S]) if (A) F.union(sil, A)
+  const Ls = layers({ T: {}, K, Af, Ab, S, sil, txt: null, seam })
+  let out = emit(Ls, name, 0)
+  for (let t = 1; t < 3 && size(out) > 9000; t++) out = emit(Ls, name, t)
+  return out
 }
 export default function render(icon) {
-  const n = 'hotel'
-  const bed = 'M6 11.4A0.8 0.8 0 0 1 7.6 11.4V19.6H6ZM6 16.4H18V19H6ZM16.6 14.6A0.7 0.7 0 0 1 18 14.6V19H16.6Z'
-  return [defs(n, 2.4, 22.2),
-    ...metal(n, 'rect', { x: 3.6, y: 3, width: 16.8, height: 18, rx: 2.4 }, { x: 3.6, y: 3.6, width: 16.8, height: 18, rx: 2.4 }),
-    ...metal(n, 'rect', { x: 2, y: 19.8, width: 20, height: 2.4, rx: 1.2 }, { x: 2, y: 20.4, width: 20, height: 2.4, rx: 1.2 }),
-    ['rect', { x: 7.4, y: 5.2, width: 9.2, height: 3.2, rx: 1.2, fill: INK, class: 'wm-s' }],
-    ['path', { d: 'M9.4 6.8H14.6', stroke: SHINE, 'stroke-width': 0.9, 'stroke-linecap': 'round', 'stroke-opacity': 0.8, fill: 'none', class: 'wm-s' }],
-    ['path', { d: bed, fill: INK, class: 'wm-a' }],
-    ['rect', { x: 8.6, y: 13.8, width: 4.2, height: 2.4, rx: 1.2, fill: SHINE, stroke: INK, 'stroke-width': 0.7, class: 'wm-a' }],
-    hi('M5.3 5.6V12'), glint(19, 4.6)]
+  const name = (icon && icon.name) || 'hotel'
+  const K = reg(rpoly([[4, 3], [20, 3], [20, 21.5], [4, 21.5]], 2))
+  for (const [x, y] of [[6.5, 11], [10.75, 11], [15, 11], [6.5, 15.75], [15, 15.75]]) F.subtract(K, reg(rpoly([[x, y], [x + 2.5, y], [x + 2.5, y + 2.75], [x, y + 2.75]], 0.5)))
+  const Af = reg(rpoly([[10.25, 15.75], [13.75, 15.75], [13.75, 21.5], [10.25, 21.5]], 0.75))
+  const S = reg(rpoly([[7.25, 4.75], [16.75, 4.75], [16.75, 8.75], [7.25, 8.75]], 1.25))
+  F.subtract(S, tube('M10.5 5.6V7.9M13.5 5.6V7.9M10.5 6.75H13.5', 0.95))
+  return chrome(name, { K, Af, S })
 }

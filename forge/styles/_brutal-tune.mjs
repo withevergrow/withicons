@@ -1,5 +1,5 @@
 // BRUTAL per-icon tuning (never in skeletons). Keys:
-//   w       ink weight override
+//   w       ink weight override (else the adaptive weight, inkWeight in _brutal-core.mjs)
 //   echo    true: a line-only glyph keeps its line + c1 echo (no fat tube)
 //   tube    outer tube width override for line-only glyphs
 //   fill    true: never treat as line-only

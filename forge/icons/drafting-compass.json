@@ -1,0 +1,73 @@
+{
+  "name": "drafting-compass",
+  "category": "education",
+  "description": "A drafting compass with a hinge, two legs and a drawn arc, for geometry, technical drawing, design and engineering.",
+  "aliases": [
+    "compasses",
+    "geometry-compass",
+    "pair-of-compasses",
+    "divider",
+    "dividers",
+    "drawing-compass",
+    "math-compass",
+    "technical-drawing"
+  ],
+  "synonyms": [
+    "geometry",
+    "circle",
+    "arc",
+    "radius",
+    "draw a circle",
+    "architecture",
+    "architect",
+    "engineering",
+    "engineer",
+    "drafting tools",
+    "blueprint",
+    "design",
+    "construction",
+    "precision",
+    "school",
+    "stationery",
+    "protractor",
+    "freemason",
+    "compas",
+    "draughting",
+    "drafting"
+  ],
+  "tags": [
+    "education",
+    "geometry",
+    "design",
+    "tool",
+    "math"
+  ],
+  "paths": [
+    {
+      "d": "M12 2.5 V4.5",
+      "plate": "A"
+    },
+    {
+      "d": "M14 6.5 A2 2 0 1 1 10 6.5 A2 2 0 1 1 14 6.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M11 8.25 L5.5 20.5",
+      "plate": "K"
+    },
+    {
+      "d": "M13 8.25 L18.5 20.5",
+      "plate": "K"
+    },
+    {
+      "d": "M7.25 15 C10.25 16.75 13.75 16.75 16.75 15",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M14 6.5 A2 2 0 1 1 10 6.5 A2 2 0 1 1 14 6.5 Z"
+  ],
+  "cutouts": [
+    "M12.6 6.5 A0.6 0.6 0 1 1 11.4 6.5 A0.6 0.6 0 1 1 12.6 6.5 Z"
+  ]
+}

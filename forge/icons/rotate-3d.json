@@ -1,0 +1,64 @@
+{
+  "name": "rotate-3d",
+  "category": "arrows",
+  "description": "A cube inside a circular arrow, for rotating a 3D model, orbit view and spin in space.",
+  "aliases": [
+    "rotate-3d-object",
+    "3d-rotation",
+    "orbit-view",
+    "spin-3d",
+    "turn-3d",
+    "rotate-model",
+    "cube-rotate",
+    "360-view",
+    "model-rotate"
+  ],
+  "synonyms": [
+    "3d",
+    "rotate",
+    "orbit",
+    "turntable",
+    "spin",
+    "revolve",
+    "three dimensional",
+    "model viewer",
+    "ar view",
+    "product 360",
+    "cube",
+    "camera orbit",
+    "perspective",
+    "object rotation"
+  ],
+  "tags": [
+    "3d",
+    "rotate",
+    "cube",
+    "orbit",
+    "model"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 13 A8.5 8.5 0 1 0 5 7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M5 2.5 V7.5 H10",
+      "plate": "K"
+    },
+    {
+      "d": "M12 7.5 L15.9 9.75 V14.25 L12 16.5 L8.1 14.25 V9.75 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M8.1 9.75 L12 12 L15.9 9.75 M12 12 V16.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 7.5 L15.9 9.75 V14.25 L12 16.5 L8.1 14.25 V9.75 Z"
+  ],
+  "cutouts": [
+    "M8.6 10 L12 12 L15.4 10",
+    "M12 12 V16"
+  ]
+}

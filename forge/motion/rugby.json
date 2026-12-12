@@ -1,0 +1,48 @@
+{
+  "name": "rugby",
+  "intent": "spins end over end like a ball in flight",
+  "loop": {
+    "preset": "spin",
+    "duration": 3
+  },
+  "hover": {
+    "preset": "spin-once"
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.3,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "bounce",
+      "origin": [
+        12,
+        20
+      ]
+    },
+    {
+      "preset": "rock"
+    },
+    {
+      "preset": "flip"
+    }
+  ],
+  "swap": [
+    {
+      "to": "football",
+      "effect": "spin"
+    },
+    {
+      "to": "trophy",
+      "effect": "slide-up"
+    },
+    {
+      "to": "rugby@solid",
+      "effect": "fade"
+    }
+  ]
+}

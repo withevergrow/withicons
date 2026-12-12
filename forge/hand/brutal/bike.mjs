@@ -1,48 +1,60 @@
-// forge/hand/brutal/bike.mjs — a bicycle with two big yellow wheels (fat ink tyre, ink hub) under a clean ink frame whose
-// main triangle is filled pink, plus saddle and bars. Replaces the generated drawing, where the filled wheels, their hub
-// cutouts and the frame's shadow fused into two black blobs under a black frame.
-// Roles: wheels c1, frame triangle c2, tyres, frame and hard shadow ink (var(--with-brutal-ink, #16130F)). Motion: the spec moves the whole icon.
-import { K } from '../../styles/_brutal-core.mjs'
+// forge/hand/brutal/bike.mjs — a bicycle: two yellow wheels with ink hubs, a clear ink diamond frame with a pink front triangle,
+// handlebar and saddle; everything in the 2.2 ink with the paper keyline so the frame stays on dark pages (the generated
+// drawing hard-coded dark ink with no keyline, so only the rims survived on dark). Motion: whole bike floats (wm-k).
 
-const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
-const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
-const W = K.W, S = K.SHIFT, O = K.OFF
-const f = n => +n.toFixed(2)
-const AR = { M: 2, L: 2, H: 1, V: 1, Z: 0 }
-function sh(d, dx, dy) {
+const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
+const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
+const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
+const W = 1.4, S = -0.45, O = 0.9, HALO = 1.4
+const f = n => +(+n).toFixed(2)
+// move an absolute M L C Q A H V Z path by (dx, dy)
+function mv(d, dx, dy) {
   let out = ''
-  for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
-    const n = (args.match(/-?\d*\.?\d+/g) || []).map(Number), k = AR[cmd]
-    out += cmd
-    for (let i = 0; i < n.length; i++) {
-      const j = k ? i % k : 0
-      let v = n[i]
-      if (cmd === 'H') v += dx
-      else if (cmd === 'V') v += dy
-      else v += j % 2 ? dy : dx
-      out += (i ? ' ' : '') + f(v)
+  for (const [, c, a] of d.matchAll(/([MLCQAHVZ])([^MLCQAHVZ]*)/g)) {
+    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+    out += c + n.map((v, i) => {
+      if (c === 'H') return f(v + dx)
+      if (c === 'V') return f(v + dy)
+      if (c === 'A') { const j = i % 7; return j === 5 ? f(v + dx) : j === 6 ? f(v + dy) : v }
+      return f(v + (i % 2 ? dy : dx))
+    }).join(' ')
+  }
+  return out
+}
+const LJ = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
+const put = (s, o, a) => s.c ? ['circle', { cx: f(s.c[0] + o), cy: f(s.c[1] + o), r: s.c[2], ...a }] : ['path', { d: mv(s.d, o, o), ...a }]
+const weight = s => s.line || (s.w ?? W)
+const under = s => s.cls && s.cls !== 'wm-k' ? s.cls : 'wm-shadow'
+// house recipe, as the generated brutal icons: a paper keyline under object + shadow (keeps the ink edge on dark pages),
+// then per group the hard ink shadows down-right, then the flat fills ringed in ink. A shape is {d | c:[x,y,r]} with
+// fill, or line (an open ink stroke of that weight); inner shapes (details on a body) get no halo and no shadow,
+// flat ones no shadow; echo swaps the ink shadow for a colour echo (thin line work, as on sun)
+function build(groups) {
+  const out = [], all = groups.flat()
+  for (const s of all) if (!s.inner) for (const o of s.flat ? [S] : [S + O, S]) {
+    out.push(put(s, o, { fill: s.line ? 'none' : PAPER, stroke: PAPER, 'stroke-width': f(weight(s) + HALO), ...LJ, class: under(s) }))
+  }
+  for (const g of groups) {
+    for (const s of g) if (!s.inner && !s.flat) out.push(put(s, S + O, { fill: s.line ? 'none' : s.echo || INK, stroke: s.echo || INK, 'stroke-width': weight(s), ...LJ, class: under(s) }))
+    for (const s of g) {
+      const a = { fill: s.line ? 'none' : s.fill }
+      if (weight(s) > 0) Object.assign(a, { stroke: s.stroke || INK, 'stroke-width': weight(s), ...LJ })
+      a.class = s.cls || 'wm-k'
+      out.push(put(s, S, a))
     }
   }
   return out
 }
-const at = d => sh(d, S, S), sd = d => sh(d, S + O, S + O)
-
-const WR = 3.85, HUB = 1, FW = 1.9
-const WHEELS = [[6.25, 16.25], [17.75, 16.25]]
-// rear hub -> seat cluster -> head tube, down to the bottom bracket, fork to the front hub, stem + bars, seat post + saddle
-const FRAME = 'M6.25 16.25 L9.5 10 H14.75 M9.5 10 L12 16.25 L14.75 10 M12 16.25 H6.25 M14.75 10 L17.75 16.25 M14.75 10 L13.75 6.25 H16.25 M9.5 10 L9 7 M7.5 7 H10.5'
-const TRI = 'M9.5 10 H14.75 L12 16.25 Z' // the main triangle, filled so it never closes up into an ink speck
-
+const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
+const R = [6, 16.5], B = [11.5, 16.5], T = [9.75, 10.25], H = [16.25, 10.25], F = [18, 16.5]
+const p = q => f(q[0]) + ' ' + f(q[1])
 export default function render() {
-  const out = []
-  // the hard shadow: wheels and frame in solid ink, down-right
-  for (const [x, y] of WHEELS) out.push(['circle', { cx: f(x + S + O), cy: f(y + S + O), r: WR, fill: INK, stroke: INK, 'stroke-width': W, class: 'wm-shadow' }])
-  out.push(['path', { d: sd(FRAME), fill: 'none', stroke: INK, 'stroke-width': FW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'wm-shadow' }])
-  // yellow wheels with a fat ink tyre
-  for (const [x, y] of WHEELS) out.push(['circle', { cx: f(x + S), cy: f(y + S), r: WR, fill: C1, stroke: INK, 'stroke-width': W, class: 'wm-k' }])
-  // the frame over the wheels, then the hubs
-  out.push(['path', { d: at(TRI), fill: C2, class: 'wm-k' }])
-  out.push(['path', { d: at(FRAME), fill: 'none', stroke: INK, 'stroke-width': FW, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: 'wm-k' }])
-  for (const [x, y] of WHEELS) out.push(['circle', { cx: f(x + S), cy: f(y + S), r: HUB, fill: INK, class: 'wm-k' }])
-  return out
+  return build([[
+    { c: [6, 16.5, 4], fill: C1 },
+    { c: [18, 16.5, 4], fill: C1 },
+    { d: poly([T, H, B]), fill: C2 },
+    { d: 'M' + p(B) + 'L' + p(R) + 'L' + p(T) + 'M' + p(H) + 'L' + p(F) + 'M' + p(H) + 'L15.5 7.25L18.5 7.25M' + p(T) + 'L9.25 8.25M7.75 8.25L11 8.25', line: W },
+    { c: [6, 16.5, 1.1], fill: INK, w: 0, inner: true },
+    { c: [18, 16.5, 1.1], fill: INK, w: 0, inner: true },
+  ]])
 }

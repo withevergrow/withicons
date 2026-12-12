@@ -1,0 +1,72 @@
+{
+  "name": "pinata",
+  "category": "objects",
+  "description": "A donkey piñata hanging from a string with a fringe band, for parties, birthdays, fiestas and celebrations.",
+  "aliases": [
+    "piñata",
+    "party-donkey",
+    "fiesta",
+    "party-game",
+    "candy-donkey"
+  ],
+  "tags": [
+    "objects",
+    "party",
+    "celebration",
+    "birthday",
+    "fun"
+  ],
+  "paths": [
+    {
+      "d": "M5 11 H13 V6 A1 1 0 0 1 14 5 H19.5 A1 1 0 0 1 20.5 6 V8 A1 1 0 0 1 19.5 9 H16.5 V15 A1 1 0 0 1 15.5 16 H5 A1 1 0 0 1 4 15 V12 A1 1 0 0 1 5 11 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6.5 16 V20.5 M14 16 V20.5",
+      "plate": "K"
+    },
+    {
+      "d": "M14 5 L13 2.5 M17 5 L17.5 2.5",
+      "plate": "K"
+    },
+    {
+      "d": "M4 12.5 L2.5 15",
+      "plate": "K"
+    },
+    {
+      "d": "M9 11 V2.5",
+      "plate": "A"
+    },
+    {
+      "d": "M5.5 13.5 H15",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5 11 H13 V6 A1 1 0 0 1 14 5 H19.5 A1 1 0 0 1 20.5 6 V8 A1 1 0 0 1 19.5 9 H16.5 V15 A1 1 0 0 1 15.5 16 H5 A1 1 0 0 1 4 15 V12 A1 1 0 0 1 5 11 Z"
+  ],
+  "cutouts": [
+    "M5.5 13.5 H15",
+    "M18 7 H18.25"
+  ],
+  "synonyms": [
+    "pinata",
+    "party",
+    "birthday",
+    "celebration",
+    "celebrate",
+    "mexico",
+    "mexican",
+    "cinco de mayo",
+    "candy",
+    "sweets",
+    "treats",
+    "kids party",
+    "donkey",
+    "festival",
+    "fun",
+    "surprise",
+    "confetti",
+    "birthday party"
+  ]
+}

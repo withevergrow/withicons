@@ -1,0 +1,57 @@
+{
+  "name": "ant",
+  "intent": "scurries along busily, antennae twitching",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.6,
+    "duration": 1.2
+  },
+  "hover": {
+    "preset": "wiggle",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        18.5,
+        8
+      ],
+      "amount": 1.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pass",
+      "dir": 0
+    },
+    {
+      "preset": "jelly",
+      "origin": [
+        12,
+        20.5
+      ]
+    },
+    {
+      "preset": "shake",
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "bug",
+      "effect": "morph"
+    },
+    {
+      "to": "ant@solid",
+      "effect": "fade"
+    }
+  ]
+}

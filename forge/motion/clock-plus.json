@@ -1,0 +1,63 @@
+{
+  "name": "clock-plus",
+  "intent": "the hand ticks round while the plus adds more time",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      18,
+      18
+    ],
+    "amount": 0.25,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      18,
+      18
+    ]
+  },
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "origin": [
+        18,
+        18
+      ],
+      "amount": 0.7,
+      "delay": 0.1
+    }
+  },
+  "alt": [
+    {
+      "preset": "tick",
+      "origin": [
+        12,
+        12
+      ],
+      "steps": 12,
+      "duration": 6
+    },
+    {
+      "preset": "spin-once",
+      "origin": [
+        12,
+        12
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "clock",
+      "effect": "fade"
+    },
+    {
+      "to": "clock-check",
+      "effect": "morph"
+    },
+    {
+      "to": "clock-plus@solid",
+      "effect": "scale"
+    }
+  ]
+}

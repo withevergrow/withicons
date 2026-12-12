@@ -1,0 +1,43 @@
+{
+  "name": "arrow-right-left",
+  "intent": "the two arrows trade places back and forth",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "flip",
+    "duration": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 180,
+      "amount": 0.6,
+      "duration": 2.4,
+      "delay": 0.08
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "shake",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "arrow-down-up",
+      "effect": "rotate"
+    },
+    {
+      "to": "swap",
+      "effect": "fade"
+    }
+  ]
+}

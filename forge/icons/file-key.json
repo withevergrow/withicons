@@ -1,0 +1,81 @@
+{
+  "name": "file-key",
+  "category": "files",
+  "description": "A page with a key for key files, credentials, licences and certificates.",
+  "aliases": [
+    "key-file",
+    "keyfile",
+    "file-credentials",
+    "credentials-file",
+    "license-file",
+    "licence-file",
+    "certificate-file",
+    "document-key",
+    "secret-file",
+    "pem-file"
+  ],
+  "tags": [
+    "file",
+    "key",
+    "credentials",
+    "security",
+    "access",
+    "license"
+  ],
+  "paths": [
+    {
+      "d": "M14 2.5 H7 A2 2 0 0 0 5 4.5 V19.5 A2 2 0 0 0 7 21.5 H17 A2 2 0 0 0 19 19.5 V7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M14 2.5 V6 A1.5 1.5 0 0 0 15.5 7.5 H19",
+      "plate": "A"
+    },
+    {
+      "d": "M12.25 16 A2.25 2.25 0 1 1 7.75 16 A2.25 2.25 0 1 1 12.25 16 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M11.6 14.4 L15.5 10.5",
+      "plate": "A"
+    },
+    {
+      "d": "M14 12 L15.5 13.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M14 2.5 H7 A2 2 0 0 0 5 4.5 V19.5 A2 2 0 0 0 7 21.5 H17 A2 2 0 0 0 19 19.5 V7.5 Z"
+  ],
+  "cutouts": [
+    "M14 2.5 V6 A1.5 1.5 0 0 0 15.5 7.5 H19",
+    "M12.25 16 A2.25 2.25 0 1 1 7.75 16 A2.25 2.25 0 1 1 12.25 16",
+    "M11.6 14.4 L15.5 10.5",
+    "M14 12 L15.5 13.5"
+  ],
+  "synonyms": [
+    "key",
+    "credentials",
+    "secret",
+    "secrets",
+    "api key",
+    "private key",
+    "public key",
+    "ssh key",
+    "pem",
+    "cert",
+    "license key",
+    "licence key",
+    "product key",
+    "serial",
+    "keystore",
+    "keychain",
+    "password file",
+    "decrypt",
+    "unlock file",
+    "access",
+    "auth",
+    "env secrets",
+    "tls"
+  ]
+}

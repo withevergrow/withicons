@@ -1,0 +1,66 @@
+{
+  "name": "smartphone-lock",
+  "category": "security",
+  "description": "A smartphone with a padlock on its screen, for locked phones, screen lock and mobile security.",
+  "aliases": [
+    "phone-lock",
+    "mobile-lock",
+    "locked-phone",
+    "lock-screen",
+    "mobile-security",
+    "secure-phone"
+  ],
+  "tags": [
+    "phone",
+    "mobile",
+    "lock",
+    "security",
+    "device",
+    "privacy"
+  ],
+  "paths": [
+    {
+      "d": "M8.5 2.5 H15.5 A2.5 2.5 0 0 1 18 5 V19 A2.5 2.5 0 0 1 15.5 21.5 H8.5 A2.5 2.5 0 0 1 6 19 V5 A2.5 2.5 0 0 1 8.5 2.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M10 10 V8.5 A2 2 0 0 1 14 8.5 V10",
+      "plate": "A"
+    },
+    {
+      "d": "M9.75 10 H14.25 A1 1 0 0 1 15.25 11 V13 A1 1 0 0 1 14.25 14 H9.75 A1 1 0 0 1 8.75 13 V11 A1 1 0 0 1 9.75 10 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M10.5 18 H13.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8.5 2.5 H15.5 A2.5 2.5 0 0 1 18 5 V19 A2.5 2.5 0 0 1 15.5 21.5 H8.5 A2.5 2.5 0 0 1 6 19 V5 A2.5 2.5 0 0 1 8.5 2.5 Z"
+  ],
+  "cutouts": [
+    "M10 10 V8.5 A2 2 0 0 1 14 8.5 V10",
+    "M9.75 10 H14.25 A1 1 0 0 1 15.25 11 V13 A1 1 0 0 1 14.25 14 H9.75 A1 1 0 0 1 8.75 13 V11 A1 1 0 0 1 9.75 10 Z",
+    "M10.5 18 H13.5"
+  ],
+  "synonyms": [
+    "lock screen",
+    "screen lock",
+    "mobile security",
+    "passcode",
+    "pin code",
+    "face id",
+    "device security",
+    "locked",
+    "secure",
+    "privacy",
+    "two factor",
+    "2fa",
+    "authenticator",
+    "cell phone",
+    "iphone",
+    "android",
+    "mobile device management"
+  ]
+}

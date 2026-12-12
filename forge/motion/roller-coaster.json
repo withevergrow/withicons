@@ -1,0 +1,37 @@
+{
+  "name": "roller-coaster",
+  "intent": "the cart rolls along the track",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.5,
+    "duration": 2
+  },
+  "hover": {
+    "preset": "wiggle"
+  },
+  "alt": [
+    {
+      "preset": "tada"
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "ferris-wheel",
+      "effect": "fade"
+    },
+    {
+      "to": "tent",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "S": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 1.2
+    }
+  }
+}

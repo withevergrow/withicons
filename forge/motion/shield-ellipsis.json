@@ -1,0 +1,40 @@
+{
+  "name": "shield-ellipsis",
+  "intent": "the dots pulse while the security check runs",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.3,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.8,
+      "duration": 1.2,
+      "delay": 0
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nod",
+      "amount": 0.6
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "shield-check",
+      "effect": "fade"
+    },
+    {
+      "to": "shield",
+      "effect": "scale"
+    }
+  ]
+}

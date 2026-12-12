@@ -1,0 +1,68 @@
+{
+  "name": "squirrel",
+  "category": "nature",
+  "description": "A squirrel sitting up with a big bushy tail curled behind it, for woodland wildlife, autumn, parks and saving for later.",
+  "aliases": [
+    "chipmunk",
+    "red-squirrel",
+    "grey-squirrel",
+    "woodland-animal",
+    "hoarder",
+    "nuts"
+  ],
+  "synonyms": [
+    "squirrels",
+    "squirel",
+    "squirell",
+    "acorn",
+    "nut",
+    "hoard",
+    "save for later",
+    "stockpile",
+    "autumn",
+    "fall",
+    "forest",
+    "woodland",
+    "park",
+    "tree",
+    "bushy tail",
+    "wildlife",
+    "animal",
+    "cute",
+    "chippy",
+    "rodent",
+    "stash"
+  ],
+  "tags": [
+    "animal",
+    "nature",
+    "wildlife",
+    "forest",
+    "rodent"
+  ],
+  "paths": [
+    {
+      "d": "M12.5 20.5 C6.5 20.5 3.5 17 3.5 13 C3.5 9.5 5 7 5 5 C5 4 4.25 3.25 2.75 3.25 C4 2 7.5 2.25 8.75 4.5 C10 6.5 8.5 9 8.5 11 C8.5 13 10 14.5 12.25 15",
+      "plate": "K"
+    },
+    {
+      "d": "M12.5 20.5 H18.5 C19.75 20.5 20 19 19 18.25 C19.5 15.5 18.5 13 16.5 11.75 C18.5 11.75 20.5 10.75 20.5 9.25 C20.5 7.75 19 6.25 17.5 5.75 L17 3.25 L15 5.5 C13.5 6.25 12.75 7.75 12.75 9.5 C12.75 10.5 13 11.25 13.5 11.75 C12 13.5 11.75 16 12.5 20.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17.5 8.25 V8.75",
+      "plate": "A"
+    },
+    {
+      "d": "M15 15.5 L17.25 14.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12.5 20.5 C6.5 20.5 3.5 17 3.5 13 C3.5 9.5 5 7 5 5 C5 4 4.25 3.25 2.75 3.25 C4 2 7.5 2.25 8.75 4.5 C10 6.5 8.5 9 8.5 11 C8.5 13 10 14.5 12.25 15 Z",
+    "M12.5 20.5 H18.5 C19.75 20.5 20 19 19 18.25 C19.5 15.5 18.5 13 16.5 11.75 C18.5 11.75 20.5 10.75 20.5 9.25 C20.5 7.75 19 6.25 17.5 5.75 L17 3.25 L15 5.5 C13.5 6.25 12.75 7.75 12.75 9.5 C12.75 10.5 13 11.25 13.5 11.75 C12 13.5 11.75 16 12.5 20.5 Z"
+  ],
+  "cutouts": [
+    "M18.2 8.5 A0.7 0.7 0 1 1 16.8 8.5 A0.7 0.7 0 1 1 18.2 8.5 Z"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "alarm-clock-plus",
+  "intent": "rings softly as a new alarm is added",
+  "loop": {
+    "preset": "ring",
+    "origin": [
+      12,
+      12.5
+    ],
+    "amount": 0.5,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "ring",
+    "origin": [
+      12,
+      12.5
+    ],
+    "amount": 1.1
+  },
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "origin": [
+        12,
+        12.5
+      ],
+      "amount": 0.6,
+      "delay": 0.1
+    }
+  },
+  "alt": [
+    {
+      "preset": "shake",
+      "amount": 0.6
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "alarm-clock",
+      "effect": "fade"
+    },
+    {
+      "to": "alarm-clock-check",
+      "effect": "morph"
+    },
+    {
+      "to": "alarm-clock-plus@solid",
+      "effect": "scale"
+    }
+  ]
+}

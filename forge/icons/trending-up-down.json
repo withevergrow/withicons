@@ -1,0 +1,60 @@
+{
+  "name": "trending-up-down",
+  "category": "charts",
+  "description": "One trend line rising and another falling across it, for mixed results, volatility and market swings.",
+  "aliases": [
+    "trend-mixed",
+    "up-and-down",
+    "volatility",
+    "mixed-trend",
+    "ups-and-downs",
+    "market-swing",
+    "fluctuation",
+    "trends-crossing"
+  ],
+  "tags": [
+    "trend",
+    "analytics",
+    "finance",
+    "stocks"
+  ],
+  "paths": [
+    {
+      "d": "M3 18.5 L6 15.5 L8.5 18 L20.5 6",
+      "plate": "K"
+    },
+    {
+      "d": "M16.5 6 H20.5 V10",
+      "plate": "A"
+    },
+    {
+      "d": "M3 5.5 L6 8.5 L8.5 6 L20.5 18",
+      "plate": "K"
+    },
+    {
+      "d": "M20.5 14 V18 H16.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": [],
+  "synonyms": [
+    "volatile",
+    "fluctuate",
+    "gain and loss",
+    "winners and losers",
+    "rise and fall",
+    "mixed results",
+    "market",
+    "stock market",
+    "trading",
+    "performance",
+    "comparison",
+    "divergence",
+    "crossover",
+    "growth and decline",
+    "up down arrows",
+    "roller coaster",
+    "variance"
+  ]
+}

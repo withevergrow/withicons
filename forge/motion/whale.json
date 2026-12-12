@@ -1,0 +1,44 @@
+{
+  "name": "whale",
+  "intent": "drifts through the sea and blows a spout of water",
+  "loop": {
+    "preset": "float",
+    "amount": 0.7,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "rock",
+    "amount": 0.8,
+    "duration": 1.2
+  },
+  "parts": {
+    "S": {
+      "preset": "rise",
+      "amount": 0.8,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "drift"
+    },
+    {
+      "preset": "breathe"
+    }
+  ],
+  "swap": [
+    {
+      "to": "dolphin",
+      "effect": "fade"
+    },
+    {
+      "to": "whale@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "waves",
+      "effect": "slide-down"
+    }
+  ]
+}

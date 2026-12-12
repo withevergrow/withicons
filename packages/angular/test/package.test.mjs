@@ -41,12 +41,15 @@ test('every style exports every icon with matching data', async () => {
   const pascal = n => n.split('-').map(w => w[0].toUpperCase() + w.slice(1)).join('')
   // every index lists every icon (text check: importing 6,000 modules is slow); a sample is loaded for real
   const sample = [...new Set([iconNames[0], 'home', 'heart', 'pizza', iconNames[iconNames.length - 1]])].filter(n => iconNames.includes(n))
+  // the declarations live once (dist/style-icons.d.ts); every style's index.d.ts re-exports them
+  const dts = read('dist/style-icons.d.ts')
   for (const s of styleNames) {
-    const idx = read(`dist/${s}/index.mjs`), dts = read(`dist/${s}/index.d.ts`)
+    const idx = read(`dist/${s}/index.mjs`)
+    assert.match(read(`dist/${s}/index.d.ts`), /^export \* from '\.\.\/style-icons\.js'$/m, `${s} index.d.ts re-exports style-icons.d.ts`)
     for (const name of iconNames) {
       const P = pascal(name)
       assert.ok(idx.includes(`export { ${P}, ${P}Icon } from './icons/${name}.mjs'`), `${s} index exports ${P}`)
-      assert.ok(dts.includes(`export declare const ${P}: WithIconData`), `${s} index.d.ts declares ${P}`)
+      assert.ok(dts.includes(`export declare const ${P}: WithIconData`), `style-icons.d.ts declares ${P}`)
       assert.ok(fs.existsSync(path.join(PKG, `dist/${s}/icons/${name}.mjs`)), `${s}/${name} files`)
     }
     assert.ok(fs.existsSync(path.join(PKG, `dist/${s}/deep.d.ts`)), `${s}/deep.d.ts`)

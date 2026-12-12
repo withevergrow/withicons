@@ -1,0 +1,68 @@
+{
+  "name": "folder-key",
+  "category": "files",
+  "description": "A folder with a key on its front for keychains, credential stores and access-controlled directories.",
+  "aliases": [
+    "key-folder",
+    "folder-credentials",
+    "credentials-folder",
+    "keys-folder",
+    "folder-keys",
+    "keystore",
+    "keychain-folder",
+    "secrets-folder",
+    "folder-secrets",
+    "folder-access"
+  ],
+  "tags": [
+    "folder",
+    "key",
+    "credentials",
+    "access",
+    "security",
+    "secrets"
+  ],
+  "paths": [
+    {
+      "d": "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M11.5 13.5 A2.25 2.25 0 1 1 7 13.5 A2.25 2.25 0 1 1 11.5 13.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M11.5 13.5 H16.5 M15 13.5 V15.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z"
+  ],
+  "cutouts": [
+    "M11.5 13.5 A2.25 2.25 0 1 1 7 13.5 A2.25 2.25 0 1 1 11.5 13.5",
+    "M11.5 13.5 H16.5 M15 13.5 V15.5"
+  ],
+  "synonyms": [
+    "keys",
+    "keychain",
+    "key store",
+    "credentials",
+    "secrets",
+    "vault",
+    "passwords",
+    "password manager",
+    "certificates",
+    "ssh keys",
+    "api keys",
+    "access",
+    "permissions",
+    "unlock",
+    "private",
+    "secure",
+    "encryption keys",
+    "license keys",
+    "auth",
+    "dot ssh"
+  ]
+}

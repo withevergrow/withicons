@@ -1,0 +1,44 @@
+{
+  "name": "screen-share-off",
+  "intent": "the x on screen shakes as sharing stops",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.5,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.7
+  },
+  "parts": {
+    "S": {
+      "preset": "pulse",
+      "origin": [
+        12,
+        10
+      ],
+      "amount": 0.6,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "still",
+  "alt": [
+    {
+      "preset": "swivel"
+    },
+    {
+      "preset": "press"
+    }
+  ],
+  "swap": [
+    {
+      "to": "screen-share",
+      "effect": "flip"
+    },
+    {
+      "to": "monitor-off",
+      "effect": "fade"
+    }
+  ]
+}

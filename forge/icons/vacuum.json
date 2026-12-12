@@ -1,0 +1,65 @@
+{
+  "name": "vacuum",
+  "category": "home",
+  "description": "An upright vacuum cleaner with a handle, dust body and floor head, for cleaning, housework and robot or cordless vacuums.",
+  "aliases": [
+    "vacuum-cleaner",
+    "hoover",
+    "hoovering",
+    "vac",
+    "cleaner",
+    "upright-vacuum",
+    "dust-buster"
+  ],
+  "tags": [
+    "home",
+    "cleaning",
+    "appliance",
+    "housework",
+    "chores"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 19.5 V16 A4 4 0 0 1 6.5 12 H9.5 A4 4 0 0 1 13.5 16 V19.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M10.5 12 C10.5 6.5 13 4 16.5 4.5",
+      "plate": "A"
+    },
+    {
+      "d": "M16.5 4.5 L19 18.5",
+      "plate": "K"
+    },
+    {
+      "d": "M16 20 H21.5",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M2.5 19.5 V16 A4 4 0 0 1 6.5 12 H9.5 A4 4 0 0 1 13.5 16 V19.5 Z"
+  ],
+  "cutouts": [
+    "M2.5 16.5 H13.5"
+  ],
+  "synonyms": [
+    "vacuuming",
+    "vaccum",
+    "vacum",
+    "cleaning",
+    "clean",
+    "housework",
+    "chores",
+    "carpet",
+    "floor",
+    "dust",
+    "dusting",
+    "suction",
+    "housekeeping",
+    "cordless vacuum",
+    "tidy",
+    "spring cleaning",
+    "janitor",
+    "appliance"
+  ]
+}

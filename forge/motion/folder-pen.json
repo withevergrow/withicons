@@ -1,0 +1,51 @@
+{
+  "name": "folder-pen",
+  "intent": "the pen scribbles at the folder's corner, renaming it",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "wiggle",
+    "origin": [
+      18,
+      18
+    ]
+  },
+  "parts": {
+    "S": {
+      "preset": "wiggle",
+      "origin": [
+        15,
+        21
+      ],
+      "amount": 1.2,
+      "duration": 1.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "draw"
+    },
+    {
+      "preset": "pop",
+      "origin": [
+        12,
+        13
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "folder",
+      "effect": "fade"
+    },
+    {
+      "to": "folder-check",
+      "effect": "scale"
+    }
+  ]
+}

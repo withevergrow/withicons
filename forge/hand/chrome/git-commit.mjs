@@ -1,47 +1,49 @@
-// chrome git-commit: a thick chrome ring node with a dark hollow centre and two stubs of the same weight entering left and right.
-const V = (r, h) => `var(--with-chrome-${r}, ${h})`;
-const SH = V('shadow', '#1A1E2A'), INK = V('ink', '#10131B'), SHINE = V('shine', '#FFFFFF');
-const f = (n) => Math.round(n * 100) / 100;
-const st = (o, r, h) => ['stop', { offset: String(o), 'stop-color': V(r, h) }];
-const lin = (id, stops) => ['linearGradient', { id, x1: '0', y1: '0', x2: '0', y2: '1' }, stops];
-function grads(name) {
-  const g = (n) => `wg-chrome-${name}-${n}`;
-  return ['defs', {}, [
-    lin(g(0), [st(0, 'edge', '#F4F7FC'), st(0.42, 'tint', '#DCE5F2'), st(0.56, 'c1', '#8794AA'), st(0.78, 'c4', '#CDB9A4'), st(1, 'edge', '#F4F7FC')]),
-    lin(g(1), [st(0, 'shine', '#FFFFFF'), st(0.24, 'tint', '#DCE5F2'), st(0.5, 'c1', '#8794AA'), st(1, 'c4', '#CDB9A4')]),
-    lin(g(2), [st(0, 'c3', '#3E4556'), st(0.5, 'c4', '#CDB9A4'), st(1, 'shine', '#FFFFFF')]),
-    lin(g(3), [st(0, 'shine', '#FFFFFF'), st(0.38, 'accent', '#FF3E9E'), st(1, 'accent', '#FF3E9E')]),
-  ]];
-}
-// chrome rounded rect: dark rim, mirror body, inner sky, ground below an ink horizon, top glint
-function rr(name, x, y, w, h, r, cls, hz = 0.56) {
-  const u = (n) => `url(#wg-chrome-${name}-${n})`, c = cls ? { class: cls } : {};
-  const R = (X, Y, W, H, Rr, fill) => ['rect', { x: f(X), y: f(Y), width: f(W), height: f(H), rx: f(Math.max(Rr, 0)), fill, ...c }];
-  const yh = y + h * hz, ir = Math.max(r - 0.35, 0.2), gh = y + h - 0.35 - yh, k = Math.min(ir, 0.6);
-  return [
-    R(x - 0.45, y - 0.45, w + 0.9, h + 0.9, r + 0.45, SH),
-    R(x, y, w, h, r, u(0)),
-    R(x + 0.35, y + 0.35, w - 0.7, h - 0.7, ir, u(1)),
-    R(x + 0.35, yh, w - 0.7, gh, Math.min(ir, gh / 2), u(2)),
-    R(x + 0.35 + k, yh - 0.2, w - 0.7 - 2 * k, 0.4, 0.2, INK),
-    ['rect', { x: f(x + Math.max(r * 0.6, 0.6)), y: f(y + 0.55), width: f(Math.max(w * 0.42, 0.5)), height: 0.5, rx: 0.25, fill: SHINE, 'fill-opacity': '0.85', class: 'wm-shine' }],
-  ];
-}
+// forge/hand/chrome/git-commit.mjs: a chrome ring commit node with an open centre, threaded on one chrome line of the
+// same tube weight as the rest of the git family. The earlier drawing was a heavy black node on a thin bar.
+import { parsePath, simplify } from '../../kernel/geom.mjs'
+import * as F from '../../styles/_chrome-field.mjs'
+import { layers, emit } from '../../styles/_chrome-core.mjs'
 
-export default function render() {
-  const N = 'git-commit', u = (n) => `url(#wg-chrome-${N}-${n})`;
-  return [
-    grads(N),
-    ['ellipse', { cx: 12, cy: 18.6, rx: 7, ry: 0.9, fill: SH, 'fill-opacity': '0.18', class: 'wm-shadow' }],
-    ...rr(N, 1.5, 10.9, 6, 2.2, 1.1, 'wm-k', 0.55),
-    ...rr(N, 16.5, 10.9, 6, 2.2, 1.1, 'wm-k', 0.55),
-    ['circle', { cx: 12, cy: 12, r: 5.75, fill: SH, class: 'wm-k' }],
-    ['circle', { cx: 12, cy: 12, r: 5.3, fill: u(0), class: 'wm-k' }],
-    ['circle', { cx: 12, cy: 12, r: 4.95, fill: u(1), class: 'wm-k' }],
-    ['path', { d: 'M7.1 12.6A4.95 4.95 0 0 0 16.9 12.6Z', fill: u(2), class: 'wm-k' }],
-    ['rect', { x: 7.1, y: 12.4, width: 9.8, height: 0.4, rx: 0.2, fill: INK, class: 'wm-k' }],
-    ['circle', { cx: 12, cy: 12, r: 2.7, fill: SH, class: 'wm-k' }],
-    ['circle', { cx: 12, cy: 12, r: 2.25, fill: INK, class: 'wm-k' }],
-    ['path', { d: 'M8.6 9.2A4.4 4.4 0 0 1 12.6 7.6', fill: 'none', stroke: SHINE, 'stroke-opacity': '0.9', 'stroke-width': '0.6', 'stroke-linecap': 'round', class: 'wm-shine' }],
-  ];
+// the style's placement (drawing scaled about the centre, lifted for the shadow) and its model widths
+const SC = 0.88, OX = -0.2, OY = -0.55, M0 = 0.7
+const r2 = v => Math.round(v * 100) / 100
+const tf = p => [(p[0] - 12) * SC + 12 + OX, (p[1] - 12) * SC + 12 + OY]
+const subs = d => parsePath(d).map(s => ({ pts: s.pts.map(tf), closed: s.closed }))
+const reg = (d, into = null) => F.region(subs(d).map(s => s.pts), M0, into)
+const tube = (d, w, into = null) => F.strokes(subs(d), w, M0, into)
+const minus = (A, B) => F.subtract(F.copy(A), B)
+const grow = (A, e) => F.offset(F.copy(A), -e)
+const exact = A => F.redistance(A, F.contour(F.copy(A)).map(l => simplify(l, 0.006, true)), 1.6)
+const disc = (cx, cy, r) => `M${r2(cx + r)} ${cy}A${r} ${r} 0 1 1 ${r2(cx - r)} ${cy}A${r} ${r} 0 1 1 ${r2(cx + r)} ${cy}Z`
+// a polygon with its corners rounded by radius r (quadratic corners)
+function rpoly(P, r) {
+  const n = P.length, q = []
+  for (let i = 0; i < n; i++) {
+    const p = P[i], a = P[(i + n - 1) % n], b = P[(i + 1) % n]
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1])
+    const k = Math.min(r, da / 2, db / 2)
+    q.push([[p[0] + (a[0] - p[0]) * k / da, p[1] + (a[1] - p[1]) * k / da], p, [p[0] + (b[0] - p[0]) * k / db, p[1] + (b[1] - p[1]) * k / db]])
+  }
+  return q.map(([s, c, e], i) => `${i ? 'L' : 'M'}${r2(s[0])} ${r2(s[1])}Q${r2(c[0])} ${r2(c[1])} ${r2(e[0])} ${r2(e[1])}`).join('') + 'Z'
+}
+const size = n => n.reduce((a, x) => a + (x[0] === 'defs' ? 0 : x[1].d.length + 70), 0)
+// paint like the generator: K chrome body, Af gunmetal set in front on a dark parting seam, Ab gunmetal behind,
+// S an enamel jewel in a chrome bezel, cleared from everything by a moat; convex corners rounded (inflation)
+function chrome(name, { K, Af = null, Ab = null, S = null }) {
+  let seam = null
+  if (Af) { const g = grow(Af, 0.42); seam = F.intersect(F.copy(g), K); K = minus(K, g) }
+  if (S) { S = exact(S); const m = grow(S, 0.55); K = minus(K, m); if (Af) Af = minus(Af, m); if (Ab) Ab = minus(Ab, m); if (seam) seam = minus(seam, m) }
+  const rnd = A => A && F.any(A) ? F.open(A, 0.32) : null
+  K = rnd(K); Af = rnd(Af); Ab = rnd(Ab)
+  const sil = F.field(1); for (const A of [K, Af, Ab, S]) if (A) F.union(sil, A)
+  const Ls = layers({ T: {}, K, Af, Ab, S, sil, txt: null, seam })
+  let out = emit(Ls, name, 0)
+  for (let t = 1; t < 3 && size(out) > 9000; t++) out = emit(Ls, name, t)
+  return out
+}
+export default function render(icon) {
+  const name = (icon && icon.name) || 'git-commit'
+  const K = tube(disc(12, 12, 4), 2.55)
+  tube('M2.75 12H8M16 12H21.25', 2.55, K)
+  return chrome(name, { K })
 }

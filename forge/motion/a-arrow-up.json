@@ -1,0 +1,35 @@
+{
+  "name": "a-arrow-up",
+  "intent": "the letter grows as the arrow pushes up",
+  "loop": {
+    "preset": "zoom",
+    "amount": 0.6,
+    "duration": 1.8
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 270
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "a-arrow-down",
+      "effect": "flip"
+    },
+    {
+      "to": "type",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 270,
+      "amount": 1.2
+    }
+  }
+}

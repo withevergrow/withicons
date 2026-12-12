@@ -1,0 +1,40 @@
+{
+  "name": "arrow-big-right",
+  "intent": "pushes right like a pressed key, then springs back",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.35,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.9,
+    "duration": 0.5
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly",
+      "amount": 0.6
+    },
+    {
+      "preset": "pass",
+      "dir": 0
+    }
+  ],
+  "swap": [
+    {
+      "to": "arrow-big-right@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "arrow-right",
+      "effect": "fade"
+    }
+  ]
+}

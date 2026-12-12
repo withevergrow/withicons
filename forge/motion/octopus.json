@@ -1,0 +1,48 @@
+{
+  "name": "octopus",
+  "intent": "bobs through the water waving its tentacles",
+  "loop": {
+    "preset": "float",
+    "amount": 0.8,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        12,
+        14
+      ],
+      "amount": 0.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "squish"
+    },
+    {
+      "preset": "wiggle",
+      "origin": [
+        12,
+        9
+      ],
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "fish",
+      "effect": "fade"
+    },
+    {
+      "to": "octopus@solid",
+      "effect": "scale"
+    }
+  ]
+}

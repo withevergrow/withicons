@@ -1,46 +1,65 @@
-// forge/hand/pixel/hand-coins.mjs — an open palm-up hand (raised thumb, three banded fingers, no separate cuff) under a three-coin stack with a ringed top face and curved edge lines (wm-a); replaces the flat block
-import * as G from '../../styles/_pixel-core.mjs'
-
-// '#' ink  '+' tone  '=' shade  'o' shine  |  'p' / 'q' / 'a' tone / shade / ink of the moving part (wm-a)
-const TONE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.28 }
-const SHADE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.55 }
-const LAYERS = [['+', TONE], ['=', SHADE], ['#', {}], ['p', TONE, 'wm-a'], ['q', SHADE, 'wm-a'], ['a', {}, 'wm-a'],
-  ['o', { fill: 'var(--with-pixel-shine, #FFFFFF)' }, 'wm-shine']]
-const MAP = [
-  '...........aaaaa........', // 0
-  '.........aapppppaa......', // 1
-  '........appoqqqpppa.....', // 2
-  '.......appqooqqqqpa.....', // 3
-  '.......appqqqqqqpppa....', // 4
-  '.......apppppppppppa....', // 5
-  '.......aaaapppppaaaa....', // 6
-  '.......apppaaaaapqqa....', // 7
-  '.......apppppppppqqa....', // 8
-  '.......aaaapppppaaaa....', // 9
-  '.......apppaaaaapqqa....', // 10
-  '....###apppppppppqqa....', // 11
-  '...#+o+#appppppppaa.....', // 12
-  '...#+++#.aaapppaa.......', // 13
-  '..#+++++############....', // 14
-  '.#++++++++++++++++++#...', // 15
-  '.#+++++++++++++++++++#..', // 16
-  '.#+++++++++++++########.', // 17
-  '.#++++++++++++++++++++#.', // 18
-  '.#++++++++++++++#######.', // 19
-  '.#=++++++++++++++++++#..', // 20
-  '.#==================#...', // 21
-  '..##################....', // 22
+// forge/hand/pixel/hand-coins.mjs — a stack of coins (part A: ellipse top face, two banded edges) floating a clear gap above an open palm-up hand: sleeve cuff, raised thumb and three stepped fingers.
+// '#' ink  '+' tone  '=' shade  'o' shine | 'A' / 'a' / 'X' ink / tone / shade of the coins (wm-a)
+const ROWS = [
+  '........................', // 0
+  '.............AAAAAAA....', // 1
+  '...........AAoaaaaaaAA..', // 2
+  '...........AaaaaaaaaaA..', // 3
+  '...........AAaaaaaaaAA..', // 4
+  '...........AXAAAAAAAXA..', // 5
+  '...........AXXXXXXXXXA..', // 6
+  '...........AXAAAAAAAXA..', // 7
+  '...........AXXXXXXXXXA..', // 8
+  '...........AAXXXXXXXAA..', // 9
+  '.......##....AAAAAAA....', // 10
+  '......#o+#..............', // 11
+  '......#++#..............', // 12
+  '.###..#++#..............', // 13
+  '.#=####++############...', // 14
+  '.#=#++++++++++++++++=#..', // 15
+  '.#=#+++++++###########..', // 16
+  '.#=#+++++++++++++++=#...', // 17
+  '.#=#+++++++##########...', // 18
+  '.#=#++++++++++++++=#....', // 19
+  '.#=#=============###....', // 20
+  '.#################......', // 21
+  '........................', // 22
   '........................', // 23
 ]
 
 export default function render() {
-  G.useGrid(24)
+  return paint(ROWS)
+}
+
+// ---- cell map -> one merged row-run path per tone and part (the pixel style's construction) ----
+const F = 'var(--with-pixel-fill, currentColor)'
+const PAINT = [
+  ['+', { fill: F, 'fill-opacity': '0.28' }],
+  ['=', { fill: F, 'fill-opacity': '0.55' }],
+  ['#', {}],
+  ['a', { fill: F, 'fill-opacity': '0.28', class: 'wm-a' }],
+  ['X', { fill: F, 'fill-opacity': '0.55', class: 'wm-a' }],
+  ['A', { class: 'wm-a' }],
+  ['s', { fill: F, 'fill-opacity': '0.28', class: 'wm-s' }],
+  ['Z', { fill: F, 'fill-opacity': '0.55', class: 'wm-s' }],
+  ['S', { class: 'wm-s' }],
+  ['D', { class: 'wm-deco' }],
+  ['o', { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-shine' }],
+]
+function paint(rows) {
   const out = []
-  for (const [ch, attrs, cls] of LAYERS) {
-    const g = G.grid()
-    MAP.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] === ch) g[G.ix(i, j)] = 1 })
-    const d = G.gridD(g)
-    if (d) out.push(['path', cls ? { d, ...attrs, class: cls } : { d, ...attrs }])
+  for (const [ch, attrs] of PAINT) {
+    let d = ''
+    rows.forEach((row, y) => {
+      for (let x = 0; x < row.length; x++) {
+        if (row[x] !== ch) continue
+        let n = 1
+        while (row[x + n] === ch) n++
+        d += `M${x} ${y}h${n}v1h-${n}z`
+        x += n - 1
+      }
+    })
+    if (d) out.push(['path', { d, ...attrs }])
   }
   return out
 }

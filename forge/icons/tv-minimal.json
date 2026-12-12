@@ -1,0 +1,64 @@
+{
+  "name": "tv-minimal",
+  "category": "media",
+  "description": "A flat screen above a wide stand line for a minimal television, display or smart TV.",
+  "aliases": [
+    "tv-flat",
+    "flat-tv",
+    "flatscreen",
+    "flat-screen",
+    "smart-tv-minimal",
+    "television-minimal",
+    "tv-screen",
+    "screen-tv",
+    "display-tv"
+  ],
+  "tags": [
+    "television",
+    "screen",
+    "display",
+    "media",
+    "watch",
+    "device"
+  ],
+  "paths": [
+    {
+      "d": "M4 3.5 H20 A2 2 0 0 1 22 5.5 V15.5 A2 2 0 0 1 20 17.5 H4 A2 2 0 0 1 2 15.5 V5.5 A2 2 0 0 1 4 3.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M7 21 H17",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4 3.5 H20 A2 2 0 0 1 22 5.5 V15.5 A2 2 0 0 1 20 17.5 H4 A2 2 0 0 1 2 15.5 V5.5 A2 2 0 0 1 4 3.5 Z"
+  ],
+  "cutouts": [
+    "M5 5.5 H19 A1 1 0 0 1 20 6.5 V14.5 A1 1 0 0 1 19 15.5 H5 A1 1 0 0 1 4 14.5 V6.5 A1 1 0 0 1 5 5.5 Z"
+  ],
+  "synonyms": [
+    "tv",
+    "television",
+    "telly",
+    "smart tv",
+    "oled",
+    "led tv",
+    "living room",
+    "watch tv",
+    "streaming",
+    "netflix",
+    "shows",
+    "movies",
+    "series",
+    "cast",
+    "screen mirroring",
+    "big screen",
+    "home cinema",
+    "home theater",
+    "home theatre",
+    "panel",
+    "wall tv",
+    "media"
+  ]
+}

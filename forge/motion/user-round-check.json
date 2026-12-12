@@ -1,0 +1,44 @@
+{
+  "name": "user-round-check",
+  "intent": "person rests while the check nods, verified",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "nod",
+    "amount": 1
+  },
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "origin": [
+        18.75,
+        10.25
+      ],
+      "amount": 1.1,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "draw"
+    },
+    {
+      "preset": "bow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "user-round-plus",
+      "effect": "morph"
+    },
+    {
+      "to": "user-round",
+      "effect": "fade"
+    }
+  ]
+}

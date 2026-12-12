@@ -1,0 +1,48 @@
+{
+  "name": "kayak",
+  "intent": "bobs on the water while the paddle strokes",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.7,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 315,
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "rock",
+      "amount": 1.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "float"
+    },
+    {
+      "preset": "pass",
+      "dir": 315
+    },
+    {
+      "preset": "drift"
+    }
+  ],
+  "swap": [
+    {
+      "to": "waves",
+      "effect": "slide-up"
+    },
+    {
+      "to": "sailboat",
+      "effect": "morph"
+    },
+    {
+      "to": "kayak@solid",
+      "effect": "fade"
+    }
+  ]
+}

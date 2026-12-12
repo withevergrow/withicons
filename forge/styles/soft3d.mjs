@@ -12,6 +12,7 @@ import { BASE } from './_soft3d-tune.mjs'
 import { snowman } from './_soft3d-snowman.mjs'
 import { dragon } from './_rich-dragon.mjs'
 import { piggy } from './_soft3d-piggy.mjs'
+import { wholeIcon } from './_soft3d-mods.mjs'
 
 const col = r => `var(--with-soft3d-${r}, ${BASE[r]})`
 
@@ -32,9 +33,12 @@ export default {
       if (nodes && nodes.length > 1) return nodes
     } catch { /* fall through to the generic solid */ }
     // very detailed drawings get coarser curves and fewer tonal bands to stay inside the size budget
+    // a modifier (bell-off, calendar-search, user-plus) keeps its base object whole and draws the modifier in front
+    let ic = icon, heal = false
+    try { const w = wholeIcon(icon); ic = w.icon; heal = w.heal } catch { ic = icon }
     for (const lite of [0, 1, 2, 3]) {
       try {
-        const nodes = build(icon, lite)
+        const nodes = build(ic, lite, { mods: true, heal })
         if (nodes && nodes.length > 1 && (lite === 3 || JSON.stringify(nodes).length < 18500)) return nodes
       } catch { /* next level, then degrade below: never throw */ }
     }

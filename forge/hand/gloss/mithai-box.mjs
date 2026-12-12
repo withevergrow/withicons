@@ -1,8 +1,6 @@
-// forge/hand/gloss/mithai-box.mjs — an open gloss sweet box: a deep rounded box whose straight front wall hides
-// the lower half of two round laddoos and a diamond kaju katli sitting inside it (the way the laddoo icon sits in
-// its bowl), a thin carved lid seam, an open 4.4u diamond motif on the front and one upper-left bean. The generated
-// drawing fused the sweets into the box rim and the first redraw set them on top like cake decorations; here the
-// sweets (wm-a, bouncing about 12,11) sit inside the box behind a clean 0.7u parting.
+// forge/hand/gloss/mithai-box.mjs — a glossy open sweet box: a deep tray with a lid rim parted by a white seam, one diamond
+// motif on the front, and three round laddoos (wm-a) heaped on top, each with its own shine and a clear gap around it.
+// The generated drawing fused the sweets into lumps and the lid read as an unclear band.
 import { N, NN, gx, contours, ringsToD } from '../../styles/_gloss-field.mjs'
 
 // ---- gloss field toolkit (signed distance, + inside), lit like forge/styles/gloss.mjs ----------------------
@@ -67,31 +65,30 @@ function part({ body, hl = [], rim = null }, cls) {
 }
 // ------------------------------------------------------------------------------------------------------------
 
-const SI = (k, a, b) => sh(a.bb, (x, y) => { const p = a.f(x, y), q = b.f(x, y), h = Math.max(k - Math.abs(p - q), 0) / k; return Math.min(p, q) - h * h * k / 4 })
-const NEG = s => ({ bb: s.bb, f: (x, y) => -s.f(x, y) })
-const grow = (s, r) => ({ bb: [s.bb[0] - r, s.bb[1] - r, s.bb[2] + r, s.bb[3] + r], f: (x, y) => s.f(x, y) + r })
+const ellipse = (cx, cy, rx, ry, n = 72) => Array.from({ length: n }, (_, i) => { const a = 2 * Math.PI * i / n; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] })
+const E = (cx, cy, rx, ry) => P(ellipse(cx, cy, rx, ry))
+// exact rounded box
+const RR = (x0, y0, x1, y1, r) => { const cx = (x0 + x1) / 2, cy = (y0 + y1) / 2, hx = (x1 - x0) / 2 - r, hy = (y1 - y0) / 2 - r
+  return sh([x0, y0, x1, y1], (x, y) => { const qx = Math.abs(x - cx) - hx, qy = Math.abs(y - cy) - hy; return -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - r) }) }
+const cubic = (p0, p1, p2, p3, n = 18) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]) })
+// tapered line: radius w0 at the first point, w1 at the last
+const TL = (pts, w0, w1) => { const b = bbOf(pts), w = Math.max(w0, w1); return sh([b[0] - w, b[1] - w, b[2] + w, b[3] + w], (x, y) => { const [d, t, L] = segDist(x, y, pts, false); return w0 + (w1 - w0) * t / L - d }) }
+// outward offset of a shape by g (exact outside the shape)
+const grow = (s, g) => sh(s.bb, (x, y) => s.f(x, y) + g)
+
 
 export default function render() {
-  // ---- box: one straight-topped front wall (rounded corners), a thin lid seam, an open diamond motif --------
-  const box0 = RP([[2.5, 12.2], [21.5, 12.2], [21.5, 22], [2.5, 22]], 1.5)
-  const seam = T([[4.2, 15.1], [19.8, 15.1]], 0.45)
-  const dia = (h, r) => RP([[12, 19 - h], [12 + h, 19], [12, 19 + h], [12 - h, 19]], r)
-  const motif = D(dia(2.9, 0.4), dia(1.7, 0.2))
-  const box = D(box0, seam, motif)
-  const boxHl = [streak([[4.6, 13.35], [19.4, 13.35]], 0.42), streak([[4, 17.2], [4, 20.4]], 0.4)]
-  // rim light only along the outer edge, never inside the seam or the motif
-  const rim = sh(box0.bb, (x, y) => Math.min(box0.f(x, y), 1.1 - box0.f(x, y)))
-  // ---- sweets: two laddoos and a kaju katli, their lower halves hidden by the front wall ---------------------
-  const ladL = C(6.4, 11.4, 2.9), ladM = C(12, 10.2, 3.2), ladR = C(17.6, 11.4, 2.9)
-  const sweets0 = U(D(U(ladL, ladR), grow(ladM, 0.6)), ladM)
-  const sweets = SI(0.9, sweets0, NEG(grow(box0, 0.7)))
-  const sweetsHl = [
-    streak(arc(6.4, 11.4, 1.85, 200, 262, 16), 0.42),
-    streak(arc(17.6, 11.4, 1.85, 200, 262, 16), 0.42),
-    streak(arc(12, 10.2, 2.1, 200, 262, 16), 0.45), C(10.1, 9.2, 0.3),
-  ]
+  const box = RR(3.2, 12.4, 20.8, 21.6, 2.0)
+  const seam = RR(2.6, 14.6, 21.4, 15.4, 0.4)
+  const diamond = RP([[12, 16.6], [13.6, 18.2], [12, 19.8], [10.4, 18.2]], 0.3)
+  const body = D(box, seam, diamond)
+  const sw = [[7.0, 9.9, 2.45], [12, 8.6, 2.6], [17.0, 9.9, 2.45]]
+  const balls = sw.map(([x, y, r]) => C(x, y, r))
+  const sweets = D(U(D(balls[0], grow(balls[1], 0.6)), balls[1], D(balls[2], grow(balls[1], 0.6))), grow(box, 0.75))
+  const hl = [streak([[4.6, 19.6], [4.6, 17.4]], 0.4), streak([[6.0, 14.0], [11.0, 13.7]], 0.32)]
+  const shl = sw.map(([x, y, r]) => streak(arc(x, y, r - 0.85, 195, 245, 8), 0.36))
   return [
-    ...part({ body: box, hl: boxHl, rim }, 'wm-k'),
-    ...part({ body: sweets, hl: sweetsHl }, 'wm-a'),
+    ...part({ body, hl, rim: box }, 'wm-k'),
+    ...part({ body: sweets, hl: shl, rim: sweets }, 'wm-a'),
   ]
 }

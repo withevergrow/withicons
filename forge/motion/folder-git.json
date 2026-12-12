@@ -1,0 +1,52 @@
+{
+  "name": "folder-git",
+  "intent": "a repository folder; the commit node pulses on its line",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      12,
+      13.5
+    ]
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "origin": [
+        12,
+        13.5
+      ],
+      "amount": 0.6,
+      "duration": 1.8
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.5
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "git-commit",
+      "effect": "morph"
+    },
+    {
+      "to": "folder-code",
+      "effect": "fade"
+    },
+    {
+      "to": "folder",
+      "effect": "fade"
+    }
+  ]
+}

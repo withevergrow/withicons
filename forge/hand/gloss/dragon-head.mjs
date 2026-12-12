@@ -1,6 +1,6 @@
-// forge/hand/gloss/dragon-head.mjs
-// Front-facing Lunar New Year dragon: a broad brow and flared muzzle in glossy black with slanted angry eyes,
-// nostrils and a fanged mouth carved clear, two branching antlers and curled whiskers (wm-a) round it.
+// forge/hand/gloss/dragon-head.mjs — a bold glossy dragon head in profile facing right: a long snout with an open jaw and three
+// fangs, a slanted eye and nostril carved clear, spikes down the back of the neck, and two swept-back horns (wm-a).
+// The earlier front-facing drawing with antlers, whiskers and a face glyph turned to mush at 24px.
 import { N, NN, gx, contours, ringsToD } from '../../styles/_gloss-field.mjs'
 
 // ---- gloss field toolkit (signed distance, + inside), lit like forge/styles/gloss.mjs ----------------------
@@ -76,25 +76,25 @@ const TL = (pts, w0, w1) => { const b = bbOf(pts), w = Math.max(w0, w1); return 
 // outward offset of a shape by g (exact outside the shape)
 const grow = (s, g) => sh(s.bb, (x, y) => s.f(x, y) + g)
 
+
 export default function render() {
-  const spike = x => RP([[x - 0.75, 20.6], [x + 0.75, 20.6], [x, 23.0]], 0.3)
-  const head = SU(1.1, E(12, 13.9, 6.6, 4.7), E(12, 17.5, 5.4, 3.8), E(7.4, 17.9, 1.9, 1.7), E(16.6, 17.9, 1.9, 1.7), spike(10), spike(12), spike(14))
-  const eye = s => { const m = x => 12 + s * (x - 12); return P([[m(7.0), 11.9], [m(11.2), 13.9], [m(10.4), 15.5], [m(7.8), 14.9]]) }
-  const noses = [C(10.5, 17.3, 0.6), C(13.5, 17.3, 0.6)]
-  const slit = P([[8.2, 19.2], [15.8, 19.2], [15.4, 20.2], [8.6, 20.2]])
-  const fang = x => P([[x - 0.7, 20.3], [x + 0.7, 20.3], [x, 18.9]])
-  const mouth = D(slit, fang(10.5), fang(13.5))
-  const cuts = [eye(1), eye(-1), ...noses, mouth]
+  const skull = E(9.0, 10.6, 4.6, 4.4)
+  const snout = RP([[9.6, 6.9], [15.4, 7.6], [20.6, 9.0], [21.6, 11.0], [20.8, 12.6], [10.0, 13.6]], 0.9)
+  const jaw = RP([[8.6, 13.6], [19.4, 15.0], [18.8, 16.8], [10.4, 18.6]], 0.8)
+  const neck = RP([[4.6, 11.0], [11.0, 13.6], [13.0, 22.2], [5.0, 22.2]], 1.0)
+  const spike = (x, y) => RP([[x + 0.4, y - 1.9], [x - 3.0, y - 0.6], [x + 0.2, y + 1.6]], 0.35)
+  const head = SU(1.0, skull, snout, jaw, neck, spike(5.0, 9.4), spike(4.9, 13.4), spike(5.0, 17.4))
+  const mouth = P([[11.8, 13.9], [21.0, 12.4], [21.4, 13.6], [19.2, 15.0]])
+  const fang = x => P([[x - 0.75, 12.9], [x + 0.75, 12.7], [x + 0.1, 14.7]])
+  const eye = RP([[10.2, 8.6], [14.0, 9.6], [12.6, 10.8], [10.6, 10.2]], 0.3)
+  const nostril = C(19.4, 9.7, 0.5)
+  const cuts = [D(mouth, fang(14.4), fang(17.4)), eye, nostril]
   const body = D(head, ...cuts)
-  const hl = [streak([[8.6, 10.8], [10.6, 10.0], [13.4, 9.9]], 0.36), C(16.5, 12.2, 0.3)]
-  const horn = s => { const m = ([x, y]) => [12 + s * (x - 12), y]
-    return [TL(cubic(...[[9.6, 10.6], [9.3, 7.6], [8.0, 5.0], [5.6, 2.4]].map(m), 12), 0.85, 0.3),
-      TL([[8.7, 6.6], [10.4, 3.9]].map(m), 0.55, 0.28), TL([[7.5, 4.4], [3.9, 4.0]].map(m), 0.55, 0.28)] }
-  const whisk = s => { const m = ([x, y]) => [12 + s * (x - 12), y]
-    return [TL(cubic(...[[6.9, 17.3], [5.0, 16.0], [3.8, 19.0], [2.0, 17.7]].map(m), 14), 0.7, 0.42), C(...m([2.0, 17.7]), 0.8)] }
-  const ext = D(U(...horn(1), ...horn(-1), ...whisk(1), ...whisk(-1)), grow(head, -0.5))
+  const horn = (a, b, c) => TL(cubic(a, b, b, c, 14), 1.15, 0.35)
+  const horns = D(U(horn([8.6, 7.2], [6.6, 4.0], [2.6, 2.0]), horn([11.4, 7.2], [10.4, 3.4], [7.4, 0.9])), grow(head, 0.6))
+  const hl = [streak([[6.6, 12.4], [7.0, 10.2], [8.6, 8.2]], 0.42), streak([[14.4, 8.6], [18.2, 9.4]], 0.3)]
   return [
-    ...part({ body, hl, rim: D(head, ...cuts.map(c => grow(c, 1.1))) }, 'wm-k'),
-    ...part({ body: ext }, 'wm-a'),
+    ...part({ body, hl, rim: D(head, ...cuts.map(c => grow(c, 1.0))) }, 'wm-k'),
+    ...part({ body: horns }, 'wm-a'),
   ]
 }

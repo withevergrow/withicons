@@ -1,0 +1,55 @@
+{
+  "name": "chili",
+  "intent": "the hot pepper shimmies with heat",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      6.5,
+      7
+    ],
+    "amount": 0.5,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.6,
+    "duration": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        6.5,
+        7
+      ],
+      "amount": 0.5,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "flicker"
+    },
+    {
+      "preset": "wiggle",
+      "origin": [
+        6.5,
+        7
+      ]
+    },
+    {
+      "preset": "glow"
+    }
+  ],
+  "swap": [
+    {
+      "to": "flame",
+      "effect": "morph"
+    },
+    {
+      "to": "chili@solid",
+      "effect": "scale"
+    }
+  ]
+}

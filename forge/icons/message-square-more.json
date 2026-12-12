@@ -1,0 +1,56 @@
+{
+  "name": "message-square-more",
+  "category": "communication",
+  "description": "A square speech bubble with three dots, for someone typing, more comments and pending replies.",
+  "aliases": [
+    "comment-dots",
+    "comment-more",
+    "chat-box-dots",
+    "square-bubble-dots",
+    "comment-typing",
+    "message-ellipsis",
+    "more-comments",
+    "typing-comment",
+    "comment-ellipsis"
+  ],
+  "synonyms": [
+    "typing",
+    "is typing",
+    "typing indicator",
+    "ellipsis",
+    "dots",
+    "more",
+    "loading reply",
+    "pending",
+    "waiting for reply",
+    "thinking",
+    "composing",
+    "speech",
+    "conversation"
+  ],
+  "tags": [
+    "chat",
+    "comment",
+    "dots",
+    "typing",
+    "more"
+  ],
+  "paths": [
+    {
+      "d": "M3 21 V5.5 A2 2 0 0 1 5 3.5 H19 A2 2 0 0 1 21 5.5 V15.5 A2 2 0 0 1 19 17.5 H6.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8 10.5 H8.01 M12 10.5 H12.01 M16 10.5 H16.01",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 21 V5.5 A2 2 0 0 1 5 3.5 H19 A2 2 0 0 1 21 5.5 V15.5 A2 2 0 0 1 19 17.5 H6.5 Z"
+  ],
+  "cutouts": [
+    "M9.25 10.5 A1.25 1.25 0 1 1 6.75 10.5 A1.25 1.25 0 1 1 9.25 10.5 Z",
+    "M13.25 10.5 A1.25 1.25 0 1 1 10.75 10.5 A1.25 1.25 0 1 1 13.25 10.5 Z",
+    "M17.25 10.5 A1.25 1.25 0 1 1 14.75 10.5 A1.25 1.25 0 1 1 17.25 10.5 Z"
+  ]
+}

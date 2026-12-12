@@ -1,0 +1,32 @@
+{
+  "name": "layout-panel-left",
+  "intent": "the tiles settle into place",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "layout-grid",
+      "effect": "morph"
+    },
+    {
+      "to": "layout-list",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "pop",
+      "delay": 0.12
+    }
+  }
+}

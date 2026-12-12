@@ -1,0 +1,55 @@
+{
+  "name": "phone-plus",
+  "intent": "the handset rings softly while the plus pops, adding a call",
+  "loop": {
+    "preset": "ring",
+    "origin": [
+      12,
+      12
+    ],
+    "amount": 0.5,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "pop",
+    "origin": [
+      12,
+      12
+    ]
+  },
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "origin": [
+        17.5,
+        6.5
+      ],
+      "amount": 1.2,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "wiggle"
+    },
+    {
+      "preset": "chime",
+      "origin": [
+        12,
+        12
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "phone-call",
+      "effect": "morph"
+    },
+    {
+      "to": "phone",
+      "effect": "fade"
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "name": "arrow-right-left",
+  "category": "arrows",
+  "description": "A pair of staggered arrows, the upper pointing right and the lower pointing left, for exchange and back and forth.",
+  "aliases": [
+    "arrows-right-left",
+    "exchange-arrows",
+    "back-and-forth",
+    "two-way-arrows",
+    "swap-arrows",
+    "trade-arrows",
+    "horizontal-exchange",
+    "bidirectional-arrows"
+  ],
+  "synonyms": [
+    "swap",
+    "exchange",
+    "transfer",
+    "trade",
+    "convert",
+    "switch sides",
+    "reverse order",
+    "send and receive",
+    "sync",
+    "toggle direction",
+    "currency exchange"
+  ],
+  "tags": [
+    "arrow",
+    "exchange",
+    "swap",
+    "horizontal",
+    "bidirectional"
+  ],
+  "paths": [
+    {
+      "d": "M7 7.5 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M17 3.5 L21 7.5 L17 11.5",
+      "plate": "A"
+    },
+    {
+      "d": "M17 16.5 H3",
+      "plate": "K"
+    },
+    {
+      "d": "M7 12.5 L3 16.5 L7 20.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

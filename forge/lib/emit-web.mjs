@@ -9,7 +9,7 @@
 //   dist/data/alias/<i>.js    { alias: [names] } for the aliases whose withShard(alias, ALIAS_SHARDS) === i
 //   dist/data/meta.js     { names, aliases }                (lazy chunk, only for typo suggestions)
 import zlib from 'zlib'
-import { cdnPkg, isAwayStyle } from './emit-core.mjs'
+import { cdnPkg, cdnDir } from './emit-core.mjs'
 import { J, LOOKUP_SRC, withUniqMarkup, withBareBase, distWriter, basePkg, writePkg, styleTable, innerOf, namesAndAliasesDts, paletteDoc, motionDoc } from './emit-core.mjs'
 
 // A style whose chunk is over SHARD_OVER bytes ships as shards of about SHARD_TARGET bytes (~10 KB gzip) each,
@@ -73,13 +73,16 @@ function loadVariant(variant) {
 // Per-icon files (dist/icons/<style>/<name>.js, a few hundred bytes each): used when the module is served from a CDN
 // or a copy of the package (WITH_BASE.url, see withAutoBase / setIconBase), so a page downloads only the icons it shows.
 // Bundled apps keep the chunks above (a bundler cannot see these computed URLs).
-// The newest styles live in @withicons/web-plus (STYLE_HOME: style -> package): next to this package on the same CDN or
-// node_modules path (…/@withicons/web@1.2.3/dist/ -> …/@withicons/web-plus@1.2.3/dist/); a self-hosted copy: same folder.
+// The newest styles live in @withicons/web-plus or in a style's own package (STYLE_HOME: style -> package, HOME_DIR:
+// its folder when not dist/): next to this package on the same CDN or node_modules path
+// (…/@withicons/web@1.2.3/dist/ -> …/@withicons/web-plus@1.2.3/dist/, …/@withicons/soft3d@1.2.3/dist/web/);
+// a self-hosted copy: same folder.
 function withHomeBase(v) {
   const base = WITH_BASE.url
   if (!base || !withHas(STYLE_HOME, v)) return base
   const m = /^(.*\/)(@withicons\/|packages\/)web(@[^/]*)?\/dist\/$/.exec(base)
-  return m ? m[1] + m[2] + STYLE_HOME[v] + (m[3] || '') + '/dist/' : base
+  const p = STYLE_HOME[v]
+  return m ? m[1] + m[2] + p + (m[3] || '') + '/' + (withHas(HOME_DIR, p) ? HOME_DIR[p] : 'dist/') : base
 }
 function withIcon(v, n) {
   const key = 'i:' + v + '/' + n
@@ -235,14 +238,22 @@ export default async function emit(ctx) {
   const out = distWriter(ctx, P + '/dist')   // the icon classes are their own package: @withicons/classes (emit-classes)
   const styleNames = ctx.styles.map(s => s.name)
   const header = `// @withicons/web ${ctx.version} — generated, do not edit. MIT.\n`
-  // the newest styles' data and per-icon files go to @withicons/web-plus (jsDelivr serves at most 150 MB per package)
-  const away = styleNames.filter(isAwayStyle)
-  const HOME = Object.fromEntries(away.map(st => [st, cdnPkg(st, 'web')]))
-  const outPlus = distWriter(ctx, 'packages/web-plus/dist')
-  const O = st => HOME[st] ? outPlus : out
+  // the newest styles' data and per-icon files go to @withicons/web-plus, OWN_WEB_STATIC_STYLES (soft3d) to their own
+  // package's dist/web/ (cdnPkg / cdnDir, emit-core.mjs; jsDelivr serves at most 150 MB per package)
+  const HOME = Object.fromEntries(styleNames.filter(st => cdnPkg(st, 'web') !== 'web').map(st => [st, cdnPkg(st, 'web')]))
+  const away = styleNames.filter(st => HOME[st] === 'web-plus')
+  const homePkgs = [...new Set(Object.values(HOME))]
+  // a home package's folder when it is not dist/ (soft3d: dist/web/), as the runtime appends it
+  const HOME_DIR = Object.fromEntries(Object.keys(HOME).filter(st => cdnDir(st, 'web') !== 'dist').map(st => [HOME[st], cdnDir(st, 'web') + '/']))
+  // export subpath of a home package's data: web-plus './data/*', an own package './web/data/*'
+  const SUB = p => HOME_DIR[p] ? HOME_DIR[p].replace(/^dist\//, '') : ''
+  const writers = { web: out }
+  for (const p of homePkgs) writers[p] = distWriter(ctx, `packages/${p}/${(HOME_DIR[p] || 'dist/').replace(/\/$/, '')}`)
+  const outPlus = writers['web-plus'] || distWriter(ctx, 'packages/web-plus/dist')
+  const O = st => HOME[st] ? writers[HOME[st]] : out
   // package specifiers go through the exports pattern "./data/*" (which adds .js); relative ones name the file
-  const spec = (st, rest) => HOME[st] ? `@withicons/${HOME[st]}/data/${rest.replace(/\.js$/, '')}` : `./data/${rest}`
-  const head = `const DEFAULT_STYLE = ${J(ctx.defaultStyle)}\nconst STYLES = ${J(styleTable(ctx))}\nconst styleNames = ${J(styleNames)}\nconst STYLE_HOME = ${J(HOME)}\n`
+  const spec = (st, rest) => HOME[st] ? `@withicons/${HOME[st]}/${SUB(HOME[st])}data/${rest.replace(/\.js$/, '')}` : `./data/${rest}`
+  const head = `const DEFAULT_STYLE = ${J(ctx.defaultStyle)}\nconst STYLES = ${J(styleTable(ctx))}\nconst styleNames = ${J(styleNames)}\nconst STYLE_HOME = ${J(HOME)}\nconst HOME_DIR = ${J(HOME_DIR)}\n`
   const aliases = {}
   for (const k of Object.keys(ctx.aliasIndex).sort()) aliases[k] = ctx.aliasIndex[k]
   const meta = { names: ctx.icons.map(i => i.name), aliases }
@@ -365,7 +376,7 @@ declare global {
 `)
   out.add('full.d.ts', `export * from './index.js'\nimport type { IconName, IconAlias, SvgOptions } from './index.js'\n/** Synchronous SVG string. Throws on unknown or ambiguous names. */\nexport declare function svg(name: IconName | IconAlias | (string & {}), options?: SvgOptions): string\n`)
   await out.flush()
-  await outPlus.flush()
+  for (const w of new Set([outPlus, ...Object.values(writers)])) if (w !== out) await w.flush()
   if (away.length) {
     writePkg(ctx, 'web-plus', {
       ...basePkg(ctx, '@withicons/web-plus', `Icon data of the ${away.length} newest with icons styles (${away.join(', ')}) for @withicons/web: loaded by <with-icon> by itself.`, ['web-components', 'cdn', ...away]),
@@ -380,7 +391,8 @@ The icon data of the newest with icons styles (${away.map(x => '\`' + x + '\`').
 \`<with-icon variant="${away[0]}">\` fetches \`@withicons/web-plus@<same version>/dist/icons/${away[0]}/<name>.js\`; in a bundled
 app the chunks come from this package. They live here because jsDelivr serves at most 150 MB per package. Nothing to
 import by hand. Self-hosting \`@withicons/web\`'s \`dist/\`? Copy this package's \`dist/\` into the same folder.
-
+${Object.keys(HOME).filter(st => HOME[st] !== 'web-plus').map(st => `The \`${st}\` data lives in [\`@withicons/${HOME[st]}\`](https://www.npmjs.com/package/@withicons/${HOME[st]}) (\`${HOME_DIR[HOME[st]]}\`), which \`@withicons/web\` installs and loads the same way.
+`).join('')}
 MIT licensed. [withicons.com](https://withicons.com) · [GitHub](https://github.com/withevergrow/withicons) · Powered by [Evergrow](https://withevergrow.com).
 `)
   }
@@ -405,7 +417,7 @@ MIT licensed. [withicons.com](https://withicons.com) · [GitHub](https://github.
     unpkg: './dist/cdn.js', jsdelivr: './dist/cdn.js',
     scripts: { test: 'node --test test/*.test.mjs' },
     // the newest styles' data (bundled apps import it; CDN pages fetch it from the sibling package)
-    ...(away.length ? { dependencies: { '@withicons/web-plus': ctx.version } } : {}),
+    ...(homePkgs.length ? { dependencies: Object.fromEntries(homePkgs.sort().map(p => ['@withicons/' + p, ctx.version])) } : {}),
   }
   const kb = f => Math.round(Buffer.byteLength(f) / 1024)
   const gz = f => Math.round(zlib.gzipSync(f, { level: 9 }).length / 1024)
@@ -421,6 +433,7 @@ MIT licensed. [withicons.com](https://withicons.com) · [GitHub](https://github.
     full: kb(styleNames.map(s => J(data[s])).join('')), fullGz: gz(styleNames.map(s => J(data[s])).join('')),
     cdn: kb(cdnJs), cdnGz: Math.max(1, gz(cdnJs)),
     alias: Math.max(...aliasParts.map(p => kb(J(p)))),
+    homes: homePkgs.map(p => [p, HOME_DIR[p] || 'dist/']),
   }
   // per-icon files: typical (median) size in the default style and in the heaviest style, in bytes
   const bytes = t => Buffer.byteLength(t), gzb = t => zlib.gzipSync(t, { level: 9 }).length
@@ -509,7 +522,9 @@ Rollup, esbuild) split the chunks automatically. Use \`full\` only for scripts a
 
 **Per-icon files.** \`cdn.js\` always loads icons from \`icons/<style>/<name>.js\` next to itself. \`index.js\` does the same when
 it is served unbundled from a package path (jsDelivr, unpkg, \`/node_modules/@withicons/web/dist/index.js\`); in a bundled app
-it uses the chunks. Self-hosting \`dist/\` under another path? Use \`cdn.js\`, or call \`setIconBase('/vendor/withicons/dist/')\`.
+it uses the chunks. Self-hosting \`dist/\` under another path? Use \`cdn.js\`, or call \`setIconBase('/vendor/withicons/dist/')\`.${z.homes.length ? `
+The newest styles' files come from the packages \`@withicons/web\` installs (${z.homes.map(([p, d]) => `\`@withicons/${p}\` \`${d}\``).join(', ')}):
+next to this package on a CDN or in \`node_modules\` they are found by themselves; for a self-hosted copy, put their contents into the same folder.` : ''}
 Loads are de-duplicated and kept in memory, so ten \`home\` icons cost one request.
 
 SSR-safe: importing never touches the DOM; the element is only defined when \`customElements\` exists, so the same import

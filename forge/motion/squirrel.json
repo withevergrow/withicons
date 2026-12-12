@@ -1,0 +1,41 @@
+{
+  "name": "squirrel",
+  "intent": "twitches its bushy tail and hops on hover",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      20.5
+    ],
+    "amount": 0.6,
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "hop",
+    "amount": 1
+  },
+  "alt": [
+    {
+      "preset": "bounce",
+      "amount": 0.7
+    },
+    {
+      "preset": "wiggle",
+      "origin": [
+        12,
+        20.5
+      ],
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "tree-deciduous",
+      "effect": "fade"
+    },
+    {
+      "to": "squirrel@solid",
+      "effect": "scale"
+    }
+  ]
+}

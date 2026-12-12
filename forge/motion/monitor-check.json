@@ -1,0 +1,36 @@
+{
+  "name": "monitor-check",
+  "intent": "the check confirms on screen with a nod",
+  "loop": {
+    "preset": "pop",
+    "amount": 0.6,
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "nod"
+  },
+  "alt": [
+    {
+      "preset": "draw"
+    },
+    {
+      "preset": "pulse"
+    }
+  ],
+  "swap": [
+    {
+      "to": "monitor",
+      "effect": "fade"
+    },
+    {
+      "to": "monitor-off",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "amount": 1.2
+    }
+  }
+}

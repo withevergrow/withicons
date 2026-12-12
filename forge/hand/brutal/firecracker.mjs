@@ -6,7 +6,7 @@
 // Motion: body wm-k; fuse and sparks wm-a (the spec makes parts.A rise from 10.5 9.5).
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)', ACC = 'var(--with-brutal-accent, #FF8A3D)'
-const W = 2.2, IN = 1.25, S = -0.6, O = 1.25
+const W = 1.4, IN = 0.9, S = -0.45, O = 0.9
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 function sh(d, dx, dy) {
@@ -49,7 +49,7 @@ export default function render() {
     // the cap: a full-weight rim outside, a lighter border where it meets the body so its face stays big
     ['path', { d: at(CAP), fill: INK, ...LINE(W), class: 'wm-k' }],
     ['path', { d: at(CAP), fill: C2, ...LINE(IN), class: 'wm-k' }],
-    ['path', { d: at(FUSE), fill: 'none', ...LINE(1.75), class: 'wm-a' }],
+    ['path', { d: at(FUSE), fill: 'none', ...LINE(1.1), class: 'wm-a' }],
     ['path', { d: at(BURST), fill: ACC, ...LINE(W), class: 'wm-a' }],
     ['path', { d: at(SPARKS), fill: INK, class: 'wm-a' }],
   ]

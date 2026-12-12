@@ -1,0 +1,68 @@
+{
+  "name": "tram-front",
+  "category": "maps",
+  "description": "Front of a tram with a windscreen, headlights and a pantograph to the overhead wire, for trams, streetcars and light rail.",
+  "aliases": [
+    "streetcar",
+    "trolleybus",
+    "cable-tram"
+  ],
+  "synonyms": [
+    "public transport",
+    "transit",
+    "commute",
+    "city transport",
+    "metro",
+    "railway",
+    "station",
+    "tramway",
+    "electric",
+    "ride",
+    "stop",
+    "urban",
+    "tram",
+    "trolley",
+    "light rail"
+  ],
+  "tags": [
+    "transport",
+    "tram",
+    "transit",
+    "vehicle",
+    "city"
+  ],
+  "paths": [
+    {
+      "d": "M7 6 H17 A2.5 2.5 0 0 1 19.5 8.5 V16.5 A2.5 2.5 0 0 1 17 19 H7 A2.5 2.5 0 0 1 4.5 16.5 V8.5 A2.5 2.5 0 0 1 7 6 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8 8.5 H16 A1 1 0 0 1 17 9.5 V11.5 A1 1 0 0 1 16 12.5 H8 A1 1 0 0 1 7 11.5 V9.5 A1 1 0 0 1 8 8.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M8 16 H8.5",
+      "plate": "A"
+    },
+    {
+      "d": "M15.5 16 H16",
+      "plate": "A"
+    },
+    {
+      "d": "M12 6 V2.5 M9 2.5 H15",
+      "plate": "A"
+    },
+    {
+      "d": "M8 19 L6.5 21.5 M16 19 L17.5 21.5",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M7 6 H17 A2.5 2.5 0 0 1 19.5 8.5 V16.5 A2.5 2.5 0 0 1 17 19 H7 A2.5 2.5 0 0 1 4.5 16.5 V8.5 A2.5 2.5 0 0 1 7 6 Z"
+  ],
+  "cutouts": [
+    "M8 8.5 H16 A1 1 0 0 1 17 9.5 V11.5 A1 1 0 0 1 16 12.5 H8 A1 1 0 0 1 7 11.5 V9.5 A1 1 0 0 1 8 8.5 Z",
+    "M9.5 16 A1.25 1.25 0 1 1 7 16 A1.25 1.25 0 1 1 9.5 16 Z",
+    "M17 16 A1.25 1.25 0 1 1 14.5 16 A1.25 1.25 0 1 1 17 16 Z"
+  ]
+}

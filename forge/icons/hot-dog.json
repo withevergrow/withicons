@@ -1,0 +1,63 @@
+{
+  "name": "hot-dog",
+  "category": "food",
+  "description": "A sausage in a bun with mustard, for fast food, ballpark snacks and barbecues.",
+  "aliases": [
+    "hotdog",
+    "sausage",
+    "frankfurter",
+    "wiener",
+    "frank",
+    "sausage-bun",
+    "bratwurst"
+  ],
+  "tags": [
+    "food",
+    "fast-food",
+    "snack",
+    "barbecue"
+  ],
+  "paths": [
+    {
+      "d": "M5.9 12 C4.61 10.16 5.12 8.27 6.76 7.13 L9.21 5.41 C10.85 4.26 12.8 4.42 14.09 6.27",
+      "plate": "K"
+    },
+    {
+      "d": "M8.36 16.38 L9.07 17.41 C10.51 19.46 12.94 19.88 14.99 18.45 L17.04 17.02 C19.09 15.58 19.52 13.15 18.08 11.1 L17.37 10.07",
+      "plate": "K"
+    },
+    {
+      "d": "M4.26 13.15 L15.73 5.12 A2.5 2.5 0 0 1 18.59 9.21 L7.13 17.24 A2.5 2.5 0 0 1 4.26 13.15 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5.9 12 C4.61 10.16 5.12 8.27 6.76 7.13 L9.21 5.41 C10.85 4.26 12.8 4.42 14.09 6.27 Z",
+    "M8.36 16.38 L9.07 17.41 C10.51 19.46 12.94 19.88 14.99 18.45 L17.04 17.02 C19.09 15.58 19.52 13.15 18.08 11.1 L17.37 10.07 Z",
+    "M4.26 13.15 L15.73 5.12 A2.5 2.5 0 0 1 18.59 9.21 L7.13 17.24 A2.5 2.5 0 0 1 4.26 13.15 Z"
+  ],
+  "cutouts": [
+    "M5.08 12.57 L14.91 5.69",
+    "M7.95 16.67 L17.78 9.79",
+    "M7.74 13.76 C7.99 12.37 8.8 11.8 10.2 12.04 C11.59 12.29 12.41 11.71 12.66 10.32 C12.9 8.93 13.72 8.35 15.11 8.6"
+  ],
+  "synonyms": [
+    "hot dog",
+    "fast food",
+    "street food",
+    "ballpark",
+    "stadium food",
+    "bbq",
+    "barbecue",
+    "grill",
+    "cookout",
+    "mustard",
+    "ketchup",
+    "bun",
+    "snack",
+    "lunch",
+    "food truck",
+    "takeaway",
+    "corn dog"
+  ]
+}

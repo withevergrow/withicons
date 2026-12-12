@@ -1,0 +1,60 @@
+{
+  "name": "cloud-lock",
+  "intent": "drifts sealed and safe; the padlock jiggles when you try it",
+  "loop": {
+    "preset": "float",
+    "amount": 0.4,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.55
+  },
+  "parts": {
+    "S": {
+      "preset": "nod",
+      "amount": 0.4,
+      "origin": [
+        12,
+        21
+      ],
+      "duration": 3.4,
+      "delay": 0.15
+    },
+    "A": {
+      "preset": "nod",
+      "amount": 0.4,
+      "origin": [
+        12,
+        21
+      ],
+      "duration": 3.4,
+      "delay": 0.15
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pulse",
+      "amount": 0.5
+    },
+    {
+      "preset": "nod",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "cloud",
+      "effect": "fade"
+    },
+    {
+      "to": "cloud-check",
+      "effect": "flip"
+    },
+    {
+      "to": "lock",
+      "effect": "scale"
+    }
+  ]
+}

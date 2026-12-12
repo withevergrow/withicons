@@ -1,0 +1,66 @@
+{
+  "name": "folder-git",
+  "category": "files",
+  "description": "A folder with a commit node on a line for git repositories, version-controlled projects and source folders.",
+  "aliases": [
+    "git-folder",
+    "repository",
+    "repo",
+    "folder-repo",
+    "git-repo",
+    "git-repository",
+    "folder-version",
+    "folder-vcs"
+  ],
+  "tags": [
+    "folder",
+    "git",
+    "repository",
+    "version control",
+    "developer",
+    "commit"
+  ],
+  "paths": [
+    {
+      "d": "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M14.25 13.5 A2.25 2.25 0 1 1 9.75 13.5 A2.25 2.25 0 1 1 14.25 13.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M6.5 13.5 H9.75",
+      "plate": "A"
+    },
+    {
+      "d": "M14.25 13.5 H17.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 7 A2 2 0 0 1 5 5 H9 L11 7 H19 A2 2 0 0 1 21 9 V18 A2 2 0 0 1 19 20 H5 A2 2 0 0 1 3 18 Z"
+  ],
+  "cutouts": [
+    "M14.25 13.5 A2.25 2.25 0 1 1 9.75 13.5 A2.25 2.25 0 1 1 14.25 13.5",
+    "M6.5 13.5 H9.75",
+    "M14.25 13.5 H17.5"
+  ],
+  "synonyms": [
+    "git",
+    "vcs",
+    "source control",
+    "commit",
+    "commits",
+    "project",
+    "codebase",
+    "clone",
+    "monorepo",
+    "workspace",
+    "dot git",
+    "checkout",
+    "local repo",
+    "source code",
+    "version control"
+  ]
+}

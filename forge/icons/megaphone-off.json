@@ -1,0 +1,64 @@
+{
+  "name": "megaphone-off",
+  "category": "communication",
+  "description": "A megaphone crossed by a slash, for muted announcements, paused campaigns and no promotions.",
+  "aliases": [
+    "bullhorn-off",
+    "announcement-off",
+    "mute-announcement",
+    "no-announcements",
+    "broadcast-off",
+    "promotions-off",
+    "loudspeaker-off",
+    "campaign-off",
+    "megaphone-slash"
+  ],
+  "synonyms": [
+    "silence",
+    "quiet",
+    "no marketing",
+    "unsubscribe",
+    "stop promotions",
+    "paused campaign",
+    "no ads",
+    "notifications off",
+    "do not disturb",
+    "no broadcast",
+    "stop announcing"
+  ],
+  "tags": [
+    "megaphone",
+    "off",
+    "mute",
+    "announcement",
+    "slash"
+  ],
+  "paths": [
+    {
+      "d": "M11.73 7.13 L17.6 4.2 Q20 3 20 5.5 V15.4",
+      "plate": "K"
+    },
+    {
+      "d": "M12.81 17.4 L8 15 H5 A2 2 0 0 1 3 13 V11 A2 2 0 0 1 4.47 9.07",
+      "plate": "K"
+    },
+    {
+      "d": "M6 15 V18.5 A1.5 1.5 0 0 0 7.5 20 H8 A1.5 1.5 0 0 0 9.5 18.5 V15.75",
+      "plate": "K"
+    },
+    {
+      "d": "M8 13 V15",
+      "plate": "A"
+    },
+    {
+      "d": "M3 3 L21 21",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M10.93 7.54 L17.6 4.2 Q20 3 20 5.5 V16.61 Z",
+    "M15.22 18.61 L8 15 H5 A2 2 0 0 1 3 13 V11 A2 2 0 0 1 5 9 H5.61 Z",
+    "M6 14.5 V18.5 A1.5 1.5 0 0 0 7.5 20 H8 A1.5 1.5 0 0 0 9.5 18.5 V15 Z"
+  ],
+  "cutouts": []
+}

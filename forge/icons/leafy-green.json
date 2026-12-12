@@ -1,0 +1,68 @@
+{
+  "name": "leafy-green",
+  "category": "nature",
+  "description": "A head of leafy greens with ruffled leaves and veins, for salad, lettuce, vegetables and healthy eating.",
+  "aliases": [
+    "lettuce",
+    "kale",
+    "cabbage",
+    "leafy-vegetable",
+    "romaine",
+    "bok-choy",
+    "spinach"
+  ],
+  "synonyms": [
+    "leafy greens",
+    "veggie",
+    "veggies",
+    "vegetables",
+    "vegan",
+    "vegetarian",
+    "plant based",
+    "healthy",
+    "healthy eating",
+    "diet",
+    "nutrition",
+    "fresh",
+    "organic",
+    "produce",
+    "farm",
+    "garden",
+    "grocery",
+    "iceberg",
+    "chard",
+    "collard",
+    "letuce",
+    "lettice",
+    "greens",
+    "vegetable"
+  ],
+  "tags": [
+    "nature",
+    "food",
+    "vegetable",
+    "healthy",
+    "plant"
+  ],
+  "paths": [
+    {
+      "d": "M5.75 18.25 C5.57 17.01 5.4 15.42 5.57 13.83 A2.88 2.88 0 0 1 6.28 9.23 A2.65 2.65 0 0 1 8.93 5.88 A2.65 2.65 0 0 1 12.82 4.11 A2.52 2.52 0 0 1 16.89 4.28 A1.39 1.39 0 0 1 19.01 4.99 A1.39 1.39 0 0 1 19.72 7.11 A2.52 2.52 0 0 1 19.89 11.18 A2.65 2.65 0 0 1 18.12 15.07 A2.65 2.65 0 0 1 14.77 17.72 A2.88 2.88 0 0 1 10.17 18.43 C8.58 18.6 6.99 18.43 5.75 18.25 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3.1 20.9 L15.65 8.35",
+      "plate": "A"
+    },
+    {
+      "d": "M8.93 15.07 L9.11 9.59 M11.41 12.59 L16.89 12.42",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5.75 18.25 C5.57 17.01 5.4 15.42 5.57 13.83 A2.88 2.88 0 0 1 6.28 9.23 A2.65 2.65 0 0 1 8.93 5.88 A2.65 2.65 0 0 1 12.82 4.11 A2.52 2.52 0 0 1 16.89 4.28 A1.39 1.39 0 0 1 19.01 4.99 A1.39 1.39 0 0 1 19.72 7.11 A2.52 2.52 0 0 1 19.89 11.18 A2.65 2.65 0 0 1 18.12 15.07 A2.65 2.65 0 0 1 14.77 17.72 A2.88 2.88 0 0 1 10.17 18.43 C8.58 18.6 6.99 18.43 5.75 18.25 Z"
+  ],
+  "cutouts": [
+    "M5.75 18.25 L15.65 8.35",
+    "M8.93 15.07 L9.11 9.59 M11.41 12.59 L16.89 12.42"
+  ]
+}

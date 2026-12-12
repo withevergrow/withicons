@@ -1,58 +1,85 @@
-// forge/hand/pixel/peacock-feather.mjs: a peacock feather: a pointed teardrop vane with a concentric eye (outer ring, dark ring, pupil with a glint; wm-a), tiny barbs on the edge and a stem running to the lower left.
-// Map: # ink  + tone  = shade  o shine  w trim/white (shine colour)  A ink / a tone / b shade / W white of the moving part (wm-a)  S ink / s tone / t shade / Z white of the badge (wm-s)  O shine (wm-shine)  . paper
+// forge/hand/pixel/peacock-feather.mjs — a peacock feather: a green teardrop vane with a bold eye (teal ring, navy core, glint), a midrib running from the eye to the tip and a short quill (the eye twinkles).
+import { useGrid, grid, ix } from '../../styles/_pixel-core.mjs'
+import { finish } from '../../styles/_pixel-render.mjs'
+
 const MAP = [
   '........................',
-  '..............##........',
-  '.............#++#.......',
-  '............#++++#......',
-  '...........#o+++++#.....',
-  '..........#o+++++++#....',
-  '.........#+++AAAA++=#...',
-  '.........#++AAbbAA+=#...',
-  '........##+AObbbbbA=##..',
-  '.........#+AbbAAbbA=#...',
-  '........##+AbbAAbbA=##..',
-  '.........#+AbbbbbbA=#...',
-  '.........#++AAbbAA+=#...',
-  '..........#++AAAA+=#....',
-  '...........##++++=#.....',
-  '.............####.......',
-  '............##..........',
-  '...........##...........',
-  '..........##............',
-  '.........##.............',
-  '........##..............',
-  '.......##...............',
-  '......##................',
+  '........................',
+  '.............XXX........',
+  '...........XXXXXXX......',
+  '..........XXXXRRXXX.....',
+  '.........XXXRRRRRRXX....',
+  '........XXXRRRNNRRRXX...',
+  '........XXXRRNWNNRRXX...',
+  '........XXXRRNNNNRRXX...',
+  '........XXXRRNNNNRRXX...',
+  '.......XXXXRRRNNRRRXX...',
+  '.......XXXXXRRRRRRXXX...',
+  '.......XXXX#XXRRXXXX....',
+  '......XXXX#XXXXXXXX.....',
+  '......XXX#XXXXXXXX......',
+  '......XX#XXXXXXX........',
+  '......X#XXXX............',
+  '.....##XX...............',
+  '....##..................',
+  '...##...................',
+  '..##....................',
+  '........................',
+  '........................',
   '........................',
 ]
-const TONE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.28 }
-const SHADE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.55 }
-const SHINE = { fill: 'var(--with-pixel-shine, #FFFFFF)' }
-const LAYERS = [
-  ['+', TONE, 'wm-k'], ['=', SHADE, 'wm-k'], ['w', SHINE, 'wm-k'], ['#', {}, 'wm-k'],
-  ['a', TONE, 'wm-a'], ['b', SHADE, 'wm-a'], ['W', SHINE, 'wm-a'], ['A', {}, 'wm-a'],
-  ['s', TONE, 'wm-s'], ['t', SHADE, 'wm-s'], ['Z', SHINE, 'wm-s'], ['S', {}, 'wm-s'],
-  ['o', SHINE, 'wm-shine'], ['O', SHINE, 'wm-shine'],
+
+// legend: X body (ink on its edge, tone inside), # ink, + tone, = shade, o shine, w light tint;
+// Y/A/a/b the moving part (auto, ink, tone, shade: wm-a), Z/S/s/t the badge part (auto, ink, tone, shade: wm-s);
+// N eye core (palette c3), W glint; q/Q second colour (palette c2) at shade / full strength (r/R = same, wm-a; p/P = same, wm-s).
+// With no hand-placed shade or shine, the style's own lighting (finish) places them, as on generated sprites.
+const F = 'var(--with-pixel-fill, #2F9E5B)', C2 = 'var(--with-pixel-c2, #19A7C9)'
+const PAINT = [
+  ['+', { fill: F }], ['=', { fill: 'var(--with-pixel-shadow, #1F6B3D)' }],
+  ['w', { fill: 'var(--with-pixel-tint, #FFFFFF)' }], ['q', { fill: C2, 'fill-opacity': 0.55 }], ['Q', { fill: C2 }], ['#', {}],
+  ['a', { fill: F, 'fill-opacity': 0.28 }, 'wm-a'], ['b', { fill: F, 'fill-opacity': 0.55 }, 'wm-a'],
+  ['r', { fill: C2, 'fill-opacity': 0.55 }, 'wm-a'], ['R', { fill: C2 }, 'wm-a'], ['A', {}, 'wm-a'],
+  ['s', { fill: F, 'fill-opacity': 0.28 }, 'wm-s'], ['t', { fill: F, 'fill-opacity': 0.55 }, 'wm-s'],
+  ['p', { fill: C2, 'fill-opacity': 0.55 }, 'wm-s'], ['P', { fill: C2 }, 'wm-s'], ['S', {}, 'wm-s'],
+  ['N', { fill: 'var(--with-pixel-c3, #1C2A7A)' }, 'wm-a'],
+  ['o', { fill: 'var(--with-pixel-shine, #FFFFFF)' }, 'wm-shine'], ['W', { fill: 'var(--with-pixel-shine, #FFFFFF)' }, 'wm-shine'],
 ]
-// one path per tone: each horizontal run of a character becomes a 1u-tall rectangle
-function paint(rows) {
+const AUTO = { X: ['#', '+'], Y: ['A', 'a'], Z: ['S', 's'] }
+const SHADE = { '+': '=', a: 'b', s: 't' }
+
+export default function render() {
+  useGrid(24)
+  const at = (i, j) => (MAP[j] || '')[i] || '.'
+  const rows = MAP.map((row, j) => [...row].map((c, i) => {
+    if (!AUTO[c]) return c
+    const edge = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([a, b]) => at(i + a, j + b) === '.')
+    return AUTO[c][edge ? 0 : 1]
+  }))
+  if (!MAP.some(r => /[=bto]/.test(r))) {
+    const ink = grid(), tone = grid()
+    rows.forEach((row, j) => row.forEach((c, i) => {
+      if ('#AS'.includes(c)) ink[ix(i, j)] = 1
+      else if (c !== '.' && c !== 'w') tone[ix(i, j)] = 1
+    }))
+    const L = finish(ink, tone)
+    rows.forEach((row, j) => row.forEach((c, i) => {
+      if (L.shine[ix(i, j)] && SHADE[c]) row[i] = 'o'
+      else if (L.shade[ix(i, j)] && SHADE[c]) row[i] = SHADE[c]
+    }))
+  }
   const out = []
-  for (const [chars, attrs, cls] of LAYERS) {
+  for (const [ch, attrs, cls] of PAINT) {
     let d = ''
-    rows.forEach((row, y) => {
-      for (let x = 0; x < row.length;) {
-        if (!chars.includes(row[x])) { x++; continue }
-        let n = 1
-        while (x + n < row.length && row[x + n] === row[x]) n++
-        d += `M${x} ${y}h${n}v1h-${n}z`
-        x += n
+    rows.forEach((row, j) => {
+      for (let i = 0; i < row.length;) {
+        if (row[i] !== ch) { i++; continue }
+        let k = i
+        while (row[k] === ch) k++
+        d += `M${i} ${j}h${k - i}v1h${i - k}z`
+        i = k
       }
     })
-    if (d) out.push(['path', { d, ...attrs, class: cls }])
+    if (d) out.push(['path', cls ? { d, ...attrs, class: cls } : { d, ...attrs }])
   }
   return out
-}
-export default function render() {
-  return paint(MAP)
 }

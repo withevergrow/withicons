@@ -1,0 +1,68 @@
+{
+  "name": "shopping-cart-x",
+  "category": "commerce",
+  "description": "A shopping cart with an x for removing items or a cleared cart.",
+  "aliases": [
+    "remove-from-cart",
+    "cart-remove",
+    "cart-x",
+    "clear-cart",
+    "cart-delete",
+    "empty-cart",
+    "cart-cancel",
+    "delete-from-cart"
+  ],
+  "tags": [
+    "cart",
+    "shopping",
+    "remove",
+    "delete",
+    "ecommerce",
+    "checkout"
+  ],
+  "synonyms": [
+    "remove item",
+    "delete item",
+    "clear basket",
+    "cancel order",
+    "abandoned cart",
+    "out of stock",
+    "unavailable",
+    "checkout failed",
+    "shopping",
+    "ecommerce",
+    "trolley",
+    "discard",
+    "remove product",
+    "empty basket",
+    "cart error",
+    "not available"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 2.5 H3.7 A1 1 0 0 1 4.68 3.3 L6.9 14.3 A1 1 0 0 0 7.88 15 H17.3 A1 1 0 0 0 18.25 14.3 L20.5 5 H5.02",
+      "plate": "K"
+    },
+    {
+      "d": "M10 20 A1.5 1.5 0 1 1 7 20 A1.5 1.5 0 1 1 10 20 Z M18.5 20 A1.5 1.5 0 1 1 15.5 20 A1.5 1.5 0 1 1 18.5 20 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M10.75 8.25 L14.25 11.75",
+      "plate": "S"
+    },
+    {
+      "d": "M14.25 8.25 L10.75 11.75",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M5.02 5 H20.5 L18.25 14.3 A1 1 0 0 1 17.3 15 H7.88 A1 1 0 0 1 6.9 14.3 Z",
+    "M10 20 A1.5 1.5 0 1 1 7 20 A1.5 1.5 0 1 1 10 20 Z",
+    "M18.5 20 A1.5 1.5 0 1 1 15.5 20 A1.5 1.5 0 1 1 18.5 20 Z"
+  ],
+  "cutouts": [
+    "M10.75 8.25 L14.25 11.75",
+    "M14.25 8.25 L10.75 11.75"
+  ]
+}

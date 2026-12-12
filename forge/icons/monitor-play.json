@@ -1,0 +1,57 @@
+{
+  "name": "monitor-play",
+  "category": "media",
+  "description": "A desktop monitor with a play triangle on its screen, for video playback, streaming and presentations.",
+  "aliases": [
+    "video-player",
+    "screen-play",
+    "display-play",
+    "desktop-video",
+    "video-screen",
+    "monitor-video"
+  ],
+  "synonyms": [
+    "play",
+    "video",
+    "stream",
+    "movie",
+    "watch",
+    "tutorial",
+    "presentation",
+    "webinar",
+    "course",
+    "player",
+    "youtube",
+    "media"
+  ],
+  "tags": [
+    "monitor",
+    "video",
+    "play",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M4 3.5 H20 A2 2 0 0 1 22 5.5 V14.5 A2 2 0 0 1 20 16.5 H4 A2 2 0 0 1 2 14.5 V5.5 A2 2 0 0 1 4 3.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 16.5 V21",
+      "plate": "A"
+    },
+    {
+      "d": "M8 21 H16",
+      "plate": "A"
+    },
+    {
+      "d": "M10 7.5 A0.75 0.75 0 0 1 11.14 6.86 L14.64 9.36 A0.75 0.75 0 0 1 14.64 10.64 L11.14 13.14 A0.75 0.75 0 0 1 10 12.5 Z",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 3.5 H20 A2 2 0 0 1 22 5.5 V14.5 A2 2 0 0 1 20 16.5 H4 A2 2 0 0 1 2 14.5 V5.5 A2 2 0 0 1 4 3.5 Z"
+  ],
+  "cutouts": [
+    "M5 5.5 H19 A1 1 0 0 1 20 6.5 V12.5 A1 1 0 0 1 19 13.5 H5 A1 1 0 0 1 4 12.5 V6.5 A1 1 0 0 1 5 5.5 Z M9.25 6.5 L16 10 L9.25 13.5 Z"
+  ]
+}

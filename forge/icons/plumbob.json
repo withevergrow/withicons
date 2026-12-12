@@ -1,0 +1,66 @@
+{
+  "name": "plumbob",
+  "category": "objects",
+  "description": "A tall faceted crystal, an elongated double pyramid floating above a character to mark the active player or selection.",
+  "aliases": [
+    "floating-crystal",
+    "status-crystal",
+    "player-marker",
+    "selection-gem",
+    "green-diamond",
+    "life-crystal",
+    "mood-indicator",
+    "active-player",
+    "crystal-marker",
+    "octahedron"
+  ],
+  "synonyms": [
+    "plumb bob",
+    "floating diamond",
+    "gem marker",
+    "selected character",
+    "current player",
+    "game marker",
+    "life simulation",
+    "mood",
+    "status",
+    "green crystal",
+    "faceted gem",
+    "bipyramid",
+    "indicator above head",
+    "avatar marker",
+    "you are here",
+    "spinning crystal",
+    "emerald",
+    "pointer gem"
+  ],
+  "tags": [
+    "crystal",
+    "gem",
+    "game",
+    "marker",
+    "status",
+    "selection"
+  ],
+  "paths": [
+    {
+      "d": "M12 2 L18 12.5 L12 22 L6 12.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 2 L11 13.5 L12 22",
+      "plate": "A"
+    },
+    {
+      "d": "M6 12.5 L11 13.5 L18 12.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 2 L18 12.5 L12 22 L6 12.5 Z"
+  ],
+  "cutouts": [
+    "M12 2.5 L11 13.5 L12 21.5",
+    "M6.5 12.6 L11 13.5 L17.5 12.6"
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "name": "file-box",
+  "intent": "a package page; the box hops when you reach for it",
+  "loop": {
+    "preset": "float",
+    "amount": 0.3,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "hop"
+  },
+  "parts": {
+    "A": {
+      "preset": "bounce",
+      "origin": [
+        12,
+        18.5
+      ],
+      "amount": 0.5,
+      "duration": 2.2
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "package",
+      "effect": "morph"
+    },
+    {
+      "to": "file-archive",
+      "effect": "fade"
+    },
+    {
+      "to": "file",
+      "effect": "fade"
+    }
+  ]
+}

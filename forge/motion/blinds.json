@@ -1,0 +1,52 @@
+{
+  "name": "blinds",
+  "intent": "the slats rise and fall like blinds being drawn",
+  "loop": {
+    "preset": "fill",
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 270,
+    "amount": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 90,
+      "amount": 0.8,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pass",
+      "dir": 270
+    },
+    {
+      "preset": "jelly",
+      "origin": [
+        12,
+        3.5
+      ]
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "sun",
+      "effect": "slide-up"
+    },
+    {
+      "to": "moon",
+      "effect": "slide-down"
+    },
+    {
+      "to": "blinds@solid",
+      "effect": "fade"
+    }
+  ]
+}

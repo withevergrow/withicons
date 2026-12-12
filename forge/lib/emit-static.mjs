@@ -3,7 +3,7 @@
 //   dist/svg/<style>/<name>.svg    standalone files (jsDelivr-friendly)
 //   dist/icons.json                metadata
 import { groupOfStyle } from '../tools/style-groups.mjs'
-import { cdnPkg, isAwayStyle } from './emit-core.mjs'
+import { cdnPkg, cdnDir } from './emit-core.mjs'
 import { distWriter, basePkg, writePkg, innerOf, flattenVars, countText, totalText, paletteDoc, rtlDoc, motionDoc } from './emit-core.mjs'
 
 const esc = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
@@ -13,14 +13,18 @@ export default async function emit(ctx) {
   const P = 'packages/static'
   const out = distWriter(ctx, P + '/dist')
   const styleNames = ctx.styles.map(s => s.name)
-  // the newest styles' files go to @withicons/static-plus, same paths (jsDelivr serves at most 150 MB per package)
-  const away = styleNames.filter(isAwayStyle)
+  // the newest styles' files go to @withicons/static-plus, same paths (jsDelivr serves at most 150 MB per package);
+  // OWN_WEB_STATIC_STYLES (soft3d) to their own package's dist/static/ (cdnPkg / cdnDir, emit-core.mjs)
+  const home = st => cdnPkg(st, 'static')
+  const away = styleNames.filter(st => home(st) === 'static-plus')
   const outPlus = distWriter(ctx, 'packages/static-plus/dist')
+  const writers = { static: out, 'static-plus': outPlus }
+  for (const st of styleNames) if (!writers[home(st)]) writers[home(st)] = distWriter(ctx, `packages/${home(st)}/${cdnDir(st, 'static')}`)
   let svgs = 0
   const sizes = {}
   const fileSizes = []   // standalone files of the default style, for the README
   for (const st of ctx.styles) {
-    const W = isAwayStyle(st.name) ? outPlus : out
+    const W = writers[home(st.name)]
     const symbols = []
     for (const i of ctx.icons) {
       symbols.push(`<symbol id="with-${i.name}" viewBox="0 0 24 24"${attrs(st.root)}>${innerOf(ctx, i, st.name)}</symbol>`)
@@ -38,8 +42,7 @@ export default async function emit(ctx) {
   }
   const meta = ctx.icons.map(i => ({ name: i.name, category: i.category, description: i.description, aliases: i.aliases, tags: i.tags, styles: styleNames.filter(s => i.render[s]) }))
   out.add('icons.json', JSON.stringify(meta, null, 1) + '\n')
-  await out.flush()
-  await outPlus.flush()
+  for (const w of Object.values(writers)) await w.flush()
   if (away.length) writePkg(ctx, 'static-plus', {
     ...basePkg(ctx, '@withicons/static-plus', `The ${away.length} newest with icons styles (${away.join(', ')}) as SVG sprites and standalone SVG files. Companion of @withicons/static.`, ['svg-sprite', 'static', 'cdn', 'svg-icons', ...away]),
     sideEffects: false,
@@ -81,10 +84,17 @@ ${countText(ctx)} (${totalText(ctx)} SVGs) as plain SVG: one sprite per style pl
 npm i @withicons/static
 \`\`\`
 
-${(() => { const aw = ctx.styles.map(x => x.name).filter(isAwayStyle), t = '`'; return aw.length ? `The newest styles (${aw.map(x => t + x + t).join(', ')}) live in [${t}@withicons/static-plus${t}](https://www.npmjs.com/package/@withicons/static-plus)
+${(() => {
+  const t = '`', names = ctx.styles.map(x => x.name)
+  const aw = names.filter(x => cdnPkg(x, 'static') === 'static-plus'), own = names.filter(x => !['static', 'static-plus'].includes(cdnPkg(x, 'static')))
+  const plus = aw.length ? `The newest styles (${aw.map(x => t + x + t).join(', ')}) live in [${t}@withicons/static-plus${t}](https://www.npmjs.com/package/@withicons/static-plus)
 with the same paths (jsDelivr serves at most 150 MB per package): ${t}https://cdn.jsdelivr.net/npm/@withicons/static-plus@latest/dist/svg/${aw[0]}/home.svg${t}.
-
-` : '' })()}## Single SVGs (CDN): only the icons you use
+` : ''
+  const ownDoc = own.map(x => `${t}${x}${t} lives in its own package, [${t}@withicons/${cdnPkg(x, 'static')}${t}](https://www.npmjs.com/package/@withicons/${cdnPkg(x, 'static')}), under ${t}${cdnDir(x, 'static')}/${t}:
+${t}https://cdn.jsdelivr.net/npm/@withicons/${cdnPkg(x, 'static')}@latest/${cdnDir(x, 'static')}/svg/${x}/home.svg${t}, ${t}…/${cdnDir(x, 'static')}/sprite-${x}.svg${t}.
+`).join('')
+  return plus || ownDoc ? plus + ownDoc + '\n' : ''
+})()}## Single SVGs (CDN): only the icons you use
 
 Each icon in each style is its own file, so a page downloads exactly the icons it shows (a \`${ctx.defaultStyle}\` icon is
 typically ${sizes.file} bytes):

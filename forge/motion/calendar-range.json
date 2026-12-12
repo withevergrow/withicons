@@ -1,0 +1,54 @@
+{
+  "name": "calendar-range",
+  "intent": "the range stretches across the days and settles",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      12,
+      15.5
+    ],
+    "amount": 0.25,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "zoom",
+    "origin": [
+      12,
+      15.5
+    ],
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "origin": [
+        12,
+        15.5
+      ],
+      "amount": 0.6,
+      "delay": 0.05
+    }
+  },
+  "alt": [
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "calendar-span",
+      "effect": "fade"
+    },
+    {
+      "to": "calendar",
+      "effect": "fade"
+    },
+    {
+      "to": "calendar-range@solid",
+      "effect": "scale"
+    }
+  ]
+}

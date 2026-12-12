@@ -1,0 +1,44 @@
+{
+  "name": "snail",
+  "intent": "creeps forward ever so slowly",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.5,
+    "duration": 4
+  },
+  "hover": {
+    "preset": "squish",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        9,
+        13.5
+      ],
+      "amount": 0.5
+    }
+  },
+  "alt": [
+    {
+      "preset": "breathe"
+    },
+    {
+      "preset": "pass",
+      "dir": 0,
+      "duration": 6
+    }
+  ],
+  "swap": [
+    {
+      "to": "turtle",
+      "effect": "fade"
+    },
+    {
+      "to": "snail@solid",
+      "effect": "scale"
+    }
+  ]
+}

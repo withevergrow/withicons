@@ -1,0 +1,62 @@
+{
+  "name": "cable-car",
+  "category": "maps",
+  "description": "A cabin hanging from a sloping cable, for cable cars, gondola lifts and aerial tramways.",
+  "aliases": [
+    "gondola",
+    "aerial-tramway",
+    "ropeway",
+    "cableway",
+    "ski-lift",
+    "telepherique"
+  ],
+  "synonyms": [
+    "mountain",
+    "ski",
+    "cable",
+    "ride",
+    "alps",
+    "sightseeing",
+    "transport",
+    "tourism",
+    "funicular",
+    "ski resort",
+    "hiking",
+    "aerial lift"
+  ],
+  "tags": [
+    "transport",
+    "mountain",
+    "cable",
+    "travel",
+    "ride"
+  ],
+  "paths": [
+    {
+      "d": "M2 6 L22 2",
+      "plate": "A"
+    },
+    {
+      "d": "M12 4 V8.5",
+      "plate": "A"
+    },
+    {
+      "d": "M7.5 8.5 H16.5 A2.5 2.5 0 0 1 19 11 V17.5 A2.5 2.5 0 0 1 16.5 20 H7.5 A2.5 2.5 0 0 1 5 17.5 V11 A2.5 2.5 0 0 1 7.5 8.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8.5 11 H15.5 A1 1 0 0 1 16.5 12 V13.5 A1 1 0 0 1 15.5 14.5 H8.5 A1 1 0 0 1 7.5 13.5 V12 A1 1 0 0 1 8.5 11 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M12 11 V14.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M7.5 8.5 H16.5 A2.5 2.5 0 0 1 19 11 V17.5 A2.5 2.5 0 0 1 16.5 20 H7.5 A2.5 2.5 0 0 1 5 17.5 V11 A2.5 2.5 0 0 1 7.5 8.5 Z"
+  ],
+  "cutouts": [
+    "M8.5 11 H15.5 A1 1 0 0 1 16.5 12 V13.5 A1 1 0 0 1 15.5 14.5 H8.5 A1 1 0 0 1 7.5 13.5 V12 A1 1 0 0 1 8.5 11 Z"
+  ]
+}

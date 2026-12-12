@@ -1,0 +1,72 @@
+{
+  "name": "calendar-fold",
+  "category": "time",
+  "description": "A calendar page with a folded corner like a tear-off sheet.",
+  "aliases": [
+    "calendar-page",
+    "calendar-sheet",
+    "page-curl-calendar",
+    "tear-off-calendar",
+    "calendar-note",
+    "date-page",
+    "agenda-page"
+  ],
+  "tags": [
+    "calendar",
+    "page",
+    "date",
+    "schedule",
+    "fold",
+    "paper"
+  ],
+  "synonyms": [
+    "calendar page",
+    "day page",
+    "agenda",
+    "planner",
+    "date",
+    "schedule",
+    "diary",
+    "tear off",
+    "paper calendar",
+    "turn the page",
+    "next day",
+    "note",
+    "memo",
+    "appointment",
+    "organiser",
+    "organizer",
+    "folded corner",
+    "page curl",
+    "daily"
+  ],
+  "paths": [
+    {
+      "d": "M5 5 H19 A2 2 0 0 1 21 7 V15 L15 21 H5 A2 2 0 0 1 3 19 V7 A2 2 0 0 1 5 5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3 10 H21",
+      "plate": "K"
+    },
+    {
+      "d": "M8 3 V7",
+      "plate": "A"
+    },
+    {
+      "d": "M16 3 V7",
+      "plate": "A"
+    },
+    {
+      "d": "M21 15 H17 A2 2 0 0 0 15 17 V21",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5 5 H19 A2 2 0 0 1 21 7 V15 L15 21 H5 A2 2 0 0 1 3 19 V7 A2 2 0 0 1 5 5 Z"
+  ],
+  "cutouts": [
+    "M5 10 H19",
+    "M19.5 15 H17 A2 2 0 0 0 15 17 V19.5"
+  ]
+}

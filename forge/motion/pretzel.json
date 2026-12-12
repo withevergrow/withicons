@@ -1,0 +1,35 @@
+{
+  "name": "pretzel",
+  "intent": "the twisted knot rocks and flips like a fresh bake",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.35,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "flip",
+    "duration": 1
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "turn-once"
+    }
+  ],
+  "swap": [
+    {
+      "to": "pretzel@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "croissant",
+      "effect": "fade"
+    }
+  ]
+}

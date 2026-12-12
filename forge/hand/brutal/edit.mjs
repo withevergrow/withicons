@@ -1,57 +1,61 @@
-// forge/hand/brutal/edit.mjs — a pink page open at its top-right corner and a real pencil writing into it: yellow body,
-// blue eraser cap behind an ink band and a solid ink nib, casting its own hard shadow onto the page (the same pencil as
-// the brutal pencil icon). Replaces the generated drawing, whose pencil was a plain yellow capsule with a thin ink seam,
-// so at 16px it read as a yellow slash on a pink box rather than a pencil.
-// House recipe: 2.2 ink outline, flat fills, hard ink shadow down-right. Roles: pencil c1, page c2, eraser c3, ink.
-// Motion: pencil wm-k (the spec sways the whole icon on the nib at 9 15), page wm-a (parts.A), shadows wm-shadow.
-import { K } from '../../styles/_brutal-core.mjs'
+// forge/hand/brutal/edit.mjs — a pink note pad with a yellow pencil laid across its top-right corner, tip resting inside the pad,
+// blue eraser outside; the pencil casts its hard shadow on the pad, and both sit on the paper keyline so the outlines
+// survive on dark pages (the previous drawing had no keyline and a cramped pencil). Motion: the pencil is parts.A
+// (wm-a, sways about its tip at 9 15), the pad wm-k.
 
-const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
-const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)', C3 = 'var(--with-brutal-c3, #4D7CFE)'
-const W = K.W, O = K.OFF, S = K.SHIFT
-const f = n => +n.toFixed(2)
-const AR = { M: 2, L: 2, A: 7, H: 1, V: 1, Z: 0 }
-function sh(d, dx, dy) {
+const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
+const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
+const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
+const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
+const f = n => +(+n).toFixed(2)
+// move an absolute M L C Q A H V Z path by (dx, dy)
+function mv(d, dx, dy) {
   let out = ''
-  for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
-    const n = (args.match(/-?\d*\.?\d+/g) || []).map(Number), k = AR[cmd]
-    out += cmd
-    for (let i = 0; i < n.length; i++) {
-      const j = k ? i % k : 0
-      let v = n[i]
-      if (cmd === 'H') v += dx
-      else if (cmd === 'V') v += dy
-      else if (cmd === 'A') { if (j === 5) v += dx; if (j === 6) v += dy }
-      else v += j % 2 ? dy : dx
-      out += (i ? ' ' : '') + f(v)
+  for (const [, c, a] of d.matchAll(/([MLCQAHVZ])([^MLCQAHVZ]*)/g)) {
+    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+    out += c + n.map((v, i) => {
+      if (c === 'H') return f(v + dx)
+      if (c === 'V') return f(v + dy)
+      if (c === 'A') { const j = i % 7; return j === 5 ? f(v + dx) : j === 6 ? f(v + dy) : v }
+      return f(v + (i % 2 ? dy : dx))
+    }).join(' ')
+  }
+  return out
+}
+const LJ = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
+const put = (s, o, a) => s.c ? ['circle', { cx: f(s.c[0] + o), cy: f(s.c[1] + o), r: s.c[2], ...a }] : ['path', { d: mv(s.d, o, o), ...a }]
+const weight = s => s.line || (s.w ?? W)
+const under = s => s.cls && s.cls !== 'wm-k' ? s.cls : 'wm-shadow'
+// house recipe, as the generated brutal icons: a paper keyline under object + shadow (keeps the ink edge on dark pages),
+// then per group the hard ink shadows down-right, then the flat fills ringed in ink. A shape is {d | c:[x,y,r]} with
+// fill, or line (an open ink stroke of that weight); inner shapes (details on a body) get no halo and no shadow,
+// flat ones no shadow; echo swaps the ink shadow for a colour echo (thin line work, as on sun)
+function build(groups) {
+  const out = [], all = groups.flat()
+  for (const s of all) if (!s.inner) for (const o of s.flat ? [S] : [S + O, S]) {
+    out.push(put(s, o, { fill: s.line ? 'none' : PAPER, stroke: PAPER, 'stroke-width': f(weight(s) + HALO), ...LJ, class: under(s) }))
+  }
+  for (const g of groups) {
+    for (const s of g) if (!s.inner && !s.flat) out.push(put(s, S + O, { fill: s.line ? 'none' : s.echo || INK, stroke: s.echo || INK, 'stroke-width': weight(s), ...LJ, class: under(s) }))
+    for (const s of g) {
+      const a = { fill: s.line ? 'none' : s.fill }
+      if (weight(s) > 0) Object.assign(a, { stroke: s.stroke || INK, 'stroke-width': weight(s), ...LJ })
+      a.class = s.cls || 'wm-k'
+      out.push(put(s, S, a))
     }
   }
   return out
 }
-const at = d => sh(d, S, S), sd = d => sh(d, S + O, S + O)
-
-// skeleton space. The pencil's axis runs from the nib (9 15) to the cap centre (18.9 5.1), half-width 2.5.
-const PENCIL = 'M9 15 L10.06 10.4 L17.13 3.33 A2.5 2.5 0 0 1 20.67 6.87 L13.6 13.94 Z'
-const CAP = 'M15.72 4.74 L17.13 3.33 A2.5 2.5 0 0 1 20.67 6.87 L19.26 8.28 Z'
-const NIB = 'M9 15 L10.06 10.4 L13.6 13.94 Z'
-const BAND = 'M15.72 4.74 L19.26 8.28'
-// the page: its outline runs into the pencil's outline at both ends and its colour closes under the pencil body, so the
-// pencil lies on the page (no moat: in this style a moat fills with the page's shadow and rings the pencil in black)
-const PAGE = 'M12.5 5 H5 A2 2 0 0 0 3 7 V19 A2 2 0 0 0 5 21 H17 A2 2 0 0 0 19 19 V11.5'
-const PAGE_FILL = 'M12.5 5 H5 A2 2 0 0 0 3 7 V19 A2 2 0 0 0 5 21 H17 A2 2 0 0 0 19 19 V11.5 L15.5 8.5 Z'
-
+const poly = pts => 'M' + pts.map(p => f(p[0]) + ' ' + f(p[1])).join('L') + 'Z'
+const TIP = [9.5, 14.5], U = [Math.SQRT1_2, -Math.SQRT1_2], N = [Math.SQRT1_2, Math.SQRT1_2], HW = 2.1
+const P = (t, v) => [TIP[0] + U[0] * t + N[0] * v, TIP[1] + U[1] * t + N[1] * v]
+const q = p => f(p[0]) + ' ' + f(p[1])
+const BODY = poly([P(0, 0), P(3.2, HW), P(10, HW), P(10, -HW), P(3.2, -HW)])
+const CAP = 'M' + q(P(10, HW)) + 'L' + q(P(11.6, HW)) + 'A' + HW + ' ' + HW + ' 0 0 0 ' + q(P(11.6, -HW)) + 'L' + q(P(10, -HW)) + 'Z'
+const PAD = 'M5.5 5.5H13.5A2.5 2.5 0 0 1 16 8V17A2.5 2.5 0 0 1 13.5 19.5H5.5A2.5 2.5 0 0 1 3 17V8A2.5 2.5 0 0 1 5.5 5.5Z'
 export default function render() {
-  const line = { stroke: INK, 'stroke-width': W, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
-  return [
-    ['path', { d: sd(PAGE_FILL), fill: INK, class: 'wm-shadow' }],
-    ['path', { d: sd(PAGE), fill: 'none', ...line, class: 'wm-shadow' }],
-    ['path', { d: at(PAGE_FILL), fill: C2, class: 'wm-a' }],
-    ['path', { d: at(PAGE), fill: 'none', ...line, class: 'wm-a' }],
-    ['path', { d: sd(PENCIL), fill: INK, ...line, class: 'wm-shadow' }],
-    ['path', { d: at(PENCIL), fill: C1, class: 'wm-k' }],
-    ['path', { d: at(CAP), fill: C3, class: 'wm-k' }],
-    ['path', { d: at(NIB), fill: INK, class: 'wm-k' }],
-    ['path', { d: at(BAND), fill: 'none', ...line, 'stroke-width': 1.9, class: 'wm-k' }],
-    ['path', { d: at(PENCIL), fill: 'none', ...line, class: 'wm-k' }],
-  ]
+  return build([
+    [{ d: PAD, fill: C2 }],
+    [{ d: BODY, fill: C1, cls: 'wm-a' }, { d: CAP, fill: C3, cls: 'wm-a' }],
+  ])
 }

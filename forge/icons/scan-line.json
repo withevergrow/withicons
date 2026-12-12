@@ -1,0 +1,60 @@
+{
+  "name": "scan-line",
+  "category": "actions",
+  "description": "Four scan corners with a laser line sweeping right across the frame, for scanning in progress and document capture.",
+  "aliases": [
+    "scan-beam",
+    "scanning",
+    "laser-scan",
+    "scanner-line",
+    "scan-progress",
+    "sweep-scan",
+    "scan-laser"
+  ],
+  "synonyms": [
+    "scan",
+    "scanner",
+    "laser",
+    "capture",
+    "sweep",
+    "reading",
+    "barcode reader",
+    "document capture",
+    "in progress",
+    "detect",
+    "ocr",
+    "photocopy",
+    "document scan"
+  ],
+  "tags": [
+    "scan",
+    "line",
+    "laser",
+    "capture",
+    "frame"
+  ],
+  "paths": [
+    {
+      "d": "M3 7.5 V5 A2 2 0 0 1 5 3 H7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M16.5 3 H19 A2 2 0 0 1 21 5 V7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M21 16.5 V19 A2 2 0 0 1 19 21 H16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 21 H5 A2 2 0 0 1 3 19 V16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M2 12 H22",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

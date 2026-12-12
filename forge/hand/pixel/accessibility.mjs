@@ -1,5 +1,5 @@
-// forge/hand/pixel/accessibility.mjs: the universal-access figure on a blue disc in an ink ring: round head, wide-open arms, torso and legs splayed in a V (light figure, wm-a).
-// Legend: # ring ink, o disc (c2), s disc shade, w shine, A figure (tint, wm-a).
+// forge/hand/pixel/accessibility.mjs: the universal-access figure on a tone disc in an ink ring, like the style's other badge icons: round head, wide-open arms, torso and legs splayed in a V (ink figure, wm-a); replaces the loud blue disc.
+// Legend: # ring ink, o disc (tone), s disc shade, w shine, A figure (ink, wm-a).
 const SPAN = { 3: [9, 14], 4: [7, 16], 5: [5, 18], 6: [5, 18], 7: [4, 19], 8: [4, 19], 9: [3, 20], 10: [3, 20], 11: [3, 20], 12: [3, 20], 13: [3, 20], 14: [3, 20], 15: [4, 19], 16: [4, 19], 17: [5, 18], 18: [5, 18], 19: [7, 16], 20: [9, 14] }
 // figure cells: [y, x0, x1]
 const FIG = [
@@ -31,10 +31,10 @@ for (const [x, y] of ink) g[y][x] = '#'
 
 const F = 'var(--with-pixel-fill, currentColor)'
 const LAYERS = [
-  ['o', { fill: 'var(--with-pixel-c2, #4F9BE8)' }],
-  ['s', { fill: 'var(--with-pixel-shadow, #2F6CB5)' }],
+  ['o', { fill: F, 'fill-opacity': '0.28' }],
+  ['s', { fill: F, 'fill-opacity': '0.55' }],
   ['#', {}],
-  ['A', { fill: 'var(--with-pixel-tint, #FFFFFF)', class: 'wm-a' }],
+  ['A', { class: 'wm-a' }],
   ['w', { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-shine' }],
 ]
 

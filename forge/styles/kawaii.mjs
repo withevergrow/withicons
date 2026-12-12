@@ -13,7 +13,8 @@
 //   --with-kawaii-blush #FF6F9C, --with-kawaii-shine #FFFFFF, --with-kawaii-accent #FF5C9A (hearts),
 //   --with-kawaii-sparkle #FFB627, --with-kawaii-face (eyes and mouth, defaults to currentColor).
 // Bodies are laid at 55-72% opacity: soft pastels on white, jewel tones on dark.
-// Per-icon expression / position / colour: ./_kawaii-tune.mjs.
+// Per-icon expression / position / colour: ./_kawaii-tune.mjs. The outline is INK (2.2) on simple drawings and
+// thins (to 1.5 at least) on busy ones so gaps stay open and every pastel region shows: ./_kawaii-weight.mjs.
 import { render as renderCore, INK } from './_kawaii-core.mjs'
 import { kawaiiSnowman } from './_kawaii-snowman.mjs'
 import { kawaiiDragon } from './_kawaii-dragon.mjs'

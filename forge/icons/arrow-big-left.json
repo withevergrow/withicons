@@ -1,0 +1,44 @@
+{
+  "name": "arrow-big-left",
+  "category": "arrows",
+  "description": "A wide block arrow pointing left, for a bold back step, previous and moving left.",
+  "aliases": [
+    "block-arrow-left",
+    "thick-arrow-left",
+    "big-left",
+    "fat-arrow-left",
+    "heavy-arrow-left",
+    "arrow-fat-left",
+    "solid-arrow-left",
+    "big-back"
+  ],
+  "synonyms": [
+    "left",
+    "back",
+    "previous",
+    "go back",
+    "west",
+    "rewind",
+    "return",
+    "move left",
+    "prior",
+    "backward"
+  ],
+  "tags": [
+    "arrow",
+    "left",
+    "back",
+    "direction",
+    "emphasis"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 12 L11.5 3 V8.5 H19.5 A1.5 1.5 0 0 1 21 10 V14 A1.5 1.5 0 0 1 19.5 15.5 H11.5 V21 Z",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M2.5 12 L11.5 3 V8.5 H19.5 A1.5 1.5 0 0 1 21 10 V14 A1.5 1.5 0 0 1 19.5 15.5 H11.5 V21 Z"
+  ],
+  "cutouts": []
+}

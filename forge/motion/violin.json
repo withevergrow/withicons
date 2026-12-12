@@ -1,0 +1,40 @@
+{
+  "name": "violin",
+  "intent": "the violin sways like it is being played",
+  "loop": {
+    "preset": "sway",
+    "origin": [
+      12,
+      21
+    ],
+    "amount": 0.7,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "wiggle",
+    "amount": 0.7
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "rock",
+      "origin": [
+        12,
+        21
+      ]
+    },
+    {
+      "preset": "turn-once"
+    }
+  ],
+  "swap": [
+    {
+      "to": "guitar",
+      "effect": "morph"
+    },
+    {
+      "to": "music-note",
+      "effect": "fade"
+    }
+  ]
+}

@@ -2,7 +2,9 @@
 // few blunt spikes, under a cluster of three pink berries, every shape ringed in ink with one hard ink shadow. Replaces
 // the generated drawing, where the leaves and berries merged into one black triangle. Roles: leaves c4, berries c2,
 // outline + shadow ink. Motion: leaves wm-k, berries wm-a (the spec pulses parts.A about 12 7), shadow wm-shadow.
-import { K } from '../../styles/_brutal-core.mjs'
+import { K as K0 } from '../../styles/_brutal-core.mjs'
+// thinner ink and a shorter hard shadow than the generated recipe, so the colour fields stay readable
+const K = { ...K0, W: 1.4, SHIFT: -0.45, OFF: 0.9, BOFF: 0.7, TUBE: 3.6, CORE: 1.8 }
 
 const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
 const pal = (k, hex) => `var(--with-brutal-${k}, ${hex})`

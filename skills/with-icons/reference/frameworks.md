@@ -283,9 +283,11 @@ Single files on the CDN (`<img>` renders black because it cannot use currentColo
 ```
 https://cdn.jsdelivr.net/npm/@withicons/static@latest/dist/svg/<style>/<name>.svg        older styles (line … coquette)
 https://cdn.jsdelivr.net/npm/@withicons/static-plus@latest/dist/svg/<style>/<name>.svg   newer styles (table below)
+https://cdn.jsdelivr.net/npm/@withicons/soft3d@latest/dist/static/svg/soft3d/<name>.svg  soft3d
 ```
 
-The newer styles' sprites (`sprite-clay.svg`, `sprite-christmas.svg` …) are in `@withicons/static-plus` (`npm i @withicons/static-plus`).
+The newer styles' sprites (`sprite-clay.svg`, `sprite-christmas.svg` …) are in `@withicons/static-plus` (`npm i @withicons/static-plus`);
+soft3d's is in `@withicons/soft3d` (`dist/static/sprite-soft3d.svg`).
 Every style as one zip of SVGs with an offline viewer: `https://withicons.com/downloads/with-icons-<style>.zip`.
 
 `dist/icons.json` lists every icon (name, category, description, aliases, tags, styles).
@@ -324,7 +326,7 @@ toSvg(solid.home, 'solid', { size: 32, title: 'Home' })  // '<svg ...>'
 
 <!-- packages:start -->
 The newest styles' files live in companion packages (jsDelivr serves at most 150 MB per package). The framework packages
-(react, vue, svelte, angular, solid) hold every style. `@withicons/web` installs `@withicons/web-plus` and loads it by itself (CDN or bundler), and the classes loader and runtime find the class companions by themselves,
+(react, vue, svelte, angular, solid) hold every style. `@withicons/web` installs `@withicons/web-plus` and `@withicons/soft3d` and loads them by itself (CDN or bundler), and the classes loader and runtime find the class companions by themselves,
 so pages never name a companion. Name one only for direct file URLs, `@withicons/core` node imports or self-hosting.
 The two SVG columns hold the same standalone files (colours baked in): take files and sprites from the static package,
 node data for `toSvg` from the core companion.
@@ -332,7 +334,6 @@ node data for `toSvg` from the core companion.
 | style | SVG files + IconNode data | prebuilt SVG + sprites | CSS class files |
 |---|---|---|---|
 | `glass` | `@withicons/core` (`dist/svg/glass/<name>.svg`, import `@withicons/core/nodes/glass`) | `@withicons/static` (`dist/svg/glass/<name>.svg`, `dist/sprite-glass.svg`) | `@withicons/classes-plus` (`dist/glass/<name>.css`) |
-| `skeuo` | `@withicons/core` (`dist/svg/skeuo/<name>.svg`, import `@withicons/core/nodes/skeuo`) | `@withicons/static` (`dist/svg/skeuo/<name>.svg`, `dist/sprite-skeuo.svg`) | `@withicons/classes-plus` (`dist/skeuo/<name>.css`) |
 | `gothic` | `@withicons/core` (`dist/svg/gothic/<name>.svg`, import `@withicons/core/nodes/gothic`) | `@withicons/static` (`dist/svg/gothic/<name>.svg`, `dist/sprite-gothic.svg`) | `@withicons/classes-plus` (`dist/gothic/<name>.css`) |
 | `clay` | `@withicons/core-plus` (`dist/svg/clay/<name>.svg`, import `@withicons/core-plus/nodes/clay`) | `@withicons/static-plus` (`dist/svg/clay/<name>.svg`, `dist/sprite-clay.svg`) | `@withicons/classes-plus` (`dist/clay/<name>.css`) |
 | `bento` | `@withicons/core-plus` (`dist/svg/bento/<name>.svg`, import `@withicons/core-plus/nodes/bento`) | `@withicons/static-plus` (`dist/svg/bento/<name>.svg`, `dist/sprite-bento.svg`) | `@withicons/classes-plus` (`dist/bento/<name>.css`) |
@@ -340,7 +341,7 @@ node data for `toSvg` from the core companion.
 | `dock` | `@withicons/core-plus` (`dist/svg/dock/<name>.svg`, import `@withicons/core-plus/nodes/dock`) | `@withicons/static-plus` (`dist/svg/dock/<name>.svg`, `dist/sprite-dock.svg`) | `@withicons/classes-plus` (`dist/dock/<name>.css`) |
 | `liquid` | `@withicons/core-plus` (`dist/svg/liquid/<name>.svg`, import `@withicons/core-plus/nodes/liquid`) | `@withicons/static-plus` (`dist/svg/liquid/<name>.svg`, `dist/sprite-liquid.svg`) | `@withicons/classes-plus` (`dist/liquid/<name>.css`) |
 | `chrome` | `@withicons/core-plus` (`dist/svg/chrome/<name>.svg`, import `@withicons/core-plus/nodes/chrome`) | `@withicons/static-plus` (`dist/svg/chrome/<name>.svg`, `dist/sprite-chrome.svg`) | `@withicons/classes-plus` (`dist/chrome/<name>.css`) |
-| `soft3d` | `@withicons/soft3d` (`dist/svg/soft3d/<name>.svg`, import `@withicons/soft3d`) | `@withicons/static-plus` (`dist/svg/soft3d/<name>.svg`, `dist/sprite-soft3d.svg`) | `@withicons/soft3d` (`dist/classes/soft3d/<name>.css`) |
+| `soft3d` | `@withicons/soft3d` (`dist/svg/soft3d/<name>.svg`, import `@withicons/soft3d`) | `@withicons/soft3d` (`dist/static/svg/soft3d/<name>.svg`, `dist/static/sprite-soft3d.svg`) | `@withicons/soft3d` (`dist/classes/soft3d/<name>.css`) |
 | `brutal` | `@withicons/core-plus` (`dist/svg/brutal/<name>.svg`, import `@withicons/core-plus/nodes/brutal`) | `@withicons/static-plus` (`dist/svg/brutal/<name>.svg`, `dist/sprite-brutal.svg`) | `@withicons/classes-plus` (`dist/brutal/<name>.css`) |
 | `utsav` | `@withicons/holiday` (`dist/svg/utsav/<name>.svg`, import `@withicons/holiday/nodes/utsav`) | `@withicons/static-plus` (`dist/svg/utsav/<name>.svg`, `dist/sprite-utsav.svg`) | `@withicons/holiday` (`dist/classes/utsav/<name>.css`) |
 | `rangoli` | `@withicons/holiday` (`dist/svg/rangoli/<name>.svg`, import `@withicons/holiday/nodes/rangoli`) | `@withicons/static-plus` (`dist/svg/rangoli/<name>.svg`, `dist/sprite-rangoli.svg`) | `@withicons/holiday` (`dist/classes/rangoli/<name>.css`) |
@@ -349,19 +350,19 @@ node data for `toSvg` from the core companion.
 | `lunar` | `@withicons/holiday` (`dist/svg/lunar/<name>.svg`, import `@withicons/holiday/nodes/lunar`) | `@withicons/static-plus` (`dist/svg/lunar/<name>.svg`, `dist/sprite-lunar.svg`) | `@withicons/holiday` (`dist/classes/lunar/<name>.css`) |
 | `valentine` | `@withicons/holiday` (`dist/svg/valentine/<name>.svg`, import `@withicons/holiday/nodes/valentine`) | `@withicons/static-plus` (`dist/svg/valentine/<name>.svg`, `dist/sprite-valentine.svg`) | `@withicons/holiday` (`dist/classes/valentine/<name>.css`) |
 
-CDN file URL of any style: `https://cdn.jsdelivr.net/npm/@withicons/<package>@latest/dist/svg/<style>/<name>.svg` with the package from this table (`static` / `core` for the styles not listed).
+CDN file URL of any style: `https://cdn.jsdelivr.net/npm/@withicons/<package>@latest/<folder>/svg/<style>/<name>.svg` with the package and folder from this table (`static` / `core` and `dist` for the styles not listed).
 
 In short, by package (every other style is in `@withicons/core`, `@withicons/static` and `@withicons/classes`):
 
 - `@withicons/core-plus`: SVG files and node data of `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`
-- `@withicons/soft3d`: SVG files and node data of `soft3d`
+- `@withicons/soft3d`: SVG files and node data of `soft3d`; prebuilt SVGs and sprites (`dist/static/sprite-<style>.svg`, `dist/static/svg/`) of `soft3d`; `<with-icon>` data (`dist/web/`, installed and loaded by `@withicons/web`) of `soft3d`
 - `@withicons/holiday`: SVG files and node data of `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`
-- `@withicons/static-plus`: prebuilt SVGs and sprites (`dist/sprite-<style>.svg`) of `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `soft3d`, `brutal`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`
-- `@withicons/classes-plus`: CSS class files of `glass`, `skeuo`, `gothic`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`
+- `@withicons/static-plus`: prebuilt SVGs and sprites (`dist/sprite-<style>.svg`) of `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`
+- `@withicons/classes-plus`: CSS class files of `glass`, `gothic`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `brutal`
 - `@withicons/soft3d` also: CSS class files of `soft3d` (`dist/classes/`)
 - `@withicons/holiday` also: CSS class files of `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine` (`dist/classes/`)
 
-Sprite URL: `https://cdn.jsdelivr.net/npm/@withicons/<static or static-plus>@latest/dist/sprite-<style>.svg` (e.g. `…/@withicons/static-plus@latest/dist/sprite-soft3d.svg`). Download it and serve it from your own origin: browsers block a cross-origin `<use href>`.
+Sprite URL: `https://cdn.jsdelivr.net/npm/@withicons/<package>@latest/<folder>/sprite-<style>.svg` with the static package and folder from this table (e.g. `…/@withicons/static-plus@latest/dist/sprite-clay.svg`, `…/@withicons/soft3d@latest/dist/static/sprite-soft3d.svg`). Download it and serve it from your own origin: browsers block a cross-origin `<use href>`.
 <!-- packages:end -->
 
 `resolve` throws `WITH_AMBIGUOUS_ICON` (see `err.candidates`) or `WITH_UNKNOWN_ICON` (see `err.suggestions`).

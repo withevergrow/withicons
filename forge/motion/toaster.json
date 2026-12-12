@@ -1,0 +1,55 @@
+{
+  "name": "toaster",
+  "intent": "the toast pops up out of the toaster",
+  "loop": {
+    "preset": "breathe",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.3,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "pop-up"
+  },
+  "parts": {
+    "A": {
+      "preset": "bounce",
+      "origin": [
+        12,
+        10
+      ],
+      "amount": 0.6,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "press"
+    },
+    {
+      "preset": "jelly",
+      "origin": [
+        12,
+        20
+      ]
+    },
+    {
+      "preset": "shake",
+      "amount": 0.4
+    }
+  ],
+  "swap": [
+    {
+      "to": "bread",
+      "effect": "slide-up"
+    },
+    {
+      "to": "toaster@solid",
+      "effect": "scale"
+    }
+  ]
+}

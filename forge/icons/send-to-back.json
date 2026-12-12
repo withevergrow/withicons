@@ -1,0 +1,59 @@
+{
+  "name": "send-to-back",
+  "category": "actions",
+  "description": "Two squares layered in front of a square tucked behind them, for send to back and lowering a layer.",
+  "aliases": [
+    "send-backward",
+    "move-to-back",
+    "layer-to-back",
+    "arrange-back",
+    "lower-layer",
+    "layer-down",
+    "to-back",
+    "back-layer",
+    "z-index-down"
+  ],
+  "synonyms": [
+    "arrange",
+    "layer order",
+    "stacking order",
+    "behind",
+    "z order",
+    "lower",
+    "background",
+    "overlap",
+    "depth",
+    "layers",
+    "move backward"
+  ],
+  "tags": [
+    "layers",
+    "arrange",
+    "order",
+    "back",
+    "design"
+  ],
+  "paths": [
+    {
+      "d": "M5 3 H9 A2 2 0 0 1 11 5 V9 A2 2 0 0 1 9 11 H5 A2 2 0 0 1 3 9 V5 A2 2 0 0 1 5 3 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M15 13 H19 A2 2 0 0 1 21 15 V19 A2 2 0 0 1 19 21 H15 A2 2 0 0 1 13 19 V15 A2 2 0 0 1 15 13 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M13 7 H15 A2 2 0 0 1 17 9 V11",
+      "plate": "A"
+    },
+    {
+      "d": "M11 17 H9 A2 2 0 0 1 7 15 V13",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5 3 H9 A2 2 0 0 1 11 5 V9 A2 2 0 0 1 9 11 H5 A2 2 0 0 1 3 9 V5 A2 2 0 0 1 5 3 Z",
+    "M15 13 H19 A2 2 0 0 1 21 15 V19 A2 2 0 0 1 19 21 H15 A2 2 0 0 1 13 19 V15 A2 2 0 0 1 15 13 Z"
+  ],
+  "cutouts": []
+}

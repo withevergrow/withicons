@@ -1,0 +1,35 @@
+{
+  "name": "map-pin-house",
+  "intent": "the home pin bobs to mark where you live",
+  "loop": {
+    "preset": "float",
+    "amount": 0.6
+  },
+  "hover": {
+    "preset": "bounce"
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "map-pin",
+      "effect": "fade"
+    },
+    {
+      "to": "home",
+      "effect": "morph"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "pop",
+      "amount": 0.8
+    }
+  }
+}

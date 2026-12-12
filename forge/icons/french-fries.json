@@ -1,0 +1,50 @@
+{
+  "name": "french-fries",
+  "category": "food",
+  "description": "A carton of French fries, for fast food, side orders, snacks and takeaway.",
+  "aliases": [
+    "fries",
+    "chips",
+    "french-fry",
+    "potato-fries",
+    "fries-box",
+    "frites",
+    "side-order"
+  ],
+  "tags": [
+    "food",
+    "fast-food",
+    "snack",
+    "takeaway"
+  ],
+  "paths": [
+    {
+      "d": "M4.5 10 C9 12 15 12 19.5 10 L17.75 20 A1.75 1.75 0 0 1 16 21.5 H8 A1.75 1.75 0 0 1 6.25 20 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M8 10.75 L7 4 M12 11.5 V2.5 M16 10.75 L17 4",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4.5 10 C9 12 15 12 19.5 10 L17.75 20 A1.75 1.75 0 0 1 16 21.5 H8 A1.75 1.75 0 0 1 6.25 20 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "french fries",
+    "potato",
+    "potatoes",
+    "fast food",
+    "junk food",
+    "takeaway",
+    "takeout",
+    "drive thru",
+    "side",
+    "fish and chips",
+    "snack",
+    "burger meal",
+    "combo",
+    "fried"
+  ]
+}

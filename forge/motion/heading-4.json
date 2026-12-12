@@ -1,0 +1,32 @@
+{
+  "name": "heading-4",
+  "intent": "the heading pops in like it was just applied",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.5
+  },
+  "hover": {
+    "preset": "pop"
+  },
+  "alt": [
+    {
+      "preset": "type"
+    }
+  ],
+  "swap": [
+    {
+      "to": "heading-3",
+      "effect": "slide-down"
+    },
+    {
+      "to": "heading",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "S": {
+      "preset": "pop",
+      "amount": 1.2
+    }
+  }
+}

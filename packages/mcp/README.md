@@ -1,10 +1,10 @@
 # @withicons/mcp
 
-An [MCP](https://modelcontextprotocol.io) server for **with icons** — 1000 MIT icons, each drawn in 34 styles
+An [MCP](https://modelcontextprotocol.io) server for **with icons** — 1200 MIT icons, each drawn in 34 styles
 (line, solid, duo, gloss, engrave, blueprint, sketch, glass, kawaii, sticker, pixel, retro, luxe, bauhaus, skeuo, anime, gothic, pastel, coquette, plush, clay, bento, suite, dock, liquid, chrome, soft3d, brutal, utsav, rangoli, halloween, christmas, lunar, valentine). Your AI assistant can search icons in plain English
 ("throw away", "settigns", "money", "cute heart", "8-bit star") and get paste-ready SVG, React, Vue, Svelte, Angular,
 Solid, web-component, CSS-class or data-URI code, plus animation code for the optional `@withicons/motion` package
-(1000 icons have a tuned animation; every icon can use any preset), every icon's 20-30 hand-picked colour
+(1200 icons have a tuned animation; every icon can use any preset), every icon's 20-30 hand-picked colour
 palettes for the multi-colour styles, a style recommender (`recommend_styles`: "Diwali sale banner", "avatar picker for
 a kids app", "AI landing page" -> the best styles with packages, snippets, presets and palettes), and **files**: SVG, PNG, PDF, PowerPoint, Word, Lottie, app assets and animated
 GIF / APNG / SVG / PowerPoint for slides and docs (`export_icon`).

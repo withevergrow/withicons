@@ -4,11 +4,13 @@
 // House recipe: 2.2 ink outline, flat fills, hard ink shadow down-right; the bust's rim is a touch lighter (1.8) so the
 // small pink fields stay open at 16px. Roles: cover c1, person c2, ink var(--with-brutal-ink, #16130F).
 // Motion: book wm-k, person wm-a (the spec nods parts.A about 11 12), shadow wm-shadow.
-import { K } from '../../styles/_brutal-core.mjs'
+import { K as K0 } from '../../styles/_brutal-core.mjs'
+// thinner ink and a shorter hard shadow than the generated recipe, so the colour fields stay readable
+const K = { ...K0, W: 1.4, SHIFT: -0.45, OFF: 0.9, BOFF: 0.7, TUBE: 3.6, CORE: 1.8 }
 
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
-const W = K.W, O = K.OFF, S = K.SHIFT, WP = 1.8
+const W = K.W, O = K.OFF, S = K.SHIFT, WP = 1.15
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, A: 7, H: 1, V: 1, Z: 0 }
 function sh(d, dx, dy) {

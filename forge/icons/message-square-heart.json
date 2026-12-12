@@ -1,0 +1,56 @@
+{
+  "name": "message-square-heart",
+  "category": "communication",
+  "description": "A square speech bubble with a heart inside, for loving comments, likes on a reply and kind feedback.",
+  "aliases": [
+    "comment-heart",
+    "heart-comment",
+    "love-comment",
+    "liked-comment",
+    "chat-box-heart",
+    "square-bubble-heart",
+    "message-box-heart",
+    "kind-comment",
+    "heart-reply"
+  ],
+  "synonyms": [
+    "like",
+    "love",
+    "favourite",
+    "favorite",
+    "appreciation",
+    "thank you",
+    "kudos",
+    "positive feedback",
+    "valentine",
+    "love note",
+    "sweet message",
+    "support",
+    "care",
+    "react",
+    "reaction"
+  ],
+  "tags": [
+    "chat",
+    "comment",
+    "heart",
+    "love",
+    "like"
+  ],
+  "paths": [
+    {
+      "d": "M3 21 V5.5 A2 2 0 0 1 5 3.5 H19 A2 2 0 0 1 21 5.5 V15.5 A2 2 0 0 1 19 17.5 H6.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 14.5 C12 14.5 8 12.2 8 9.4 C8 8.2 8.95 7.25 10.15 7.25 C10.95 7.25 11.6 7.7 12 8.35 C12.4 7.7 13.05 7.25 13.85 7.25 C15.05 7.25 16 8.2 16 9.4 C16 12.2 12 14.5 12 14.5 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 21 V5.5 A2 2 0 0 1 5 3.5 H19 A2 2 0 0 1 21 5.5 V15.5 A2 2 0 0 1 19 17.5 H6.5 Z"
+  ],
+  "cutouts": [
+    "M12 14.5 C12 14.5 8 12.2 8 9.4 C8 8.2 8.95 7.25 10.15 7.25 C10.95 7.25 11.6 7.7 12 8.35 C12.4 7.7 13.05 7.25 13.85 7.25 C15.05 7.25 16 8.2 16 9.4 C16 12.2 12 14.5 12 14.5 Z"
+  ]
+}

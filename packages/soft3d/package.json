@@ -1,7 +1,7 @@
 {
   "name": "@withicons/soft3d",
   "version": "0.6.0",
-  "description": "The soft3d style of with icons (1000 icons): standalone SVGs, IconNode data and CSS class icons. Companion of @withicons/core.",
+  "description": "The soft3d style of with icons (1200 icons): standalone SVGs, IconNode data and CSS class icons, <with-icon> data and SVG sprites. Companion of @withicons/core.",
   "license": "MIT",
   "author": {
     "name": "with icons — powered by Evergrow",
@@ -60,6 +60,12 @@
     },
     "./svg/*": "./dist/svg/*",
     "./classes/*": "./dist/classes/*",
+    "./web/data/*": {
+      "types": "./dist/web/data/*.d.ts",
+      "default": "./dist/web/data/*.js"
+    },
+    "./web/icons/*": "./dist/web/icons/*",
+    "./static/*": "./dist/static/*",
     "./dist/*": "./dist/*",
     "./package.json": "./package.json"
   },
@@ -75,8 +81,13 @@
     "README.md",
     "LICENSE"
   ],
-  "dependencies": {
+  "peerDependencies": {
     "@withicons/core": "0.6.0"
+  },
+  "peerDependenciesMeta": {
+    "@withicons/core": {
+      "optional": true
+    }
   },
   "scripts": {
     "test": "node --test test/*.test.mjs"

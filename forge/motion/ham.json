@@ -1,0 +1,54 @@
+{
+  "name": "ham",
+  "intent": "the ham rocks on its bone like it is carried to the table",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      18.75,
+      5.25
+    ],
+    "amount": 0.4,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "tada",
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "wiggle",
+      "origin": [
+        15.5,
+        8.5
+      ],
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "jelly"
+    },
+    {
+      "preset": "lift"
+    }
+  ],
+  "swap": [
+    {
+      "to": "drumstick",
+      "effect": "fade"
+    },
+    {
+      "to": "beef",
+      "effect": "slide-right"
+    },
+    {
+      "to": "ham@solid",
+      "effect": "scale"
+    }
+  ]
+}

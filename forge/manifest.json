@@ -1,5 +1,5 @@
 {
- "count": 1000,
+ "count": 1200,
  "categories": [
   "ai",
   "navigation",
@@ -12653,6 +12653,3031 @@
     "grand-prix"
    ],
    "batch": "new-49"
+  },
+  {
+   "name": "plumbob",
+   "category": "objects",
+   "description": "A tall faceted crystal, an elongated double pyramid floating above a character to mark the active player or selection.",
+   "aliases": [
+    "floating-crystal",
+    "status-crystal",
+    "player-marker",
+    "selection-gem",
+    "green-diamond",
+    "life-crystal",
+    "mood-indicator",
+    "active-player",
+    "crystal-marker",
+    "octahedron"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "arrow-big-down",
+   "category": "arrows",
+   "description": "A wide block arrow pointing down, for strong downward emphasis, downvotes and moving down.",
+   "aliases": [
+    "block-arrow-down",
+    "thick-arrow-down",
+    "big-down",
+    "fat-arrow-down",
+    "heavy-arrow-down",
+    "arrow-fat-down",
+    "solid-arrow-down"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "arrow-big-left",
+   "category": "arrows",
+   "description": "A wide block arrow pointing left, for a bold back step, previous and moving left.",
+   "aliases": [
+    "block-arrow-left",
+    "thick-arrow-left",
+    "big-left",
+    "fat-arrow-left",
+    "heavy-arrow-left",
+    "arrow-fat-left",
+    "solid-arrow-left",
+    "big-back"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "arrow-big-right",
+   "category": "arrows",
+   "description": "A wide block arrow pointing right, for a bold next step, forward and moving right.",
+   "aliases": [
+    "block-arrow-right",
+    "thick-arrow-right",
+    "big-right",
+    "fat-arrow-right",
+    "heavy-arrow-right",
+    "arrow-fat-right",
+    "solid-arrow-right",
+    "big-next"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "undo-2",
+   "category": "arrows",
+   "description": "A curved arrow arcing back to the left, an alternative undo for reverting the last change.",
+   "aliases": [
+    "undo-curve",
+    "curved-undo",
+    "arc-undo",
+    "go-back-curve",
+    "undo-alt",
+    "revert-arc",
+    "back-arc"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "redo-2",
+   "category": "arrows",
+   "description": "A curved arrow arcing forward to the right, an alternative redo for reapplying an undone change.",
+   "aliases": [
+    "redo-curve",
+    "curved-redo",
+    "arc-redo",
+    "step-forward-curve",
+    "redo-alt",
+    "reapply-arc",
+    "forward-arc",
+    "do-over"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "rotate-3d",
+   "category": "arrows",
+   "description": "A cube inside a circular arrow, for rotating a 3D model, orbit view and spin in space.",
+   "aliases": [
+    "rotate-3d-object",
+    "3d-rotation",
+    "orbit-view",
+    "spin-3d",
+    "turn-3d",
+    "rotate-model",
+    "cube-rotate",
+    "360-view",
+    "model-rotate"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "move-diagonal",
+   "category": "arrows",
+   "description": "A two-headed diagonal arrow, for resizing from a corner and moving along a diagonal.",
+   "aliases": [
+    "resize-diagonal",
+    "diagonal-arrows",
+    "arrows-diagonal",
+    "corner-resize",
+    "two-way-diagonal",
+    "move-diagonal-2",
+    "diagonal-resize",
+    "scale-diagonal"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "arrow-right-left",
+   "category": "arrows",
+   "description": "A pair of staggered arrows, the upper pointing right and the lower pointing left, for exchange and back and forth.",
+   "aliases": [
+    "arrows-right-left",
+    "exchange-arrows",
+    "back-and-forth",
+    "two-way-arrows",
+    "swap-arrows",
+    "trade-arrows",
+    "horizontal-exchange",
+    "bidirectional-arrows"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "arrow-down-up",
+   "category": "arrows",
+   "description": "Two vertical arrows side by side, the left pointing down and the right pointing up, for sorting and exchange.",
+   "aliases": [
+    "arrows-down-up",
+    "up-down-arrows",
+    "order-toggle",
+    "vertical-exchange",
+    "swap-vertical-arrows",
+    "reorder-arrows"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "copy-plus",
+   "category": "actions",
+   "description": "Two stacked sheets with a plus, for duplicating an item or adding a copy.",
+   "aliases": [
+    "duplicate-plus",
+    "copy-add",
+    "add-copy",
+    "clone-plus",
+    "duplicate-add",
+    "new-copy",
+    "copy-new",
+    "add-duplicate"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "pencil-off",
+   "category": "actions",
+   "description": "A pencil struck through by a slash, for read-only content, editing disabled and locked fields.",
+   "aliases": [
+    "edit-off",
+    "no-edit",
+    "read-only",
+    "editing-disabled",
+    "pen-off",
+    "cannot-edit",
+    "write-off",
+    "no-write",
+    "locked-edit"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "trash-x",
+   "category": "actions",
+   "description": "A lidded waste bin with an x on its front, for delete permanently, clear and remove.",
+   "aliases": [
+    "delete-x",
+    "trash-delete",
+    "delete-forever",
+    "remove-forever",
+    "bin-x",
+    "permanent-delete",
+    "trash-cancel",
+    "clear-bin",
+    "destroy"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "bring-to-front",
+   "category": "actions",
+   "description": "A square layered in front of two squares behind it, for bring to front and raising a layer to the top.",
+   "aliases": [
+    "bring-forward",
+    "move-to-front",
+    "layer-to-front",
+    "arrange-front",
+    "raise-layer",
+    "layer-up",
+    "to-front",
+    "front-layer",
+    "z-index-up"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "send-to-back",
+   "category": "actions",
+   "description": "Two squares layered in front of a square tucked behind them, for send to back and lowering a layer.",
+   "aliases": [
+    "send-backward",
+    "move-to-back",
+    "layer-to-back",
+    "arrange-back",
+    "lower-layer",
+    "layer-down",
+    "to-back",
+    "back-layer",
+    "z-index-down"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "scan-line",
+   "category": "actions",
+   "description": "Four scan corners with a laser line sweeping right across the frame, for scanning in progress and document capture.",
+   "aliases": [
+    "scan-beam",
+    "scanning",
+    "laser-scan",
+    "scanner-line",
+    "scan-progress",
+    "sweep-scan",
+    "scan-laser"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "scan-qr-code",
+   "category": "actions",
+   "description": "A small matrix code inside four scan corners, for scanning a QR code to pay, sign in or open a link.",
+   "aliases": [
+    "qr-scan-code",
+    "scan-qr",
+    "qr-scanner",
+    "scan-matrix-code",
+    "qr-reader",
+    "read-qr",
+    "qr-camera",
+    "scan-to-pay",
+    "qr-login"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "spray-can",
+   "category": "actions",
+   "description": "An aerosol can with a nozzle cap and a puff of spray dots, for spray paint, graffiti and airbrush tools.",
+   "aliases": [
+    "spray-paint",
+    "aerosol",
+    "aerosol-can",
+    "paint-can-spray",
+    "graffiti",
+    "airbrush",
+    "spray-bottle-can",
+    "spray-tool",
+    "spraycan"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "hand-grab",
+   "category": "actions",
+   "description": "A hand with its fingers curled closed, for grabbing, dragging and the grab cursor while panning.",
+   "aliases": [
+    "grab-hand",
+    "grabbing",
+    "closed-hand",
+    "hand-closed",
+    "grab-cursor",
+    "grasp",
+    "fist-grab",
+    "drag-hand",
+    "grabbing-hand"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "toggle-right",
+   "category": "actions",
+   "description": "A switch with its knob pushed to the right and an on mark, for a setting that is switched on.",
+   "aliases": [
+    "switch-right",
+    "on-switch",
+    "enabled-toggle",
+    "toggle-enabled",
+    "turn-on",
+    "active-switch",
+    "toggle-active"
+   ],
+   "batch": "new-50"
+  },
+  {
+   "name": "sliders-horizontal",
+   "category": "actions",
+   "description": "Three horizontal tracks each with a round knob, for filters, adjustments and settings.",
+   "aliases": [
+    "adjustments-horizontal",
+    "slider-controls",
+    "faders-horizontal",
+    "range-sliders",
+    "slider-bars"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "badge-plus",
+   "category": "status",
+   "description": "A scalloped badge with a plus sign, for adding a badge, award or verification.",
+   "aliases": [
+    "add-badge",
+    "badge-add",
+    "new-badge",
+    "seal-plus",
+    "plus-badge",
+    "award-plus",
+    "add-seal"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "badge-minus",
+   "category": "status",
+   "description": "A scalloped badge with a minus sign, for removing a badge, award or verification.",
+   "aliases": [
+    "remove-badge",
+    "badge-remove-minus",
+    "minus-badge",
+    "seal-minus",
+    "subtract-badge",
+    "delete-badge",
+    "revoke-badge"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "badge-help",
+   "category": "status",
+   "description": "A scalloped badge with a question mark, for help, FAQ or unverified status.",
+   "aliases": [
+    "badge-question",
+    "question-badge",
+    "help-badge-question",
+    "seal-question",
+    "faq-badge",
+    "badge-unknown",
+    "unknown-badge",
+    "support-badge"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "loader-pinwheel",
+   "category": "status",
+   "description": "A pinwheel of three curved blades inside a ring that turns while something loads.",
+   "aliases": [
+    "pinwheel",
+    "spinner-pinwheel",
+    "loading-pinwheel",
+    "swirl-loader",
+    "pinwheel-spinner",
+    "whirl",
+    "busy-pinwheel",
+    "windmill-loader"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "signal-zero",
+   "category": "status",
+   "description": "Four empty bar positions on the baseline, for no cellular reception or zero signal.",
+   "aliases": [
+    "no-signal",
+    "signal-none",
+    "no-reception",
+    "zero-bars",
+    "signal-empty",
+    "no-bars",
+    "no-service",
+    "signal-lost"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "signal-high",
+   "category": "status",
+   "description": "Three of four ascending bars lit, for strong but not full cellular reception.",
+   "aliases": [
+    "signal-strong",
+    "three-bars",
+    "good-signal",
+    "high-reception",
+    "signal-3",
+    "strong-reception",
+    "signal-good"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "bluetooth-connected",
+   "category": "status",
+   "description": "The Bluetooth rune flanked by two dots, for a paired and connected Bluetooth device.",
+   "aliases": [
+    "bluetooth-paired",
+    "bt-connected",
+    "paired",
+    "bluetooth-linked",
+    "bluetooth-active",
+    "ble-connected",
+    "bluetooth-on",
+    "device-paired"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "image-down",
+   "category": "media",
+   "description": "A framed picture with a downward arrow, for downloading or saving an image.",
+   "aliases": [
+    "download-image",
+    "image-download",
+    "save-image",
+    "save-photo",
+    "photo-download",
+    "download-picture",
+    "picture-down",
+    "photo-down"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "image-up",
+   "category": "media",
+   "description": "A framed picture with an upward arrow, for uploading or sharing an image.",
+   "aliases": [
+    "image-upload",
+    "photo-upload",
+    "upload-photo",
+    "upload-picture",
+    "picture-up",
+    "photo-up",
+    "post-image"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "image-minus",
+   "category": "media",
+   "description": "A framed picture with a minus badge, for removing or deleting an image.",
+   "aliases": [
+    "remove-image",
+    "delete-image",
+    "image-remove",
+    "remove-photo",
+    "delete-photo",
+    "photo-minus",
+    "picture-minus",
+    "image-subtract"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "image-play",
+   "category": "media",
+   "description": "A framed picture with a play triangle, for video thumbnails, animated images and slideshows.",
+   "aliases": [
+    "video-thumbnail",
+    "play-image",
+    "image-video",
+    "photo-play",
+    "animated-image",
+    "gif",
+    "media-thumbnail",
+    "live-photo"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "monitor-play",
+   "category": "media",
+   "description": "A desktop monitor with a play triangle on its screen, for video playback, streaming and presentations.",
+   "aliases": [
+    "video-player",
+    "screen-play",
+    "display-play",
+    "desktop-video",
+    "video-screen",
+    "monitor-video"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "screen-share-off",
+   "category": "media",
+   "description": "A monitor with an x on its screen, for stopping or turning off screen sharing.",
+   "aliases": [
+    "stop-sharing",
+    "stop-screen-share",
+    "end-share",
+    "screen-share-stop",
+    "unshare-screen",
+    "stop-presenting",
+    "screenshare-off",
+    "share-screen-off"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "cassette-tape",
+   "category": "media",
+   "description": "A cassette tape with two reels and a tape window, for mixtapes, audio recordings and retro music.",
+   "aliases": [
+    "cassette",
+    "mixtape",
+    "audio-tape",
+    "compact-cassette",
+    "tape-cassette",
+    "audio-cassette",
+    "mix-tape"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "music-off",
+   "category": "media",
+   "description": "A musical note struck through by a slash, for music muted, paused or turned off.",
+   "aliases": [
+    "no-music",
+    "music-mute",
+    "mute-music",
+    "music-disabled",
+    "music-slash",
+    "audio-off",
+    "note-off",
+    "silence-music"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "mic-2",
+   "category": "media",
+   "description": "A wide desk microphone with a grille band on a short stand, for podcasts, streaming and recording.",
+   "aliases": [
+    "podcast-mic",
+    "desk-mic",
+    "studio-mic",
+    "microphone-2",
+    "condenser-mic",
+    "streaming-mic",
+    "usb-mic",
+    "mic-stand"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "camera-plus",
+   "category": "media",
+   "description": "A photo camera with a plus badge, for adding a photo or opening the camera to take one.",
+   "aliases": [
+    "add-photo-camera",
+    "camera-add",
+    "new-photo",
+    "take-new-photo",
+    "capture-plus",
+    "photo-camera-plus",
+    "add-snapshot"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "violin",
+   "category": "media",
+   "description": "An upright violin with its scroll, fingerboard and bridge, for classical music, strings and orchestras.",
+   "aliases": [
+    "fiddle",
+    "viola",
+    "string-instrument-violin",
+    "violin-instrument",
+    "orchestra-strings",
+    "cello",
+    "classical-violin",
+    "bowed-strings"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "trumpet",
+   "category": "media",
+   "description": "A trumpet with a flared bell, valves and mouthpiece, for brass music, jazz and fanfares.",
+   "aliases": [
+    "horn",
+    "brass",
+    "bugle",
+    "cornet",
+    "brass-instrument",
+    "fanfare",
+    "trumpet-instrument",
+    "flugelhorn"
+   ],
+   "batch": "new-51"
+  },
+  {
+   "name": "list-video",
+   "category": "media",
+   "description": "Lines of a list beside a play button for video playlists, watch queues and episode lists.",
+   "aliases": [
+    "video-playlist",
+    "playlist-video",
+    "video-list",
+    "video-queue",
+    "watch-list",
+    "watchlist",
+    "episode-list",
+    "queue-video",
+    "playlist-play",
+    "list-play"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "square-play",
+   "category": "media",
+   "description": "A rounded square tile with a play triangle for play buttons, video players and media apps.",
+   "aliases": [
+    "play-square",
+    "play-box",
+    "media-player",
+    "play-tile",
+    "video-tile",
+    "player",
+    "play-btn-square"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "tv-minimal",
+   "category": "media",
+   "description": "A flat screen above a wide stand line for a minimal television, display or smart TV.",
+   "aliases": [
+    "tv-flat",
+    "flat-tv",
+    "flatscreen",
+    "flat-screen",
+    "smart-tv-minimal",
+    "television-minimal",
+    "tv-screen",
+    "screen-tv",
+    "display-tv"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-heart",
+   "category": "files",
+   "description": "A page with a heart for favourite, liked or saved documents.",
+   "aliases": [
+    "favorite-file",
+    "favourite-file",
+    "file-favorite",
+    "file-favourite",
+    "liked-file",
+    "file-like",
+    "loved-file",
+    "saved-file",
+    "document-heart",
+    "file-love"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-key",
+   "category": "files",
+   "description": "A page with a key for key files, credentials, licences and certificates.",
+   "aliases": [
+    "key-file",
+    "keyfile",
+    "file-credentials",
+    "credentials-file",
+    "license-file",
+    "licence-file",
+    "certificate-file",
+    "document-key",
+    "secret-file",
+    "pem-file"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-terminal",
+   "category": "files",
+   "description": "A page with a prompt caret and cursor for shell scripts, executables and command files.",
+   "aliases": [
+    "terminal-file",
+    "shell-file",
+    "script-file-terminal",
+    "bash-file",
+    "sh-file",
+    "file-shell",
+    "file-console",
+    "executable-file",
+    "file-exec",
+    "command-file"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-box",
+   "category": "files",
+   "description": "A page with a cardboard box for package files, archives and bundled installers.",
+   "aliases": [
+    "package-file",
+    "file-package",
+    "box-file",
+    "bundle-file",
+    "installer-file",
+    "file-bundle",
+    "file-pkg",
+    "pkg-file",
+    "deb-file",
+    "file-installer"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-badge",
+   "category": "files",
+   "description": "A page with a rosette ribbon for certificates, diplomas, awards and verified documents.",
+   "aliases": [
+    "file-certificate",
+    "file-award",
+    "award-file",
+    "file-diploma",
+    "file-verified",
+    "file-ribbon",
+    "document-badge"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-symlink",
+   "category": "files",
+   "description": "A page with a curved arrow for symbolic links, shortcuts and aliases to files.",
+   "aliases": [
+    "symlink",
+    "file-shortcut",
+    "shortcut-file",
+    "file-alias",
+    "alias-file",
+    "file-link-arrow",
+    "symbolic-link",
+    "soft-link",
+    "file-redirect",
+    "linked-file"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-user",
+   "category": "files",
+   "description": "A page with a person for profiles, resumes, personnel records and personal documents.",
+   "aliases": [
+    "user-file",
+    "file-person",
+    "file-profile",
+    "profile-file",
+    "cv",
+    "personnel-file",
+    "file-account",
+    "document-user",
+    "personal-file"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-scan",
+   "category": "files",
+   "description": "A small page framed by scanner corners for scanning, digitising and capturing documents.",
+   "aliases": [
+    "scan-file",
+    "file-scanner",
+    "scanner-file",
+    "scanned-file",
+    "digitize-document",
+    "capture-document",
+    "file-capture",
+    "doc-scan"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "file-signature",
+   "category": "files",
+   "description": "A page with a handwritten scribble on a signing line for signed documents, contracts and e-signatures.",
+   "aliases": [
+    "signed-file",
+    "file-signed",
+    "sign-document",
+    "document-signature",
+    "esignature",
+    "file-sign",
+    "signed-document",
+    "contract-signature",
+    "sign-file"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-heart",
+   "category": "files",
+   "description": "A folder with a heart on its front for favourites, liked collections and saved items.",
+   "aliases": [
+    "favorite-folder",
+    "favourite-folder",
+    "folder-favorite",
+    "folder-favourite",
+    "liked-folder",
+    "folder-like",
+    "loved-folder",
+    "folder-love",
+    "favorites-folder"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-git",
+   "category": "files",
+   "description": "A folder with a commit node on a line for git repositories, version-controlled projects and source folders.",
+   "aliases": [
+    "git-folder",
+    "repository",
+    "repo",
+    "folder-repo",
+    "git-repo",
+    "git-repository",
+    "folder-version",
+    "folder-vcs"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-sync",
+   "category": "files",
+   "description": "A folder with two circling arrows for syncing, refreshing and backing up a directory.",
+   "aliases": [
+    "sync-folder",
+    "folder-refresh",
+    "refresh-folder",
+    "folder-sync-arrows",
+    "synced-folder",
+    "folder-update"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-kanban",
+   "category": "files",
+   "description": "A folder with three kanban columns for project boards, sprints and task workspaces.",
+   "aliases": [
+    "kanban-folder",
+    "folder-board",
+    "board-folder",
+    "folder-project",
+    "folder-tasks",
+    "tasks-folder",
+    "folder-sprint",
+    "workspace-folder",
+    "folder-columns"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-cog",
+   "category": "files",
+   "description": "A folder with a gear in its corner for folder settings, system directories and configuration.",
+   "aliases": [
+    "folder-settings",
+    "folder-gear",
+    "settings-folder",
+    "folder-config",
+    "config-folder",
+    "system-folder",
+    "manage-folder",
+    "folder-admin"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-key",
+   "category": "files",
+   "description": "A folder with a key on its front for keychains, credential stores and access-controlled directories.",
+   "aliases": [
+    "key-folder",
+    "folder-credentials",
+    "credentials-folder",
+    "keys-folder",
+    "folder-keys",
+    "keystore",
+    "keychain-folder",
+    "secrets-folder",
+    "folder-secrets",
+    "folder-access"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-input",
+   "category": "files",
+   "description": "A folder with an arrow entering through its left wall for importing into a directory or moving files in.",
+   "aliases": [
+    "folder-in",
+    "import-folder",
+    "move-to-folder",
+    "folder-enter",
+    "into-folder",
+    "folder-incoming",
+    "incoming-folder",
+    "file-to-folder"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-output",
+   "category": "files",
+   "description": "A folder with an arrow leaving through its right wall for exporting from a directory or moving files out.",
+   "aliases": [
+    "folder-out",
+    "export-folder",
+    "move-out-of-folder",
+    "folder-exit",
+    "out-of-folder",
+    "folder-outgoing",
+    "outgoing-folder",
+    "folder-send",
+    "extract-folder"
+   ],
+   "batch": "new-52"
+  },
+  {
+   "name": "folder-pen",
+   "category": "files",
+   "description": "A folder with a pen at its corner, for renaming, editing or annotating a directory.",
+   "aliases": [
+    "edit-folder",
+    "folder-edit",
+    "rename-folder",
+    "folder-rename",
+    "folder-pencil",
+    "modify-folder",
+    "folder-write",
+    "annotate-folder"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "folder-archive",
+   "category": "files",
+   "description": "A folder holding an archive box, for archived projects, zipped directories and long-term storage.",
+   "aliases": [
+    "archived-folder",
+    "archive-folder",
+    "folder-zip",
+    "zip-folder",
+    "compressed-folder",
+    "folder-storage",
+    "folder-box",
+    "stored-folder"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "folder-closed",
+   "category": "files",
+   "description": "A shut folder with its front cover drawn, for collapsed tree nodes and closed directories.",
+   "aliases": [
+    "shut-folder",
+    "collapsed-folder",
+    "folder-collapsed",
+    "folder-shut",
+    "folder-cover",
+    "folder-front",
+    "folder-hidden-content",
+    "closed-directory"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-circle-x",
+   "category": "communication",
+   "description": "A round speech bubble with an x inside, for deleting a chat, closing a conversation or a message that failed.",
+   "aliases": [
+    "chat-circle-x",
+    "chat-x-circle",
+    "delete-chat",
+    "close-conversation",
+    "bubble-x",
+    "message-circle-delete",
+    "remove-message",
+    "chat-failed",
+    "cancel-message",
+    "round-bubble-x"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-circle-warning",
+   "category": "communication",
+   "description": "A round speech bubble with an exclamation mark, for urgent chats, flagged replies and conversation alerts.",
+   "aliases": [
+    "chat-circle-warning",
+    "chat-circle-alert",
+    "message-circle-alert",
+    "bubble-alert",
+    "bubble-warning",
+    "urgent-chat",
+    "chat-exclamation",
+    "flagged-chat",
+    "round-bubble-alert"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-circle-off",
+   "category": "communication",
+   "description": "A round speech bubble crossed by a slash, for muted chats, disabled comments and conversations turned off.",
+   "aliases": [
+    "chat-off",
+    "chat-circle-off",
+    "mute-chat",
+    "comments-off",
+    "no-chat",
+    "chat-disabled",
+    "disable-chat",
+    "bubble-off",
+    "chat-slash"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-square-heart",
+   "category": "communication",
+   "description": "A square speech bubble with a heart inside, for loving comments, likes on a reply and kind feedback.",
+   "aliases": [
+    "comment-heart",
+    "heart-comment",
+    "love-comment",
+    "liked-comment",
+    "chat-box-heart",
+    "square-bubble-heart",
+    "message-box-heart",
+    "kind-comment",
+    "heart-reply"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-square-quote",
+   "category": "communication",
+   "description": "A square speech bubble with quotation marks, for quoting a reply, testimonials and cited comments.",
+   "aliases": [
+    "quote-comment",
+    "comment-quote",
+    "quote-reply",
+    "quote-bubble",
+    "blockquote-bubble",
+    "cite-message",
+    "quoted-message",
+    "citation-bubble",
+    "review-quote"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-square-more",
+   "category": "communication",
+   "description": "A square speech bubble with three dots, for someone typing, more comments and pending replies.",
+   "aliases": [
+    "comment-dots",
+    "comment-more",
+    "chat-box-dots",
+    "square-bubble-dots",
+    "comment-typing",
+    "message-ellipsis",
+    "more-comments",
+    "typing-comment",
+    "comment-ellipsis"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "message-circle-reply",
+   "category": "communication",
+   "description": "A round speech bubble with a curved back arrow, for replying to a message or answering in a thread.",
+   "aliases": [
+    "reply-message",
+    "chat-reply",
+    "reply-chat",
+    "answer-message",
+    "message-reply",
+    "bubble-reply",
+    "reply-bubble",
+    "thread-reply",
+    "reply-to"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "messages-square",
+   "category": "communication",
+   "description": "Two square speech bubbles, one behind the other, for conversations, group chats and comment threads.",
+   "aliases": [
+    "square-chats",
+    "comments-thread",
+    "chat-squares",
+    "group-comments",
+    "square-dialogue"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "phone-plus",
+   "category": "communication",
+   "description": "A telephone handset with a plus, for adding a call, a new number or a participant to a call.",
+   "aliases": [
+    "add-call",
+    "add-phone",
+    "new-call",
+    "call-add",
+    "add-phone-number",
+    "phone-add",
+    "add-to-call",
+    "new-phone-number",
+    "add-caller"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "megaphone-off",
+   "category": "communication",
+   "description": "A megaphone crossed by a slash, for muted announcements, paused campaigns and no promotions.",
+   "aliases": [
+    "bullhorn-off",
+    "announcement-off",
+    "mute-announcement",
+    "no-announcements",
+    "broadcast-off",
+    "promotions-off",
+    "loudspeaker-off",
+    "campaign-off",
+    "megaphone-slash"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "walkie-talkie",
+   "category": "communication",
+   "description": "A handheld two-way radio with an antenna and speaker grille, for push-to-talk and field communication.",
+   "aliases": [
+    "two-way-radio",
+    "handheld-radio",
+    "ptt",
+    "transceiver",
+    "handie-talkie",
+    "radio-handset",
+    "field-radio",
+    "intercom",
+    "cb-radio"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "postcard",
+   "category": "communication",
+   "description": "A postcard with a stamp, a message and address lines, for travel greetings and mail.",
+   "aliases": [
+    "post-card",
+    "greeting-card",
+    "travel-card",
+    "picture-postcard",
+    "card-mail",
+    "holiday-card",
+    "stamp-card",
+    "mail-card"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "user-round-check",
+   "category": "users",
+   "description": "A round-headed person with a checkmark, for verified accounts, approved members and accepted friends.",
+   "aliases": [
+    "user-round-verified",
+    "verified-person",
+    "approved-person",
+    "person-check",
+    "round-user-check",
+    "member-verified",
+    "account-verified",
+    "friend-accepted",
+    "person-approved"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "user-round-plus",
+   "category": "users",
+   "description": "A round-headed person with a plus, for inviting someone, adding a contact or following.",
+   "aliases": [
+    "add-person-round",
+    "round-user-plus",
+    "invite-person",
+    "add-friend-round",
+    "person-plus",
+    "new-member",
+    "add-account",
+    "add-profile",
+    "follow-user"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "users-x",
+   "category": "users",
+   "description": "Two people with an x, for removing a group, disbanding a team or blocked members.",
+   "aliases": [
+    "remove-group",
+    "delete-group",
+    "group-x",
+    "team-x",
+    "users-remove",
+    "group-delete",
+    "disband-team",
+    "remove-members",
+    "block-group"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "contact-round",
+   "category": "users",
+   "description": "A contact card with a round-headed person, sitting on a stack of cards, for contacts and address books.",
+   "aliases": [
+    "contact-card-round",
+    "round-contact",
+    "person-card-round",
+    "vcard-round",
+    "contact-person-round",
+    "contact-entry",
+    "address-card"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "user-key",
+   "category": "users",
+   "description": "A person with a key, for user credentials, account access, passkeys and permissions.",
+   "aliases": [
+    "user-credentials",
+    "account-key",
+    "user-access",
+    "person-key",
+    "user-password",
+    "user-passkey",
+    "access-key-user",
+    "user-auth",
+    "login-user"
+   ],
+   "batch": "new-53"
+  },
+  {
+   "name": "hand-helping",
+   "category": "users",
+   "description": "An open hand reaching out palm up to offer help or support.",
+   "aliases": [
+    "helping-hand",
+    "lend-a-hand",
+    "offer-help",
+    "support-hand",
+    "hand-out",
+    "assist",
+    "give-hand",
+    "outstretched-hand"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "hand-metal",
+   "category": "users",
+   "description": "A hand making the rock-on horns sign with the index and little finger raised.",
+   "aliases": [
+    "rock-on",
+    "horns",
+    "devil-horns",
+    "metal-hand",
+    "rock-hand",
+    "sign-of-the-horns",
+    "rock-and-roll",
+    "heavy-metal"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "person-walking",
+   "category": "users",
+   "description": "A person walking in mid-stride with arms swinging.",
+   "aliases": [
+    "walk",
+    "walking-man",
+    "pedestrian",
+    "man-walking",
+    "woman-walking",
+    "stroll",
+    "on-foot",
+    "walker"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "person-cycling",
+   "category": "users",
+   "description": "A person riding a bicycle.",
+   "aliases": [
+    "cyclist-person",
+    "cycling-person",
+    "biker",
+    "bicyclist",
+    "bike-rider",
+    "rider",
+    "person-biking",
+    "bicycle-rider"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "person-dancing",
+   "category": "users",
+   "description": "A person dancing with one arm raised and one leg kicked out.",
+   "aliases": [
+    "dance",
+    "dancer",
+    "dancing",
+    "party-person",
+    "disco",
+    "boogie",
+    "groove",
+    "dance-floor"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "ticket-check",
+   "category": "commerce",
+   "description": "An admission ticket with a check mark for a validated or confirmed booking.",
+   "aliases": [
+    "ticket-confirmed",
+    "ticket-valid",
+    "validated-ticket",
+    "booking-ticket-ok",
+    "ticket-checked",
+    "ticket-approved",
+    "ticket-ok",
+    "verified-ticket"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "shopping-cart-x",
+   "category": "commerce",
+   "description": "A shopping cart with an x for removing items or a cleared cart.",
+   "aliases": [
+    "remove-from-cart",
+    "cart-remove",
+    "cart-x",
+    "clear-cart",
+    "cart-delete",
+    "empty-cart",
+    "cart-cancel",
+    "delete-from-cart"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "wallet-minimal",
+   "category": "commerce",
+   "description": "A simple wallet with a snap tab for payments and saved money.",
+   "aliases": [
+    "wallet-simple",
+    "simple-wallet",
+    "money-wallet",
+    "wallet-basic",
+    "pocket-wallet",
+    "snap-wallet",
+    "plain-wallet",
+    "coin-purse"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "banknote-arrow-up",
+   "category": "commerce",
+   "description": "A banknote with an upward arrow for sending money, withdrawals or rising income.",
+   "aliases": [
+    "send-money",
+    "withdraw",
+    "cash-withdrawal",
+    "money-up",
+    "income-up",
+    "banknote-up",
+    "money-out",
+    "withdrawal"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "forklift",
+   "category": "commerce",
+   "description": "A forklift truck with a lifting mast and forks for warehouse logistics.",
+   "aliases": [
+    "fork-truck",
+    "lift-truck",
+    "warehouse-truck",
+    "pallet-truck",
+    "forklift-truck",
+    "lifter",
+    "hoist",
+    "stacker"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "package-search",
+   "category": "commerce",
+   "description": "A parcel box with a magnifying glass for tracking or finding a shipment.",
+   "aliases": [
+    "track-package",
+    "find-package",
+    "search-package",
+    "parcel-search",
+    "track-order",
+    "shipment-tracking",
+    "find-order",
+    "parcel-tracking"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "clock-plus",
+   "category": "time",
+   "description": "A clock face with a plus for adding time or creating a time entry.",
+   "aliases": [
+    "add-time",
+    "time-plus",
+    "new-time-entry",
+    "extend-time",
+    "more-time",
+    "log-time",
+    "add-clock"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "calendar-cog",
+   "category": "time",
+   "description": "A calendar with a gear for calendar or schedule settings.",
+   "aliases": [
+    "calendar-settings",
+    "schedule-settings",
+    "calendar-preferences",
+    "calendar-config",
+    "event-settings",
+    "manage-calendar",
+    "calendar-gear",
+    "booking-settings"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "calendar-fold",
+   "category": "time",
+   "description": "A calendar page with a folded corner like a tear-off sheet.",
+   "aliases": [
+    "calendar-page",
+    "calendar-sheet",
+    "page-curl-calendar",
+    "tear-off-calendar",
+    "calendar-note",
+    "date-page",
+    "agenda-page"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "alarm-clock-plus",
+   "category": "time",
+   "description": "An alarm clock with a plus for adding a new alarm.",
+   "aliases": [
+    "add-alarm",
+    "new-alarm",
+    "alarm-add",
+    "create-alarm",
+    "set-alarm",
+    "alarm-new",
+    "add-wake-up",
+    "add-reminder-alarm"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "calendar-range",
+   "category": "time",
+   "description": "A calendar with a marked start and end for a date range.",
+   "aliases": [
+    "calendar-dates-range",
+    "date-picker-range",
+    "booking-range",
+    "calendar-interval",
+    "start-end-date",
+    "calendar-period"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "sim-card",
+   "category": "devices",
+   "description": "A SIM card with a clipped corner and a contact chip.",
+   "aliases": [
+    "sim",
+    "simcard",
+    "esim",
+    "mobile-sim",
+    "phone-card",
+    "subscriber-card",
+    "nano-sim",
+    "chip-card"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "printer-check",
+   "category": "devices",
+   "description": "A printer with a check mark for a finished or successful print job.",
+   "aliases": [
+    "print-done",
+    "print-complete",
+    "printed",
+    "print-success",
+    "printer-ok",
+    "print-ready",
+    "printer-connected"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "tablet-smartphone",
+   "category": "devices",
+   "description": "A tablet with a smartphone in front for mobile and tablet devices.",
+   "aliases": [
+    "mobile-devices",
+    "phone-and-tablet",
+    "handhelds",
+    "mobile-and-tablet",
+    "cross-device",
+    "tablet-phone",
+    "phone-tablet",
+    "touch-devices"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "keyboard-off",
+   "category": "devices",
+   "description": "A keyboard with a slash for a disabled or hidden keyboard.",
+   "aliases": [
+    "keyboard-disabled",
+    "no-keyboard",
+    "hide-keyboard",
+    "keyboard-hidden",
+    "keyboard-slash",
+    "disable-typing",
+    "keyboard-unavailable",
+    "keyboard-disconnected"
+   ],
+   "batch": "new-54"
+  },
+  {
+   "name": "monitor-check",
+   "category": "devices",
+   "description": "A desktop monitor with a check on the screen, for a verified display, a connected screen or a completed setup.",
+   "aliases": [
+    "screen-check",
+    "display-check",
+    "desktop-check",
+    "monitor-ok",
+    "computer-check",
+    "screen-verified"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "monitor-speaker",
+   "category": "devices",
+   "description": "A desktop monitor beside a speaker box, for audio output, sound settings and media devices.",
+   "aliases": [
+    "computer-speaker",
+    "desktop-audio",
+    "monitor-audio",
+    "screen-speaker",
+    "pc-speaker",
+    "audio-output"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "panel-left",
+   "category": "layout",
+   "description": "A window frame with a floating panel on the left, for side panels, navigation drawers and left sidebars.",
+   "aliases": [
+    "left-sidebar",
+    "drawer-left",
+    "sidebar-left"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "layout-panel-left",
+   "category": "layout",
+   "description": "A tall tile on the left beside two stacked tiles, for a sidebar-and-cards layout or dashboard template.",
+   "aliases": [
+    "layout-sidebar",
+    "panel-layout",
+    "tiles-left",
+    "dashboard-layout",
+    "layout-left",
+    "bento-layout"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "square-split-horizontal",
+   "category": "layout",
+   "description": "A square split down the middle into a left and a right half, for side-by-side views and split screens.",
+   "aliases": [
+    "square-split",
+    "halves",
+    "split-square",
+    "vertical-split"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "grid-3x3",
+   "category": "layout",
+   "description": "A square frame divided into nine equal cells, for 3 by 3 grids, tic-tac-toe and rule-of-thirds guides.",
+   "aliases": [
+    "grid-nine",
+    "nine-grid",
+    "grid-3",
+    "tic-tac-toe",
+    "thirds"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "text-quote",
+   "category": "text",
+   "description": "Lines of text marked by a vertical bar, for block quotes and quoted passages in an editor.",
+   "aliases": [
+    "block-quote",
+    "quote-text",
+    "quoted-text"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "list-collapse",
+   "category": "text",
+   "description": "A list with arrows folding toward the middle, for collapsing list items, outlines and sections.",
+   "aliases": [
+    "collapse-list",
+    "fold",
+    "list-fold",
+    "compact-list",
+    "condense"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "list-start",
+   "category": "text",
+   "description": "A list with an arrow curling up to its first line, for jumping to the start or moving an item to the top.",
+   "aliases": [
+    "list-top",
+    "move-to-top",
+    "list-beginning",
+    "to-top"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "heading-4",
+   "category": "text",
+   "description": "A capital H with a small 4, for the level-four heading in a text editor.",
+   "aliases": [
+    "h4",
+    "header-4",
+    "heading-four",
+    "title-4",
+    "subheading-4"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "a-arrow-up",
+   "category": "text",
+   "description": "A letter A with an arrow pointing up, for increasing the font size or making text bigger.",
+   "aliases": [
+    "font-size-increase",
+    "text-bigger",
+    "increase-font",
+    "text-size-up",
+    "font-larger",
+    "grow-text",
+    "zoom-text"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "a-arrow-down",
+   "category": "text",
+   "description": "A letter A with an arrow pointing down, for decreasing the font size or making text smaller.",
+   "aliases": [
+    "font-size-decrease",
+    "text-smaller",
+    "decrease-font",
+    "text-size-down",
+    "font-smaller",
+    "shrink-text"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "map-pinned",
+   "category": "maps",
+   "description": "A location pin standing on a folded map, for a pinned place, a saved spot or a location on the map.",
+   "aliases": [
+    "pinned-location",
+    "location-on-map",
+    "pin-on-map",
+    "dropped-pin",
+    "marked-place"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "map-pin-house",
+   "category": "maps",
+   "description": "A map pin with a little house inside, for a home address, a residence or a delivery location.",
+   "aliases": [
+    "home-location",
+    "home-address",
+    "house-location",
+    "home-pin",
+    "address-pin",
+    "residence",
+    "location-home"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "castle",
+   "category": "maps",
+   "description": "A castle with two pointed towers, crenellated walls and an arched gate, for landmarks, fairy tales and fortresses.",
+   "aliases": [
+    "fortress",
+    "palace",
+    "fort",
+    "citadel",
+    "chateau",
+    "kingdom",
+    "stronghold"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "ferris-wheel",
+   "category": "maps",
+   "description": "A big wheel with spokes on an A-frame stand, for fairs, amusement parks and city sightseeing.",
+   "aliases": [
+    "big-wheel",
+    "observation-wheel",
+    "fair",
+    "funfair",
+    "amusement-park",
+    "carnival",
+    "london-eye"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "roller-coaster",
+   "category": "maps",
+   "description": "A roller coaster cart cresting a hill of track on stilts, for theme parks, thrill rides and ups and downs.",
+   "aliases": [
+    "rollercoaster",
+    "coaster",
+    "theme-park",
+    "thrill-ride",
+    "switchback",
+    "scenic-railway"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "tram-front",
+   "category": "maps",
+   "description": "Front of a tram with a windscreen, headlights and a pantograph to the overhead wire, for trams, streetcars and light rail.",
+   "aliases": [
+    "streetcar",
+    "trolleybus",
+    "cable-tram"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "cable-car",
+   "category": "maps",
+   "description": "A cabin hanging from a sloping cable, for cable cars, gondola lifts and aerial tramways.",
+   "aliases": [
+    "gondola",
+    "aerial-tramway",
+    "ropeway",
+    "cableway",
+    "ski-lift",
+    "telepherique"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "caravan",
+   "category": "maps",
+   "description": "A rounded travel trailer with a window, door and wheel, for caravans, camping and road trips.",
+   "aliases": [
+    "trailer",
+    "camper",
+    "travel-trailer",
+    "rv",
+    "camper-van",
+    "motorhome",
+    "mobile-home"
+   ],
+   "batch": "new-55"
+  },
+  {
+   "name": "tractor",
+   "category": "maps",
+   "description": "A farm tractor with a cab, big rear wheel and small front wheel, for farming, agriculture and rural places.",
+   "aliases": [
+    "farm-tractor",
+    "farming",
+    "agriculture",
+    "farm-vehicle",
+    "farm-machine",
+    "farm-truck"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "tickets-plane",
+   "category": "maps",
+   "description": "A ticket with a plane on it, for flight bookings, boarding passes and air travel.",
+   "aliases": [
+    "plane-ticket",
+    "flight-ticket",
+    "air-ticket",
+    "airline-ticket",
+    "flight-booking",
+    "airfare"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "baggage-claim",
+   "category": "maps",
+   "description": "A suitcase riding on a conveyor belt, for airport baggage claim and luggage pickup.",
+   "aliases": [
+    "luggage-claim",
+    "baggage-carousel",
+    "luggage-belt",
+    "baggage-reclaim",
+    "conveyor-belt",
+    "bag-drop"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "lighthouse",
+   "category": "maps",
+   "description": "A lighthouse tower with a lantern sending out beams, for coasts, guidance and navigation.",
+   "aliases": [
+    "light-tower",
+    "lighthouse-beacon",
+    "guiding-light",
+    "coast-light",
+    "pharos",
+    "lighthouse-tower"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "volcano",
+   "category": "maps",
+   "description": "A volcano with an open crater and an eruption bursting from the top, for volcanoes and natural hazards.",
+   "aliases": [
+    "eruption",
+    "erupting-volcano",
+    "lava",
+    "magma",
+    "volcanic",
+    "volcano-crater"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "folder-code",
+   "category": "development",
+   "description": "A folder with code brackets inside, for source folders, repositories and project directories.",
+   "aliases": [
+    "code-folder",
+    "source-folder",
+    "src-folder",
+    "repo-folder",
+    "dev-folder"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "git-cherry-pick",
+   "category": "development",
+   "description": "A commit from another branch carried by an arrow onto the main line, for git cherry-pick.",
+   "aliases": [
+    "cherry-pick",
+    "pick-commit",
+    "copy-commit",
+    "apply-commit",
+    "git-pick"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "flask-round",
+   "category": "development",
+   "description": "A round-bottomed laboratory flask half filled with liquid, for chemistry, experiments and testing.",
+   "aliases": [
+    "round-flask",
+    "round-bottom-flask",
+    "florence-flask",
+    "boiling-flask",
+    "potion-bottle",
+    "chemistry-flask"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "server-crash",
+   "category": "development",
+   "description": "A server rack struck by a lightning bolt, for crashes, outages and server failures.",
+   "aliases": [
+    "server-failure",
+    "server-error",
+    "server-crashed",
+    "crash",
+    "system-crash",
+    "server-fault"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "shield-ban",
+   "category": "security",
+   "description": "A shield with a no-entry sign, for blocked access, banned users and forbidden actions.",
+   "aliases": [
+    "shield-block",
+    "shield-forbidden",
+    "access-blocked",
+    "shield-prohibited",
+    "shield-no-entry",
+    "security-block"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "shield-ellipsis",
+   "category": "security",
+   "description": "A shield with three dots, for security checks in progress, pending protection and more security options.",
+   "aliases": [
+    "shield-more",
+    "shield-dots",
+    "security-pending",
+    "shield-loading",
+    "security-options",
+    "shield-menu"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "key-square",
+   "category": "security",
+   "description": "A key inside a rounded square, for passkeys, credentials and access keys.",
+   "aliases": [
+    "key-box",
+    "square-key",
+    "key-tile",
+    "passkey-square",
+    "key-app",
+    "keychain-app"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "cloud-lock",
+   "category": "security",
+   "description": "A cloud with a padlock hanging below, for secure cloud storage, encrypted backups and private data.",
+   "aliases": [
+    "secure-cloud",
+    "cloud-security",
+    "private-cloud",
+    "locked-cloud",
+    "encrypted-cloud",
+    "cloud-protected"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "smartphone-lock",
+   "category": "security",
+   "description": "A smartphone with a padlock on its screen, for locked phones, screen lock and mobile security.",
+   "aliases": [
+    "phone-lock",
+    "mobile-lock",
+    "locked-phone",
+    "lock-screen",
+    "mobile-security",
+    "secure-phone"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "door-lock",
+   "category": "security",
+   "description": "A door with a padlock beside it, for locked rooms, smart locks and restricted entry.",
+   "aliases": [
+    "locked-door",
+    "smart-lock",
+    "door-locked",
+    "secure-door",
+    "restricted-entry",
+    "room-lock"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "chart-radar",
+   "category": "charts",
+   "description": "A pentagon radar chart with a data shape plotted inside, for spider charts and skill comparisons.",
+   "aliases": [
+    "radar-chart",
+    "spider-chart",
+    "web-chart",
+    "star-chart",
+    "polar-chart",
+    "skills-chart"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "chart-bubble",
+   "category": "charts",
+   "description": "Bubbles of different sizes plotted on chart axes, for bubble charts and weighted data.",
+   "aliases": [
+    "bubble-graph",
+    "bubbles",
+    "weighted-scatter",
+    "bubble-plot",
+    "bubble-diagram"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "chart-histogram",
+   "category": "charts",
+   "description": "Touching bars of different heights on chart axes, for histograms and frequency distributions.",
+   "aliases": [
+    "frequency-chart",
+    "distribution-chart",
+    "bar-histogram",
+    "histogram-chart",
+    "frequency-distribution"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "chart-waterfall",
+   "category": "charts",
+   "description": "Floating bars that step up and down to a total, for waterfall charts and running totals.",
+   "aliases": [
+    "waterfall-chart",
+    "bridge-chart",
+    "cascade-chart",
+    "running-total",
+    "variance-chart"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "chart-treemap",
+   "category": "charts",
+   "description": "A square split into nested rectangles of different sizes, for treemaps and part-to-whole data.",
+   "aliases": [
+    "treemap",
+    "tree-map",
+    "treemap-chart",
+    "mosaic-chart",
+    "area-blocks"
+   ],
+   "batch": "new-56"
+  },
+  {
+   "name": "trending-up-down",
+   "category": "charts",
+   "description": "One trend line rising and another falling across it, for mixed results, volatility and market swings.",
+   "aliases": [
+    "trend-mixed",
+    "up-and-down",
+    "volatility",
+    "mixed-trend",
+    "ups-and-downs",
+    "market-swing",
+    "fluctuation",
+    "trends-crossing"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "sun-snow",
+   "category": "weather",
+   "description": "A sun beside a snowflake, for sunny but cold days, winter sunshine and mixed seasonal weather.",
+   "aliases": [
+    "sunny-cold",
+    "winter-sun",
+    "sun-and-snow",
+    "cold-sunny",
+    "frosty-sun",
+    "hot-cold",
+    "all-seasons",
+    "temperature-mix"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "cloud-moon-rain",
+   "category": "weather",
+   "description": "A crescent moon behind a rain cloud, for rainy nights, night showers and overnight forecasts.",
+   "aliases": [
+    "night-rain",
+    "rainy-night",
+    "night-showers",
+    "moon-rain",
+    "cloudy-night-rain",
+    "evening-rain",
+    "overnight-showers"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "umbrella-off",
+   "category": "weather",
+   "description": "An umbrella with a slash through it, for no rain cover, uninsured or protection turned off.",
+   "aliases": [
+    "no-umbrella",
+    "umbrella-slash",
+    "no-insurance",
+    "uninsured",
+    "no-cover",
+    "parasol-off"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "droplet-off",
+   "category": "weather",
+   "description": "A water drop with a slash through it, for no water, dry conditions, waterproof or ink turned off.",
+   "aliases": [
+    "no-water",
+    "water-off",
+    "dry",
+    "waterproof",
+    "no-liquid",
+    "droplet-slash",
+    "no-ink"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "cake-slice",
+   "category": "food",
+   "description": "A wedge of layer cake with a cherry on top, for desserts, bakeries, treats and celebrations.",
+   "aliases": [
+    "slice-of-cake",
+    "cake-piece",
+    "piece-of-cake",
+    "cheesecake",
+    "torte",
+    "sponge-cake"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "ice-cream-bowl",
+   "category": "food",
+   "description": "Two scoops of ice cream in a bowl, for desserts, gelato shops, sundaes and cold treats.",
+   "aliases": [
+    "ice-cream-cup",
+    "scoops",
+    "froyo",
+    "dessert-bowl",
+    "sorbet"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "egg-fried",
+   "category": "food",
+   "description": "A fried egg seen from above with a round yolk, for breakfast, brunch and cooking.",
+   "aliases": [
+    "fried-egg",
+    "sunny-side-up",
+    "egg-pan",
+    "over-easy",
+    "yolk",
+    "brunch"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "ham",
+   "category": "food",
+   "description": "A whole ham leg with its bone, for roasts, deli meat, holiday dinners and butchers.",
+   "aliases": [
+    "gammon",
+    "ham-leg",
+    "pork-leg",
+    "leg-of-ham",
+    "jamon",
+    "prosciutto",
+    "roast-ham"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "chili",
+   "category": "food",
+   "description": "A curved chili pepper with its stem, for spicy food, hot sauce and heat levels.",
+   "aliases": [
+    "chili-pepper",
+    "chilli",
+    "hot-pepper",
+    "spicy",
+    "jalapeno",
+    "cayenne",
+    "pepper",
+    "chile"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "avocado",
+   "category": "food",
+   "description": "A halved avocado with its round pit, for healthy eating, brunch, guacamole and vegan food.",
+   "aliases": [
+    "avocado-half",
+    "avo",
+    "guacamole",
+    "alligator-pear",
+    "avocado-toast",
+    "healthy-fat"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "watermelon",
+   "category": "food",
+   "description": "A half-round slice of watermelon with rind and seeds, for summer fruit and fresh snacks.",
+   "aliases": [
+    "watermelon-slice",
+    "melon",
+    "melon-slice",
+    "summer-fruit",
+    "water-melon"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "taco",
+   "category": "food",
+   "description": "A folded taco shell with lettuce peeking out, for Mexican food, street food and taco Tuesday.",
+   "aliases": [
+    "tacos",
+    "taco-shell",
+    "mexican-food",
+    "tortilla",
+    "burrito",
+    "taco-tuesday",
+    "street-taco"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "hot-dog",
+   "category": "food",
+   "description": "A sausage in a bun with mustard, for fast food, ballpark snacks and barbecues.",
+   "aliases": [
+    "hotdog",
+    "sausage",
+    "frankfurter",
+    "wiener",
+    "frank",
+    "sausage-bun",
+    "bratwurst"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "french-fries",
+   "category": "food",
+   "description": "A carton of French fries, for fast food, side orders, snacks and takeaway.",
+   "aliases": [
+    "fries",
+    "chips",
+    "french-fry",
+    "potato-fries",
+    "fries-box",
+    "frites",
+    "side-order"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "pretzel",
+   "category": "food",
+   "description": "A twisted pretzel knot, for bakeries, snacks, beer gardens and German food.",
+   "aliases": [
+    "bretzel",
+    "brezel",
+    "pretzel-knot",
+    "soft-pretzel",
+    "twist",
+    "bakery-knot"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "toaster",
+   "category": "food",
+   "description": "A toaster with two slices of bread popping up, for breakfast, kitchen appliances and toast.",
+   "aliases": [
+    "bread-toaster",
+    "pop-up-toaster",
+    "toasting",
+    "breakfast-toast"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "pear",
+   "category": "food",
+   "description": "A ripe pear with a stem and leaf, for fruit, healthy eating and orchards.",
+   "aliases": [
+    "pears",
+    "pear-fruit",
+    "bartlett",
+    "nashi",
+    "williams-pear"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "peach",
+   "category": "food",
+   "description": "A round peach with its crease and a leaf, for fruit, summer and soft peachy colours.",
+   "aliases": [
+    "peaches",
+    "nectarine",
+    "apricot",
+    "peach-fruit",
+    "stone-fruit-peach"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "lungs",
+   "category": "health",
+   "description": "A pair of lungs with the windpipe and bronchi, for breathing, respiratory health and pulmonology.",
+   "aliases": [
+    "lung",
+    "respiratory",
+    "breathing",
+    "pulmonary",
+    "breath",
+    "pulmonology",
+    "airways",
+    "chest"
+   ],
+   "batch": "new-57"
+  },
+  {
+   "name": "crutch",
+   "category": "health",
+   "description": "An underarm crutch with a padded top, a hand grip and a rubber tip, for injuries, mobility aids, rehab and recovery.",
+   "aliases": [
+    "crutches",
+    "walking-aid",
+    "mobility-aid",
+    "underarm-crutch",
+    "broken-leg",
+    "rehab"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "hand-sanitizer",
+   "category": "health",
+   "description": "A pump bottle of hand sanitizer with a droplet label, for hygiene, clean hands, disinfecting and germ protection.",
+   "aliases": [
+    "sanitizer",
+    "sanitiser",
+    "hand-sanitiser",
+    "pump-bottle",
+    "hand-gel",
+    "disinfectant",
+    "soap-dispenser",
+    "hand-wash",
+    "antibacterial"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "hospital-bed",
+   "category": "health",
+   "description": "A hospital bed in side view with a raised backrest, wheels and a medical cross, for wards, inpatients, admissions and patient care.",
+   "aliases": [
+    "patient-bed",
+    "medical-bed",
+    "ward",
+    "inpatient",
+    "sickbed",
+    "hospital-ward",
+    "clinic-bed",
+    "bed-rest"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "book-heart",
+   "category": "education",
+   "description": "A closed book with a heart on its cover, for favourite reads, romance novels, wishlists and books you love.",
+   "aliases": [
+    "book-love",
+    "love-book",
+    "romance-novel",
+    "liked-books",
+    "book-favorite"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "drafting-compass",
+   "category": "education",
+   "description": "A drafting compass with a hinge, two legs and a drawn arc, for geometry, technical drawing, design and engineering.",
+   "aliases": [
+    "compasses",
+    "geometry-compass",
+    "pair-of-compasses",
+    "divider",
+    "dividers",
+    "drawing-compass",
+    "math-compass",
+    "technical-drawing"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "abacus",
+   "category": "education",
+   "description": "An abacus frame with two rods of sliding beads, for counting, arithmetic, early maths and calculation.",
+   "aliases": [
+    "counting-frame",
+    "soroban",
+    "suanpan",
+    "counting",
+    "bead-counter",
+    "tally"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "flower-2",
+   "category": "nature",
+   "description": "A tulip on a stem with two leaves, for spring, gardens, gifts and growing things.",
+   "aliases": [
+    "tulip",
+    "flower-stem",
+    "stem-flower",
+    "garden-flower",
+    "single-flower",
+    "bud"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "leafy-green",
+   "category": "nature",
+   "description": "A head of leafy greens with ruffled leaves and veins, for salad, lettuce, vegetables and healthy eating.",
+   "aliases": [
+    "lettuce",
+    "kale",
+    "cabbage",
+    "leafy-vegetable",
+    "romaine",
+    "bok-choy",
+    "spinach"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "snail",
+   "category": "nature",
+   "description": "A snail in side view with a spiral shell and eye stalks, for slowness, patience, gardens and taking it easy.",
+   "aliases": [
+    "slug",
+    "gastropod",
+    "escargot",
+    "mollusk",
+    "garden-snail"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "worm",
+   "category": "nature",
+   "description": "An earthworm wriggling in an S curve, for soil, compost, gardening, fishing bait and bookworms.",
+   "aliases": [
+    "earthworm",
+    "inchworm",
+    "caterpillar",
+    "bait",
+    "wriggle",
+    "grub",
+    "larva",
+    "compost"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "squirrel",
+   "category": "nature",
+   "description": "A squirrel sitting up with a big bushy tail curled behind it, for woodland wildlife, autumn, parks and saving for later.",
+   "aliases": [
+    "chipmunk",
+    "red-squirrel",
+    "grey-squirrel",
+    "woodland-animal",
+    "hoarder",
+    "nuts"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "rat",
+   "category": "nature",
+   "description": "A rat in side view with a round ear, pointed nose and long curling tail, for rodents, pests, pets and the zodiac.",
+   "aliases": [
+    "rodent",
+    "pest",
+    "vermin",
+    "year-of-the-rat",
+    "rat-zodiac",
+    "hamster",
+    "pet-rat"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "snake",
+   "category": "nature",
+   "description": "A snake slithering in an S curve with a raised head and forked tongue, for reptiles, danger, the zodiac and Python.",
+   "aliases": [
+    "serpent",
+    "viper",
+    "python",
+    "cobra",
+    "adder",
+    "year-of-the-snake",
+    "snake-zodiac",
+    "slither"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "cow",
+   "category": "nature",
+   "description": "A front-facing cow head with horns, ears and a broad muzzle, for farms, dairy, milk, beef and cattle.",
+   "aliases": [
+    "cattle",
+    "bull",
+    "ox",
+    "calf",
+    "moo",
+    "farm-animal",
+    "livestock",
+    "year-of-the-ox",
+    "heifer"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "elephant",
+   "category": "nature",
+   "description": "An elephant in side view with a big ear and a curling trunk, for wildlife, safaris, memory and big things.",
+   "aliases": [
+    "mammoth",
+    "pachyderm",
+    "safari",
+    "jumbo",
+    "trunk",
+    "elephant-side",
+    "big-animal",
+    "wildlife"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "shrimp",
+   "category": "nature",
+   "description": "A curled shrimp with a segmented body, tail fan and long antennae, for seafood, prawns, shellfish and sea life.",
+   "aliases": [
+    "prawn",
+    "prawns",
+    "shellfish",
+    "crustacean",
+    "scampi",
+    "krill",
+    "langoustine"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "whale",
+   "category": "nature",
+   "description": "A whale in side view with its tail flukes raised and a spout of water, for the ocean, marine life, big data and Docker-like containers.",
+   "aliases": [
+    "humpback",
+    "blue-whale",
+    "orca",
+    "killer-whale",
+    "sperm-whale",
+    "moby-dick",
+    "whale-spout"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "dolphin",
+   "category": "nature",
+   "description": "A dolphin leaping in an arc with its dorsal fin, beak and flukes, for the ocean, marine life, play and intelligence.",
+   "aliases": [
+    "porpoise",
+    "bottlenose",
+    "sea-mammal",
+    "cetacean",
+    "flipper",
+    "marine-mammal",
+    "dolphin-jump",
+    "mysql"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "octopus",
+   "category": "nature",
+   "description": "An octopus with a domed head, two eyes and curling tentacles, for the sea, marine life, multitasking and GitHub-like mascots.",
+   "aliases": [
+    "squid",
+    "kraken",
+    "cephalopod",
+    "tentacles",
+    "calamari",
+    "cuttlefish",
+    "octopi",
+    "sea-creature"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "ladybug",
+   "category": "nature",
+   "description": "A ladybug seen from above with a spotted shell, head and antennae, for gardens, luck, spring and little bugs.",
+   "aliases": [
+    "ladybird",
+    "lady-beetle",
+    "ladybird-beetle",
+    "lucky-bug",
+    "coccinellid",
+    "bug-spots"
+   ],
+   "batch": "new-58"
+  },
+  {
+   "name": "ant",
+   "category": "nature",
+   "description": "An ant seen from the side with three body segments, six legs and bent antennae, for insects, colonies, teamwork and pest control.",
+   "aliases": [
+    "pismire",
+    "emmet",
+    "formica",
+    "worker-ant",
+    "colony",
+    "anthill"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "lamp-floor",
+   "category": "home",
+   "description": "A floor lamp with a tall pole, round base, shade and pull cord, for living rooms, interiors and lighting.",
+   "aliases": [
+    "standing-lamp",
+    "standard-lamp",
+    "torchiere",
+    "pole-lamp",
+    "arc-lamp"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "lamp-ceiling",
+   "category": "home",
+   "description": "A pendant ceiling lamp hanging on a cord with a dome shade and a glowing bulb, for room lighting, interiors and smart lights.",
+   "aliases": [
+    "ceiling-lamp",
+    "pendant-lamp",
+    "pendant-light",
+    "ceiling-light",
+    "hanging-lamp",
+    "overhead-light"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "bed-double",
+   "category": "home",
+   "description": "A double bed seen from the foot with a headboard and two pillows, for couples, hotel rooms and bedroom bookings.",
+   "aliases": [
+    "queen-bed",
+    "king-bed",
+    "twin-room",
+    "hotel-room",
+    "full-bed"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "bed-single",
+   "category": "home",
+   "description": "A single bed seen from the foot with a headboard and one pillow, for single rooms, dorms, hostels and kids rooms.",
+   "aliases": [
+    "twin-bed",
+    "single-room",
+    "cot",
+    "dorm-bed",
+    "day-bed"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "blinds",
+   "category": "home",
+   "description": "Window blinds with a head rail, horizontal slats and a pull cord, for shades, privacy and smart-home covers.",
+   "aliases": [
+    "window-blinds",
+    "venetian-blinds",
+    "shades",
+    "window-shade",
+    "roller-blind",
+    "shutters",
+    "curtains",
+    "louvers"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "vacuum",
+   "category": "home",
+   "description": "An upright vacuum cleaner with a handle, dust body and floor head, for cleaning, housework and robot or cordless vacuums.",
+   "aliases": [
+    "vacuum-cleaner",
+    "hoover",
+    "hoovering",
+    "vac",
+    "cleaner",
+    "upright-vacuum",
+    "dust-buster"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "iron",
+   "category": "home",
+   "description": "A clothes iron with a pointed soleplate, handle and steam puffs, for ironing, laundry and garment care.",
+   "aliases": [
+    "clothes-iron",
+    "steam-iron",
+    "ironing",
+    "flat-iron",
+    "garment-care"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "hockey",
+   "category": "sports",
+   "description": "An ice hockey stick with a curved blade beside a puck, for hockey, ice sports, games and teams.",
+   "aliases": [
+    "ice-hockey",
+    "hockey-stick",
+    "puck",
+    "nhl",
+    "field-hockey",
+    "stick-and-puck"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "skateboard",
+   "category": "sports",
+   "description": "A skateboard seen from the side with a kicked-up deck and two wheels, for skating, street culture and action sports.",
+   "aliases": [
+    "skate",
+    "skating",
+    "skateboarding",
+    "deck",
+    "penny-board"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "snowboard",
+   "category": "sports",
+   "description": "A snowboard seen from above, set at an angle with two bindings, for snowboarding, ski resorts and winter sports.",
+   "aliases": [
+    "snowboarding",
+    "snow-board",
+    "ski-resort",
+    "slopes",
+    "winter-sport"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "boxing-glove",
+   "category": "sports",
+   "description": "A padded boxing glove with a thumb and cuff, for boxing, combat sports, fights and fitness classes.",
+   "aliases": [
+    "boxing",
+    "glove",
+    "boxing-gloves",
+    "punch",
+    "kickboxing",
+    "mma",
+    "sparring"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "rugby",
+   "category": "sports",
+   "description": "An oval rugby ball with stripe bands, for rugby union, rugby league and team ball sports.",
+   "aliases": [
+    "rugby-ball",
+    "oval-ball",
+    "rugby-union",
+    "rugby-league",
+    "american-football",
+    "gridiron",
+    "nfl"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "whistle",
+   "category": "sports",
+   "description": "A referee whistle with a round chamber, mouthpiece and lanyard ring, for referees, coaches, alerts and kick-off.",
+   "aliases": [
+    "referee",
+    "ref",
+    "umpire",
+    "blow-whistle",
+    "sports-whistle",
+    "pea-whistle"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "surfboard",
+   "category": "sports",
+   "description": "A surfboard seen from above with a pointed nose, rounded tail and centre stringer, for surfing, beaches and summer.",
+   "aliases": [
+    "surfing",
+    "shortboard",
+    "paddleboard",
+    "bodyboard"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "fishing-rod",
+   "category": "sports",
+   "description": "A fishing rod with a reel and a line ending in a hook, for fishing, angling, outdoors and catching.",
+   "aliases": [
+    "angling",
+    "fishing-pole",
+    "rod",
+    "angler",
+    "fish-hook"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "kayak",
+   "category": "sports",
+   "description": "A kayak seen from above with its cockpit and a double-bladed paddle, for kayaking, canoeing and water sports.",
+   "aliases": [
+    "kayaking",
+    "canoe",
+    "canoeing",
+    "paddle",
+    "paddling",
+    "rowing",
+    "sea-kayak"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "shoe",
+   "category": "objects",
+   "description": "A sneaker seen from the side with laces and a thick sole, for footwear, fashion, shops and walking.",
+   "aliases": [
+    "sneaker",
+    "sneakers",
+    "trainer",
+    "trainers",
+    "footwear",
+    "running-shoe",
+    "kicks",
+    "shoes"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "fire-extinguisher",
+   "category": "objects",
+   "description": "A fire extinguisher with a valve, lever, hose and nozzle, for fire safety, emergencies and building equipment.",
+   "aliases": [
+    "extinguisher",
+    "fire-safety",
+    "fire-equipment",
+    "fire-protection",
+    "fire-suppression",
+    "firefighting"
+   ],
+   "batch": "new-59"
+  },
+  {
+   "name": "pinata",
+   "category": "objects",
+   "description": "A donkey piñata hanging from a string with a fringe band, for parties, birthdays, fiestas and celebrations.",
+   "aliases": [
+    "piñata",
+    "party-donkey",
+    "fiesta",
+    "party-game",
+    "candy-donkey"
+   ],
+   "batch": "new-59"
   }
  ]
 }

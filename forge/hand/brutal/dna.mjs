@@ -2,7 +2,9 @@
 // under each other with bold ink rungs across the open ends. Replaces the generated drawing, where the filled lobes
 // and the rung cutouts closed up into a black hourglass blob with one pink dash.
 // Roles: strands c1 / c2 cores, rim, rungs and hard shadow ink (var(--with-brutal-ink, #16130F)). Motion: the spec flips the whole icon.
-import { K } from '../../styles/_brutal-core.mjs'
+import { K as K0 } from '../../styles/_brutal-core.mjs'
+// thinner ink and a shorter hard shadow than the generated recipe, so the colour fields stay readable
+const K = { ...K0, W: 1.4, SHIFT: -0.45, OFF: 0.9, BOFF: 0.7, TUBE: 3.6, CORE: 1.8 }
 
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
@@ -28,7 +30,7 @@ function sh(d, dx, dy) {
 }
 const at = d => sh(d, S, S), sd = d => sh(d, S + O, S + O)
 
-const TUBE = K.TUBE, CORE = K.CORE, RUNG = 2
+const TUBE = K.TUBE, CORE = K.CORE, RUNG = 1.3
 // skeleton space (24 grid), a touch wider than the skeleton so the lobes stay open: strand A starts top-left, strand B
 // top-right; they cross at y 7.75 and 16.25
 const A = 'M5.75 3.5 C5.75 8 18.25 7.5 18.25 12 C18.25 16.5 5.75 16 5.75 20.5'

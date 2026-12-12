@@ -24,6 +24,16 @@ import { handHash } from '../lib/render-pool.mjs'
 import { DUO_PRESETS } from '../styles/_duo-presets.mjs'
 
 const SELF = fileURLToPath(import.meta.url)
+// where the standalone SVGs of the styles that are not in @withicons/static live (cdnPkg / cdnDir, emit-core.mjs):
+// 'clay, bento … are in `static-plus`; soft3d in `soft3d` (dist/static/)'
+const staticHomes = list => {
+  const by = new Map()
+  for (const x of list.map(y => y.name).filter(y => cdnPkg(y, 'static') !== 'static')) {
+    const k = cdnPkg(x, 'static') + '|' + cdnDir(x, 'static')
+    by.set(k, [...(by.get(k) || []), x])
+  }
+  return [...by].map(([k, l]) => { const [p, d] = k.split('|'); return `${l.join(', ')} ${l.length > 1 ? 'are' : 'is'} in \`${p}\`${d !== 'dist' ? ` (\`${d}/\`)` : ''}` }).join('; ') || 'none'
+}
 
 /* ───────────────────────── worker: render a slice of icons ───────────────────────── */
 if (!isMainThread && workerData && workerData.withSeoWorker) {
@@ -458,6 +468,9 @@ async function main() {
   }
   // every UI glyph carries a default size, so a missing CSS rule can never render it page-wide
   for (const k in I) I[k] = I[k].replace('<svg ', '<svg width="20" height="20" ')
+  // JustEdit, our sister product (also powered by Evergrow): a small card under the download goals (icon-page.css .ip-je)
+  const JE_EXT = '<svg class="ip-je-ext" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 L17 7 M9 7 H17 V15"/></svg>'
+  const jeCard = T => `<a class="ip-je" href="https://justedit.io" target="_blank" rel="noopener"><img class="ip-je-mark" src="../brand/justedit-icon.svg" width="44" height="44" alt="" decoding="async" loading="lazy"><span class="ip-je-t"><b>Use the ${esc(T)} icon in JustEdit, free forever</b><small>Put it on posters, invitations, posts and PDFs in the free photo, design and PDF editor. No sign-up, no watermark.</small><span class="ip-je-go">Open JustEdit${JE_EXT}<span class="visually-hidden"> (opens in a new tab)</span></span></span></a>`
   function codeBlock(id, code, { lang = '', highlight = true } = {}) {
     return `<div class="ip-code"><div class="ip-code-bar"><span>${esc(lang || 'code')}</span><button class="ip-copy" type="button" data-ip-copy="#${id}">${I.copy}<span>Copy</span></button></div><pre tabindex="0"><code id="${id}">${highlight ? hl(code) : esc(code)}</code></pre></div>`
   }
@@ -944,6 +957,7 @@ ${quickBar(i, first)}
       <h3>Download <small>in any format</small></h3>
       <p>Pick what it’s for. We suggest the right file, already in your style and colours.</p>
       <ul class="ip-goals">${GOALS.map(([id, t, say, ic]) => `<li><button type="button" data-open="download" data-goal="${id}" aria-haspopup="dialog"><span class="ip-goal-i" aria-hidden="true">${ic}</span><span class="ip-goal-t"><b>${esc(t)}</b><small>${esc(say)}</small></span>${I.arr}</button></li>`).join('')}</ul>
+      ${jeCard(T)}
     </div>
   </div>
   <noscript><div class="ip-studio-static">
@@ -1537,7 +1551,7 @@ import { Icon } from '${SCOPE}/react'                    // <Icon name="home" va
 - Icon classes: \`<i class="with with-home"></i>\` (line), \`<i class="with with-home with-solid"></i>\` (also ${STYLES.slice(2).map(x => `\`with-${x.name}\``).join(', ')}). Load them with \`with-loader.js\` (only the icons on the page) or one stylesheet per style (\`with-line.css\`, \`with-solid.css\`, …), not \`with-all.css\`.
 - Angular: \`import { WithIconComponent, Home } from '${SCOPE}/angular'\`, then \`<with-icon [icon]="Home" />\`.
 - Sprite: \`<svg width="24" height="24"><use href="/sprite-line.svg#with-home"/></svg>\` (symbol ids are \`with-<name>\`).
-- Single SVG (palette colours baked in; \`<img>\` cannot follow currentColor and renders the ink black): \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${STYLES.map(x => x.name).filter(x => cdnPkg(x, 'static') !== 'static').join(', ') || 'none'} are in \`static-plus\`), or \`${BASE}/api/icon/<name>.svg?style=<style>\`. CDN links here use \`@latest\`; pin one version (\`@<version>\`) for a look that never changes.
+- Single SVG (palette colours baked in; \`<img>\` cannot follow currentColor and renders the ink black): \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${staticHomes(STYLES)}), or \`${BASE}/api/icon/<name>.svg?style=<style>\`. CDN links here use \`@latest\`; pin one version (\`@<version>\`) for a look that never changes.
 - Framework SVGs carry \`class="withi withi-<name>"\`. CSS hooks: \`--with-duo\` recolours the duo tone, \`--with-accent\` the blueprint construction lines.
 
 ## Styles (subpath = style name)
@@ -1685,7 +1699,7 @@ ${hub('styles', 'Styles', `all ${NS} styles with examples`)}${hub('categories', 
   const llmsFull = llmsCore.replace(/^# .*\n/, `# ${BRAND}: full reference\n`) + `
 ## Every icon
 
-Format: name | category | also known as | page URL. Component = PascalCase(name). SVG = \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${STYLES.map(x => x.name).filter(x => cdnPkg(x, 'static') !== 'static').join(', ') || 'none'} are in \`static-plus\`)
+Format: name | category | also known as | page URL. Component = PascalCase(name). SVG = \`${CDN}/${SCOPE}/static@latest/dist/svg/<style>/<name>.svg\` (newest styles: ${staticHomes(STYLES)})
 
 ${ICONS.map(i => `${i.name} | ${i.category} | ${akaOf(i).join(', ')} | ${pageUrl(i.name)}`).join('\n')}
 

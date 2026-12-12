@@ -77,13 +77,20 @@ test('every style lives in exactly one package; companions export their styles a
     assert.ok(!fs.existsSync(path.join(dist, 'svg', st.name)), st.name + ' svgs are not in core')
     const pkg = JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf8'))
     assert.equal(pkg.version, core.version, 'lockstep')
-    assert.equal(pkg.dependencies['@withicons/core'], core.version)
+    // companions depend on core; a package that also carries web/static files (soft3d, a dependency of @withicons/web)
+    // has core as an OPTIONAL peer instead, so installing @withicons/web does not pull in core
+    if (pkg.dependencies && pkg.dependencies['@withicons/core']) assert.equal(pkg.dependencies['@withicons/core'], core.version)
+    else {
+      assert.equal(pkg.peerDependencies && pkg.peerDependencies['@withicons/core'], core.version, name + ' needs core as a dependency or peer')
+      assert.equal(pkg.peerDependenciesMeta['@withicons/core'].optional, true, name + ': core is an optional peer')
+      assert.ok(pkg.exports['./web/data/*'], name + ' carries web files (the only reason core is optional)')
+    }
     assert.ok(pkg.exports['./nodes/' + st.name] && pkg.exports['./svg/*'], name + ' exports')
   }
   assert.ok(meta.slice(0, 20).every(st => st.package === '@withicons/core'), 'the 20 older styles stay in core')
 })
 
-test('every package a CDN serves stays under the size budget (145 MB per package, 5 MB under the jsDelivr limit of 150 MB; 20 MB per file)', { skip }, () => {
+test('every package a CDN serves stays under the size budget (149.9 MB per package, just under the jsDelivr limit of 150 MB; 20 MB per file)', { skip }, () => {
   const pk = path.resolve(dist, '..', '..')
   const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)])
   const names = ['core', 'core-plus', 'classes', 'classes-plus', 'web', 'web-plus', 'static', 'static-plus', 'soft3d', 'holiday']

@@ -4,7 +4,9 @@
 // whose teardrop coconut read as a diya flame and whose neckless pot read as a bowl.
 // Roles: pot c1, rim + band c2, leaves c3 (green fallback), coconut accent, outline + hard shadow ink.
 // Motion: shadow wm-shadow, pot wm-k, leaves + coconut wm-a (the spec sways parts.A about 12 10.5).
-import { K } from '../../styles/_brutal-core.mjs'
+import { K as K0 } from '../../styles/_brutal-core.mjs'
+// thinner ink and a shorter hard shadow than the generated recipe, so the colour fields stay readable
+const K = { ...K0, W: 1.4, SHIFT: -0.45, OFF: 0.9, BOFF: 0.7, TUBE: 3.6, CORE: 1.8 }
 
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
@@ -56,12 +58,12 @@ export default function render() {
     // mango leaves behind the coconut and rim
     ['path', { d: LEAVES.map(at).join(''), fill: LEAF, ...LINE, class: 'wm-a' }],
     // coconut dome + fibre tuft
-    ['path', { d: at(TUFT), fill: 'none', stroke: INK, 'stroke-width': 1.5, 'stroke-linecap': 'round', class: 'wm-a' }],
+    ['path', { d: at(TUFT), fill: 'none', stroke: INK, 'stroke-width': 0.95, 'stroke-linecap': 'round', class: 'wm-a' }],
     ['path', { d: at(COCO), fill: ACC, ...LINE, class: 'wm-a' }],
     // neck, globe body with pink band, then the flared rim in front
     ['path', { d: at(NECK), fill: C1, ...LINE, class: 'wm-k' }],
     ['path', { d: at(BODY), fill: C1, class: 'wm-k' }],
-    ['path', { d: at(BAND), fill: 'none', stroke: C2, 'stroke-width': 2.25, class: 'wm-k' }],
+    ['path', { d: at(BAND), fill: 'none', stroke: C2, 'stroke-width': 1.45, class: 'wm-k' }],
     ['path', { d: at(BODY), fill: 'none', ...LINE, class: 'wm-k' }],
     ['path', { d: at(RIM), fill: C2, ...LINE, class: 'wm-k' }],
   ]

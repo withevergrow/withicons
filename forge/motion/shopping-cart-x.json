@@ -1,0 +1,52 @@
+{
+  "name": "shopping-cart-x",
+  "intent": "the cart shakes no as the item comes out",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      20
+    ],
+    "amount": 0.4,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "shake",
+      "origin": [
+        12.5,
+        10
+      ],
+      "amount": 0.8,
+      "delay": 0.05
+    }
+  },
+  "alt": [
+    {
+      "preset": "wiggle"
+    },
+    {
+      "preset": "nudge",
+      "dir": 180,
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "shopping-cart",
+      "effect": "fade"
+    },
+    {
+      "to": "shopping-cart-plus",
+      "effect": "morph"
+    },
+    {
+      "to": "shopping-cart-x@solid",
+      "effect": "scale"
+    }
+  ]
+}

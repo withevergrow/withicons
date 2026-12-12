@@ -1,0 +1,50 @@
+{
+  "name": "smartphone-lock",
+  "intent": "the phone rests locked, the padlock jiggles when you try it",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.25,
+    "duration": 3.4
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.55
+  },
+  "parts": {
+    "A": {
+      "preset": "nod",
+      "amount": 0.4,
+      "origin": [
+        12,
+        14
+      ],
+      "duration": 3.4,
+      "delay": 0.15
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pulse",
+      "amount": 0.5
+    },
+    {
+      "preset": "wiggle",
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "smartphone",
+      "effect": "fade"
+    },
+    {
+      "to": "lock",
+      "effect": "scale"
+    },
+    {
+      "to": "unlock",
+      "effect": "morph"
+    }
+  ]
+}

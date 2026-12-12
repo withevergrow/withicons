@@ -1,0 +1,42 @@
+{
+  "name": "drafting-compass",
+  "intent": "swings its legs around the hinge as if drawing a circle",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      12,
+      6.5
+    ],
+    "amount": 0.9,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "spin-once",
+    "origin": [
+      12,
+      12
+    ]
+  },
+  "alt": [
+    {
+      "preset": "draw"
+    },
+    {
+      "preset": "sway",
+      "origin": [
+        12,
+        6.5
+      ]
+    }
+  ],
+  "swap": [
+    {
+      "to": "pencil-ruler",
+      "effect": "fade"
+    },
+    {
+      "to": "drafting-compass@solid",
+      "effect": "scale"
+    }
+  ]
+}

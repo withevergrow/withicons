@@ -1,0 +1,49 @@
+{
+  "name": "sun-snow",
+  "intent": "the sun glows while the snowflake turns slowly in the cold",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.6,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "twinkle",
+    "origin": [
+      16.5,
+      16.25
+    ],
+    "amount": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "spin",
+      "origin": [
+        16.5,
+        16.25
+      ],
+      "amount": 0.5,
+      "duration": 6,
+      "delay": 0.1
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "glow"
+    },
+    {
+      "preset": "float",
+      "amount": 0.5
+    }
+  ],
+  "swap": [
+    {
+      "to": "sun",
+      "effect": "fade"
+    },
+    {
+      "to": "snowflake",
+      "effect": "rotate"
+    }
+  ]
+}

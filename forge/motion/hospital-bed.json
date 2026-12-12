@@ -1,0 +1,42 @@
+{
+  "name": "hospital-bed",
+  "intent": "rests calmly with a gentle pulse of the medical cross",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.5,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.7,
+    "duration": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "pulse",
+      "amount": 1.2,
+      "delay": 0.1
+    }
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "pass",
+      "dir": 0,
+      "duration": 2.4
+    }
+  ],
+  "swap": [
+    {
+      "to": "bed",
+      "effect": "fade"
+    },
+    {
+      "to": "hospital",
+      "effect": "slide-up"
+    }
+  ]
+}

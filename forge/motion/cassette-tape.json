@@ -1,0 +1,40 @@
+{
+  "name": "cassette-tape",
+  "intent": "the cassette bobs along like a mixtape playing",
+  "loop": {
+    "preset": "float",
+    "amount": 0.4,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 0.7
+  },
+  "parts": {
+    "A": {
+      "preset": "type",
+      "amount": 0.6,
+      "duration": 1.2,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "flip"
+    },
+    {
+      "preset": "tilt"
+    }
+  ],
+  "swap": [
+    {
+      "to": "disc",
+      "effect": "flip"
+    },
+    {
+      "to": "music-note",
+      "effect": "morph"
+    }
+  ]
+}

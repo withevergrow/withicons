@@ -1,0 +1,40 @@
+{
+  "name": "music-off",
+  "intent": "the silenced note droops and shakes its head",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.5,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "shake",
+    "amount": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "pulse",
+      "amount": 0.4,
+      "duration": 3.2,
+      "delay": 0.2
+    }
+  },
+  "deco": "still",
+  "alt": [
+    {
+      "preset": "swivel"
+    },
+    {
+      "preset": "tilt"
+    }
+  ],
+  "swap": [
+    {
+      "to": "music-note",
+      "effect": "fade"
+    },
+    {
+      "to": "volume-off",
+      "effect": "blur"
+    }
+  ]
+}

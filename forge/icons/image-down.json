@@ -1,0 +1,61 @@
+{
+  "name": "image-down",
+  "category": "media",
+  "description": "A framed picture with a downward arrow, for downloading or saving an image.",
+  "aliases": [
+    "download-image",
+    "image-download",
+    "save-image",
+    "save-photo",
+    "photo-download",
+    "download-picture",
+    "picture-down",
+    "photo-down"
+  ],
+  "synonyms": [
+    "download",
+    "save",
+    "export",
+    "image",
+    "photo",
+    "picture",
+    "save as",
+    "get image",
+    "fetch"
+  ],
+  "tags": [
+    "image",
+    "download",
+    "photo",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M22 11 V6 A2 2 0 0 0 20 4 H4 A2 2 0 0 0 2 6 V18 A2 2 0 0 0 4 20 H12",
+      "plate": "K"
+    },
+    {
+      "d": "M2 17 L7 12 A1.41 1.41 0 0 1 9 12 L11 14",
+      "plate": "A"
+    },
+    {
+      "d": "M14 9 A1.5 1.5 0 1 1 11 9 A1.5 1.5 0 1 1 14 9 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M18 13.5 V21",
+      "plate": "S"
+    },
+    {
+      "d": "M15 18 L18 21 L21 18",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 4 H20 A2 2 0 0 1 22 6 V11 H14 A2 2 0 0 0 12 13 V20 H4 A2 2 0 0 1 2 18 V6 A2 2 0 0 1 4 4 Z"
+  ],
+  "cutouts": [
+    "M14.25 9 A1.75 1.75 0 1 1 10.75 9 A1.75 1.75 0 1 1 14.25 9 Z",
+    "M3.25 15.75 L7 12 A1.41 1.41 0 0 1 9 12 L10.75 13.75 V18.75 H3.25 Z"
+  ]
+}

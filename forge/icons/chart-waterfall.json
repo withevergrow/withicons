@@ -1,0 +1,65 @@
+{
+  "name": "chart-waterfall",
+  "category": "charts",
+  "description": "Floating bars that step up and down to a total, for waterfall charts and running totals.",
+  "aliases": [
+    "waterfall-chart",
+    "bridge-chart",
+    "cascade-chart",
+    "running-total",
+    "variance-chart"
+  ],
+  "tags": [
+    "chart",
+    "waterfall",
+    "finance",
+    "analytics",
+    "data",
+    "statistics"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 20.5 H21.5",
+      "plate": "A"
+    },
+    {
+      "d": "M4 17.5 V11.5 H6 V17.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M9 11.5 V5.5 H11 V11.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M14 5.5 V9.5 H16 V5.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M19 17.5 V9.5 H21 V17.5 Z",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M4 17.5 V11.5 H6 V17.5 Z",
+    "M9 11.5 V5.5 H11 V11.5 Z",
+    "M14 5.5 V9.5 H16 V5.5 Z",
+    "M19 17.5 V9.5 H21 V17.5 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "waterfall",
+    "bridge",
+    "cascade",
+    "cumulative",
+    "running total",
+    "variance",
+    "profit and loss",
+    "p&l",
+    "revenue breakdown",
+    "cash flow",
+    "finance",
+    "budget",
+    "increase decrease",
+    "report"
+  ]
+}

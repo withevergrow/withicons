@@ -1,0 +1,78 @@
+{
+  "name": "scan-qr-code",
+  "category": "actions",
+  "description": "A small matrix code inside four scan corners, for scanning a QR code to pay, sign in or open a link.",
+  "aliases": [
+    "qr-scan-code",
+    "scan-qr",
+    "qr-scanner",
+    "scan-matrix-code",
+    "qr-reader",
+    "read-qr",
+    "qr-camera",
+    "scan-to-pay",
+    "qr-login"
+  ],
+  "synonyms": [
+    "qr",
+    "qr code",
+    "scan code",
+    "matrix code",
+    "scan to pay",
+    "contactless",
+    "menu code",
+    "boarding pass",
+    "camera scan",
+    "link code",
+    "pairing",
+    "sign in with code"
+  ],
+  "tags": [
+    "scan",
+    "qr",
+    "code",
+    "camera",
+    "payment"
+  ],
+  "paths": [
+    {
+      "d": "M3 7.5 V5 A2 2 0 0 1 5 3 H7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M16.5 3 H19 A2 2 0 0 1 21 5 V7.5",
+      "plate": "K"
+    },
+    {
+      "d": "M21 16.5 V19 A2 2 0 0 1 19 21 H16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M7.5 21 H5 A2 2 0 0 1 3 19 V16.5",
+      "plate": "K"
+    },
+    {
+      "d": "M8 8 H10 V10 H8 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M14 8 H16 V10 H14 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M8 14 H10 V16 H8 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M14.5 14.5 H15.5 V15.5 H14.5 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M7 7 H11 V11 H7 Z",
+    "M13 7 H17 V11 H13 Z",
+    "M7 13 H11 V17 H7 Z",
+    "M13.5 13.5 H16.5 V16.5 H13.5 Z"
+  ],
+  "cutouts": []
+}

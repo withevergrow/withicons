@@ -20,14 +20,14 @@ const blob = (d = 0) => {
 }
 export default function render() {
   const parts = [
-    ['path', { d: blob(1.25), fill: INK, class: 'wm-shadow' }],
-    ['path', { d: blob(), fill: C2, stroke: INK, 'stroke-width': 2.2, 'stroke-linejoin': 'round', class: 'wm-k' }],
+    ['path', { d: blob(0.9), fill: INK, class: 'wm-shadow' }],
+    ['path', { d: blob(), fill: C2, stroke: INK, 'stroke-width': 1.4, 'stroke-linejoin': 'round', class: 'wm-k' }],
     ['circle', { cx: 21.05, cy: 4.25, r: 1.9, fill: INK, class: 'wm-shadow' }],
-    ['circle', { cx: 19.8, cy: 3, r: 1.9, fill: C3, stroke: INK, 'stroke-width': 2, class: 'wm-deco' }],
+    ['circle', { cx: 19.8, cy: 3, r: 1.9, fill: C3, stroke: INK, 'stroke-width': 1.3, class: 'wm-deco' }],
   ]
   return [
     ...halo(parts),
     ...parts,
-    ['circle', { cx: 11.4, cy: 12.4, r: 2.6, fill: C1, stroke: INK, 'stroke-width': 2, class: 'wm-a' }],
+    ['circle', { cx: 11.4, cy: 12.4, r: 2.6, fill: C1, stroke: INK, 'stroke-width': 1.3, class: 'wm-a' }],
   ]
 }

@@ -1,0 +1,35 @@
+{
+  "name": "caravan",
+  "intent": "the caravan rolls down the road",
+  "loop": {
+    "preset": "rock",
+    "origin": [
+      9,
+      19.5
+    ],
+    "amount": 0.4,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0
+  },
+  "alt": [
+    {
+      "preset": "bounce"
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "truck",
+      "effect": "slide-left"
+    },
+    {
+      "to": "tent",
+      "effect": "fade"
+    }
+  ]
+}

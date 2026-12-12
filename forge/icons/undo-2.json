@@ -1,0 +1,47 @@
+{
+  "name": "undo-2",
+  "category": "arrows",
+  "description": "A curved arrow arcing back to the left, an alternative undo for reverting the last change.",
+  "aliases": [
+    "undo-curve",
+    "curved-undo",
+    "arc-undo",
+    "go-back-curve",
+    "undo-alt",
+    "revert-arc",
+    "back-arc"
+  ],
+  "synonyms": [
+    "undo",
+    "revert",
+    "rollback",
+    "ctrl z",
+    "cmd z",
+    "reverse",
+    "oops",
+    "take back",
+    "previous state",
+    "history back",
+    "cancel change",
+    "step back"
+  ],
+  "tags": [
+    "arrow",
+    "undo",
+    "edit",
+    "history",
+    "curved"
+  ],
+  "paths": [
+    {
+      "d": "M21 17 A8.5 8.5 0 0 0 6.5 11 L3.5 14",
+      "plate": "K"
+    },
+    {
+      "d": "M3.5 8 V14 H9.5",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

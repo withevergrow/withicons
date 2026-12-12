@@ -1,0 +1,58 @@
+{
+  "name": "camera-plus",
+  "category": "media",
+  "description": "A photo camera with a plus badge, for adding a photo or opening the camera to take one.",
+  "aliases": [
+    "add-photo-camera",
+    "camera-add",
+    "new-photo",
+    "take-new-photo",
+    "capture-plus",
+    "photo-camera-plus",
+    "add-snapshot"
+  ],
+  "synonyms": [
+    "add",
+    "photo",
+    "camera",
+    "capture",
+    "take picture",
+    "new",
+    "snapshot",
+    "create",
+    "shoot"
+  ],
+  "tags": [
+    "camera",
+    "add",
+    "photo",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M22 11.5 V8.5 A2 2 0 0 0 20 6.5 H15 L13.5 4 H8 L6.5 6.5 H4 A2 2 0 0 0 2 8.5 V18.5 A2 2 0 0 0 4 20.5 H10.5",
+      "plate": "K"
+    },
+    {
+      "d": "M11.5 13 A2.5 2.5 0 1 1 6.5 13 A2.5 2.5 0 1 1 11.5 13 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M21.5 17.5 A4 4 0 1 1 13.5 17.5 A4 4 0 1 1 21.5 17.5 Z",
+      "plate": "S"
+    },
+    {
+      "d": "M17.5 15.5 V19.5 M15.5 17.5 H19.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 6.5 H6.5 L8 4 H13.5 L15 6.5 H20 A2 2 0 0 1 22 8.5 V12.81 A6.5 6.5 0 0 0 11.73 20.5 H4 A2 2 0 0 1 2 18.5 V8.5 A2 2 0 0 1 4 6.5 Z",
+    "M21.5 17.5 A4 4 0 1 1 13.5 17.5 A4 4 0 1 1 21.5 17.5 Z"
+  ],
+  "cutouts": [
+    "M12.25 13 A3.25 3.25 0 1 1 5.75 13 A3.25 3.25 0 1 1 12.25 13 Z M10.75 13 A1.75 1.75 0 1 1 7.25 13 A1.75 1.75 0 1 1 10.75 13 Z",
+    "M17.5 15.5 V19.5",
+    "M15.5 17.5 H19.5"
+  ]
+}

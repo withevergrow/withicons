@@ -1,0 +1,37 @@
+{
+  "name": "bring-to-front",
+  "intent": "the front square lifts up over the layers behind it",
+  "loop": {
+    "preset": "pulse",
+    "origin": [
+      12,
+      12
+    ],
+    "amount": 0.5,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "pop",
+    "duration": 0.5
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "lift"
+    },
+    {
+      "preset": "zoom",
+      "amount": 0.6
+    }
+  ],
+  "swap": [
+    {
+      "to": "send-to-back",
+      "effect": "flip"
+    },
+    {
+      "to": "layers",
+      "effect": "fade"
+    }
+  ]
+}

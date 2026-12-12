@@ -1,0 +1,39 @@
+{
+  "name": "bluetooth-connected",
+  "intent": "the rune glows while the paired dots pulse the link",
+  "loop": {
+    "preset": "glow",
+    "duration": 2.2
+  },
+  "hover": {
+    "preset": "pulse",
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 1,
+      "duration": 1.4,
+      "delay": 0.3
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "flip"
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "bluetooth",
+      "effect": "fade"
+    },
+    {
+      "to": "bluetooth-off",
+      "effect": "blur"
+    }
+  ]
+}

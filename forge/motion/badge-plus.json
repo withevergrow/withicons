@@ -1,0 +1,40 @@
+{
+  "name": "badge-plus",
+  "intent": "the seal sways while its plus pops, offering to add",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.35,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "pop",
+    "amount": 1.1
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.6,
+      "duration": 3.2,
+      "delay": 0.2
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "spin-once"
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "badge-check",
+      "effect": "scale"
+    },
+    {
+      "to": "badge-minus",
+      "effect": "rotate"
+    }
+  ]
+}

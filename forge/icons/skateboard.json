@@ -1,0 +1,54 @@
+{
+  "name": "skateboard",
+  "category": "sports",
+  "description": "A skateboard seen from the side with a kicked-up deck and two wheels, for skating, street culture and action sports.",
+  "aliases": [
+    "skate",
+    "skating",
+    "skateboarding",
+    "deck",
+    "penny-board"
+  ],
+  "tags": [
+    "sports",
+    "skate",
+    "street",
+    "outdoor",
+    "transport"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 10 Q3.5 13 6.5 13 H17.5 Q20.5 13 21.5 10",
+      "plate": "K"
+    },
+    {
+      "d": "M9.5 17 A2.5 2.5 0 1 1 4.5 17 A2.5 2.5 0 1 1 9.5 17 Z M19.5 17 A2.5 2.5 0 1 1 14.5 17 A2.5 2.5 0 1 1 19.5 17 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M9.5 17 A2.5 2.5 0 1 1 4.5 17 A2.5 2.5 0 1 1 9.5 17 Z",
+    "M19.5 17 A2.5 2.5 0 1 1 14.5 17 A2.5 2.5 0 1 1 19.5 17 Z"
+  ],
+  "cutouts": [],
+  "synonyms": [
+    "skater",
+    "skate park",
+    "skatepark",
+    "ollie",
+    "kickflip",
+    "street",
+    "extreme sport",
+    "action sport",
+    "cruiser",
+    "wheels",
+    "trick",
+    "urban",
+    "youth",
+    "ride",
+    "sport",
+    "sports",
+    "longboard",
+    "board"
+  ]
+}

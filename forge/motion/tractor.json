@@ -1,0 +1,38 @@
+{
+  "name": "tractor",
+  "intent": "chugs forward across the field, bounces over a furrow on hover",
+  "loop": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.5,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "bounce",
+    "amount": 0.6
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "rock",
+      "amount": 0.4,
+      "origin": [
+        12,
+        21
+      ]
+    },
+    {
+      "preset": "jelly"
+    }
+  ],
+  "swap": [
+    {
+      "to": "truck",
+      "effect": "slide-right"
+    },
+    {
+      "to": "wheat",
+      "effect": "fade"
+    }
+  ]
+}

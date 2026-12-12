@@ -1,0 +1,66 @@
+{
+  "name": "wallet-minimal",
+  "category": "commerce",
+  "description": "A simple wallet with a snap tab for payments and saved money.",
+  "aliases": [
+    "wallet-simple",
+    "simple-wallet",
+    "money-wallet",
+    "wallet-basic",
+    "pocket-wallet",
+    "snap-wallet",
+    "plain-wallet",
+    "coin-purse"
+  ],
+  "tags": [
+    "wallet",
+    "money",
+    "payment",
+    "finance",
+    "cash",
+    "account"
+  ],
+  "synonyms": [
+    "wallet",
+    "money",
+    "cash",
+    "payment",
+    "pay",
+    "balance",
+    "funds",
+    "savings",
+    "finance",
+    "budget",
+    "account",
+    "digital wallet",
+    "crypto wallet",
+    "payment method",
+    "pocket",
+    "billfold",
+    "spend",
+    "credit",
+    "checkout",
+    "top up"
+  ],
+  "paths": [
+    {
+      "d": "M5 5.5 H19 A2 2 0 0 1 21 7.5 V18.5 A2 2 0 0 1 19 20.5 H5 A2 2 0 0 1 3 18.5 V7.5 A2 2 0 0 1 5 5.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M21 10 H17.5 A3 3 0 0 0 17.5 16 H21",
+      "plate": "A"
+    },
+    {
+      "d": "M17.25 13 H17.75",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M5 5.5 H19 A2 2 0 0 1 21 7.5 V18.5 A2 2 0 0 1 19 20.5 H5 A2 2 0 0 1 3 18.5 V7.5 A2 2 0 0 1 5 5.5 Z"
+  ],
+  "cutouts": [
+    "M20.5 10 H17.5 A3 3 0 0 0 17.5 16 H20.5",
+    "M17.25 13 H17.75"
+  ]
+}

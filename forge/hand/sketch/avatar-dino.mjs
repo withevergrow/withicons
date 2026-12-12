@@ -1,15 +1,14 @@
-// forge/hand/sketch/avatar-dino.mjs: the line dino bust (spiked back, snout facing right, open neck) in wobbly pencil with hatched neck and jaw.
-const r2 = v => Math.round(v * 100) / 100
-const sh = (d, dx, dy) => d.replace(/(-?\d*\.?\d+) (-?\d*\.?\d+)/g, (m, x, y) => `${r2(+x + dx)} ${r2(+y + dy)}`)
-const jit = (d, s, a) => { let i = 0; return d.replace(/(-?\d*\.?\d+) (-?\d*\.?\d+)/g, (m, x, y) => { i++; const n = s + i * 1.7; return `${r2(+x + Math.sin(n * 2.3) * a)} ${r2(+y + Math.cos(n * 3.1) * a)}` }) }
-const BODY = 'M6 21.5 L6.5 19 L3 17.25 L7 16 L7.25 14 L4 12 L7.75 11 L8 9.25 L5.25 7.5 L8.5 6.75 C8.75 4.25 10.75 2.75 13 2.75 C14.25 2.75 15.25 3 16 3.75 C16.5 4.25 17 4.25 17.75 4.25 L19.75 4.25 C20.75 4.25 21.5 5 21.5 6 L21.5 6.25 C21.5 7 21 7.5 20.25 7.5 L14 9.5 L18.75 12.75 C19.5 13.25 19.5 14.25 18.75 14.75 C17.5 15.5 16 15.75 14.5 15.75 C12.5 15.75 11 16.5 11 18.25 L11 21.5'
-const F = { 'stroke-width': 0.5, 'stroke-opacity': 0.5 }
+// forge/hand/sketch/avatar-dino.mjs: a friendly side-view dino in pencil: round head with an eye, long curved neck,
+// three clean back plates, two stubby legs and a tapering tail, hatched only on the belly.
+const R = v => Math.round(v * 100) / 100
+const jit = (d, s, a) => { let i = 0; return d.replace(/(-?\d*\.?\d+) (-?\d*\.?\d+)/g, (m, x, y) => { i++; const n = s + i * 1.7; return `${R(+x + Math.sin(n * 2.3) * a)} ${R(+y + Math.cos(n * 3.1) * a)}` }) }
+const BODY = 'M2 18.75 C4.5 18.5 6.5 14 10 13.25 C12.75 12.75 13.75 11 14 8.5 C14.25 5.25 15.75 3.5 18 3.5 C20.25 3.5 21.5 4.75 21.5 6.25 C21.5 7.75 20.5 8.5 19 8.5 L18.25 8.5 C17.25 8.5 17 9.25 17 10.25 C17 12.25 17.5 14.5 17 16.25 C16.75 17.25 16.25 17.75 16 18 L16 21 L13.75 21 L13.75 18.75 C12.5 19 11 19 9.75 18.75 L9.75 21 L7.5 21 L7.5 18.25 C5.75 18.75 3.75 19 2 18.75 Z'
 export default function render() {
-  const main = jit(BODY, 3, 0.14)
   return [
-    ['path', { d: 'M7.6 20.6l3-3M7.5 18.4l3-2.9M12.6 14.6l2.6-1.8M12.9 12.6l1.7-1.1', 'stroke-width': 0.8, 'stroke-opacity': 0.5, class: 'wm-k' }],
-    ['path', { d: sh(main, 0.3, -0.25), ...F, class: 'wm-k' }],
-    ['path', { d: main, class: 'wm-k' }],
-    ['path', { d: 'M15 6l.01.4', 'stroke-width': 1.8, class: 'wm-k' }],
+    ['path', { d: 'M10.3 18.2l3.4-3.2M12.9 18.3l3-2.8M14.6 15.1l1.6-1.5', 'stroke-width': 0.8, 'stroke-opacity': 0.5, class: 'wm-k' }],
+    ['path', { d: jit(BODY, 3, 0.1), class: 'wm-k' }],
+    ['path', { d: 'M6.75 15.25L6.6 12.6L8.6 13.95M9.6 13.4L10.25 10.75L11.75 12.75M12.5 12L13.75 9.6L14.1 11.2', class: 'wm-k' }],
+    ['path', { d: 'M18.5 5.6l.01.01', 'stroke-width': 1.9, class: 'wm-k' }],
+    ['path', { d: 'M20.2 7.1Q20.9 7.2 21.3 6.8', 'stroke-width': 0.8, class: 'wm-k' }],
   ]
 }

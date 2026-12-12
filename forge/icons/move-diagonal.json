@@ -1,0 +1,51 @@
+{
+  "name": "move-diagonal",
+  "category": "arrows",
+  "description": "A two-headed diagonal arrow, for resizing from a corner and moving along a diagonal.",
+  "aliases": [
+    "resize-diagonal",
+    "diagonal-arrows",
+    "arrows-diagonal",
+    "corner-resize",
+    "two-way-diagonal",
+    "move-diagonal-2",
+    "diagonal-resize",
+    "scale-diagonal"
+  ],
+  "synonyms": [
+    "resize",
+    "stretch",
+    "scale",
+    "diagonal",
+    "corner drag",
+    "enlarge",
+    "shrink",
+    "both ways",
+    "expand",
+    "transform",
+    "handle"
+  ],
+  "tags": [
+    "arrow",
+    "diagonal",
+    "resize",
+    "move",
+    "bidirectional"
+  ],
+  "paths": [
+    {
+      "d": "M5 19 L19 5",
+      "plate": "K"
+    },
+    {
+      "d": "M12 5 H19 V12",
+      "plate": "A"
+    },
+    {
+      "d": "M5 12 V19 H12",
+      "plate": "A"
+    }
+  ],
+  "fills": [],
+  "cutouts": []
+}

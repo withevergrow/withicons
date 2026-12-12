@@ -1,7 +1,7 @@
-// forge/hand/gloss/avatar-monster-fluffy.mjs — a fluffy vinyl monster: a domed head with a little tuft, shaggy fur
-// tufts down the sides and hem (rounded so they read as fur, not a badge's points), two big eye windows with pupils
-// standing in them (the blinking part), and a wide grin with two fangs hanging from it. The generated drawing had sharp
-// zigzag points and a small face, so it read as a sun or a badge at 16px.
+// forge/hand/gloss/avatar-monster-fluffy.mjs — a fluffy vinyl monster: a smooth domed head with one curl of a tuft, a
+// fur hem of a few big round scallops down the sides and bottom, two big eye windows with pupils standing in them
+// (the blinking part) and a wide open mouth with two square teeth. The earlier drawings had a dense fur fringe and small
+// face details that turned to noise at 24px.
 import { distField, evenOddMask, contours, ringsToD, segsOf, NN, N, gx } from '../../styles/_gloss-field.mjs'
 import { parsePath, resample } from '../../kernel/geom.mjs'
 
@@ -35,18 +35,25 @@ const poly = pts => 'M' + pts.map(p => p[0].toFixed(3) + ' ' + p[1].toFixed(3)).
 const ell = (cx, cy, rx, ry) => poly(Array.from({ length: 96 }, (_, i) => { const a = i * Math.PI / 48; return [cx + rx * Math.cos(a), cy + ry * Math.sin(a)] }))
 
 export default function render() {
-  const fur = soft('M4.5 11 C4.5 7.5 7 5.25 10 4.75 L10.75 2.75 L12 4.5 L13.25 2.75 L14 4.75 C17 5.25 19.5 7.5 19.5 11 L21.5 12.75 L19.5 14.5 L21.25 16.75 L19.5 17.75 L20.75 20.25 L18.75 19.5 L17.25 21.5 L15.5 19.5 L13.75 21.25 L12 19.75 L10.25 21.5 L8.5 19.5 L6.75 21.25 L5.25 19.5 L3.25 20.25 L4.5 17.75 L2.75 16.5 L4.5 14.5 L2.5 13.25 Z', 0.6)
-  // big eye windows, pupils left standing inside (they blink)
-  cut(fur, region(ell(9.4, 9.6, 1.45, 1.8)))
-  cut(fur, region(ell(14.6, 9.6, 1.45, 1.8)))
-  const pupils = union(region(ell(9.75, 10.05, 0.7, 0.85)), region(ell(14.95, 10.05, 0.7, 0.85)))
-  // wide grin with two fangs hanging from it
-  cut(fur, tube('M7.75 13.3 C10.4 14.65 13.6 14.65 16.25 13.3', 0.55))
-  cut(fur, soft('M8.6 13.6 L11.2 14.25 L9.65 17.1 Z', 0.2))
-  cut(fur, soft('M15.4 13.6 L12.8 14.25 L14.35 17.1 Z', 0.2))
+  // head dome + a ring of big fur scallops round the lower half + one tuft on top
+  const scallops = [[4.6, 13.2], [5.4, 17.3], [8.4, 20.1], [12, 20.7], [15.6, 20.1], [18.6, 17.3], [19.4, 13.2]]
+  const fur = union(
+    region(ell(12, 12.2, 7.4, 7.6)),
+    ...scallops.map(([x, y]) => region(ell(x, y, 2.35, 2.35))),
+    soft('M10.2 5.4 C10.2 3.6 11.4 2.3 13.3 2.2 C12.6 2.9 12.5 3.7 13 4.4 C13.5 5.1 13.8 5.3 13.8 5.4 Z', 0.3),
+  )
+  // two big eye windows; pupils stand in them (they blink)
+  cut(fur, region(ell(9.2, 10.6, 2.05, 2.25)))
+  cut(fur, region(ell(14.8, 10.6, 2.05, 2.25)))
+  const pupils = union(region(ell(9.65, 11.05, 0.95, 1.05)), region(ell(15.25, 11.05, 0.95, 1.05)))
+  // a wide open mouth with two square teeth hanging from its top lip
+  cut(fur, soft('M7.6 14.5 H16.4 C16.4 17 14.5 18.4 12 18.4 C9.5 18.4 7.6 17 7.6 14.5 Z', 0.6))
+  const teeth = union(soft('M9.3 14 H11.3 V16.1 H9.3 Z', 0.35), soft('M12.7 14 H14.7 V16.1 H12.7 Z', 0.35))
+  const body = union(fur, teeth)
   const H = hl()
-  streak(H, 'M6.05 9.6 C6.3 7.95 7.4 6.6 9.05 5.85', 0.42)
+  streak(H, 'M5.95 9.4 C6.3 8.05 7.2 6.95 8.5 6.3', 0.5)
+  splat(H, 9.85, 5.85, 0.36)
   const R = hl()
-  streak(R, 'M18.95 15.2 C18.9 16.3 18.55 17.4 17.95 18.3', 0.15)
-  return [node(lit(fur, H, R), 'wm-k'), node(lit(pupils, hl()), 'wm-a')]
+  streak(R, 'M19.35 9.6 C19.8 10.6 19.95 11.4 19.9 12.2', 0.15)
+  return [node(lit(body, H, R), 'wm-k'), node(lit(pupils, hl()), 'wm-a')]
 }

@@ -1,0 +1,67 @@
+{
+  "name": "caravan",
+  "category": "maps",
+  "description": "A rounded travel trailer with a window, door and wheel, for caravans, camping and road trips.",
+  "aliases": [
+    "trailer",
+    "camper",
+    "travel-trailer",
+    "rv",
+    "camper-van",
+    "motorhome",
+    "mobile-home"
+  ],
+  "synonyms": [
+    "camping",
+    "road trip",
+    "holiday",
+    "vacation",
+    "campsite",
+    "glamping",
+    "tow",
+    "van life",
+    "recreational vehicle",
+    "adventure",
+    "travel",
+    "outdoor",
+    "airstream"
+  ],
+  "tags": [
+    "transport",
+    "camping",
+    "travel",
+    "vehicle",
+    "trailer"
+  ],
+  "paths": [
+    {
+      "d": "M7 17.5 H4.5 A2 2 0 0 1 2.5 15.5 V9 A4 4 0 0 1 6.5 5 H14 A5.5 5.5 0 0 1 19.5 10.5 V15.5 A2 2 0 0 1 17.5 17.5 H11",
+      "plate": "K"
+    },
+    {
+      "d": "M11 17.5 A2 2 0 1 1 7 17.5 A2 2 0 1 1 11 17.5 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M6.5 8 H9.5 A1 1 0 0 1 10.5 9 V10.5 A1 1 0 0 1 9.5 11.5 H6.5 A1 1 0 0 1 5.5 10.5 V9 A1 1 0 0 1 6.5 8 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M13.5 17.5 V10.5 A1 1 0 0 1 14.5 9.5 H15.5 A1 1 0 0 1 16.5 10.5 V17.5",
+      "plate": "A"
+    },
+    {
+      "d": "M19.5 15.5 H22",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M6.5 5 H14 A5.5 5.5 0 0 1 19.5 10.5 V15.5 A2 2 0 0 1 17.5 17.5 H11 A2 2 0 0 0 7 17.5 H4.5 A2 2 0 0 1 2.5 15.5 V9 A4 4 0 0 1 6.5 5 Z",
+    "M11 17.5 A2 2 0 1 1 7 17.5 A2 2 0 1 1 11 17.5 Z"
+  ],
+  "cutouts": [
+    "M6.5 8 H9.5 A1 1 0 0 1 10.5 9 V10.5 A1 1 0 0 1 9.5 11.5 H6.5 A1 1 0 0 1 5.5 10.5 V9 A1 1 0 0 1 6.5 8 Z",
+    "M13.5 17.5 V10.5 A1 1 0 0 1 14.5 9.5 H15.5 A1 1 0 0 1 16.5 10.5 V17.5 Z",
+    "M9.75 17.5 A0.75 0.75 0 1 1 8.25 17.5 A0.75 0.75 0 1 1 9.75 17.5 Z"
+  ]
+}

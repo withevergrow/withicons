@@ -1,0 +1,43 @@
+{
+  "name": "postcard",
+  "intent": "the postcard drifts like it's on its way by mail",
+  "loop": {
+    "preset": "float",
+    "amount": 0.5,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "flip"
+  },
+  "parts": {
+    "A": {
+      "preset": "pop",
+      "origin": [
+        16.5,
+        9.5
+      ],
+      "amount": 0.6,
+      "duration": 2.4,
+      "delay": 0.15
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "tilt"
+    },
+    {
+      "preset": "turn-once"
+    }
+  ],
+  "swap": [
+    {
+      "to": "mail",
+      "effect": "flip"
+    },
+    {
+      "to": "send",
+      "effect": "slide-right"
+    }
+  ]
+}

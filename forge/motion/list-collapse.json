@@ -1,0 +1,32 @@
+{
+  "name": "list-collapse",
+  "intent": "the list folds toward the middle",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.7
+  },
+  "hover": {
+    "preset": "jelly"
+  },
+  "alt": [
+    {
+      "preset": "nod"
+    }
+  ],
+  "swap": [
+    {
+      "to": "list",
+      "effect": "slide-up"
+    },
+    {
+      "to": "list-tree",
+      "effect": "fade"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 1.2
+    }
+  }
+}

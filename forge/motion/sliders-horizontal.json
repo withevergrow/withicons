@@ -1,0 +1,42 @@
+{
+  "name": "sliders-horizontal",
+  "intent": "knobs slide along their tracks as settings get tuned",
+  "loop": {
+    "preset": "type",
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "jelly",
+    "amount": 0.6
+  },
+  "parts": {
+    "A": {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.6,
+      "duration": 2.4,
+      "delay": 0.2
+    }
+  },
+  "deco": "still",
+  "alt": [
+    {
+      "preset": "nudge",
+      "dir": 0,
+      "amount": 0.5
+    },
+    {
+      "preset": "press"
+    }
+  ],
+  "swap": [
+    {
+      "to": "sliders",
+      "effect": "rotate"
+    },
+    {
+      "to": "settings",
+      "effect": "morph"
+    }
+  ]
+}

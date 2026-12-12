@@ -6,7 +6,7 @@
 const INK = 'var(--with-brutal-ink, #16130F)'
 const SKIN = 'var(--with-brutal-c1, #EEBF98)', GREY = 'var(--with-brutal-c2, #C4C9D1)', SHIRT = 'var(--with-brutal-c3, #4D7CFE)'
 const TINT = 'var(--with-brutal-tint, #FBE4D2)', SHINE = 'var(--with-brutal-shine, #FFFDF5)'
-const S = -0.6, O = 1.25, RIM = 1.9, IN = 1.15
+const S = -0.45, O = 0.9, RIM = 1.2, IN = 0.9
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 function sh(d, dx, dy) {
@@ -51,7 +51,7 @@ export default function render() {
     ['path', { d: at(COLLAR), fill: 'none', ...LINE(IN), class: 'wm-k' }],
     ['path', { d: at(TUFTS), fill: GREY, ...LINE(IN), class: 'wm-k' }],
     ['path', { d: at(HEAD), fill: SKIN, ...LINE(RIM), class: 'wm-k' }],
-    ['path', { d: at(SHINE_LINE), fill: 'none', stroke: SHINE, 'stroke-width': 1.1, 'stroke-linecap': 'round', class: 'wm-shine' }],
+    ['path', { d: at(SHINE_LINE), fill: 'none', stroke: SHINE, 'stroke-width': 0.9, 'stroke-linecap': 'round', class: 'wm-shine' }],
     ['path', { d: at(ell(9.6, 10.3, 0.85, 1.05) + ell(14.4, 10.3, 0.85, 1.05)), fill: INK, class: 'wm-k' }],
     ['path', { d: at(ell(9.85, 9.9, 0.3, 0.3) + ell(14.65, 9.9, 0.3, 0.3)), fill: TINT, class: 'wm-k' }],
     ['path', { d: at(MUSTACHE), fill: INK, ...LINE(0.6), class: 'wm-k' }],

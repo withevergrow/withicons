@@ -1,0 +1,66 @@
+{
+  "name": "crutch",
+  "category": "health",
+  "description": "An underarm crutch with a padded top, a hand grip and a rubber tip, for injuries, mobility aids, rehab and recovery.",
+  "aliases": [
+    "crutches",
+    "walking-aid",
+    "mobility-aid",
+    "underarm-crutch",
+    "broken-leg",
+    "rehab"
+  ],
+  "synonyms": [
+    "walking stick",
+    "mobility",
+    "disability",
+    "injured",
+    "sprain",
+    "fracture",
+    "broken bone",
+    "cast",
+    "physiotherapy",
+    "physio",
+    "recovery",
+    "orthopedic",
+    "orthopaedic",
+    "sports injury",
+    "limp",
+    "support",
+    "accessibility",
+    "hospital",
+    "cruch",
+    "crutchs",
+    "injury"
+  ],
+  "tags": [
+    "health",
+    "medical",
+    "injury",
+    "mobility",
+    "recovery"
+  ],
+  "paths": [
+    {
+      "d": "M8 2.75 H16 A1.25 1.25 0 0 1 16 5.25 H8 A1.25 1.25 0 0 1 8 2.75 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M9 5.25 V11.5 C9 13.25 10.5 14.25 12 15.5 C13.5 14.25 15 13.25 15 11.5 V5.25 M12 15.5 V18.5",
+      "plate": "K"
+    },
+    {
+      "d": "M9 9.5 H15",
+      "plate": "A"
+    },
+    {
+      "d": "M11 18.5 H13 A1 1 0 0 1 14 19.5 V20.5 A1 1 0 0 1 13 21.5 H11 A1 1 0 0 1 10 20.5 V19.5 A1 1 0 0 1 11 18.5 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M8 2.75 H16 A1.25 1.25 0 0 1 16 5.25 H8 A1.25 1.25 0 0 1 8 2.75 Z",
+    "M11 18.5 H13 A1 1 0 0 1 14 19.5 V20.5 A1 1 0 0 1 13 21.5 H11 A1 1 0 0 1 10 20.5 V19.5 A1 1 0 0 1 11 18.5 Z"
+  ],
+  "cutouts": []
+}

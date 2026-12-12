@@ -7,7 +7,7 @@
 const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const SKIN = 'var(--with-brutal-c1, #7B4B2C)', HOOD = 'var(--with-brutal-c2, #9B6BFF)'
 const DEEP = 'var(--with-brutal-c3, #5A3FA6)', TINT = 'var(--with-brutal-tint, #C9A189)'
-const S = -0.6, O = 1.25, RIM = 1.9, IN = 1.15
+const S = -0.45, O = 0.9, RIM = 1.2, IN = 0.9
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
 function sh(d, dx, dy) {

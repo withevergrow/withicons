@@ -1,0 +1,47 @@
+{
+  "name": "surfboard",
+  "intent": "rides the swell, rising and dipping on a wave",
+  "loop": {
+    "preset": "rock",
+    "amount": 0.8,
+    "duration": 2.6
+  },
+  "hover": {
+    "preset": "float",
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.3,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "sway",
+      "origin": [
+        4.5,
+        19.5
+      ]
+    },
+    {
+      "preset": "drift"
+    },
+    {
+      "preset": "pass",
+      "dir": 315
+    }
+  ],
+  "swap": [
+    {
+      "to": "waves",
+      "effect": "slide-up"
+    },
+    {
+      "to": "surfboard@solid",
+      "effect": "fade"
+    }
+  ]
+}

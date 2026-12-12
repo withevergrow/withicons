@@ -1,0 +1,66 @@
+{
+  "name": "clock-plus",
+  "category": "time",
+  "description": "A clock face with a plus for adding time or creating a time entry.",
+  "aliases": [
+    "add-time",
+    "time-plus",
+    "new-time-entry",
+    "extend-time",
+    "more-time",
+    "log-time",
+    "add-clock"
+  ],
+  "tags": [
+    "clock",
+    "time",
+    "add",
+    "plus",
+    "schedule",
+    "timer"
+  ],
+  "synonyms": [
+    "add time",
+    "extend",
+    "extra time",
+    "overtime",
+    "log hours",
+    "time entry",
+    "timesheet",
+    "new reminder",
+    "add alarm",
+    "schedule",
+    "more time",
+    "snooze",
+    "time tracking",
+    "add duration",
+    "book time",
+    "new slot",
+    "increase time",
+    "plus time"
+  ],
+  "paths": [
+    {
+      "d": "M13.5 21.38 A9.5 9.5 0 1 1 21.38 13.5",
+      "plate": "K"
+    },
+    {
+      "d": "M12 6.5 V12 L14.5 13.5",
+      "plate": "A"
+    },
+    {
+      "d": "M18 15 V21",
+      "plate": "S"
+    },
+    {
+      "d": "M15 18 H21",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M13.5 21.38 A9.5 9.5 0 1 1 21.38 13.5 A5.63 5.63 0 0 0 13.5 21.38 Z"
+  ],
+  "cutouts": [
+    "M12 6.5 V12 L14.5 13.5"
+  ]
+}

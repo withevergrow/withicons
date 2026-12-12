@@ -1,0 +1,84 @@
+{
+  "name": "hospital-bed",
+  "category": "health",
+  "description": "A hospital bed in side view with a raised backrest, wheels and a medical cross, for wards, inpatients, admissions and patient care.",
+  "aliases": [
+    "patient-bed",
+    "medical-bed",
+    "ward",
+    "inpatient",
+    "sickbed",
+    "hospital-ward",
+    "clinic-bed",
+    "bed-rest"
+  ],
+  "synonyms": [
+    "hospital",
+    "patient",
+    "sick",
+    "illness",
+    "recovery",
+    "nursing",
+    "nurse",
+    "stay",
+    "admitted",
+    "icu",
+    "intensive care",
+    "er",
+    "emergency room",
+    "surgery",
+    "gurney",
+    "stretcher",
+    "bed occupancy",
+    "beds available",
+    "healthcare",
+    "clinic",
+    "hospice",
+    "care home",
+    "hosptal bed",
+    "admission"
+  ],
+  "tags": [
+    "health",
+    "hospital",
+    "bed",
+    "patient",
+    "medical"
+  ],
+  "paths": [
+    {
+      "d": "M3.5 4.5 V18",
+      "plate": "K"
+    },
+    {
+      "d": "M20.5 11 V18",
+      "plate": "K"
+    },
+    {
+      "d": "M3.5 15.5 H20.5",
+      "plate": "K"
+    },
+    {
+      "d": "M6.5 7.5 L10.5 11.5 H20.5",
+      "plate": "A"
+    },
+    {
+      "d": "M5 20 A1.5 1.5 0 1 1 2 20 A1.5 1.5 0 1 1 5 20 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M22 20 A1.5 1.5 0 1 1 19 20 A1.5 1.5 0 1 1 22 20 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M16.5 2.5 V8.5 M13.5 5.5 H19.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M6.5 7.5 L10.5 11.5 H20.5 V15.5 H3.5 V9.5 Z",
+    "M5 20 A1.5 1.5 0 1 1 2 20 A1.5 1.5 0 1 1 5 20 Z",
+    "M22 20 A1.5 1.5 0 1 1 19 20 A1.5 1.5 0 1 1 22 20 Z"
+  ],
+  "cutouts": []
+}

@@ -1,0 +1,43 @@
+{
+  "name": "book-heart",
+  "intent": "the heart on the cover beats like a favourite read",
+  "loop": {
+    "preset": "beat",
+    "amount": 0.6,
+    "duration": 1.4
+  },
+  "hover": {
+    "preset": "pop",
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "beat",
+      "amount": 1.4,
+      "delay": 0.05
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "tada"
+    },
+    {
+      "preset": "flip"
+    }
+  ],
+  "swap": [
+    {
+      "to": "book-heart@solid",
+      "effect": "scale"
+    },
+    {
+      "to": "book",
+      "effect": "fade"
+    },
+    {
+      "to": "heart",
+      "effect": "morph"
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "name": "cake-slice",
+  "category": "food",
+  "description": "A wedge of layer cake with a cherry on top, for desserts, bakeries, treats and celebrations.",
+  "aliases": [
+    "slice-of-cake",
+    "cake-piece",
+    "piece-of-cake",
+    "cheesecake",
+    "torte",
+    "sponge-cake"
+  ],
+  "tags": [
+    "food",
+    "dessert",
+    "bakery",
+    "sweet",
+    "party"
+  ],
+  "paths": [
+    {
+      "d": "M3 12.5 L18.4 5.6 A1.75 1.75 0 0 1 21 7.2 V18.5 A1.5 1.5 0 0 1 19.5 20 H4.5 A1.5 1.5 0 0 1 3 18.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M3 15.5 H21",
+      "plate": "A"
+    },
+    {
+      "d": "M16.25 3.75 A1.25 1.25 0 1 1 13.75 3.75 A1.25 1.25 0 1 1 16.25 3.75 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 12.5 L18.4 5.6 A1.75 1.75 0 0 1 21 7.2 V18.5 A1.5 1.5 0 0 1 19.5 20 H4.5 A1.5 1.5 0 0 1 3 18.5 Z",
+    "M16.25 3.75 A1.25 1.25 0 1 1 13.75 3.75 A1.25 1.25 0 1 1 16.25 3.75 Z"
+  ],
+  "cutouts": [
+    "M2 15.5 H22"
+  ],
+  "synonyms": [
+    "cake",
+    "slice",
+    "pastry",
+    "patisserie",
+    "bakery",
+    "cafe",
+    "treat",
+    "sweet",
+    "birthday",
+    "party",
+    "celebration",
+    "layer cake",
+    "chocolate cake",
+    "cherry on top",
+    "easy",
+    "piece of cake",
+    "snack",
+    "tea time",
+    "calories",
+    "dessert",
+    "gateau"
+  ]
+}

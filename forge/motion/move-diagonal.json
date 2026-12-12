@@ -1,0 +1,35 @@
+{
+  "name": "move-diagonal",
+  "intent": "stretches out along the diagonal like a resize handle",
+  "loop": {
+    "preset": "zoom",
+    "amount": 0.5,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 315,
+    "amount": 0.8,
+    "duration": 0.5
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "nudge",
+      "dir": 135
+    }
+  ],
+  "swap": [
+    {
+      "to": "maximize-2",
+      "effect": "fade"
+    },
+    {
+      "to": "move",
+      "effect": "rotate"
+    }
+  ]
+}

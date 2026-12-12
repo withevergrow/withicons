@@ -1,60 +1,58 @@
-// forge/hand/pixel/avatar-teen.mjs: a hand-drawn 24-grid hoodie bust: a dark-rimmed hood arch framing a light face with a swept fringe, eyes and smile, the hood flaring straight into the shoulders and body (drawstrings, pocket)
-// Map legend: '#' ink, '+' tone, '=' shade, 'o' shine; 'A' ink wm-a, 'a' tone wm-a, 'b' shade wm-a, 'S' ink wm-s,
-// 's' tone wm-s, 'O' shine (wm-shine). One character per 1u cell on the 24 grid.
-const TONE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.28 }
-const SHADE = { fill: 'var(--with-pixel-fill, currentColor)', 'fill-opacity': 0.55 }
-const SHINE = { fill: 'var(--with-pixel-shine, #FFFFFF)' }
+// forge/hand/pixel/avatar-teen.mjs: a teen bust: a light face under a side-swept hair block, headphones on (band and pink cups), a grey hoodie with drawstrings.
+// One character per 1u cell on the 24 grid; each legend character is painted as one merged path (ink is currentColor).
 const LAYERS = [
-  ['+', TONE], ['=', SHADE], ['#', {}],
-  ['a', TONE, 'wm-a'], ['b', SHADE, 'wm-a'], ['A', {}, 'wm-a'],
-  ['s', TONE, 'wm-s'], ['S', {}, 'wm-s'],
-  ['o', SHINE], ['O', SHINE, 'wm-shine'],
+  ['D', { fill: 'var(--with-pixel-c2, #8A8F98)' }],
+  ['d', { fill: 'var(--with-pixel-c3, #63676D)' }],
+  ['S', { fill: 'var(--with-pixel-c4, #FFE3A3)' }],
+  ['s', { fill: 'var(--with-pixel-tint, #E8C48A)' }],
+  ['B', { fill: 'var(--with-pixel-fill, #B5793F)' }],
+  ['b', { fill: 'var(--with-pixel-shadow, #7A4A22)' }],
+  ['X', { fill: 'var(--with-pixel-accent, #FF8FA3)' }],
+  ['#', {  }],
+  ['M', { fill: 'var(--with-pixel-shadow, #7A4A22)' }],
+  ['w', { fill: 'var(--with-pixel-shine, #FFFFFF)', class: 'wm-shine' }],
 ]
-function paint(rows) {
-  const out = []
-  for (const [chars, attrs, cls] of LAYERS) {
-    let d = ''
-    rows.forEach((row, y) => {
-      for (let x = 0; x < row.length;) {
-        if (!chars.includes(row[x])) { x++; continue }
-        let n = 1
-        while (x + n < row.length && row[x + n] === row[x]) n++
-        d += `M${x} ${y}h${n}v1h-${n}z`
-        x += n
-      }
-    })
-    if (d) out.push(['path', cls ? { d, ...attrs, class: cls } : { d, ...attrs }])
-  }
-  return out
-}
-
 const MAP = [
   '........................',
-  '........########........',
-  '......##+o======##......',
-  '.....#++==========#.....',
-  '....#====######====#....',
-  '....#+==########===#....',
-  '....#+=######+++#==#....',
-  '....#+=#++++++++#==#....',
-  '....#+=#+++++++=#==#....',
-  '....#+=#+#++++#=#==#....',
-  '....#+=#+#++++#=#==#....',
-  '....#==#+++++++=#==#....',
-  '....#==#++#++#++#==#....',
-  '....#==#+++##+=+#==#....',
-  '....#===#++++++#===#....',
-  '...#=====######=====#...',
-  '...#++====#==#======#...',
-  '...#+=====#==#======#...',
-  '...#+=====+==+======#...',
-  '...#+=############==#...',
-  '...#+=#==========#==#...',
-  '...##################...',
   '........................',
+  '..........####..........',
+  '........##....##........',
+  '......##.ww####.##......',
+  '......#.wBBBBBb#.#......',
+  '.....#.#BBBBbbbb#.#.....',
+  '.....#.#Bbbb#####.#.....',
+  '....#.#Bb###SSSs##.#....',
+  '...####b#SSSSSSs#####...',
+  '...#XX##S#SSSS#s##XX#...',
+  '...#XX##S#SSSS#s##XX#...',
+  '...#XX##sSSSSSSs##XX#...',
+  '...####.#SMSSMs#.####...',
+  '........#ssMMss#........',
+  '.........######.........',
+  '......#####SS#####......',
+  '.....#DDDD#DD#DDDd#.....',
+  '...##DDDDD#DD#DDDDd#....',
+  '...#DDDDDD#DD#DDDDDd#...',
+  '...#DDDDDDDDDDDDDDDd#...',
+  '...#dddddddddddddddd#...',
+  '...##################...',
   '........................',
 ]
 
 export default function render() {
-  return paint(MAP)
+  const out = []
+  for (const [ch, attrs] of LAYERS) {
+    let d = ''
+    MAP.forEach((row, y) => {
+      for (let x = 0; x < 24; x++) {
+        if (row[x] !== ch) continue
+        let n = 1
+        while (row[x + n] === ch) n++
+        d += `M${x} ${y}h${n}v1h-${n}z`
+        x += n - 1
+      }
+    })
+    if (d) out.push(['path', { d, ...attrs }])
+  }
+  return out
 }

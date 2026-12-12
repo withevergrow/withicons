@@ -1,0 +1,44 @@
+{
+  "name": "ladybug",
+  "intent": "scuttles about and wiggles its antennae",
+  "loop": {
+    "preset": "wiggle",
+    "origin": [
+      12,
+      13.5
+    ],
+    "amount": 0.5,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "pop",
+    "amount": 1
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "orbit"
+    },
+    {
+      "preset": "float",
+      "amount": 0.6
+    },
+    {
+      "preset": "tada"
+    }
+  ],
+  "swap": [
+    {
+      "to": "bug",
+      "effect": "fade"
+    },
+    {
+      "to": "leaf",
+      "effect": "slide-up"
+    },
+    {
+      "to": "ladybug@solid",
+      "effect": "scale"
+    }
+  ]
+}

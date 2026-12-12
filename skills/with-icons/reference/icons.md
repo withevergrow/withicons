@@ -1,4 +1,4 @@
-# with icons: all 1000 icon names
+# with icons: all 1200 icon names
 
 Generated from the icon sources. Do not edit by hand.
 Use the **name** (kebab-case) in name-based APIs and the **component** in imports. Aliases resolve in name-based APIs
@@ -45,18 +45,23 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `mouse-pointer-click` | `MousePointerClick` | pointer-click, cursor-click, mouse-click, clicking, left-click, tap-click, click-here, cta |
 | `search` | `Search` | magnifier, find, lookup, magnifying-glass, query, explore, look-up, search-bar |
 
-## arrows (36)
+## arrows (45)
 
 | name | component | aliases |
 |---|---|---|
+| `arrow-big-down` | `ArrowBigDown` | block-arrow-down, thick-arrow-down, big-down, fat-arrow-down, heavy-arrow-down, arrow-fat-down, solid-arrow-down |
+| `arrow-big-left` | `ArrowBigLeft` | block-arrow-left, thick-arrow-left, big-left, fat-arrow-left, heavy-arrow-left, arrow-fat-left, solid-arrow-left, big-back |
+| `arrow-big-right` | `ArrowBigRight` | block-arrow-right, thick-arrow-right, big-right, fat-arrow-right, heavy-arrow-right, arrow-fat-right, solid-arrow-right, big-next |
 | `arrow-big-up` | `ArrowBigUp` | shift-key, keyboard-shift, big-arrow-up, block-arrow-up, fat-arrow-up, thick-arrow-up, bold-arrow-up, caps-lock |
 | `arrow-down-left` | `ArrowDownLeft` | arrow-bottom-left, down-left, south-west, southwest, arrow-sw, diagonal-down-left, bottom-left, lower-left |
 | `arrow-down-right` | `ArrowDownRight` | arrow-bottom-right, down-right, south-east, southeast, diagonal-down-right, arrow-se, bottom-right |
 | `arrow-down-to-line` | `ArrowDownToLine` | download-arrow, arrow-to-bottom, to-bottom, jump-to-bottom, arrow-down-bar, move-to-bottom, save-down, arrow-down-line |
+| `arrow-down-up` | `ArrowDownUp` | arrows-down-up, up-down-arrows, order-toggle, vertical-exchange, swap-vertical-arrows, reorder-arrows |
 | `arrow-down` | `ArrowDown` | down, south, descend, move-down, scroll-down, sort-descending, downward, down-arrow |
 | `arrow-left-right` | `ArrowLeftRight` | arrows-horizontal, left-right, two-way, bidirectional, switch-horizontal, horizontal-arrows, double-headed-arrow, move-horizontal |
 | `arrow-left-to-line` | `ArrowLeftToLine` | arrow-to-start, arrow-to-left-edge, move-to-start, arrow-left-bar, to-left-edge, home-key, back-to-start, arrow-left-line |
 | `arrow-left` | `ArrowLeft` | left, back, go-back, previous, prev, west, return, left-arrow |
+| `arrow-right-left` | `ArrowRightLeft` | arrows-right-left, exchange-arrows, back-and-forth, two-way-arrows, swap-arrows, trade-arrows, horizontal-exchange, bidirectional-arrows |
 | `arrow-right-to-line` | `ArrowRightToLine` | arrow-to-end, arrow-to-right-edge, move-to-end, arrow-right-bar, to-right-edge, tab-key, end-key, dock-right-arrow |
 | `arrow-right` | `ArrowRight` | right, continue, next, east, go, proceed, right-arrow, next-arrow |
 | `arrow-up-down` | `ArrowUpDown` | arrows-vertical, sort-arrows, vertical-swap, swap-vertical, import-export, up-down-arrow, vertical-arrows, move-vertical |
@@ -79,14 +84,18 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `corner-down-right` | `CornerDownRight` | reply-arrow, nested, indent-arrow, sub-item, child-arrow, branch-arrow, enter-arrow, return-arrow |
 | `corner-up-left` | `CornerUpLeft` | turn-up-left, elbow-up-left, bend-up-left, return-up, back-up-left, up-left-turn, curve-up-left, corner-arrow-up-left |
 | `corner-up-right` | `CornerUpRight` | turn-up-right, elbow-up-right, bend-up-right, forward-up, up-right-turn, curve-up-right, corner-arrow-up-right, pass-on-arrow |
+| `move-diagonal` | `MoveDiagonal` | resize-diagonal, diagonal-arrows, arrows-diagonal, corner-resize, two-way-diagonal, move-diagonal-2, diagonal-resize, scale-diagonal |
 | `move` | `Move` | drag, reposition, pan, four-arrows, arrows-move, relocate, translate, move-arrows |
+| `redo-2` | `Redo2` | redo-curve, curved-redo, arc-redo, step-forward-curve, redo-alt, reapply-arc, forward-arc, do-over |
 | `refresh` | `Refresh` | reload, sync, retry, refresh-cw, renew, update, reset-arrows, try-again |
+| `rotate-3d` | `Rotate3d` | rotate-3d-object, 3d-rotation, orbit-view, spin-3d, turn-3d, rotate-model, cube-rotate, 360-view |
 | `rotate-ccw` | `RotateCcw` | rotate-left, counterclockwise, anticlockwise, turn-left, rotate-back, undo-rotate, counter-clockwise |
 | `rotate-cw` | `RotateCw` | rotate-right, clockwise, rotate, turn-right, spin, redo-rotate, rotate-clockwise |
 | `split` | `Split` | diverge, split-arrow, branch-out, fork-path, bifurcate, ab-test, a-b-test, divide-path |
 | `swap` | `Swap` | exchange, transfer, trade, reverse, interchange, arrows-left-right, swap-horizontal, switch-places |
+| `undo-2` | `Undo2` | undo-curve, curved-undo, arc-undo, go-back-curve, undo-alt, revert-arc, back-arc |
 
-## actions (46)
+## actions (57)
 
 | name | component | aliases |
 |---|---|---|
@@ -94,11 +103,13 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `bookmark-check` | `BookmarkCheck` | bookmark-done, bookmark-saved, saved-check, bookmark-tick, bookmark-added, saved-item, marked-read, read-done |
 | `bookmark-plus` | `BookmarkPlus` | add-bookmark, bookmark-add, save-item, add-to-saved, new-bookmark, favorite-add, bookmark-new, save-for-later-add |
 | `bookmark` | `Bookmark` | save-for-later, read-later, saved, ribbon, marker, bookmarked, page-marker |
+| `bring-to-front` | `BringToFront` | bring-forward, move-to-front, layer-to-front, arrange-front, raise-layer, layer-up, to-front, front-layer |
 | `check` | `Check` | tick, checkmark, confirm, done, accept, approve, yes, complete |
 | `clipboard-pen` | `ClipboardPen` | clipboard-edit, edit-form, fill-form, clipboard-pencil, form-edit, edit-clipboard, clipboard-write, fill-in-form |
 | `clipboard-x` | `ClipboardX` | clear-clipboard, clipboard-clear, clipboard-remove, clipboard-delete, form-rejected, task-failed, clipboard-cross, clipboard-close |
 | `clipboard` | `Clipboard` | clip-board, pasteboard, board, clipboard-text, copy-buffer, checklist-board |
 | `copy-check` | `CopyCheck` | copied, copy-done, copy-success, clipboard-copied, copied-to-clipboard, copy-confirm, copy-ok, duplicate-check |
+| `copy-plus` | `CopyPlus` | duplicate-plus, copy-add, add-copy, clone-plus, duplicate-add, new-copy, copy-new, add-duplicate |
 | `copy` | `Copy` | duplicate, clone, copy-to-clipboard, clipboard-copy, content-copy, replicate, copy-text, copies |
 | `download` | `Download` | arrow-down-tray, file-download, save-to-device, export, export-file, get, fetch, download-file |
 | `edit` | `Edit` | write, modify, compose, rename, update, square-pen, pencil-square, edit-square |
@@ -106,6 +117,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `filter-x` | `FilterX` | clear-filter, clear-filters, remove-filter, filter-remove, reset-filter, filter-off, no-filter, funnel-x |
 | `flip-horizontal` | `FlipHorizontal` | flip-x, mirror-horizontal, mirror, flip-h, reflect-horizontal, horizontal-flip, mirror-image, flip-left-right |
 | `grip-horizontal` | `GripHorizontal` | drag-handle-horizontal, grip-dots, handle-horizontal, drag-horizontal, dots-handle, gripper-horizontal, move-handle-horizontal, sheet-handle |
+| `hand-grab` | `HandGrab` | grab-hand, grabbing, closed-hand, hand-closed, grab-cursor, grasp, fist-grab, drag-hand |
 | `link-2` | `Link2` | link-horizontal, chain-horizontal, link-alt, chain-2, linked, connect-link, attach-link |
 | `link` | `Link` | hyperlink, url, chain, insert-link, permalink, copy-link, href, web-link |
 | `list-plus` | `ListPlus` | add-to-list, list-add, playlist-add, add-to-playlist, new-list-item, queue-add, add-to-queue, append-item |
@@ -114,6 +126,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `paste` | `Paste` | clipboard-paste, paste-from-clipboard, content-paste, insert, put, paste-here |
 | `pen-line` | `PenLine` | pen-write, write-line, write-on-line, edit-text, pen-underline, signature-line, pen-baseline, pencil-line |
 | `pen-tool` | `PenTool` | vector, bezier, pen, nib, path-tool, draw-path, anchor-point, fountain-pen |
+| `pencil-off` | `PencilOff` | edit-off, no-edit, read-only, editing-disabled, pen-off, cannot-edit, write-off, no-write |
 | `pencil` | `Pencil` | draw, write, sketch, annotate, graphite, pencil-edit, writing |
 | `pin-off` | `PinOff` | unpin, unpinned, pin-remove, remove-pin, pin-slash, unstick, unpin-item, no-pin |
 | `pin` | `Pin` | pushpin, thumbtack, tack, pin-to-top, keep-on-top, push-pin, pinned |
@@ -122,22 +135,29 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `redo` | `Redo` | reapply, do-again, redo-action, arrow-uturn-right, repeat-action, step-forward, forward-arrow |
 | `replace` | `Replace` | find-replace, find-and-replace, replace-all, substitute, swap-item, replace-item, exchange-item, overwrite |
 | `save` | `Save` | floppy, floppy-disk, disk, diskette, save-file, save-changes, persist, keep |
+| `scan-line` | `ScanLine` | scan-beam, scanning, laser-scan, scanner-line, scan-progress, sweep-scan, scan-laser |
+| `scan-qr-code` | `ScanQrCode` | qr-scan-code, scan-qr, qr-scanner, scan-matrix-code, qr-reader, read-qr, qr-camera, scan-to-pay |
 | `scissors` | `Scissors` | cut, snip, trim, shears, clip, cut-out, scissor |
 | `search-x` | `SearchX` | clear-search, search-clear, no-results, search-remove, cancel-search, search-off, nothing-found, search-cancel |
+| `send-to-back` | `SendToBack` | send-backward, move-to-back, layer-to-back, arrange-back, lower-layer, layer-down, to-back, back-layer |
 | `settings-2` | `Settings2` | settings-alt, settings-sliders, toggles, knobs, preferences-alt, filter-settings, slider-settings, customize |
 | `settings` | `Settings` | gear, cog, preferences, options, configuration, config, setup, cogwheel |
 | `share-2` | `Share2` | share-box, share-sheet, share-up, system-share, share-out, export-share, share-arrow-up, ios-share |
 | `share` | `Share` | share-nodes, share-alt, social-share, distribute, send-to, spread, share-link |
+| `sliders-horizontal` | `SlidersHorizontal` | adjustments-horizontal, slider-controls, faders-horizontal, range-sliders, slider-bars |
+| `spray-can` | `SprayCan` | spray-paint, aerosol, aerosol-can, paint-can-spray, graffiti, airbrush, spray-bottle-can, spray-tool |
 | `square-minus` | `SquareMinus` | minus-square, box-minus, remove-box, collapse-node, indeterminate, checkbox-indeterminate, partial-select, minus-box |
 | `square-plus` | `SquarePlus` | plus-square, add-box, add-square, box-plus, expand-node, plus-box, new-box, tree-expand |
 | `square-x` | `SquareX` | x-square, close-square, cross-square, close-box, box-x, cancel-square, disabled-box, x-box |
+| `toggle-right` | `ToggleRight` | switch-right, on-switch, enabled-toggle, toggle-enabled, turn-on, active-switch, toggle-active |
 | `trash-2` | `Trash2` | trash-alt, delete-alt, bin-alt, trash-can-lines, garbage-alt, remove-alt, rubbish-alt, waste-bin-alt |
+| `trash-x` | `TrashX` | delete-x, trash-delete, delete-forever, remove-forever, bin-x, permanent-delete, trash-cancel, clear-bin |
 | `trash` | `Trash` | delete, bin, remove, garbage, rubbish, waste, discard, trash-can |
 | `undo` | `Undo` | revert, rollback, undo-arrow, ctrl-z, undo-last |
 | `unlink` | `Unlink` | link-break, broken-link, disconnect, detach, unchain, remove-link, break-link, link-off |
 | `upload` | `Upload` | import, upload-file, arrow-up-tray, file-upload, send-up, upload-arrow |
 
-## status (31)
+## status (38)
 
 | name | component | aliases |
 |---|---|---|
@@ -145,10 +165,14 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `alert-triangle` | `AlertTriangle` | warning, caution, danger, exclamation-triangle, hazard, risk, warn, warning-sign |
 | `badge-alert` | `BadgeAlert` | badge-warning, badge-exclamation, alert-badge, warning-badge, unverified-badge, attention-badge, badge-error, flagged-badge |
 | `badge-check` | `BadgeCheck` | verified, approved, certified, seal, official, trusted, verified-badge, checkmark-badge |
+| `badge-help` | `BadgeHelp` | badge-question, question-badge, help-badge-question, seal-question, faq-badge, badge-unknown, unknown-badge, support-badge |
 | `badge-info` | `BadgeInfo` | info-badge, badge-information, information-badge, seal-info, badge-i, details-badge, about-badge, help-badge |
+| `badge-minus` | `BadgeMinus` | remove-badge, badge-remove-minus, minus-badge, seal-minus, subtract-badge, delete-badge, revoke-badge |
+| `badge-plus` | `BadgePlus` | add-badge, badge-add, new-badge, seal-plus, plus-badge, award-plus, add-seal |
 | `badge-x` | `BadgeX` | badge-close, badge-cross, revoked, badge-remove, rejected-badge, invalid-badge, seal-x, badge-cancel |
 | `ban` | `Ban` | blocked, forbidden, prohibited, no-entry, not-allowed, restricted, disabled, block |
 | `bell-ring` | `BellRing` | ringing, notification-ring, bell-alert, ring, new-notification, ringing-bell, active-notification, ding |
+| `bluetooth-connected` | `BluetoothConnected` | bluetooth-paired, bt-connected, paired, bluetooth-linked, bluetooth-active, ble-connected, bluetooth-on, device-paired |
 | `check-check` | `CheckCheck` | double-check, double-tick, checks, checkmarks, done-all, all-done, read-receipt, seen |
 | `check-circle` | `CheckCircle` | success, circle-check, checkmark-circle, approved, verified, completed, ok-circle |
 | `check-square` | `CheckSquare` | checkbox, checked, ticked, square-check, checkbox-on, checked-box, tick-box |
@@ -163,9 +187,12 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `help-circle` | `HelpCircle` | help, question, question-mark, faq, unknown, ask, assistance, how-to |
 | `info-circle` | `InfoCircle` | info, information, about, details, hint, more-info, i |
 | `loader-circle` | `LoaderCircle` | spinner-circle, loading-circle, circular-loader, loader-ring, circle-spinner, progress-circle, busy-circle, loading-ring |
+| `loader-pinwheel` | `LoaderPinwheel` | pinwheel, spinner-pinwheel, loading-pinwheel, swirl-loader, pinwheel-spinner, whirl, busy-pinwheel, windmill-loader |
 | `loader` | `Loader` | spinner, loading, busy, wait, pending, throbber, processing, progress-spinner |
 | `octagon-alert` | `OctagonAlert` | octagon-warning, stop-alert, critical-error, alert-octagon, error-octagon, stop-sign-alert, octagon-exclamation, fatal-error |
 | `octagon-x` | `OctagonX` | stop-sign, octagon-close, x-octagon, close-octagon, stop-x, octagon-cross, cancel-octagon, octagon-cancel |
+| `signal-high` | `SignalHigh` | signal-strong, three-bars, good-signal, high-reception, signal-3, strong-reception, signal-good |
+| `signal-zero` | `SignalZero` | no-signal, signal-none, no-reception, zero-bars, signal-empty, no-bars, no-service, signal-lost |
 | `star-half` | `StarHalf` | half-star, rating-half, star-half-filled, partial-rating, review-score, half-rating, star-half-full, half-filled-star |
 | `star-off` | `StarOff` | unstar, star-slash, remove-star, unstarred, rating-off, unfeature, no-rating, star-remove |
 | `star` | `Star` | favorite, favourite, rating, rate, starred, featured, review, highlight |
@@ -173,14 +200,16 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `thumbs-up` | `ThumbsUp` | like, upvote, approve, agree, positive, good, helpful, thumb-up |
 | `x-circle` | `XCircle` | cross-circle, failed, close-circle, denied, invalid, circle-x, fail-icon |
 
-## media (42)
+## media (57)
 
 | name | component | aliases |
 |---|---|---|
 | `aperture` | `Aperture` | camera-aperture, shutter, iris, f-stop, lens-aperture, camera-shutter, diaphragm, camera-iris |
 | `audio-lines` | `AudioLines` | sound-wave, audio-wave, voice-wave, audio-bars, soundbars, soundwave, sound-bars, audio-level |
 | `audio-waveform` | `AudioWaveform` | speech-wave, wave-form, voice-waveform, audio-signal, voice-mode, sound-graph, speech-signal |
+| `camera-plus` | `CameraPlus` | add-photo-camera, camera-add, new-photo, take-new-photo, capture-plus, photo-camera-plus, add-snapshot |
 | `captions` | `Captions` | subtitles, closed-captions, cc, caption, transcript-lines, subtitle-track, subtitle, closed-caption |
+| `cassette-tape` | `CassetteTape` | cassette, mixtape, audio-tape, compact-cassette, tape-cassette, audio-cassette, mix-tape |
 | `cast` | `Cast` | screencast, cast-screen, cast-to-tv, screen-mirroring, stream-to-tv, mirror-screen, chromecast, cast-device |
 | `circle-pause` | `CirclePause` | pause-circle, round-pause, hold-circle, pause-round, circled-pause, pause-video, pause-playback |
 | `circle-play` | `CirclePlay` | play-circle, play-button-circle, video-play-circle, start-circle, round-play, play-round, circled-play, watch-video |
@@ -190,15 +219,23 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `fast-forward` | `FastForward` | ff, seek-forward, scan-forward, speed-up, skip-ahead, ffwd |
 | `film` | `Film` | movie, cinema, filmstrip, reel, footage, motion-picture, film-strip, movies |
 | `guitar` | `Guitar` | acoustic-guitar, classical-guitar, folk-guitar, six-string, string-instrument, guitar-acoustic, spanish-guitar |
+| `image-down` | `ImageDown` | download-image, image-download, save-image, save-photo, photo-download, download-picture, picture-down, photo-down |
+| `image-minus` | `ImageMinus` | remove-image, delete-image, image-remove, remove-photo, delete-photo, photo-minus, picture-minus, image-subtract |
 | `image-off` | `ImageOff` | no-image, image-missing, broken-image, picture-off, hide-image, no-photo, image-disabled, image-hidden |
+| `image-play` | `ImagePlay` | video-thumbnail, play-image, image-video, photo-play, animated-image, gif, media-thumbnail, live-photo |
 | `image-plus` | `ImagePlus` | add-image, add-photo, insert-image, new-image, upload-image, add-picture, photo-plus, image-add |
+| `image-up` | `ImageUp` | image-upload, photo-upload, upload-photo, upload-picture, picture-up, photo-up, post-image |
 | `image` | `Image` | picture, photo, img, photograph, gallery, thumbnail, graphic, pic |
 | `images` | `Images` | photos, photo-library, album-photos, pictures, collection-photos, multiple-images, photo-gallery, image-gallery |
 | `list-music` | `ListMusic` | playlist, music-list, queue-music, tracklist, song-list, album-tracks, music-queue, music-playlist |
+| `list-video` | `ListVideo` | video-playlist, playlist-video, video-list, video-queue, watch-list, watchlist, episode-list, queue-video |
+| `mic-2` | `Mic2` | podcast-mic, desk-mic, studio-mic, microphone-2, condenser-mic, streaming-mic, usb-mic, mic-stand |
 | `mic-vocal` | `MicVocal` | karaoke, singing, vocals, handheld-mic, sing, singer, stage-mic |
 | `microphone-off` | `MicrophoneOff` | mic-off, mute, muted, mute-mic, mic-muted, no-mic, silence-mic, unmute |
+| `monitor-play` | `MonitorPlay` | video-player, screen-play, display-play, desktop-video, video-screen, monitor-video |
 | `music-2` | `Music2` | music-notes, beamed-notes, eighth-notes, quavers, double-note, two-notes, melody-notes, beamed-eighth-notes |
 | `music-note` | `MusicNote` | music, song, audio, melody, tune, track, note, eighth-note |
+| `music-off` | `MusicOff` | no-music, music-mute, mute-music, music-disabled, music-slash, audio-off, note-off, silence-music |
 | `pause` | `Pause` | hold, suspend, halt, freeze, pause-button, paused, break |
 | `piano` | `Piano` | piano-keys, piano-keyboard, keys-instrument, synth, synthesizer, grand-piano, keyboard-instrument, music-keys |
 | `play` | `Play` | start, resume, playback, play-button, run, begin, media-play, video-play |
@@ -208,19 +245,24 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `repeat-1` | `Repeat1` | repeat-one, loop-one, repeat-single, replay-one, loop-track, repeat-song, repeat-once, loop-single |
 | `repeat` | `Repeat` | loop, replay, repeat-all, looping, recurring, play-again, cycle-arrows |
 | `rewind` | `Rewind` | seek-back, fast-backward, fast-rewind, rw, backward, scan-back, go-back-media |
+| `screen-share-off` | `ScreenShareOff` | stop-sharing, stop-screen-share, end-share, screen-share-stop, unshare-screen, stop-presenting, screenshare-off, share-screen-off |
 | `shuffle` | `Shuffle` | random, randomize, randomise, mix, shuffle-play, crossed-arrows, scramble |
 | `skip-back` | `SkipBack` | previous, previous-track, prev, skip-previous, back-track, restart-track, step-back, go-to-start |
 | `skip-forward` | `SkipForward` | next, next-track, skip-next, forward-track, advance, next-song, go-to-end, skip |
+| `square-play` | `SquarePlay` | play-square, play-box, media-player, play-tile, video-tile, player, play-btn-square |
 | `stop` | `Stop` | halt, stop-button, square-stop, end, terminate, abort, stop-playback, stop-recording |
 | `switch-camera` | `SwitchCamera` | flip-camera, camera-flip, rotate-camera, switch-cam, camera-switch, toggle-camera, reverse-camera, selfie-camera |
+| `trumpet` | `Trumpet` | horn, brass, bugle, cornet, brass-instrument, fanfare, trumpet-instrument, flugelhorn |
+| `tv-minimal` | `TvMinimal` | tv-flat, flat-tv, flatscreen, flat-screen, smart-tv-minimal, television-minimal, tv-screen, screen-tv |
 | `video-camera` | `VideoCamera` | camcorder, record-video, movie-camera, video-recorder, cam, video |
 | `video-off` | `VideoOff` | camera-video-off, no-video, videocam-off, stop-video, video-disabled, turn-off-camera, webcam-off, video-slash |
 | `video-plus` | `VideoPlus` | add-video, new-video, video-add, create-video, upload-video, new-recording, add-camera, video-new |
+| `violin` | `Violin` | fiddle, viola, string-instrument-violin, violin-instrument, orchestra-strings, cello, classical-violin, bowed-strings |
 | `volume-1` | `Volume1` | volume-low, volume-down, low-sound, soft-volume, sound-low, volume-quiet, speaker-low, quiet-sound |
 | `volume-off` | `VolumeOff` | mute, sound-off, speaker-off, no-sound, volume-mute, volume-x, silent, muted |
 | `volume` | `Volume` | sound, volume-up, sound-on, volume-high, loud |
 
-## files (59)
+## files (79)
 
 | name | component | aliases |
 |---|---|---|
@@ -236,6 +278,8 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `cloud-upload` | `CloudUpload` | upload-cloud, backup, cloud-backup, sync-up, push, cloud-save, send-to-cloud |
 | `file-archive` | `FileArchive` | zip, zip-file, compressed, rar, tarball, compress, packed-file, compressed-file |
 | `file-audio` | `FileAudio` | audio-file, file-music, music-file, sound-file, mp3, song-file, file-sound, audio-document |
+| `file-badge` | `FileBadge` | file-certificate, file-award, award-file, file-diploma, file-verified, file-ribbon, document-badge |
+| `file-box` | `FileBox` | package-file, file-package, box-file, bundle-file, installer-file, file-bundle, file-pkg, pkg-file |
 | `file-chart` | `FileChart` | file-report, chart-file, document-chart, data-report, file-stats, report-document |
 | `file-check` | `FileCheck` | approved-file, document-check, file-done, verified-file, file-ok, file-approved, completed-document, document-approved |
 | `file-clock` | `FileClock` | recent-file, file-history, file-time, document-history, file-pending, recent-documents, scheduled-file, file-recent |
@@ -243,9 +287,11 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `file-cog` | `FileCog` | file-settings, file-config, document-settings, file-gear, configuration-file, file-preferences, file-options |
 | `file-diff` | `FileDiff` | file-changes, document-diff, file-compare, file-delta, version-diff |
 | `file-down` | `FileDown` | import-file, file-import, save-file-down, file-arrow-down, document-download, import-document, get-file, save-document |
+| `file-heart` | `FileHeart` | favorite-file, favourite-file, file-favorite, file-favourite, liked-file, file-like, loved-file, saved-file |
 | `file-image` | `FileImage` | image-file, photo-file, picture-file, jpg, png, graphic-file, jpeg, gif-file |
 | `file-input` | `FileInput` | file-in, import-data, document-in, load-file, open-file, file-enter, read-file, input-file |
 | `file-json` | `FileJson` | json-file, json-document, config-file, data-file, file-braces, settings-file, json-config, jsonl |
+| `file-key` | `FileKey` | key-file, keyfile, file-credentials, credentials-file, license-file, licence-file, certificate-file, document-key |
 | `file-lock` | `FileLock` | locked-file, secure-file, file-secure, private-file, protected-document, encrypted-file, file-protected, document-lock |
 | `file-minus` | `FileMinus` | file-subtract, remove-file, file-dash, exclude-file, file-reduce, minus-file, document-minus, remove-document |
 | `file-output` | `FileOutput` | file-out, export-data, document-out, output-file, file-exit, write-file, save-out |
@@ -253,22 +299,38 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `file-pen` | `FilePen` | edit-file, file-edit, document-edit, file-pencil, write-document, rename-file, file-write, document-pen |
 | `file-plus` | `FilePlus` | new-file, add-file, create-file, new-document, add-document, new-page, create-document, blank-document |
 | `file-question` | `FileQuestion` | unknown-file, file-help, help-document, file-unknown, document-question, faq-document, missing-file, file-query |
+| `file-scan` | `FileScan` | scan-file, file-scanner, scanner-file, scanned-file, digitize-document, capture-document, file-capture, doc-scan |
 | `file-search` | `FileSearch` | find-file, search-document, file-lookup, document-search, find-in-files, search-files, find-document |
+| `file-signature` | `FileSignature` | signed-file, file-signed, sign-document, document-signature, esignature, file-sign, signed-document, contract-signature |
 | `file-spreadsheet` | `FileSpreadsheet` | csv, excel, xls, xlsx, spreadsheet, workbook, google-sheets, table-file |
+| `file-symlink` | `FileSymlink` | symlink, file-shortcut, shortcut-file, file-alias, alias-file, file-link-arrow, symbolic-link, soft-link |
+| `file-terminal` | `FileTerminal` | terminal-file, shell-file, script-file-terminal, bash-file, sh-file, file-shell, file-console, executable-file |
 | `file-text` | `FileText` | text-file, document-text, txt, article, notes, written-document, page-text, doc-file |
 | `file-up` | `FileUp` | file-export, file-arrow-up, upload-document, document-upload, file-send, export-document, document-export, send-file |
+| `file-user` | `FileUser` | user-file, file-person, file-profile, profile-file, cv, personnel-file, file-account, document-user |
 | `file-video` | `FileVideo` | video-file, movie-file, mp4, video-clip, film-file, media-video, mov-file |
 | `file-warning` | `FileWarning` | file-alert, file-exclamation, document-warning, file-error-alert, important-file, file-issue, document-alert, file-attention |
 | `file-x` | `FileX` | file-remove, file-error, file-delete, invalid-file, file-close, file-rejected, file-cross, document-x |
 | `file` | `File` | document, page, doc, blank-file, blank-page, paper, untitled, empty-file |
 | `files` | `Files` | documents, multiple-files, file-stack, all-files, stacked-files, file-set |
+| `folder-archive` | `FolderArchive` | archived-folder, archive-folder, folder-zip, zip-folder, compressed-folder, folder-storage, folder-box, stored-folder |
 | `folder-check` | `FolderCheck` | folder-done, folder-ok, folder-approved, folder-synced, folder-verified, folder-tick, folder-complete, checked-folder |
+| `folder-closed` | `FolderClosed` | shut-folder, collapsed-folder, folder-collapsed, folder-shut, folder-cover, folder-front, folder-hidden-content, closed-directory |
+| `folder-cog` | `FolderCog` | folder-settings, folder-gear, settings-folder, folder-config, config-folder, system-folder, manage-folder, folder-admin |
 | `folder-down` | `FolderDown` | folder-download, download-folder, folder-arrow-down, save-to-folder, folder-import, downloads-folder |
+| `folder-git` | `FolderGit` | git-folder, repository, repo, folder-repo, git-repo, git-repository, folder-version, folder-vcs |
+| `folder-heart` | `FolderHeart` | favorite-folder, favourite-folder, folder-favorite, folder-favourite, liked-folder, folder-like, loved-folder, folder-love |
+| `folder-input` | `FolderInput` | folder-in, import-folder, move-to-folder, folder-enter, into-folder, folder-incoming, incoming-folder, file-to-folder |
+| `folder-kanban` | `FolderKanban` | kanban-folder, folder-board, board-folder, folder-project, folder-tasks, tasks-folder, folder-sprint, workspace-folder |
+| `folder-key` | `FolderKey` | key-folder, folder-credentials, credentials-folder, keys-folder, folder-keys, keystore, keychain-folder, secrets-folder |
 | `folder-lock` | `FolderLock` | locked-folder, secure-folder, private-folder, protected-folder, folder-secure, encrypted-folder, folder-private, folder-password |
 | `folder-minus` | `FolderMinus` | remove-folder, folder-remove, folder-dash, delete-folder, folder-subtract, collapse-folder, rmdir, remove-directory |
 | `folder-open` | `FolderOpen` | open-directory, opened-folder, expanded-folder, current-folder, explore-files, open-folder |
+| `folder-output` | `FolderOutput` | folder-out, export-folder, move-out-of-folder, folder-exit, out-of-folder, folder-outgoing, outgoing-folder, folder-send |
+| `folder-pen` | `FolderPen` | edit-folder, folder-edit, rename-folder, folder-rename, folder-pencil, modify-folder, folder-write, annotate-folder |
 | `folder-plus` | `FolderPlus` | new-folder, add-folder, create-folder, create-directory, mkdir, new-directory, add-directory |
 | `folder-search` | `FolderSearch` | search-folder, find-in-folder, folder-find, folder-lookup, explore-folder, file-finder, find-folder, search-directory |
+| `folder-sync` | `FolderSync` | sync-folder, folder-refresh, refresh-folder, folder-sync-arrows, synced-folder, folder-update |
 | `folder-tree` | `FolderTree` | directory-tree, file-tree, folder-structure, file-structure, folder-hierarchy, project-tree, sitemap-tree, nested-folders |
 | `folder-up` | `FolderUp` | folder-upload, upload-folder, folder-arrow-up, up-directory, folder-export, send-folder, go-up-folder |
 | `folder-x` | `FolderX` | delete-folder-x, folder-delete, folder-close, folder-error, folder-cross, remove-folder-x, folder-cancel, invalid-folder |
@@ -284,7 +346,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `scroll-text` | `ScrollText` | scroll, parchment, terms, manuscript, decree, history-scroll, papyrus, proclamation |
 | `sticky-note` | `StickyNote` | note, memo, post-it, sticky, notepad, annotation, stickies, postit |
 
-## communication (46)
+## communication (58)
 
 | name | component | aliases |
 |---|---|---|
@@ -306,18 +368,27 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `mail-x` | `MailX` | mail-failed, email-failed, email-bounced, mail-bounced, delete-email, email-x, envelope-x, mail-delete |
 | `mail` | `Mail` | email, envelope, letter, e-mail, mailto, post, send-email, email-address |
 | `mails` | `Mails` | emails, mail-stack, bulk-email, mass-email, email-campaign, multiple-emails, all-mail, mail-multiple |
+| `megaphone-off` | `MegaphoneOff` | bullhorn-off, announcement-off, mute-announcement, no-announcements, broadcast-off, promotions-off, loudspeaker-off, campaign-off |
 | `megaphone` | `Megaphone` | bullhorn, announcement, announce, loudspeaker, loud-hailer, broadcast, promote, marketing |
 | `message-circle-heart` | `MessageCircleHeart` | heart-chat, heart-message, chat-heart, kind-message, sweet-message, bubble-heart, romantic-chat, message-love |
 | `message-circle-more` | `MessageCircleMore` | chat-dots, chat-typing, message-dots, speech-dots, chat-more, conversation-ongoing, typing-indicator, chat-ellipsis |
+| `message-circle-off` | `MessageCircleOff` | chat-off, chat-circle-off, mute-chat, comments-off, no-chat, chat-disabled, disable-chat, bubble-off |
 | `message-circle-plus` | `MessageCirclePlus` | chat-circle-plus, add-chat, message-plus, bubble-plus, speech-bubble-plus, round-bubble-plus, start-conversation, new-message-circle |
 | `message-circle-question` | `MessageCircleQuestion` | ask-question, help-chat, question-bubble, chat-help, chat-question, faq-chat, support-question, message-help |
+| `message-circle-reply` | `MessageCircleReply` | reply-message, chat-reply, reply-chat, answer-message, message-reply, bubble-reply, reply-bubble, thread-reply |
+| `message-circle-warning` | `MessageCircleWarning` | chat-circle-warning, chat-circle-alert, message-circle-alert, bubble-alert, bubble-warning, urgent-chat, chat-exclamation, flagged-chat |
+| `message-circle-x` | `MessageCircleX` | chat-circle-x, chat-x-circle, delete-chat, close-conversation, bubble-x, message-circle-delete, remove-message, chat-failed |
 | `message-circle` | `MessageCircle` | chat, speech-bubble, bubble, chat-bubble, talk, dm, direct-message, chat-circle |
 | `message-square-dot` | `MessageSquareDot` | unread-message, message-notification, chat-unread, unread-chat, comment-dot, message-badge, chat-notification, unread-comment |
+| `message-square-heart` | `MessageSquareHeart` | comment-heart, heart-comment, love-comment, liked-comment, chat-box-heart, square-bubble-heart, message-box-heart, kind-comment |
+| `message-square-more` | `MessageSquareMore` | comment-dots, comment-more, chat-box-dots, square-bubble-dots, comment-typing, message-ellipsis, more-comments, typing-comment |
 | `message-square-plus` | `MessageSquarePlus` | new-chat, add-comment, new-conversation, start-chat, compose-message, add-message, new-comment, comment-plus |
+| `message-square-quote` | `MessageSquareQuote` | quote-comment, comment-quote, quote-reply, quote-bubble, blockquote-bubble, cite-message, quoted-message, citation-bubble |
 | `message-square-text` | `MessageSquareText` | sms, chat-text, comment-text, message-lines, texting, message-text, text-bubble, comment-lines |
 | `message-square-warning` | `MessageSquareWarning` | message-alert, chat-alert, comment-warning, comment-alert, report-comment, important-message, message-error, urgent-message |
 | `message-square-x` | `MessageSquareX` | delete-comment, remove-comment, close-chat, delete-message, message-delete, comment-x, chat-x, message-failed |
 | `message-square` | `MessageSquare` | comment, comment-box, chat-box, feedback, annotation, remark, note-bubble, square-bubble |
+| `messages-square` | `MessagesSquare` | square-chats, comments-thread, chat-squares, group-comments, square-dialogue |
 | `messages` | `Messages` | chats, conversation, conversations, dialogue, dialog, chat-thread, forum, group-chat |
 | `phone-call` | `PhoneCall` | calling, ringing, incoming-call, outgoing-call, active-call, phone-ringing, on-call, ring |
 | `phone-forwarded` | `PhoneForwarded` | call-forward, call-forwarding, forward-call, forwarded-call, redirect-call, phone-forward, divert-call, transfer-call |
@@ -325,7 +396,9 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `phone-missed` | `PhoneMissed` | missed-call, call-missed, unanswered-call, no-answer, missed, missed-calls, unanswered, phone-unanswered |
 | `phone-off` | `PhoneOff` | hang-up, end-call, decline-call, call-ended, phone-disabled, no-calls, reject-call, phone-slash |
 | `phone-outgoing` | `PhoneOutgoing` | call-made, outbound-call, dial-out, call-out, outgoing-phone, dialed-call, dialled-call, placed-call |
+| `phone-plus` | `PhonePlus` | add-call, add-phone, new-call, call-add, add-phone-number, phone-add, add-to-call, new-phone-number |
 | `phone` | `Phone` | call, telephone, handset, dial, voice-call, tel, landline, phone-number |
+| `postcard` | `Postcard` | post-card, greeting-card, travel-card, picture-postcard, card-mail, holiday-card, stamp-card, mail-card |
 | `reply-all` | `ReplyAll` | respond-all, answer-all, reply-everyone, double-reply, group-reply, mail-reply-all, reply-to-all, replyall |
 | `reply` | `Reply` | respond, answer, mail-reply, reply-back, back-to-sender, reply-arrow, re |
 | `rss` | `Rss` | feed, rss-feed, syndication, news-feed, blog-feed, web-feed, podcast-feed, subscribe-feed |
@@ -334,16 +407,20 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `smartphone-message` | `SmartphoneMessage` | mobile-text, mobile-message, phone-message, phone-chat, sms-notification, mobile-chat, message-phone, phone-text |
 | `video-call` | `VideoCall` | video-chat, video-meeting, video-conference, webcam-call, facetime, zoom-call, join-call, face-call |
 | `voicemail` | `Voicemail` | voice-mail, voice-message, answering-machine, recorded-message, voice-note, tape, cassette-reels, message-recording |
+| `walkie-talkie` | `WalkieTalkie` | two-way-radio, handheld-radio, ptt, transceiver, handie-talkie, radio-handset, field-radio, intercom |
 
-## users (35)
+## users (45)
 
 | name | component | aliases |
 |---|---|---|
 | `address-book` | `AddressBook` | contacts, phonebook, phone-book, contact-list, contact-book, rolodex, people-list, directory |
 | `angry` | `Angry` | mad, furious, angry-face, rage, upset, frustrated, annoyed-face, enraged |
 | `baby` | `Baby` | infant, newborn, toddler, child, kid, babies, nursery |
+| `contact-round` | `ContactRound` | contact-card-round, round-contact, person-card-round, vcard-round, contact-person-round, contact-entry, address-card |
 | `frown` | `Frown` | sad, unhappy, sad-face, frowning, disappointed, bad-rating, dissatisfied, frowny |
 | `hand-heart` | `HandHeart` | charity, donate, donation, volunteer, care, kindness, giving, nonprofit |
+| `hand-helping` | `HandHelping` | helping-hand, lend-a-hand, offer-help, support-hand, hand-out, assist, give-hand, outstretched-hand |
+| `hand-metal` | `HandMetal` | rock-on, horns, devil-horns, metal-hand, rock-hand, sign-of-the-horns, rock-and-roll, heavy-metal |
 | `handshake` | `Handshake` | deal, partnership, agreement, partners, collaboration, shake-hands, alliance, contract-deal |
 | `heart-handshake` | `HeartHandshake` | heart-hands, goodwill, caring-partnership, charity-handshake, compassion, care-handshake |
 | `id-card` | `IdCard` | identity, identification, id-badge, credentials, profile-card, license, driver-license, access-card |
@@ -351,7 +428,10 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `log-in` | `LogIn` | sign-in, login, signin, log-on, logon, enter, authenticate, access |
 | `log-out` | `LogOut` | sign-out, logout, signout, log-off, logoff, exit, leave, end-session |
 | `meh` | `Meh` | neutral, neutral-face, indifferent, so-so, okay-face, whatever, average-rating, expressionless |
+| `person-cycling` | `PersonCycling` | cyclist-person, cycling-person, biker, bicyclist, bike-rider, rider, person-biking, bicycle-rider |
+| `person-dancing` | `PersonDancing` | dance, dancer, dancing, party-person, disco, boogie, groove, dance-floor |
 | `person-standing` | `PersonStanding` | standing-person, upright-person, stick-figure, figure, person-figure, standing, human-figure, body |
+| `person-walking` | `PersonWalking` | walk, walking-man, pedestrian, man-walking, woman-walking, stroll, on-foot, walker |
 | `smile-plus` | `SmilePlus` | add-reaction, add-emoji, react, emoji-plus, new-reaction, reaction-picker, insert-emoji, emoji-add |
 | `smile` | `Smile` | emoji, smiley, emoticon, happy, happy-face, smiley-face, face, reaction |
 | `surprised` | `Surprised` | shocked, wow, astonished, amazed, surprised-face, face-surprised, open-mouth, omg |
@@ -360,10 +440,13 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `user-clock` | `UserClock` | last-seen, user-history, user-pending, user-time, user-schedule, person-clock, user-shift, last-active |
 | `user-cog` | `UserCog` | user-settings, account-settings, manage-account, profile-settings, admin-user, user-gear, manage-users, user-config |
 | `user-heart` | `UserHeart` | follower, user-love, friend, liked-user, user-fan, supporter, user-like, beloved |
+| `user-key` | `UserKey` | user-credentials, account-key, user-access, person-key, user-password, user-passkey, access-key-user, user-auth |
 | `user-lock` | `UserLock` | private-user, locked-user, locked-account, private-account, account-locked, user-security, secure-user, restricted-user |
 | `user-minus` | `UserMinus` | remove-user, remove-member, unfollow, unfriend, remove-person, remove-contact, delete-member |
 | `user-pen` | `UserPen` | edit-user, edit-profile, user-edit, profile-edit, update-profile, account-edit, person-edit, user-pencil |
 | `user-plus` | `UserPlus` | add-user, add-person, add-member, invite, follow, add-friend, add-contact, new-user |
+| `user-round-check` | `UserRoundCheck` | user-round-verified, verified-person, approved-person, person-check, round-user-check, member-verified, account-verified, friend-accepted |
+| `user-round-plus` | `UserRoundPlus` | add-person-round, round-user-plus, invite-person, add-friend-round, person-plus, new-member, add-account, add-profile |
 | `user-round` | `UserRound` | person-round, profile-round, account-round, member-round, user-avatar, bust, round-user, user-bust |
 | `user-search` | `UserSearch` | find-user, search-user, people-search, person-search, lookup-user, find-people, member-search, search-people |
 | `user-star` | `UserStar` | favorite-user, favourite-user, starred-user, top-user, featured-user, star-member, favorite-contact, user-favorite |
@@ -371,16 +454,18 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `user` | `User` | person, account, profile, member, individual, human, me, single-user |
 | `users-plus` | `UsersPlus` | add-group, add-team, add-members, group-add, team-add, invite-team, invite-members, add-to-group |
 | `users-round` | `UsersRound` | people-round, team-round, group-round, members-round, round-users, avatars, user-avatars, people-group |
+| `users-x` | `UsersX` | remove-group, delete-group, group-x, team-x, users-remove, group-delete, disband-team, remove-members |
 | `users` | `Users` | group, team, people, members, community, audience, persons, user-group |
 | `wink` | `Wink` | winking, winky, face-wink, wink-emoji, cheeky, playful, just-kidding, winking-face |
 | `worried` | `Worried` | anxious, nervous, worry, worried-face, anxious-face, nervous-face, concerned, uneasy |
 
-## commerce (45)
+## commerce (51)
 
 | name | component | aliases |
 |---|---|---|
 | `badge-dollar-sign` | `BadgeDollarSign` | price-badge, dollar-badge, price-tag-badge, paid-badge, pricing-badge, money-badge, cost-badge, deal-price |
 | `badge-percent` | `BadgePercent` | discount-badge, sale-badge, coupon-badge, deal-badge, percent-off, percent-badge, offer-badge, promo-badge |
+| `banknote-arrow-up` | `BanknoteArrowUp` | send-money, withdraw, cash-withdrawal, money-up, income-up, banknote-up, money-out, withdrawal |
 | `banknote` | `Banknote` | cash, bill, money, paper-money, currency, payout, dollar-bill, bank-note |
 | `barcode` | `Barcode` | upc, ean, sku, product-code, bar-code, scan-code, item-code, price-code |
 | `bitcoin` | `Bitcoin` | btc, bitcoin-sign, bitcoin-symbol, currency-bitcoin, cryptocurrency, crypto-currency, xbt, money-btc |
@@ -393,6 +478,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `dollar-sign` | `DollarSign` | money, dollar, usd, currency, price, cost, pricing, revenue |
 | `euro` | `Euro` | euro-sign, eur, euros, currency-euro, money-euro, euro-symbol, euro-currency |
 | `factory` | `Factory` | industry, manufacturing, production, mill, industrial, manufacture, manufacturer, production-plant |
+| `forklift` | `Forklift` | fork-truck, lift-truck, warehouse-truck, pallet-truck, forklift-truck, lifter, hoist, stacker |
 | `gift` | `Gift` | present, gift-box, bonus, referral, gift-card, surprise, perk, giftbox |
 | `hand-coins` | `HandCoins` | payment-hand, salary, loan, earn, cash-out, hand-money, receive-money, give-money |
 | `indian-rupee` | `IndianRupee` | rupee, inr, rupee-sign, currency-rupee, rupees, rs, money-inr, rupee-symbol |
@@ -401,6 +487,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `package-check` | `PackageCheck` | package-delivered, order-delivered, box-check, parcel-delivered, delivery-complete, shipment-received, parcel-check, box-delivered |
 | `package-open` | `PackageOpen` | open-box, unbox, unboxing, box-open, opened-package, returns, inventory-open, open-package |
 | `package-plus` | `PackagePlus` | add-package, add-product, new-package, package-add, new-shipment, add-to-inventory, parcel-plus, parcel-add |
+| `package-search` | `PackageSearch` | track-package, find-package, search-package, parcel-search, track-order, shipment-tracking, find-order, parcel-tracking |
 | `package-x` | `PackageX` | package-cancelled, cancel-order, order-cancelled, parcel-cancelled, delivery-failed, remove-package, parcel-x, failed-delivery |
 | `package` | `Package` | box, parcel, shipment, delivery-box, cardboard-box, product, inventory, package-box |
 | `percent` | `Percent` | percentage, discount, sale, offer, promo, percent-sign, percentage-off |
@@ -414,37 +501,45 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `shopping-bag` | `ShoppingBag` | bag, tote, shop, store-bag, shopping, purchase, carry-bag, paper-bag |
 | `shopping-basket` | `ShoppingBasket` | grocery-basket, market-basket, shop-basket, groceries, picnic-basket, hand-basket, supermarket-basket, wicker-basket |
 | `shopping-cart-plus` | `ShoppingCartPlus` | cart-plus, cart-add, add-cart, add-to-basket, cart-new, add-to-trolley, trolley-plus, cart-add-item |
+| `shopping-cart-x` | `ShoppingCartX` | remove-from-cart, cart-remove, cart-x, clear-cart, cart-delete, empty-cart, cart-cancel, delete-from-cart |
 | `shopping-cart` | `ShoppingCart` | cart, trolley, basket, checkout, add-to-cart, buy, shopping-trolley |
 | `store` | `Store` | shop, storefront, retail, market, merchant, business, boutique, marketplace |
 | `tag` | `Tag` | price-tag, label, price, discount, sale, category, keyword, pricing |
+| `ticket-check` | `TicketCheck` | ticket-confirmed, ticket-valid, validated-ticket, booking-ticket-ok, ticket-checked, ticket-approved, ticket-ok, verified-ticket |
 | `ticket-percent` | `TicketPercent` | discount-ticket, discount-coupon, coupon-percent, discount-voucher, promo-ticket, percent-coupon, deal-ticket, offer-ticket |
 | `ticket` | `Ticket` | admission, pass, coupon, voucher, event-ticket, entry, raffle, boarding-pass |
 | `truck` | `Truck` | shipping, delivery, freight, logistics, in-transit, courier, lorry, van |
 | `vault` | `Vault` | strongbox, bank-vault, safe-box, lockbox, deposit-box, safe-deposit, secure-storage, money-safe |
 | `wallet-cards` | `WalletCards` | card-wallet, payment-methods, saved-cards, card-holder, cardholder, my-cards, stored-cards, cards-wallet |
+| `wallet-minimal` | `WalletMinimal` | wallet-simple, simple-wallet, money-wallet, wallet-basic, pocket-wallet, snap-wallet, plain-wallet, coin-purse |
 | `wallet` | `Wallet` | purse, billfold, e-wallet, digital-wallet, account-balance, balance |
 | `warehouse` | `Warehouse` | storage-building, depot, distribution-center, fulfillment, stock-room, inventory-building, logistics-hub, distribution-centre |
 
-## time (22)
+## time (27)
 
 | name | component | aliases |
 |---|---|---|
 | `alarm-clock-check` | `AlarmClockCheck` | alarm-set, alarm-check, alarm-on, alarm-done, alarm-confirmed, alarm-active, wake-up-set |
 | `alarm-clock-off` | `AlarmClockOff` | alarm-off, no-alarm, disable-alarm, alarm-disabled, mute-alarm, alarm-slash, snooze-off, alarm-cancelled |
+| `alarm-clock-plus` | `AlarmClockPlus` | add-alarm, new-alarm, alarm-add, create-alarm, set-alarm, alarm-new, add-wake-up, add-reminder-alarm |
 | `alarm-clock` | `AlarmClock` | alarm, wake-up, snooze, wake, bedside-clock, morning-alarm, alarm-time, wakeup-call |
 | `calendar-check` | `CalendarCheck` | booked, scheduled, event-confirmed, booking-confirmed, date-confirmed, rsvp, reservation |
 | `calendar-clock` | `CalendarClock` | schedule-time, event-time, appointment-time, date-time, datetime, meeting-time, time-slot, schedule-later |
+| `calendar-cog` | `CalendarCog` | calendar-settings, schedule-settings, calendar-preferences, calendar-config, event-settings, manage-calendar, calendar-gear, booking-settings |
 | `calendar-days` | `CalendarDays` | month-view, dates, days, date-grid, calendar-grid, monthly |
+| `calendar-fold` | `CalendarFold` | calendar-page, calendar-sheet, page-curl-calendar, tear-off-calendar, calendar-note, date-page, agenda-page |
 | `calendar-heart` | `CalendarHeart` | special-date, date-night, favorite-date, favourite-date, wedding-date, save-the-date, love-calendar, favorite-event |
 | `calendar-minus` | `CalendarMinus` | calendar-remove, remove-date, event-minus, remove-day, calendar-subtract, subtract-day, date-minus |
 | `calendar-off` | `CalendarOff` | calendar-disabled, calendar-slash, no-events, no-schedule, schedule-off, events-off, scheduling-off, no-calendar |
 | `calendar-plus` | `CalendarPlus` | add-event, new-event, add-to-calendar, create-event, schedule-event, new-appointment, book-meeting |
+| `calendar-range` | `CalendarRange` | calendar-dates-range, date-picker-range, booking-range, calendar-interval, start-end-date, calendar-period |
 | `calendar-search` | `CalendarSearch` | find-event, search-events, find-date, search-date, date-search, event-search, check-availability, find-slot |
 | `calendar-span` | `CalendarSpan` | date-range, date-span, period, date-period, range-picker, date-range-picker, time-range, from-to |
 | `calendar-x` | `CalendarX` | cancel-event, event-cancelled, event-canceled, cancelled, canceled, remove-event, delete-event, unavailable |
 | `calendar` | `Calendar` | date, schedule, planner, agenda, date-picker, appointment, event, month |
 | `clock-alert` | `ClockAlert` | clock-warning, overdue, time-alert, time-warning, deadline-alert, clock-exclamation, past-due, running-late |
 | `clock-check` | `ClockCheck` | on-time, time-check, clock-done, time-confirmed, clock-complete, timesheet-approved, time-approved |
+| `clock-plus` | `ClockPlus` | add-time, time-plus, new-time-entry, extend-time, more-time, log-time, add-clock |
 | `clock` | `Clock` | time, hour, analog-clock, time-picker, timestamp, current-time, wall-clock, clock-face |
 | `history` | `History` | recent, past, revisions, version-history, activity-log, timeline, undo-history, log |
 | `hourglass` | `Hourglass` | sandglass, sand-timer, egg-timer, pending, waiting, time-left, time-remaining, loading-time |
@@ -452,7 +547,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `timer-reset` | `TimerReset` | reset-timer, restart-timer, stopwatch-reset, timer-restart, reset-stopwatch, lap-reset, countdown-reset, clear-timer |
 | `timer` | `Timer` | stopwatch, countdown, chronometer, lap-time, elapsed, time-tracker, duration, stop-watch |
 
-## devices (55)
+## devices (61)
 
 | name | component | aliases |
 |---|---|---|
@@ -476,17 +571,21 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `gamepad` | `Gamepad` | controller, game-controller, joystick, gaming, games, joypad, video-game, game |
 | `hard-drive` | `HardDrive` | hdd, harddisk, hard-disk, storage-drive, ssd, disk-drive, local-disk, drive |
 | `headphones` | `Headphones` | earphones, over-ear, earbuds, cans, listen, headphone |
+| `keyboard-off` | `KeyboardOff` | keyboard-disabled, no-keyboard, hide-keyboard, keyboard-hidden, keyboard-slash, disable-typing, keyboard-unavailable, keyboard-disconnected |
 | `keyboard` | `Keyboard` | typing, keypad, input-device, keyboard-shortcut, hotkeys, shortcuts, qwerty, keybindings |
 | `laptop` | `Laptop` | portable-computer, macbook, laptop-computer, chromebook |
 | `microphone` | `Microphone` | mic, mike, voice, record, dictation, voice-input, speak, push-to-talk |
+| `monitor-check` | `MonitorCheck` | screen-check, display-check, desktop-check, monitor-ok, computer-check, screen-verified |
 | `monitor-off` | `MonitorOff` | screen-off, display-off, monitor-disabled, no-display, desktop-off, screen-disabled, blank-screen, display-disabled |
 | `monitor-smartphone` | `MonitorSmartphone` | responsive, responsive-design, devices, multi-device, desktop-and-mobile, cross-platform, monitor-phone, screens |
+| `monitor-speaker` | `MonitorSpeaker` | computer-speaker, desktop-audio, monitor-audio, screen-speaker, pc-speaker, audio-output |
 | `monitor` | `Monitor` | desktop, screen, display, computer, pc, external-display, computer-screen, desktop-computer |
 | `mouse` | `Mouse` | computer-mouse, scroll-wheel, pointing-device, pc-mouse, wireless-mouse, click |
 | `network` | `Network` | lan, topology, network-tree, ethernet, intranet, local-network, network-diagram, connected-devices |
 | `plug-zap` | `PlugZap` | plug-power, connected-power, plug-lightning, charging-plug, electric-plug-bolt, live-plug, plugin-active, powered |
 | `plug` | `Plug` | connector, electric-plug, power-plug, power-cord, adapter, plug-in, socket |
 | `power` | `Power` | on-off, shutdown, power-off, power-button, standby, turn-off, switch-off, power-on |
+| `printer-check` | `PrinterCheck` | print-done, print-complete, printed, print-success, printer-ok, print-ready, printer-connected |
 | `printer` | `Printer` | print, printing, hardcopy, print-preview, print-document, print-page, printout |
 | `projector` | `Projector` | video-projector, beamer, movie-projector, home-cinema, home-theater, projection, presentation-projector |
 | `remote-control` | `RemoteControl` | remote, tv-remote, remote-controller, clicker, ir-remote, television-remote, media-remote, zapper |
@@ -497,9 +596,11 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `server-off` | `ServerOff` | server-down, server-offline, server-disabled, offline-server, host-down, backend-down, server-outage, no-server |
 | `server` | `Server` | host, backend, rack, infrastructure, hosting, datacenter, data-center, server-rack |
 | `signal` | `Signal` | cellular, reception, signal-strength, cell-signal, network-bars, mobile-signal, signal-bars, bars |
+| `sim-card` | `SimCard` | sim, simcard, esim, mobile-sim, phone-card, subscriber-card, nano-sim, chip-card |
 | `smartphone-charging` | `SmartphoneCharging` | phone-charging, mobile-charging, charging-phone, cellphone-charging, phone-charge, mobile-battery-charging, charge-phone, phone-power |
 | `smartphone` | `Smartphone` | mobile, cellphone, cell-phone, iphone, android, mobile-device, handheld, mobile-phone |
 | `speaker` | `Speaker` | smart-speaker, sound-system, hifi, subwoofer, audio-speaker, stereo, woofer, speaker-box |
+| `tablet-smartphone` | `TabletSmartphone` | mobile-devices, phone-and-tablet, handhelds, mobile-and-tablet, cross-device, tablet-phone, phone-tablet, touch-devices |
 | `tablet` | `Tablet` | ipad, slate, e-reader, pad, tablet-device, android-tablet, medium-screen, tab |
 | `tv` | `Tv` | television, telly, smart-tv, streaming, live-tv, channel, broadcast, tv-show |
 | `unplug` | `Unplug` | unplugged, plug-out, power-disconnect, pull-plug, disconnect-power, unplug-cable, plug-off |
@@ -512,7 +613,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `wifi` | `Wifi` | wireless, wlan, hotspot, wi-fi, wireless-network, wifi-signal, connected |
 | `zap-off` | `ZapOff` | no-power, lightning-off, bolt-off, flash-off, no-charge, unpowered, electricity-off |
 
-## layout (51)
+## layout (55)
 
 | name | component | aliases |
 |---|---|---|
@@ -530,12 +631,14 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `filter` | `Filter` | funnel, refine, facets, narrow, filter-list, sift, sieve, narrow-down |
 | `gallery-horizontal` | `GalleryHorizontal` | carousel, slider, slideshow, swiper, image-slider, slides-strip, gallery-strip, image-carousel |
 | `grid-2x2` | `Grid2x2` | grid-four, four-grid, quad-grid, window-grid, quadrants, grid-square, four-up, two-by-two |
+| `grid-3x3` | `Grid3x3` | grid-nine, nine-grid, grid-3, tic-tac-toe, thirds |
 | `kanban` | `Kanban` | board, kanban-board, task-board, project-board, scrum-board, swimlanes, trello |
 | `lasso` | `Lasso` | lasso-select, lasso-tool, freeform-select, free-select, freehand-select, loop-select, rope |
 | `layers` | `Layers` | stack, z-order, z-index, overlays, layer-panel, levels, sheets, stacked |
 | `layout-dashboard` | `LayoutDashboard` | dashboard, widgets, panels, overview, admin-panel, bento, control-panel, analytics-dashboard |
 | `layout-grid` | `LayoutGrid` | grid-view, grid, tiles, cards, apps, modules, thumbnails-view, app-grid |
 | `layout-list` | `LayoutList` | list-view, view-list, list-layout, rows-view, feed-view, detail-view, media-list, row-layout |
+| `layout-panel-left` | `LayoutPanelLeft` | layout-sidebar, panel-layout, tiles-left, dashboard-layout, layout-left, bento-layout |
 | `layout-template` | `LayoutTemplate` | template, wireframe, page-layout, mockup, page-template, layout-blocks, site-template, page-builder |
 | `list-filter` | `ListFilter` | filter-lines, filter-options, filter-bars, results-filter, filter-rows, funnel-lines, filter-menu |
 | `list-minus` | `ListMinus` | remove-from-list, list-remove, playlist-remove, remove-from-playlist, delete-list-item, queue-remove, remove-from-queue, list-subtract |
@@ -548,6 +651,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `panel-bottom` | `PanelBottom` | bottom-panel, bottom-sheet, console-pane, footer-panel, dock-bottom, bottom-drawer, bottom-bar, terminal-panel |
 | `panel-left-close` | `PanelLeftClose` | sidebar-collapse, collapse-sidebar, hide-sidebar, close-sidebar, sidebar-close, menu-collapse, nav-collapse, panel-left-collapse |
 | `panel-left-open` | `PanelLeftOpen` | sidebar-expand, expand-sidebar, show-sidebar, open-sidebar, sidebar-open, menu-expand, nav-expand, panel-left-expand |
+| `panel-left` | `PanelLeft` | left-sidebar, drawer-left, sidebar-left |
 | `panel-right-close` | `PanelRightClose` | sidebar-right-collapse, collapse-right-panel, hide-right-panel, close-right-panel, panel-right-collapse, hide-inspector, close-inspector, hide-details-pane |
 | `panel-right` | `PanelRight` | sidebar-right, right-panel, inspector, details-pane, right-drawer, side-sheet, right-sidebar, panel-right-open |
 | `panel-top` | `PanelTop` | top-panel, header-panel, header-bar, toolbar-panel, app-bar, panel-top-open, dock-top, title-bar |
@@ -560,6 +664,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `sort-alpha` | `SortAlpha` | sort-alphabetical, sort-a-z, a-to-z, sort-az, az-sort, sort-by-name, alphabetize, abc-sort |
 | `sort` | `Sort` | order, order-by, sort-by, sort-order, arrange, ascending, descending, asc-desc |
 | `square-dashed` | `SquareDashed` | dashed-square, selection-box, box-select, rectangle-select, select-area, marquee-select, dotted-square, selection-rectangle |
+| `square-split-horizontal` | `SquareSplitHorizontal` | square-split, halves, split-square, vertical-split |
 | `table-of-contents` | `TableOfContents` | toc, contents, table-contents, document-outline, doc-outline, contents-list, chapter-list, section-list |
 | `table` | `Table` | data-table, datagrid, data-grid, spreadsheet, sheet, rows-columns, tabular, cells |
 | `text-cursor-input` | `TextCursorInput` | input-field, text-field, text-input, textbox, text-box, input-box, form-field, entry-field |
@@ -568,10 +673,12 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `zoom-in` | `ZoomIn` | zoom, magnify, zoom-plus, search-plus, magnifier-plus, increase-zoom, scale-up |
 | `zoom-out` | `ZoomOut` | zoom-minus, search-minus, magnifier-minus, unzoom, scale-down, decrease-zoom, shrink-view, zoom-back |
 
-## text (37)
+## text (43)
 
 | name | component | aliases |
 |---|---|---|
+| `a-arrow-down` | `AArrowDown` | font-size-decrease, text-smaller, decrease-font, text-size-down, font-smaller, shrink-text |
+| `a-arrow-up` | `AArrowUp` | font-size-increase, text-bigger, increase-font, text-size-up, font-larger, grow-text, zoom-text |
 | `a-large-small` | `ALargeSmall` | font-size, text-size, resize-text, text-scale, font-scale, letter-size, type-size, text-zoom |
 | `align-center` | `AlignCenter` | center-align, text-center, centered, center-text, text-align-center, align-middle, centre, centre-align |
 | `align-justify` | `AlignJustify` | justify, justified, text-justify, justify-text, full-justify, text-align-justify, block-align, flush-both |
@@ -585,6 +692,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `heading-1` | `Heading1` | h1, heading-one, heading1, h1-tag, heading-level-1, title-heading, main-heading, top-heading |
 | `heading-2` | `Heading2` | h2, heading-two, heading2, h2-tag, heading-level-2, section-heading, second-heading, h2-heading |
 | `heading-3` | `Heading3` | heading-three, heading3, h3, h3-tag, heading-level-3, third-heading, minor-heading, subsection-heading |
+| `heading-4` | `Heading4` | h4, header-4, heading-four, title-4, subheading-4 |
 | `heading` | `Heading` | title, header, headline, text-heading, section-title, subheading |
 | `highlighter` | `Highlighter` | text-highlight, highlight-pen, highlighter-pen, marker-pen, felt-tip, highlight-text, text-marker |
 | `indent-decrease` | `IndentDecrease` | outdent, dedent, decrease-indent, indent-less, indent-left, tab-left, unnest, unindent |
@@ -592,7 +700,9 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `italic` | `Italic` | emphasis, slanted, oblique, italic-text, text-italic, em, italics |
 | `language` | `Language` | translate, translation, localization, localisation, i18n, internationalization, multilingual, locale |
 | `list-checks` | `ListChecks` | checklist, to-do, task-list, tasks, checked-list, done-list, check-list |
+| `list-collapse` | `ListCollapse` | collapse-list, fold, list-fold, compact-list, condense |
 | `list-ordered` | `ListOrdered` | numbered-list, ordered-list, ol, list-numbers, number-list, numbering, enumerate, steps |
+| `list-start` | `ListStart` | list-top, move-to-top, list-beginning, to-top |
 | `list-todo` | `ListTodo` | todo, todo-list, to-do-list, checklist-todo, agent-plan, plan, checkbox-list, action-items |
 | `pilcrow` | `Pilcrow` | paragraph, paragraph-mark, paragraph-sign, show-formatting, formatting-marks, hidden-characters, blind-p, show-invisibles |
 | `quote` | `Quote` | blockquote, quotation, quotation-marks, citation, cite, testimonial, pull-quote, quotes |
@@ -605,28 +715,37 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `subscript` | `Subscript` | sub, text-subscript, lower-index, x-sub, subscript-text, chemical-formula, index-below |
 | `superscript` | `Superscript` | sup, exponent, text-superscript, power-of, x-squared, superscript-text, footnote-mark |
 | `text-cursor` | `TextCursor` | i-beam, ibeam, caret, text-caret, typing-cursor, insertion-point, text-select, edit-cursor |
+| `text-quote` | `TextQuote` | block-quote, quote-text, quoted-text |
 | `text-search` | `TextSearch` | find-text, search-text, find-in-page, find-in-document, full-text-search, text-find, find-word, search-content |
 | `type` | `Type` | font, typeface, text, typography, text-tool, font-family, letter-t, add-text |
 | `underline` | `Underline` | underlined, text-underline, underscore, format-underline, letter-u |
 | `wrap-text` | `WrapText` | word-wrap, text-wrap, line-wrap, soft-wrap, wrap, reflow, wrap-lines, text-flow |
 
-## maps (22)
+## maps (35)
 
 | name | component | aliases |
 |---|---|---|
 | `anchor` | `Anchor` | ship-anchor, nautical, marine, harbor, harbour, port, dock, maritime |
+| `baggage-claim` | `BaggageClaim` | luggage-claim, baggage-carousel, luggage-belt, baggage-reclaim, conveyor-belt, bag-drop |
 | `building-2` | `Building2` | office-tower, office-block, offices, company-building, corporate-building, headquarters, hq, business-park |
 | `building` | `Building` | office-building, company, organization, organisation, skyscraper, apartment, tower |
+| `cable-car` | `CableCar` | gondola, aerial-tramway, ropeway, cableway, ski-lift, telepherique |
 | `car` | `Car` | vehicle, automobile, auto, sedan, motorcar |
+| `caravan` | `Caravan` | trailer, camper, travel-trailer, rv, camper-van, motorhome, mobile-home |
+| `castle` | `Castle` | fortress, palace, fort, citadel, chateau, kingdom, stronghold |
 | `church` | `Church` | chapel, cathedral, parish, christian, kirk, steeple, basilica, church-building |
 | `compass` | `Compass` | explore, discover, navigate, directions, wayfinding, orientation, north, compass-rose |
 | `crosshair` | `Crosshair` | locate, my-location, current-location, gps, aim, reticle, scope, recenter |
+| `ferris-wheel` | `FerrisWheel` | big-wheel, observation-wheel, fair, funfair, amusement-park, carnival, london-eye |
 | `footprints` | `Footprints` | footsteps, footprint, foot-prints, shoe-prints, walking, tracks, step-count |
 | `globe` | `Globe` | world, earth, internet, web, worldwide, international, global, planet |
+| `lighthouse` | `Lighthouse` | light-tower, lighthouse-beacon, guiding-light, coast-light, pharos, lighthouse-tower |
 | `locate-fixed` | `LocateFixed` | gps-fixed, location-locked, locate-on, position-fixed, gps-lock, location-found, gps-on |
 | `map-pin-check` | `MapPinCheck` | location-check, check-in, location-confirmed, verified-location, pin-check, checked-in, visited |
+| `map-pin-house` | `MapPinHouse` | home-location, home-address, house-location, home-pin, address-pin, residence, location-home |
 | `map-pin-off` | `MapPinOff` | location-off, map-marker-off, location-disabled, gps-off, no-location, location-hidden, marker-off |
 | `map-pin-plus` | `MapPinPlus` | add-location, location-plus, new-location, add-place, map-marker-plus, add-pin, add-marker |
+| `map-pinned` | `MapPinned` | pinned-location, location-on-map, pin-on-map, dropped-pin, marked-place |
 | `map` | `Map` | folded-map, paper-map, atlas, cartography, route-map, travel-map, street-map, road-map |
 | `mosque` | `Mosque` | masjid, masjed, musalla, jama-masjid, minaret, mosque-building, islamic, islam |
 | `mountain-snow` | `MountainSnow` | snowy-mountain, snow-peak, snowcap, snow-capped, alpine, mountain-top, ski-mountain |
@@ -634,10 +753,15 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `navigation-2` | `Navigation2` | navigation-arrow, nav-arrow, heading-arrow, north-arrow, direction-up, gps-arrow |
 | `navigation` | `Navigation` | location-arrow, navigate, gps, my-location, direction, bearing, current-location, direction-arrow |
 | `plane` | `Plane` | airplane, aeroplane, flight, aircraft, airport, jet, airliner, flights |
+| `roller-coaster` | `RollerCoaster` | rollercoaster, coaster, theme-park, thrill-ride, switchback, scenic-railway |
 | `route` | `Route` | path, directions, journey, itinerary, waypoints, trail, course, road-trip |
+| `tickets-plane` | `TicketsPlane` | plane-ticket, flight-ticket, air-ticket, airline-ticket, flight-booking, airfare |
+| `tractor` | `Tractor` | farm-tractor, farming, agriculture, farm-vehicle, farm-machine, farm-truck |
 | `traffic-light` | `TrafficLight` | traffic-signal, stoplight, stop-light, signal-light, traffic-lights, semaphore, red-light, intersection |
+| `tram-front` | `TramFront` | streetcar, trolleybus, cable-tram |
+| `volcano` | `Volcano` | eruption, erupting-volcano, lava, magma, volcanic, volcano-crater |
 
-## development (36)
+## development (40)
 
 | name | component | aliases |
 |---|---|---|
@@ -655,8 +779,11 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `container` | `Container` | docker, shipping-container, cargo-container, docker-container, freight-container, intermodal, container-image, oci |
 | `database-backup` | `DatabaseBackup` | db-backup, database-restore, db-restore, data-backup, backup-database, restore-database, db-snapshot, database-snapshot |
 | `database-zap` | `DatabaseZap` | fast-database, cache, database-fast, realtime-db, database-power, db-zap, quick-query |
+| `flask-round` | `FlaskRound` | round-flask, round-bottom-flask, florence-flask, boiling-flask, potion-bottle, chemistry-flask |
+| `folder-code` | `FolderCode` | code-folder, source-folder, src-folder, repo-folder, dev-folder |
 | `git-branch-plus` | `GitBranchPlus` | create-branch, add-branch, branch-plus, branch-add, git-new-branch, checkout-new-branch, branch-create |
 | `git-branch` | `GitBranch` | branch, fork, version-control, vcs, source-control, new-branch, branching |
+| `git-cherry-pick` | `GitCherryPick` | cherry-pick, pick-commit, copy-commit, apply-commit, git-pick |
 | `git-commit` | `GitCommit` | commit, revision, changeset, sha, checkpoint-commit, save-point, commit-node |
 | `git-compare` | `GitCompare` | diff, git-diff, compare, compare-branches, code-compare, code-diff, changes-compare |
 | `git-fork` | `GitFork` | repo-fork, forked, fork-repository, code-fork, branch-fork |
@@ -668,6 +795,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `logs` | `Logs` | log-file, logging, log-lines, event-log, console-output, syslog, log-viewer, log-stream |
 | `parentheses` | `Parentheses` | parens, round-brackets, parenthesis, brackets-round, paren, function-call, grouping |
 | `server-cog` | `ServerCog` | server-settings, server-config, server-gear, server-admin, backend-settings, server-configuration, server-preferences |
+| `server-crash` | `ServerCrash` | server-failure, server-error, server-crashed, crash, system-crash, server-fault |
 | `sparkles` | `Sparkles` | ai, magic, generate, enhance, ai-generate, shine, glitter, twinkle |
 | `square-code` | `SquareCode` | code-square, code-box, snippet-box, embed-box, code-app, brackets-square, code-tile, code-editor |
 | `square-function` | `SquareFunction` | function-square, fx, formula-box, function-box, math-function, f-of-x, function-tile, insert-function |
@@ -678,15 +806,18 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `webhook` | `Webhook` | callback, hook, event-hook, http-callback, web-hook, integration |
 | `wrench` | `Wrench` | spanner, fix, configure, tools, service, wrench-tool |
 
-## security (23)
+## security (29)
 
 | name | component | aliases |
 |---|---|---|
+| `cloud-lock` | `CloudLock` | secure-cloud, cloud-security, private-cloud, locked-cloud, encrypted-cloud, cloud-protected |
+| `door-lock` | `DoorLock` | locked-door, smart-lock, door-locked, secure-door, restricted-entry, room-lock |
 | `eye-off` | `EyeOff` | hide, hidden, invisible, conceal, hide-password, not-visible, eye-slash, eye-closed |
 | `eye` | `Eye` | view, visible, show, preview, reveal, views, show-password, visibility |
 | `fingerprint` | `Fingerprint` | biometric, touch-id, thumbprint, biometrics, identity-scan, finger-scan, thumb-scan, fingerprint-scan |
 | `globe-lock` | `GlobeLock` | secure-web, vpn, secure-internet, web-security, private-network, secure-browsing, internet-lock, world-lock |
 | `key-round` | `KeyRound` | round-key, key-access, password-key, access-key-round, login-key, security-key, auth-key, secret-key |
+| `key-square` | `KeySquare` | key-box, square-key, key-tile, passkey-square, key-app, keychain-app |
 | `key` | `Key` | password, api-key, credential, secret, passkey, access-key, keys |
 | `lock-keyhole` | `LockKeyhole` | padlock-keyhole, keyhole-lock, locked-keyhole, secure-lock, keyhole, lock-closed-keyhole, padlock-closed, encrypted-lock |
 | `lock` | `Lock` | locked, padlock, secure, private, restricted, encrypted, protected, security |
@@ -694,7 +825,9 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `scan-eye` | `ScanEye` | eye-scan, iris-scan, retina-scan, biometric-eye, iris-recognition, eye-recognition, eye-tracking, retinal-scan |
 | `scan-face` | `ScanFace` | face-id, face-scan, face-recognition, face-unlock, biometric-face, face-detection, selfie-scan, facial-recognition |
 | `shield-alert` | `ShieldAlert` | security-warning, threat, vulnerability, unsafe, insecure, breach, risk, shield-warning |
+| `shield-ban` | `ShieldBan` | shield-block, shield-forbidden, access-blocked, shield-prohibited, shield-no-entry, security-block |
 | `shield-check` | `ShieldCheck` | verified, protected, trusted, secure-check, compliant, safe, secured, security-check |
+| `shield-ellipsis` | `ShieldEllipsis` | shield-more, shield-dots, security-pending, shield-loading, security-options, shield-menu |
 | `shield-half` | `ShieldHalf` | half-shield, partial-protection, shield-split, partially-secure, security-level, half-protected, protection-level |
 | `shield-off` | `ShieldOff` | security-off, no-shield, protection-off, shield-disabled, shield-slash, no-protection, security-disabled |
 | `shield-plus` | `ShieldPlus` | add-protection, shield-add, add-security, protection-plus, add-shield, security-plus, health-insurance |
@@ -703,10 +836,11 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `shield-x` | `ShieldX` | shield-cross, not-secure, security-failed, threat-blocked, security-error |
 | `shield` | `Shield` | protection, security, guard, safety, defense, defence, antivirus, protect |
 | `siren` | `Siren` | alarm-light, emergency, police-light, beacon, alert-light, incident, warning-light, emergency-light |
+| `smartphone-lock` | `SmartphoneLock` | phone-lock, mobile-lock, locked-phone, lock-screen, mobile-security, secure-phone |
 | `spy` | `Spy` | incognito, private-browsing, private-mode, secret-agent, anonymous, spy-mode, undercover, stealth |
 | `unlock` | `Unlock` | unlocked, lock-open, open-lock, unsecured, padlock-open, unprotected |
 
-## charts (21)
+## charts (27)
 
 | name | component | aliases |
 |---|---|---|
@@ -716,23 +850,29 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `chart-bar-horizontal` | `ChartBarHorizontal` | horizontal-bar-chart, bar-chart-horizontal, horizontal-bars, chart-horizontal, bar-graph-horizontal, row-chart, ranking-chart |
 | `chart-bar-increasing` | `ChartBarIncreasing` | bar-chart-increasing, chart-increasing, ascending-chart, bars-increasing, sort-ascending-chart, growth-bars, increasing-bars |
 | `chart-bar` | `ChartBar` | bar-chart, column-chart, bar-graph, histogram, bars, stats |
+| `chart-bubble` | `ChartBubble` | bubble-graph, bubbles, weighted-scatter, bubble-plot, bubble-diagram |
 | `chart-candlestick` | `ChartCandlestick` | candlestick, candlestick-chart, candles, ohlc, ohlc-chart, stock-chart, trading-chart, price-chart |
 | `chart-column-stacked` | `ChartColumnStacked` | stacked-bar-chart, stacked-column-chart, stacked-bars, stacked-columns, stacked-chart, segmented-bars, stacked-histogram, column-breakdown |
 | `chart-donut` | `ChartDonut` | donut-graph, doughnut-graph, ring-chart, chart-doughnut, chart-ring, donut-diagram, ring-graph |
 | `chart-funnel` | `ChartFunnel` | funnel-chart, conversion-funnel, sales-funnel, marketing-funnel, pipeline, sales-pipeline, funnel-graph, conversion-chart |
 | `chart-gantt` | `ChartGantt` | gantt, gantt-chart, roadmap, project-plan, project-timeline, timeline-chart, milestones |
+| `chart-histogram` | `ChartHistogram` | frequency-chart, distribution-chart, bar-histogram, histogram-chart, frequency-distribution |
 | `chart-line` | `ChartLine` | line-chart, line-graph, graph, time-series, trend-graph, plot |
 | `chart-network` | `ChartNetwork` | network-chart, node-graph, graph-network, knowledge-graph, connection-graph, relationship-chart, node-chart, link-chart |
 | `chart-pie` | `ChartPie` | pie-chart, pie-graph, donut-chart, doughnut-chart, proportion, breakdown |
+| `chart-radar` | `ChartRadar` | radar-chart, spider-chart, web-chart, star-chart, polar-chart, skills-chart |
 | `chart-scatter` | `ChartScatter` | scatter-plot, scatter-chart, scatter-graph, dot-plot, dot-chart, xy-plot, correlation, point-cloud |
 | `chart-spline` | `ChartSpline` | spline-chart, curve-chart, smooth-line-chart, curved-graph, spline, smooth-chart, curve-graph, wave-chart |
+| `chart-treemap` | `ChartTreemap` | treemap, tree-map, treemap-chart, mosaic-chart, area-blocks |
+| `chart-waterfall` | `ChartWaterfall` | waterfall-chart, bridge-chart, cascade-chart, running-total, variance-chart |
 | `database` | `Database` | db, datastore, sql, data-storage, records, cylinder, persistence, data-store |
 | `gauge` | `Gauge` | meter, speedometer, performance, speed, tachometer, gage |
 | `list` | `List` | bullet-list, bullets, bulleted, unordered-list, ul, items, listing, itemize |
 | `trending-down` | `TrendingDown` | decline, decrease, downturn, loss, downtrend, falling, chart-down, bearish |
+| `trending-up-down` | `TrendingUpDown` | trend-mixed, up-and-down, volatility, mixed-trend, ups-and-downs, market-swing, fluctuation, trends-crossing |
 | `trending-up` | `TrendingUp` | growth, increase, rise, gain, uptrend, profit, improvement, chart-up |
 
-## weather (30)
+## weather (34)
 
 | name | component | aliases |
 |---|---|---|
@@ -740,6 +880,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `cloud-fog` | `CloudFog` | fog, foggy, mist, misty, haze, hazy, smog |
 | `cloud-hail` | `CloudHail` | hailstorm, hailstones, hail-cloud, hail-storm, ice-pellets, graupel, hail-shower |
 | `cloud-lightning` | `CloudLightning` | storm, thunderstorm, thunder, storm-cloud, stormy, lightning-cloud, severe-weather, electric-storm |
+| `cloud-moon-rain` | `CloudMoonRain` | night-rain, rainy-night, night-showers, moon-rain, cloudy-night-rain, evening-rain, overnight-showers |
 | `cloud-moon` | `CloudMoon` | partly-cloudy-night, cloudy-night, night-cloudy, moon-cloud, moon-behind-cloud, night-clouds, overcast-night |
 | `cloud-rain-wind` | `CloudRainWind` | windy-rain, rain-wind, driving-rain, rainstorm, squall, blowing-rain, sideways-rain |
 | `cloud-rain` | `CloudRain` | rain, rainy, showers, precipitation, drizzle, rainfall, rain-cloud, raining |
@@ -747,6 +888,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `cloud-sun-rain` | `CloudSunRain` | sun-showers, sunshower, sunny-rain, scattered-showers, rain-and-sun, showers-sun, partly-rainy |
 | `cloud-sun` | `CloudSun` | partly-cloudy, partly-sunny, mostly-sunny, sun-behind-cloud, sunny-intervals, fair-weather, sun-cloud, cloudy-sun |
 | `cloud` | `Cloud` | cloudy, overcast, cloud-storage, cloud-computing, online, cloud-service, sky-cloud, hosting |
+| `droplet-off` | `DropletOff` | no-water, water-off, dry, waterproof, no-liquid, droplet-slash, no-ink |
 | `droplet` | `Droplet` | water, drop, water-drop, raindrop, humidity, moisture, liquid, fluid |
 | `droplets` | `Droplets` | drops, water-drops, liquids, raindrops, wet |
 | `leaf` | `Leaf` | nature, eco, plant, foliage, eco-friendly, green, sustainability, organic |
@@ -756,6 +898,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `snowflake` | `Snowflake` | snow, winter, cold, freeze, frost, ice, frozen, cooling |
 | `sun-dim` | `SunDim` | brightness-low, low-brightness, brightness-down, dim, dimmer, sun-low, screen-dim, darken |
 | `sun-moon` | `SunMoon` | theme-toggle, light-dark, day-night, auto-theme, color-scheme, colour-scheme, system-theme, theme-switch |
+| `sun-snow` | `SunSnow` | sunny-cold, winter-sun, sun-and-snow, cold-sunny, frosty-sun, hot-cold, all-seasons, temperature-mix |
 | `sun` | `Sun` | sunny, day, light-mode, bright, clear-sky, brightness, daylight, light-theme |
 | `sunrise` | `Sunrise` | dawn, morning, sun-up, daybreak, new-day, early, sunrise-horizon, sun-rise |
 | `sunset` | `Sunset` | dusk, evening, sundown, twilight, sun-down, golden-hour, nightfall, sun-set |
@@ -763,11 +906,12 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `thermometer-sun` | `ThermometerSun` | hot-weather, temperature-high, heatwave, heat-index, warm-weather, hot-temperature, temperature-hot |
 | `thermometer` | `Thermometer` | temperature, degrees, heat, climate, temp, fever, celsius, fahrenheit |
 | `tornado` | `Tornado` | twister, cyclone, whirlwind, funnel-cloud, vortex, waterspout, dust-devil |
+| `umbrella-off` | `UmbrellaOff` | no-umbrella, umbrella-slash, no-insurance, uninsured, no-cover, parasol-off |
 | `umbrella` | `Umbrella` | parasol, insurance, rain-protection, brolly, sunshade |
 | `waves` | `Waves` | wave, sea, ocean, tide, surf, ripple, water-waves, wavy |
 | `wind` | `Wind` | breeze, windy, air, gust, airflow, ventilation |
 
-## objects (54)
+## objects (58)
 
 | name | component | aliases |
 |---|---|---|
@@ -787,6 +931,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `dices` | `Dices` | die, two-dice, pair-of-dice, roll, chance, gamble, luck, dice-roll |
 | `drill` | `Drill` | power-drill, cordless-drill, electric-drill, drill-driver, power-tool, drilling, drill-down |
 | `feather` | `Feather` | quill, plume, quill-pen, feather-pen, bird-feather, lightweight, featherweight |
+| `fire-extinguisher` | `FireExtinguisher` | extinguisher, fire-safety, fire-equipment, fire-protection, fire-suppression, firefighting |
 | `flame` | `Flame` | fire, hot, streak, burn, blaze, lit, on-fire, hot-deal |
 | `flashlight` | `Flashlight` | torch, flash-light, torchlight, pocket-torch, electric-torch, flashlight-on, beam-light |
 | `gavel` | `Gavel` | judge, hammer-of-justice, auction, bid, verdict, ruling |
@@ -810,12 +955,15 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `party-popper` | `PartyPopper` | party, celebrate, confetti, tada, congrats, celebration, hooray, festive |
 | `pickaxe` | `Pickaxe` | pick, pick-axe, mining, mine, mattock, mining-pick, dig-tool |
 | `pill` | `Pill` | capsule, medicine, medication, drug, pharmacy, prescription, vitamin, tablet-pill |
+| `pinata` | `Pinata` | piñata, party-donkey, fiesta, party-game, candy-donkey |
+| `plumbob` | `Plumbob` | floating-crystal, status-crystal, player-marker, selection-gem, green-diamond, life-crystal, mood-indicator, active-player |
 | `puzzle-piece` | `PuzzlePiece` | plugin, extension, addon, add-on, puzzle, jigsaw, module, jigsaw-piece |
 | `rocket` | `Rocket` | launch, deploy, release, spaceship, liftoff, boost, blast-off, spacecraft |
 | `ruler` | `Ruler` | measure, measurement, length, dimensions, straightedge, tape-measure, measuring-tool |
 | `scale` | `Scale` | justice, law, legal, libra, weigh, fairness, scales-of-justice, balance-scale |
 | `screwdriver` | `Screwdriver` | screw-driver, driver, flathead, phillips, tinker, fixing, repair-tool |
 | `shapes` | `Shapes` | geometry, basic-shapes, shape-tool, primitives, figures, geometric-shapes, insert-shape |
+| `shoe` | `Shoe` | sneaker, sneakers, trainer, trainers, footwear, running-shoe, kicks, shoes |
 | `shovel` | `Shovel` | spade, dig, digging, excavate, garden-tool, groundwork |
 | `square` | `Square` | rectangle, rect, box-shape, checkbox-shape, stop-shape, tile, quadrilateral, shape-square |
 | `stamp` | `Stamp` | rubber-stamp, approval-stamp, notarize, notarise, certify |
@@ -826,11 +974,12 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `trophy` | `Trophy` | winner, cup, prize, champion, achievement, leaderboard, reward, first-place |
 | `zap` | `Zap` | lightning, flash, electric, lightning-bolt, thunderbolt, bolt |
 
-## food (37)
+## food (51)
 
 | name | component | aliases |
 |---|---|---|
 | `apple` | `Apple` | fruit, healthy-snack, nutrition, red-apple, teacher-apple, produce, orchard, green-apple |
+| `avocado` | `Avocado` | avocado-half, avo, guacamole, alligator-pear, avocado-toast, healthy-fat |
 | `baby-bottle` | `BabyBottle` | feeding-bottle, milk-bottle, nursing-bottle, bottle-feeding, baby-feeding, baby-milk, infant-formula, baby-formula |
 | `baguette` | `Baguette` | french-bread, french-stick, french-loaf, baguettes, long-loaf, stick-loaf, ficelle, parisian-loaf |
 | `banana` | `Banana` | bananas, plantain, yellow-fruit, banana-fruit, tropical-fruit |
@@ -838,11 +987,13 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `beer` | `Beer` | beer-mug, pint, pub, bar, brewery, ale, happy-hour, cheers |
 | `bread` | `Bread` | loaf, bread-loaf, loaf-of-bread, sourdough, sourdough-loaf, bakery-bread, artisan-bread, white-bread |
 | `burger` | `Burger` | hamburger-food, cheeseburger, fastfood, sandwich-burger, beef-burger, junk-food, diner, burgers |
+| `cake-slice` | `CakeSlice` | slice-of-cake, cake-piece, piece-of-cake, cheesecake, torte, sponge-cake |
 | `cake` | `Cake` | birthday-cake, birthday, dessert, anniversary, celebration-cake, bakery, party-cake, gateau |
 | `candy` | `Candy` | sweet, wrapped-candy, bonbon, toffee, hard-candy, caramel, mint-candy, confectionery |
 | `carrot` | `Carrot` | vegetable, veggie, veg, root-vegetable, carrots, produce-veg, baby-carrot |
 | `chef-hat` | `ChefHat` | cooking, chef, cook, toque, recipe, kitchen, baker, chefs-hat |
 | `cherry` | `Cherry` | cherries, cherry-pair, red-cherry, stone-fruit, berries, maraschino |
+| `chili` | `Chili` | chili-pepper, chilli, hot-pepper, spicy, jalapeno, cayenne, pepper, chile |
 | `citrus` | `Citrus` | lemon, lime, orange-slice, citrus-slice, lemon-slice, lime-wedge, grapefruit |
 | `cookie` | `Cookie` | biscuit, cookies, snack, chocolate-chip, cookie-consent, treat, baked-goods, cookie-banner |
 | `cooking-pot` | `CookingPot` | pot, saucepan, casserole, stockpot, boil, cook-pot, kitchen-pot, stew-pot |
@@ -850,25 +1001,36 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `cup-soda` | `CupSoda` | soda, soft-drink, drink, beverage, smoothie, milkshake, takeaway-cup, pop |
 | `donut` | `Donut` | doughnut, pastry, sprinkles, glazed, bakery-sweet, dessert-ring, sweets, donuts |
 | `drumstick` | `Drumstick` | chicken-leg, chicken, poultry, fried-chicken, turkey-leg, leg-piece, chicken-drumstick, meat-leg |
+| `egg-fried` | `EggFried` | fried-egg, sunny-side-up, egg-pan, over-easy, yolk, brunch |
 | `egg` | `Egg` | eggs, breakfast, easter-egg, protein, ovum, hatch, chicken-egg, boiled-egg |
+| `french-fries` | `FrenchFries` | fries, chips, french-fry, potato-fries, fries-box, frites, side-order |
 | `grape` | `Grape` | grapes, bunch-of-grapes, grape-bunch, vine, raisin, red-grapes, green-grapes |
+| `ham` | `Ham` | gammon, ham-leg, pork-leg, leg-of-ham, jamon, prosciutto, roast-ham |
+| `hot-dog` | `HotDog` | hotdog, sausage, frankfurter, wiener, frank, sausage-bun, bratwurst |
+| `ice-cream-bowl` | `IceCreamBowl` | ice-cream-cup, scoops, froyo, dessert-bowl, sorbet |
 | `ice-cream` | `IceCream` | ice-cream-cone, gelato, dessert-cone, frozen-treat, soft-serve, sundae, icecream, frozen-yogurt |
 | `lollipop` | `Lollipop` | lolly, sucker, swirl-lollipop, lollypop, candy-on-a-stick, rainbow-lollipop |
 | `martini` | `Martini` | cocktail, cocktail-glass, cosmopolitan, mixed-drink, cocktail-bar, nightlife, aperitif |
 | `milk` | `Milk` | milk-carton, carton, dairy, milk-box, carton-of-milk, whole-milk, oat-milk, skim-milk |
 | `oven` | `Oven` | baking-oven, stove, cooker, kitchen-oven, range-cooker, electric-oven, gas-oven, built-in-oven |
+| `peach` | `Peach` | peaches, nectarine, apricot, peach-fruit, stone-fruit-peach |
+| `pear` | `Pear` | pears, pear-fruit, bartlett, nashi, williams-pear |
 | `pizza` | `Pizza` | pizza-slice, takeaway, italian-food, slice, pepperoni, fast-food, pizzeria, slice-of-pizza |
 | `popcorn` | `Popcorn` | movie-snack, film-night, movie-night |
+| `pretzel` | `Pretzel` | bretzel, brezel, pretzel-knot, soft-pretzel, twist, bakery-knot |
 | `rolling-pin` | `RollingPin` | dough-roller, pastry-roller, baking-roller, rolling-pins, roller-pin, dough-pin |
 | `salad` | `Salad` | salad-bowl, healthy-food, vegan, vegetarian, greens, diet, fresh-food, healthy-eating |
 | `sandwich` | `Sandwich` | sandwiches, hoagie, panini, club-sandwich, deli, toastie, sarnie, butty |
 | `soup` | `Soup` | bowl, ramen, noodles, broth, stew, hot-meal, soup-bowl, hot-soup |
+| `taco` | `Taco` | tacos, taco-shell, mexican-food, tortilla, burrito, taco-tuesday, street-taco |
+| `toaster` | `Toaster` | bread-toaster, pop-up-toaster, toasting, breakfast-toast |
 | `utensils-crossed` | `UtensilsCrossed` | fork-and-knife-crossed, crossed-cutlery, cross-utensils, food-place, eatery, dining-room, cutlery-crossed, food-court |
 | `utensils` | `Utensils` | fork-knife, knife-fork, restaurant, dining, cutlery, meal, eat, food-menu |
+| `watermelon` | `Watermelon` | watermelon-slice, melon, melon-slice, summer-fruit, water-melon |
 | `wheat` | `Wheat` | grain, grains, flour, harvest, ear-of-wheat, wheat-ear, wheat-stalk, barley |
 | `wine` | `Wine` | wine-glass, glass-of-wine, winery, toast, drinks, red-wine, white-wine, vino |
 
-## health (17)
+## health (21)
 
 | name | component | aliases |
 |---|---|---|
@@ -878,10 +1040,14 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `bone` | `Bone` | dog-bone, dog-treat, chew-toy, femur, skeleton-bone, pet-treat |
 | `briefcase-medical` | `BriefcaseMedical` | first-aid-kit, medical-kit, medkit, health-kit, emergency-kit, doctor-bag, aid-kit, first-aid |
 | `clipboard-plus` | `ClipboardPlus` | medical-record, clipboard-add, add-to-clipboard, new-form, medical-chart, health-record, patient-chart, add-task-list |
+| `crutch` | `Crutch` | crutches, walking-aid, mobility-aid, underarm-crutch, broken-leg, rehab |
 | `dental-chair` | `DentalChair` | dentist-chair, dentists-chair, dental-unit, dental-office, dentist-office, dental-practice, treatment-chair, patient-chair |
 | `ear` | `Ear` | hearing, hear, listening, ent, ear-hearing, human-ear, audiology |
 | `face-mask` | `FaceMask` | mask, surgical-mask, medical-mask, n95, ppe, facemask, protective-mask, covid-mask |
+| `hand-sanitizer` | `HandSanitizer` | sanitizer, sanitiser, hand-sanitiser, pump-bottle, hand-gel, disinfectant, soap-dispenser, hand-wash |
+| `hospital-bed` | `HospitalBed` | patient-bed, medical-bed, ward, inpatient, sickbed, hospital-ward, clinic-bed, bed-rest |
 | `hospital` | `Hospital` | hospital-building, clinic-building, medical-center, medical-centre, emergency-room, infirmary, health-center, healthcare |
+| `lungs` | `Lungs` | lung, respiratory, breathing, pulmonary, breath, pulmonology, airways, chest |
 | `pill-bottle` | `PillBottle` | medicine-bottle, pill-jar, rx-bottle, pharmacy-bottle, prescription-bottle, pills, meds, vitamins |
 | `stethoscope` | `Stethoscope` | doctor, physician, checkup, medical, clinic, diagnosis, gp, medic |
 | `syringe` | `Syringe` | injection, vaccine, vaccination, needle, jab, immunization, immunisation, inject |
@@ -890,16 +1056,19 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `virus` | `Virus` | germ, germs, coronavirus, covid, covid-19, pathogen, microbe, bacteria |
 | `weight` | `Weight` | bathroom-scale, body-weight, weighing-scale, weigh-in, body-scale, weight-scale, weight-tracker |
 
-## education (14)
+## education (17)
 
 | name | component | aliases |
 |---|---|---|
+| `abacus` | `Abacus` | counting-frame, soroban, suanpan, counting, bead-counter, tally |
 | `atom` | `Atom` | physics, nucleus, electron, nuclear, molecule, science-atom, quantum, atomic |
 | `backpack` | `Backpack` | rucksack, schoolbag, bag-pack, knapsack, school-bag, daypack, hiking-bag, back-pack |
+| `book-heart` | `BookHeart` | book-love, love-book, romance-novel, liked-books, book-favorite |
 | `book-open-check` | `BookOpenCheck` | book-check, read-complete, lesson-complete, book-done, finished-reading, chapter-done, studied |
 | `certificate` | `Certificate` | certification, license-certificate, degree, accreditation, certificate-award, qualification, cert |
 | `crayon` | `Crayon` | crayons, wax-crayon, coloring, colouring, color-crayon, colour-crayon, oil-pastel, drawing-crayon |
 | `dna` | `Dna` | double-helix, genetics, gene, genome, biotech, helix, heredity, genetic |
+| `drafting-compass` | `DraftingCompass` | compasses, geometry-compass, pair-of-compasses, divider, dividers, drawing-compass, math-compass, technical-drawing |
 | `flask-conical` | `FlaskConical` | flask, beaker, chemistry, experiment, erlenmeyer, potion, lab-flask, conical-flask |
 | `microscope` | `Microscope` | lab, laboratory, research, biology, science, magnify-cells, analysis, microscopy |
 | `pencil-ruler` | `PencilRuler` | design-tools, drafting, ruler-pencil, drawing-tools, stationery, design, measure-and-draw, architect-tools |
@@ -909,38 +1078,56 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `telescope` | `Telescope` | astronomy, stargazing, observatory, spyglass, space, vision, star-gazing, refractor |
 | `test-tube` | `TestTube` | vial, lab-test, sample, tube, testing |
 
-## nature (19)
+## nature (34)
 
 | name | component | aliases |
 |---|---|---|
+| `ant` | `Ant` | pismire, emmet, formica, worker-ant, colony, anthill |
 | `bee` | `Bee` | honeybee, honey-bee, bumblebee, bumble-bee, wasp, buzz, honey, pollinator |
 | `bird` | `Bird` | songbird, sparrow, tweet-bird, robin, birdwatching, avian, dove, birdie |
 | `butterfly` | `Butterfly` | moth, metamorphosis, transformation, wings, monarch-butterfly, insect-wings, flutter, papillon |
 | `cactus` | `Cactus` | saguaro, succulent, desert-plant, cacti, desert, prickly, house-plant-cactus |
 | `cat` | `Cat` | kitten, kitty, feline, pussycat, meow, cat-face, cat-head, kitty-cat |
 | `clover` | `Clover` | four-leaf-clover, shamrock, lucky, good-luck, luck-charm, st-patricks, irish, clover-leaf |
+| `cow` | `Cow` | cattle, bull, ox, calf, moo, farm-animal, livestock, year-of-the-ox |
 | `dog` | `Dog` | puppy, canine, doggo, hound, pup, dog-friendly, pooch, doggy |
+| `dolphin` | `Dolphin` | porpoise, bottlenose, sea-mammal, cetacean, flipper, marine-mammal, dolphin-jump, mysql |
+| `elephant` | `Elephant` | mammoth, pachyderm, safari, jumbo, trunk, elephant-side, big-animal, wildlife |
 | `fish` | `Fish` | seafood, aquarium, sea-life, goldfish, pescatarian, fishing, fishes, marine-life |
+| `flower-2` | `Flower2` | tulip, flower-stem, stem-flower, garden-flower, single-flower, bud |
 | `flower` | `Flower` | blossom, bloom, daisy, floral, petals, garden, spring-flower, flowers |
+| `ladybug` | `Ladybug` | ladybird, lady-beetle, ladybird-beetle, lucky-bug, coccinellid, bug-spots |
+| `leafy-green` | `LeafyGreen` | lettuce, kale, cabbage, leafy-vegetable, romaine, bok-choy, spinach |
 | `mushroom` | `Mushroom` | fungus, toadstool, fungi, shroom, mushrooms, fly-agaric, champignon, porcini |
+| `octopus` | `Octopus` | squid, kraken, cephalopod, tentacles, calamari, cuttlefish, octopi, sea-creature |
 | `palm-tree` | `PalmTree` | palm, tropical, beach, island, vacation, coconut-tree, summer-holiday, tropics |
 | `paw-print` | `PawPrint` | paw, pets, pet, animal, footprint-paw, pet-friendly, vet, paw-mark |
 | `rabbit` | `Rabbit` | bunny, hare, easter-bunny, fast-animal, bunny-rabbit, cottontail, bunny-face, rabbit-head |
+| `rat` | `Rat` | rodent, pest, vermin, year-of-the-rat, rat-zodiac, hamster, pet-rat |
 | `recycle` | `Recycle` | recycling, reuse, sustainable, chasing-arrows, circular |
+| `shrimp` | `Shrimp` | prawn, prawns, shellfish, crustacean, scampi, krill, langoustine |
+| `snail` | `Snail` | slug, gastropod, escargot, mollusk, garden-snail |
+| `snake` | `Snake` | serpent, viper, python, cobra, adder, year-of-the-snake, snake-zodiac, slither |
 | `sprout` | `Sprout` | seedling, sapling, seed, young-plant, new-growth, shoot, germinate, plant-growth |
+| `squirrel` | `Squirrel` | chipmunk, red-squirrel, grey-squirrel, woodland-animal, hoarder, nuts |
 | `tree-deciduous` | `TreeDeciduous` | tree-round, leafy-tree, oak, oak-tree, broadleaf, shade-tree, deciduous, garden-tree |
 | `tree-pine` | `TreePine` | pine, pine-tree, fir, fir-tree, evergreen, xmas-tree, conifer, forest |
 | `trees` | `Trees` | woods, woodland, grove, park, nature-reserve, two-trees, tree-group |
 | `turtle` | `Turtle` | tortoise, sea-turtle, shell-animal, reptile, slow, slow-mode, terrapin, slowpoke |
+| `whale` | `Whale` | humpback, blue-whale, orca, killer-whale, sperm-whale, moby-dick, whale-spout |
+| `worm` | `Worm` | earthworm, inchworm, caterpillar, bait, wriggle, grub, larva, compost |
 
-## home (20)
+## home (27)
 
 | name | component | aliases |
 |---|---|---|
 | `air-vent` | `AirVent` | air-conditioner, aircon, ac-unit, air-conditioning, hvac, vent, split-ac, climate-control |
 | `armchair` | `Armchair` | easy-chair, lounge-chair, recliner, club-chair, accent-chair, seat, arm-chair, wingback |
 | `bath` | `Bath` | bathtub, bathroom, tub, spa, shower-bath, self-care, soak, bath-tub |
+| `bed-double` | `BedDouble` | queen-bed, king-bed, twin-room, hotel-room, full-bed |
+| `bed-single` | `BedSingle` | twin-bed, single-room, cot, dorm-bed, day-bed |
 | `bed` | `Bed` | bedroom, rest, double-bed, accommodation, overnight, nap, single-bed, guest-room |
+| `blinds` | `Blinds` | window-blinds, venetian-blinds, shades, window-shade, roller-blind, shutters, curtains, louvers |
 | `door-closed` | `DoorClosed` | closed-door, shut-door, door-shut, private-room, room-closed, door-close, closed |
 | `door-open` | `DoorOpen` | door, entrance, doorway, open-door, exit-door, room, front-door, way-in |
 | `fan` | `Fan` | electric-fan, desk-fan, table-fan, cooling-fan, pedestal-fan, fan-speed, ventilator, air-fan |
@@ -948,7 +1135,10 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `heater` | `Heater` | radiator, space-heater, room-heater, heating, oil-heater, warmer, heating-unit |
 | `house-plus` | `HousePlus` | home-plus, add-home, add-house, new-home, add-property, add-address, new-property, home-add |
 | `house-wifi` | `HouseWifi` | smart-home, home-wifi, home-network, connected-home, home-automation, house-signal, home-internet, iot-home |
+| `iron` | `Iron` | clothes-iron, steam-iron, ironing, flat-iron, garment-care |
+| `lamp-ceiling` | `LampCeiling` | ceiling-lamp, pendant-lamp, pendant-light, ceiling-light, hanging-lamp, overhead-light |
 | `lamp-desk` | `LampDesk` | task-lamp, study-lamp, office-lamp, work-lamp, anglepoise, swing-arm-lamp, architect-lamp, lamp-arm |
+| `lamp-floor` | `LampFloor` | standing-lamp, standard-lamp, torchiere, pole-lamp, arc-lamp |
 | `lamp` | `Lamp` | table-lamp, desk-lamp, floor-lamp, light-fixture, lampshade, reading-lamp, lighting, bedside-lamp |
 | `microwave` | `Microwave` | microwave-oven, micro, reheat, heat-up, nuke-it, heat-food |
 | `potted-plant` | `PottedPlant` | houseplant, house-plant, pot-plant, plant-pot, flowerpot, indoor-plant, planter |
@@ -956,6 +1146,7 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `shower-head` | `ShowerHead` | shower, showerhead, rain-shower, take-a-shower, shower-spray |
 | `sofa` | `Sofa` | couch, settee, living-room, lounge, furniture, loveseat, relax, chesterfield |
 | `toilet` | `Toilet` | restroom, wc, loo, lavatory, bathroom-sign, washroom, restrooms, water-closet |
+| `vacuum` | `Vacuum` | vacuum-cleaner, hoover, hoovering, vac, cleaner, upright-vacuum, dust-buster |
 | `washing-machine` | `WashingMachine` | washer, laundry, washing, clothes-washer, laundromat, wash, dryer, tumble-dryer |
 
 ## travel (21)
@@ -984,24 +1175,33 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `traffic-cone` | `TrafficCone` | roadworks, under-construction, work-in-progress, road-closed, safety-cone, road-cone, pylon, construction-cone |
 | `train` | `Train` | train-front, railway, metro, subway, station, locomotive, railroad, tram |
 
-## sports (14)
+## sports (23)
 
 | name | component | aliases |
 |---|---|---|
 | `baseball` | `Baseball` | baseball-ball, softball, mlb, home-run, hardball |
 | `basketball` | `Basketball` | basketball-ball, hoops, hoop, dribble, slam-dunk, ball-game, b-ball, bball |
 | `bike` | `Bike` | bicycle, cycling, cycle, bike-ride, biking, pushbike, cyclist, road-bike |
+| `boxing-glove` | `BoxingGlove` | boxing, glove, boxing-gloves, punch, kickboxing, mma, sparring |
 | `chess` | `Chess` | chess-knight, knight, chess-piece, horse-piece, strategy, board-game, checkmate, chessboard |
 | `cricket` | `Cricket` | cricket-bat, cricket-ball, bat-and-ball, ipl, wicket, test-match, cricket-match, innings |
 | `dumbbell` | `Dumbbell` | gym, fitness, workout, weights, exercise, barbell, weightlifting, weight-lifting |
+| `fishing-rod` | `FishingRod` | angling, fishing-pole, rod, angler, fish-hook |
 | `flag-checkered` | `FlagCheckered` | checkered-flag, racing-flag, finish-line, finish-flag, race-flag, motorsport, grand-prix |
 | `football` | `Football` | soccer, soccer-ball, football-ball, futbol, footy, match, goal-sport, team-sport |
 | `golf` | `Golf` | golf-flag, golf-ball, putting-green, hole-in-one, golfing, tee-time |
+| `hockey` | `Hockey` | ice-hockey, hockey-stick, puck, nhl, field-hockey, stick-and-puck |
+| `kayak` | `Kayak` | kayaking, canoe, canoeing, paddle, paddling, rowing, sea-kayak |
 | `medal` | `Medal` | gold-medal, winner-medal, olympic-medal, champion-medal, podium, victory, medallion, sports-medal |
 | `person-running` | `PersonRunning` | running, run-person, jogging, runner, sprint, jog, athlete, running-man |
 | `person-swimming` | `PersonSwimming` | swimming, swimmer, swim, pool, swimming-pool, freestyle, lap-swim, water-sport |
+| `rugby` | `Rugby` | rugby-ball, oval-ball, rugby-union, rugby-league, american-football, gridiron, nfl |
+| `skateboard` | `Skateboard` | skate, skating, skateboarding, deck, penny-board |
+| `snowboard` | `Snowboard` | snowboarding, snow-board, ski-resort, slopes, winter-sport |
+| `surfboard` | `Surfboard` | surfing, shortboard, paddleboard, bodyboard |
 | `tennis` | `Tennis` | tennis-racket, racket, racquet, tennis-racquet, tennis-ball, padel, badminton, squash |
 | `volleyball` | `Volleyball` | volleyball-ball, beach-volleyball, volley, net-sport, ball-sport, spike |
+| `whistle` | `Whistle` | referee, ref, umpire, blow-whistle, sports-whistle, pea-whistle |
 
 ## indian-festivals (28)
 

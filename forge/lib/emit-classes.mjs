@@ -166,12 +166,14 @@ function withRuntime() {
   var base = abs(attr('data-with-base') || DATA_BASE)
   var styleBase = attr('data-with-base') || !web ? base : web + 'data/'
   var iconBase = attr('data-with-icons') ? abs(attr('data-with-icons')) : web ? web + 'icons/' : null
-  // the newest styles' data lives in @withicons/web-plus (WEB_HOME: style -> package), next to @withicons/web on the same
-  // CDN or node_modules path; a self-hosted web dist/ (data-with-web, data-with-base, data-with-icons): the same folders
+  // the newest styles' data lives in @withicons/web-plus or a style's own package (WEB_HOME: style -> package, WEB_DIR:
+  // its folder when not dist/, e.g. soft3d: dist/web/), next to @withicons/web on the same CDN or node_modules path;
+  // a self-hosted web dist/ (data-with-web, data-with-base, data-with-icons): the same folders
   var webHome = function (style, url, sub) {
     if (!url || !has(WEB_HOME, style) || attr('data-with-base') || attr('data-with-icons')) return url
     var m = /^(.*\/)(@withicons\/|packages\/)web(@[^/]*)?\/dist\/$/.exec(web || '')
-    return m ? m[1] + m[2] + WEB_HOME[style] + (m[3] || '') + '/dist/' + sub : url
+    var p = WEB_HOME[style]
+    return m ? m[1] + m[2] + p + (m[3] || '') + '/' + (has(WEB_DIR, p) ? WEB_DIR[p] : 'dist/') + sub : url
   }
   var DATA = {}, PENDING = {}, META = null, ONE = {}, ALIAS = {}, UID = 0
   var NAMES = {}
@@ -505,6 +507,7 @@ var RESERVED = ${J(RESERVED)}
 var DATA_BASE = ${J(dataBase)}
 var WEB = ${J(!!web)}
 var WEB_HOME = ${J(web ? Object.fromEntries(ctx.styles.filter(s => cdnPkg(s.name, 'web') !== 'web').map(s => [s.name, cdnPkg(s.name, 'web')])) : {})}
+var WEB_DIR = ${J(web ? Object.fromEntries(ctx.styles.filter(s => cdnPkg(s.name, 'web') !== 'web' && cdnDir(s.name, 'web') !== 'dist').map(s => [cdnPkg(s.name, 'web'), cdnDir(s.name, 'web') + '/'])) : {})}
 var ALIAS_SHARDS = ${ALIAS_SHARDS}
 var NAME_LIST = ${J(ctx.icons.map(i => i.name).join(' '))}
 var BASE_CSS = ${J(css)}

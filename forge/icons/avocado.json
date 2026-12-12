@@ -1,0 +1,55 @@
+{
+  "name": "avocado",
+  "category": "food",
+  "description": "A halved avocado with its round pit, for healthy eating, brunch, guacamole and vegan food.",
+  "aliases": [
+    "avocado-half",
+    "avo",
+    "guacamole",
+    "alligator-pear",
+    "avocado-toast",
+    "healthy-fat"
+  ],
+  "tags": [
+    "food",
+    "fruit",
+    "healthy",
+    "vegan"
+  ],
+  "paths": [
+    {
+      "d": "M12 2.5 C14.75 2.5 16 5 16.5 8 C17 10.5 19.5 12 19.5 15.5 C19.5 19.5 16 21.5 12 21.5 C8 21.5 4.5 19.5 4.5 15.5 C4.5 12 7 10.5 7.5 8 C8 5 9.25 2.5 12 2.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M15 15 A3 3 0 1 1 9 15 A3 3 0 1 1 15 15 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 2.5 C14.75 2.5 16 5 16.5 8 C17 10.5 19.5 12 19.5 15.5 C19.5 19.5 16 21.5 12 21.5 C8 21.5 4.5 19.5 4.5 15.5 C4.5 12 7 10.5 7.5 8 C8 5 9.25 2.5 12 2.5 Z"
+  ],
+  "cutouts": [
+    "M15 15 A3 3 0 1 1 9 15 A3 3 0 1 1 15 15",
+    "M10.5 15 A1.5 1.5 0 0 1 12 13.5"
+  ],
+  "synonyms": [
+    "avocados",
+    "avacado",
+    "avocado toast",
+    "guac",
+    "healthy",
+    "vegan",
+    "vegetarian",
+    "keto",
+    "superfood",
+    "brunch",
+    "mexican",
+    "fruit",
+    "green",
+    "pit",
+    "diet",
+    "nutrition",
+    "millennial"
+  ]
+}

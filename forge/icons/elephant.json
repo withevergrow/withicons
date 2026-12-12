@@ -1,0 +1,70 @@
+{
+  "name": "elephant",
+  "category": "nature",
+  "description": "An elephant in side view with a big ear and a curling trunk, for wildlife, safaris, memory and big things.",
+  "aliases": [
+    "mammoth",
+    "pachyderm",
+    "safari",
+    "jumbo",
+    "trunk",
+    "elephant-side",
+    "big-animal",
+    "wildlife"
+  ],
+  "synonyms": [
+    "elephants",
+    "elefant",
+    "elephent",
+    "africa",
+    "african",
+    "india",
+    "asian elephant",
+    "ivory",
+    "tusk",
+    "zoo",
+    "circus",
+    "savanna",
+    "jungle",
+    "heavy",
+    "big",
+    "large",
+    "giant",
+    "memory",
+    "remember",
+    "elephant in the room",
+    "ganesha",
+    "postgres",
+    "php",
+    "animal",
+    "conservation"
+  ],
+  "tags": [
+    "animal",
+    "wildlife",
+    "safari",
+    "mammal",
+    "nature"
+  ],
+  "paths": [
+    {
+      "d": "M17 7 C15.5 5.5 13 5 10.5 5 C6 5 3 8 3 12 V20 H6.5 V17 H11.5 V20 H15 V15.5 C16.5 15.5 17.5 14.5 18 13 C18.5 15 18.5 18 19.5 19.5 C20.5 20.5 21.5 20 21.5 19 C20.5 17.5 20.5 14.5 20.5 11.5 C20.5 9.5 19 8 17 7 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M14.5 7.5 C12.5 8 11.5 9.5 11.5 11.5 C11.5 13.5 13 14.75 15 14.75",
+      "plate": "A"
+    },
+    {
+      "d": "M17.75 9.75 V10.25",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M17 7 C15.5 5.5 13 5 10.5 5 C6 5 3 8 3 12 V20 H6.5 V17 H11.5 V20 H15 V15.5 C16.5 15.5 17.5 14.5 18 13 C18.5 15 18.5 18 19.5 19.5 C20.5 20.5 21.5 20 21.5 19 C20.5 17.5 20.5 14.5 20.5 11.5 C20.5 9.5 19 8 17 7 Z"
+  ],
+  "cutouts": [
+    "M14.5 7.5 C12.5 8 11.5 9.5 11.5 11.5 C11.5 13.5 13 14.75 15 14.75",
+    "M18.5 10 A0.75 0.75 0 1 1 17 10 A0.75 0.75 0 1 1 18.5 10 Z"
+  ]
+}

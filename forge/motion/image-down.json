@@ -1,0 +1,40 @@
+{
+  "name": "image-down",
+  "intent": "the arrow drops the picture down to save it",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "bounce",
+    "amount": 0.6
+  },
+  "parts": {
+    "S": {
+      "preset": "drop",
+      "amount": 0.7,
+      "duration": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "drop"
+    },
+    {
+      "preset": "pop-up"
+    }
+  ],
+  "swap": [
+    {
+      "to": "image",
+      "effect": "slide-down"
+    },
+    {
+      "to": "check",
+      "effect": "morph"
+    }
+  ]
+}

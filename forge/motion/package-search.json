@@ -1,0 +1,55 @@
+{
+  "name": "package-search",
+  "intent": "the lens scans over the parcel looking for a match",
+  "loop": {
+    "preset": "tilt",
+    "origin": [
+      17,
+      17
+    ],
+    "amount": 0.6,
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "zoom",
+    "origin": [
+      17,
+      17
+    ],
+    "amount": 0.8
+  },
+  "parts": {
+    "S": {
+      "preset": "orbit",
+      "origin": [
+        17,
+        17
+      ],
+      "amount": 0.6,
+      "delay": 0.05
+    }
+  },
+  "alt": [
+    {
+      "preset": "orbit",
+      "amount": 0.5
+    },
+    {
+      "preset": "wiggle"
+    }
+  ],
+  "swap": [
+    {
+      "to": "package-check",
+      "effect": "morph"
+    },
+    {
+      "to": "package",
+      "effect": "fade"
+    },
+    {
+      "to": "package-search@solid",
+      "effect": "scale"
+    }
+  ]
+}

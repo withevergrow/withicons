@@ -1,89 +1,61 @@
-// forge/hand/soft3d/lion-head.mjs — the lunar-new-year lion as a puffy toy: a scalloped red mane, a round golden face
-// with a white leaf tuft, two big round eyes, a little red heart nose and a wide open smile with a pink tongue. The
-// generated drawing was teal rings and a grey nose disc that read as a robot; this one follows the line design (round
-// mane, two round eyes, heart nose, wide open smile) in the studio recipe of the soft3d set: contact shadow, shaded
-// wall to the lower right, shared diagonal light, lit rims on the upper left.
-// Roles: mane c1, face c2, tuft + eyes c3, pupils + mouth c4. Motion: mane/face wm-k, tuft wm-a, shadow, speculars.
+// forge/hand/soft3d/lion-head.mjs — a lion head face on: a round mane of twelve puffy tufts around a round golden face
+// with two little round ears, two dark eyes, a white muzzle, a heart-shaped nose and a small smile. Replaces the
+// busier drawing (white forehead tuft, wide open mouth) whose mane and face muddied together. Roles (lion palettes):
+// mane c1, face c2, muzzle c3, eyes + nose ink c4. Motion: mane/face wm-k, the eyes wm-a (they blink), speculars.
 const N = 'lion-head'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-// circle, clockwise
-const circ = (x, y, r) => `M${f(x - r)} ${f(y)}A${f(r)} ${f(r)} 0 1 1 ${f(x + r)} ${f(y)}A${f(r)} ${f(r)} 0 1 1 ${f(x - r)} ${f(y)}Z`
-// rounded rect, clockwise
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}L${f(x + w - r)} ${f(y)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}L${f(x + w)} ${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}L${f(x + r)} ${f(y + h)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}L${f(x)} ${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-// scale by k then move by dx, dy (absolute M L C Q A Z paths only)
-const tf = (d, k, dx, dy) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'A' ? (i % 7 < 2 ? x * k : i % 7 === 5 ? x * k + dx : i % 7 === 6 ? x * k + dy : x) : x * k + (i % 2 ? dy : dx)).map(f).join(' '))
-const mv = (d, dx, dy) => tf(d, 1, dx, dy)
-const about = (d, k, cx, cy) => tf(d, k, cx * (1 - k), cy * (1 - k))
-const wall = (d, dx, dy, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const C = {}
-const out = []
-// an extruded block: its wall (colour + shade), then the lit face
-function blk(d, col, o = {}) {
-  const { dx = 0.8, dy = 0.8, n = 3, g = 0, cls = 'wm-k', rule } = o
-  const ex = rule ? { 'fill-rule': rule } : {}
-  if (dx || dy) { const W = wall(d, dx, dy, n); out.push(P(W, { fill: col, ...ex }, cls), P(W, { fill: C.shadow, 'fill-opacity': o.ws ?? 0.34, ...ex }, cls)) }
-  out.push(P(d, { fill: col, ...ex }, cls))
-  if (g >= 0) out.push(P(d, { fill: url(g), ...ex }, cls))
-}
-const light = (d, w = 0.55, op = 0.6, cls = 'wm-shine') => out.push(P(d, { stroke: C.shine, 'stroke-width': w, 'stroke-opacity': op, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls))
-const dark = (d, w = 0.55, op = 0.25, cls = 'wm-k') => out.push(P(d, { stroke: C.shadow, 'stroke-width': w, 'stroke-opacity': op, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls))
-const soft = (d, op = 0.22, cls = 'wm-k', dx = 0.3, dy = 0.4) => out.push(P(mv(d, dx, dy), { fill: C.shadow, 'fill-opacity': op }, cls))
-const GRADS = [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, 'S', 0.34), stop(0.42, 'S', 0), stop(0.62, 'D', 0), stop(1, 'D', 0.22)]],
-  ['radialGradient', { id: id(1), cx: 0.35, cy: 0.3, r: 0.75 }, [stop(0, 'S', 0.5), stop(0.45, 'S', 0), stop(1, 'D', 0.3)]],
-  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, 'S', 0.3), stop(0.35, 'S', 0), stop(0.6, 'D', 0), stop(1, 'D', 0.32)]],
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, extra, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
+const q = (x, y) => `${f(x)} ${f(y)}`
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+// an ellipse turned by deg (baked: an arc with an x-axis rotation, no transform)
+const rell = (x, y, rx, ry, deg) => { const t = deg * Math.PI / 180, c = Math.cos(t) * rx, s = Math.sin(t) * rx
+  return `M${q(x - c, y - s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x + c, y + s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x - c, y - s)}Z` }
+// move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.45, dy = 0.55, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.35 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// face light from the upper left (0), a diagonal tone (1)
+const GR = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
 ]
-const defs = () => ['defs', {}, GRADS.map(([t, a, ss]) => [t, a, ss.map(s => stop(s[1].offset, s[1]['stop-color'] === 'S' ? C.shine : C.shadow, s[1]['stop-opacity']))])]
-const shadowEll = (x, y, rx, ry) => [[1, 1], [0.8, 0.8], [0.58, 0.58]].forEach(([a, b], i) =>
-  out.push(P(ell(x, y, rx * a, ry * b), { fill: C.shadow, 'fill-opacity': [0.06, 0.08, 0.11][i] }, 'wm-shadow')))
-Object.assign(C, { c1: v('c1', '#D7261E'), c2: v('c2', '#FFC93C'), c3: v('c3', '#FFFFFF'), c4: v('c4', '#1F1F1F'), pink: v('accent', '#FF8FA0'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') })
-
-// scalloped mane: arcs between valley points, clockwise
-function mane(cx, cy, Rv, nb, rb) {
-  let d = ''
-  for (let i = 0; i <= nb; i++) {
-    const t = (i + 0.5) / nb * Math.PI * 2 - Math.PI / 2
-    d += (i ? `A${rb} ${rb} 0 0 1 ` : 'M') + `${f(cx + Rv * Math.cos(t))} ${f(cy + Rv * Math.sin(t))}`
-  }
-  return d + 'Z'
-}
-const CX = 11.8, CY = 11.6
-const MANE = mane(CX, CY, 7.4, 10, 2.4)
-const FACE = circ(CX, CY + 0.6, 6.6)
-const TUFT = 'M11.8 2.9Q14.2 4.9 13.7 6.9Q11.8 8 9.9 6.9Q9.4 4.9 11.8 2.9Z'
-const NOSE = 'M11.8 14.1C10.2 13.1 10.2 11.5 11.1 11.3C11.5 11.2 11.7 11.5 11.8 11.8C11.9 11.5 12.1 11.2 12.5 11.3C13.4 11.5 13.4 13.1 11.8 14.1Z'
-const MOUTH = 'M7.9 14.7L15.7 14.7Q15.7 19.3 11.8 19.3Q7.9 19.3 7.9 14.7Z'
-
+// a solid: thickness wall (colour + shade), the face, its light
+const solid = (d, c, cls, g = 0, dx, dy, sh = 0.28) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': sh }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
+const pol = (cx, cy, r, deg) => { const t = deg * Math.PI / 180; return [cx + r * Math.cos(t), cy + r * Math.sin(t)] }
+const C1 = v('c1', '#D7261E'), C2 = v('c2', '#FFC93C'), C3 = v('c3', '#FFFFFF'), C4 = v('c4', '#1F1F1F')
+const CX = 12, CY = 11.6
 export default function render() {
-  out.length = 0
-  shadowEll(12.2, 21.3, 8.6, 1.2)
-  blk(MANE, C.c1, { dx: 0.8, dy: 0.8, g: 1 })
-  blk(FACE, C.c2, { dx: 0.5, dy: 0.5, g: 1 })
-  blk(TUFT, C.c3, { dx: 0.5, dy: 0.5, g: 0, cls: 'wm-a' })
+  const out = [['defs', {}, GR()], ...ground(12.3, 21.4, 8.4)]
+  // the mane: twelve tufts unioned with a disc (all wound the same way so nonzero unions them)
+  const tufts = Array.from({ length: 12 }, (_, i) => { const [x, y] = pol(CX, CY, 7.3, i * 30 - 75); return ell(x, y, 2.45) }).join('')
+  const MANE = ell(CX, CY, 7.4) + tufts
+  out.push(...solid(MANE, C1, 'wm-k', 0, 0.45, 0.55, 0.32))
+  // the creases between tufts
+  out.push(S(Array.from({ length: 12 }, (_, i) => { const a = pol(CX, CY, 6.6, i * 30 - 60), b = pol(CX, CY, 8.4, i * 30 - 60); return `M${q(...a)}L${q(...b)}` }).join(''),
+    SH, 0.45, { 'stroke-opacity': 0.28 }, 'wm-k'))
+  // ears, then the face
+  for (const x of [7.6, 16.4]) { out.push(...solid(ell(x, 6.9, 1.7), C2, 'wm-k', 1, 0.3, 0.35)); out.push(P(ell(x, 6.95, 0.85), { fill: C1, 'fill-opacity': 0.75 }, 'wm-k')) }
+  const FACE = ell(CX, CY + 0.6, 5.5, 5.2)
+  out.push(...solid(FACE, C2, 'wm-k', 0, 0.35, 0.45, 0.25))
+  // muzzle: two white puffs, the nose on top, a small smile
+  const MUZ = ell(10.85, 14.5, 1.75, 1.5) + ell(13.15, 14.5, 1.75, 1.5)
+  out.push(P(mv(MUZ, 0.15, 0.2), { fill: SH, 'fill-opacity': 0.2 }, 'wm-k'), P(MUZ, { fill: C3 }, 'wm-k'))
+  out.push(S('M10.8 15.7C11.3 16.2 11.7 16.2 12 15.7C12.3 16.2 12.7 16.2 13.2 15.7', C4, 0.45, { 'stroke-opacity': 0.75 }, 'wm-k'))
+  const NOSE = 'M12 14.6C11.2 14.1 10.5 13.6 10.5 13C10.5 12.5 10.9 12.3 11.3 12.3C11.6 12.3 11.9 12.5 12 12.7C12.1 12.5 12.4 12.3 12.7 12.3C13.1 12.3 13.5 12.5 13.5 13C13.5 13.6 12.8 14.1 12 14.6Z'
+  out.push(P(NOSE, { fill: C4 }, 'wm-k'), P(ell(11.4, 12.85, 0.3, 0.2), { fill: SN, 'fill-opacity': 0.6 }, 'wm-shine'))
   // eyes
-  for (const x of [9.1, 14.5]) {
-    out.push(P(circ(x, 9.8, 1.75), { fill: C.shadow, 'fill-opacity': 0.18 }, 'wm-k'))
-    out.push(P(circ(x, 9.6, 1.75), { fill: C.c3 }, 'wm-k'), P(circ(x, 9.6, 1.75), { fill: url(1) }, 'wm-k'))
-    out.push(P(circ(x + 0.1, 9.8, 0.95), { fill: C.c4 }, 'wm-k'))
-  }
-  light('M8.5 9.4L8.9 9M13.9 9.4L14.3 9', 0.4, 0.9)
-  // heart nose
-  out.push(P(mv(NOSE, 0.2, 0.3), { fill: C.shadow, 'fill-opacity': 0.25 }, 'wm-k'))
-  out.push(P(NOSE, { fill: C.c1 }, 'wm-k'), P(NOSE, { fill: url(1) }, 'wm-k'))
-  // open smile
-  out.push(P(MOUTH, { fill: C.c4 }, 'wm-k'))
-  out.push(P('M9.2 18.1Q11.8 16 14.4 18.1Q13.4 19 11.8 19Q10.2 19 9.2 18.1Z', { fill: C.pink }, 'wm-k'))
-  out.push(P('M8.3 14.7L15.3 14.7', { stroke: C.c3, 'stroke-width': 0.9, 'stroke-linecap': 'round' }, 'wm-k'))
-  // lights
-  light('M5.3 9Q6 6 8.6 4.3', 0.7, 0.55)
-  light('M6.2 12.2Q6.2 10.6 7 9.4', 0.5, 0.5)
-  light('M10.6 3.9Q11.2 3.4 11.9 3.5', 0.45, 0.85, 'wm-a')
-  dark('M18 14Q17.4 17 14.6 18.6', 0.6, 0.16)
-  return [defs(), ...out]
+  out.push(P(ell(9.6, 10.6, 0.85, 1.05) + ell(14.4, 10.6, 0.85, 1.05), { fill: C4 }, 'wm-a'))
+  out.push(P(ell(9.85, 10.25, 0.3) + ell(14.65, 10.25, 0.3), { fill: SN }, 'wm-a'))
+  // brows
+  out.push(S('M8.5 8.8C9.1 8.3 10 8.2 10.7 8.5M13.3 8.5C14 8.2 14.9 8.3 15.5 8.8', C1, 0.55, { 'stroke-opacity': 0.8 }, 'wm-k'))
+  // studio highlights on the mane and the face
+  out.push(S('M3.5 9.2C4 6.7 5.6 4.6 7.8 3.6', SN, 0.7, { 'stroke-opacity': 0.55 }, 'wm-shine'))
+  out.push(S('M7.5 10.4C7.8 8.9 8.6 7.9 9.6 7.4', SN, 0.55, { 'stroke-opacity': 0.65 }, 'wm-shine'))
+  return out
 }

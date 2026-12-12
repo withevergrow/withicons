@@ -1,0 +1,39 @@
+{
+  "name": "rat",
+  "intent": "scurries ahead and twitches its nose",
+  "loop": {
+    "preset": "wiggle",
+    "origin": [
+      13,
+      18
+    ],
+    "amount": 0.5,
+    "duration": 1.4
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 1,
+    "duration": 0.6
+  },
+  "alt": [
+    {
+      "preset": "pass",
+      "dir": 0,
+      "duration": 1.6
+    },
+    {
+      "preset": "hop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "mouse",
+      "effect": "fade"
+    },
+    {
+      "to": "rat@solid",
+      "effect": "scale"
+    }
+  ]
+}

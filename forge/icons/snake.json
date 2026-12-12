@@ -1,0 +1,64 @@
+{
+  "name": "snake",
+  "category": "nature",
+  "description": "A snake slithering in an S curve with a raised head and forked tongue, for reptiles, danger, the zodiac and Python.",
+  "aliases": [
+    "serpent",
+    "viper",
+    "python",
+    "cobra",
+    "adder",
+    "year-of-the-snake",
+    "snake-zodiac",
+    "slither"
+  ],
+  "synonyms": [
+    "snakes",
+    "rattlesnake",
+    "boa",
+    "anaconda",
+    "venom",
+    "venomous",
+    "poison",
+    "danger",
+    "hiss",
+    "hissing",
+    "scales",
+    "slithering",
+    "chinese zodiac",
+    "lunar new year",
+    "zoo",
+    "jungle",
+    "desert",
+    "wildlife",
+    "animal",
+    "medusa",
+    "slytherin",
+    "snek",
+    "snak",
+    "reptile"
+  ],
+  "tags": [
+    "animal",
+    "reptile",
+    "nature",
+    "danger",
+    "zodiac"
+  ],
+  "paths": [
+    {
+      "d": "M3 16.75 L15 16.75 A1.5 1.5 0 0 0 15 13.75 L9 13.75 A5 5 0 0 1 9 3.75 L12 3.75 C13.5 2.75 15.5 2.25 17.5 2.5 C19.75 2.75 21 4 21 5.5 C21 7 19.75 8 17.5 8 C15.5 8 13.5 7.5 12 7.25 L9 7.25 A1.5 1.5 0 0 0 9 10.25 L15 10.25 A5 5 0 0 1 15 20.25 L3 20.25 L1.5 18.5 L3 16.75 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M17.25 4.5 V5",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M3 16.75 L15 16.75 A1.5 1.5 0 0 0 15 13.75 L9 13.75 A5 5 0 0 1 9 3.75 L12 3.75 C13.5 2.75 15.5 2.25 17.5 2.5 C19.75 2.75 21 4 21 5.5 C21 7 19.75 8 17.5 8 C15.5 8 13.5 7.5 12 7.25 L9 7.25 A1.5 1.5 0 0 0 9 10.25 L15 10.25 A5 5 0 0 1 15 20.25 L3 20.25 L1.5 18.5 L3 16.75 Z"
+  ],
+  "cutouts": [
+    "M17.95 4.75 A0.7 0.7 0 1 1 16.55 4.75 A0.7 0.7 0 1 1 17.95 4.75 Z"
+  ]
+}

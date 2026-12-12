@@ -1,0 +1,60 @@
+{
+  "name": "screen-share-off",
+  "category": "media",
+  "description": "A monitor with an x on its screen, for stopping or turning off screen sharing.",
+  "aliases": [
+    "stop-sharing",
+    "stop-screen-share",
+    "end-share",
+    "screen-share-stop",
+    "unshare-screen",
+    "stop-presenting",
+    "screenshare-off",
+    "share-screen-off"
+  ],
+  "synonyms": [
+    "screen sharing",
+    "presentation",
+    "meeting",
+    "video call",
+    "unshare",
+    "cancel",
+    "private",
+    "disconnect"
+  ],
+  "tags": [
+    "monitor",
+    "screen",
+    "share",
+    "media"
+  ],
+  "paths": [
+    {
+      "d": "M4 3.5 H20 A2 2 0 0 1 22 5.5 V14.5 A2 2 0 0 1 20 16.5 H4 A2 2 0 0 1 2 14.5 V5.5 A2 2 0 0 1 4 3.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 16.5 V21",
+      "plate": "A"
+    },
+    {
+      "d": "M8 21 H16",
+      "plate": "A"
+    },
+    {
+      "d": "M9.5 7.5 L14.5 12.5",
+      "plate": "S"
+    },
+    {
+      "d": "M14.5 7.5 L9.5 12.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M4 3.5 H20 A2 2 0 0 1 22 5.5 V14.5 A2 2 0 0 1 20 16.5 H4 A2 2 0 0 1 2 14.5 V5.5 A2 2 0 0 1 4 3.5 Z"
+  ],
+  "cutouts": [
+    "M9.5 7.5 L14.5 12.5",
+    "M14.5 7.5 L9.5 12.5"
+  ]
+}

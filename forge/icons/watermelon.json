@@ -1,0 +1,58 @@
+{
+  "name": "watermelon",
+  "category": "food",
+  "description": "A half-round slice of watermelon with rind and seeds, for summer fruit and fresh snacks.",
+  "aliases": [
+    "watermelon-slice",
+    "melon",
+    "melon-slice",
+    "summer-fruit",
+    "water-melon"
+  ],
+  "tags": [
+    "food",
+    "fruit",
+    "summer",
+    "fresh"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 7.5 H21.5 A9.5 9.5 0 0 1 2.5 7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M6 7.5 A6 6 0 0 0 18 7.5",
+      "plate": "A"
+    },
+    {
+      "d": "M9 10 L9.5 10.75 M12 11.5 V12.25 M15 10 L14.5 10.75",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M2.5 7.5 H21.5 A9.5 9.5 0 0 1 2.5 7.5 Z"
+  ],
+  "cutouts": [
+    "M6 7.5 A6 6 0 0 0 18 7.5",
+    "M9 10 L9.5 10.75",
+    "M12 11.5 V12.25",
+    "M15 10 L14.5 10.75"
+  ],
+  "synonyms": [
+    "fruit",
+    "slice",
+    "summer",
+    "picnic",
+    "refreshing",
+    "juicy",
+    "rind",
+    "hydration",
+    "healthy snack",
+    "beach",
+    "barbecue",
+    "fresh fruit",
+    "kawaii",
+    "sweet",
+    "watermelon slice"
+  ]
+}

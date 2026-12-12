@@ -1,0 +1,50 @@
+{
+  "name": "lamp-floor",
+  "intent": "glows softly like a lamp switched on in the evening",
+  "loop": {
+    "preset": "glow",
+    "duration": 2.4
+  },
+  "hover": {
+    "preset": "sway",
+    "origin": [
+      12,
+      21.5
+    ],
+    "amount": 0.6,
+    "duration": 0.9
+  },
+  "parts": {
+    "A": {
+      "preset": "sway",
+      "origin": [
+        16,
+        9
+      ],
+      "amount": 1.6,
+      "delay": 0.1
+    }
+  },
+  "deco": "breathe",
+  "alt": [
+    {
+      "preset": "flicker"
+    },
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "breathe"
+    }
+  ],
+  "swap": [
+    {
+      "to": "lamp",
+      "effect": "morph"
+    },
+    {
+      "to": "lamp-floor@solid",
+      "effect": "fade"
+    }
+  ]
+}

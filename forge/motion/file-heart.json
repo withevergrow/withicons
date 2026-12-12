@@ -1,0 +1,45 @@
+{
+  "name": "file-heart",
+  "intent": "a page that rests while its heart beats inside",
+  "loop": {
+    "preset": "float",
+    "amount": 0.25,
+    "duration": 3.2
+  },
+  "hover": {
+    "preset": "beat"
+  },
+  "parts": {
+    "A": {
+      "preset": "beat",
+      "origin": [
+        12,
+        15
+      ],
+      "duration": 1.4
+    }
+  },
+  "deco": "twinkle",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "pump"
+    }
+  ],
+  "swap": [
+    {
+      "to": "file",
+      "effect": "fade"
+    },
+    {
+      "to": "heart",
+      "effect": "morph"
+    },
+    {
+      "to": "file-heart@solid",
+      "effect": "scale"
+    }
+  ]
+}

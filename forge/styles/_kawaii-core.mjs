@@ -6,11 +6,12 @@ import { N, NN, H, gx, gi, segsOf, distField, maskOf, sample, contours } from '.
 import { placeFace, drawFace, cheeksD, ellipseD, heartD, sparkleD, discD, faceMetrics } from './_kawaii-face.mjs'
 import { PALETTE, BLUSH, BLUSH_OPACITY, SHINE, ACCENT, SPARKLE, colorFor, NO_FACE, TUNE, avatarTune } from './_kawaii-tune.mjs'
 import { textInfo, textWeight } from './_live-text.mjs'
+import { inkWeight } from './_kawaii-weight.mjs'
 import { isPerson, tones, adapt, fillParts } from './_people.mjs'
 
 export const INK = 2.2          // outline weight
 const R_INK = 1.75              // fillet radius of sharp corners (centreline)
-const HALF = INK / 2
+const HALF = INK / 2         // fillet guard (the drawn half width can be thinner: see ./_kawaii-weight.mjs)
 const textW = cap => textWeight(cap || 6) // Live-icon text: the font's weight, lighter below the tiny cap (badge digits) (forge/styles/_live-text.mjs)
 const BAND = 3.6           // fields only need to see this far (largest probe ~2.1u)
 
@@ -110,6 +111,15 @@ export function render(icon) {
   const sBody = sSets.length ? unionSets(sSets) : []
   if (sBody.length && main.length) main = differenceSets(main, sBody)
 
+  // ---- outline weight: the chubby INK, thinned where the drawing is too busy for it -----
+  // (tune.ink forces a weight; dense drawings keep their gaps open and their pastel visible). A Live icon keeps
+  // the full weight: its outline must not change weight as its value (bars, digits, a month) changes
+  const drawLines = parsePath(inkD).map(s => ({ pts: simplify(s.pts, 0.02, s.closed), closed: s.closed }))
+  for (const s of drawSubs) if (s.dot) drawLines.push({ pts: [s.dot], closed: false })
+  const bodyRings = [...main, ...sBody].filter(r => r.length > 2)
+  const weight = tune.ink ? { w: tune.ink } : icon.params ? { w: INK } : inkWeight(drawLines, bodyRings.length ? { mask: maskOf(bodyRings) } : null, dInk)
+  const W = weight.w, half = W / 2
+
   // cutouts with a visible area become a second candy colour
   let detail = []
   if (main.length && !who) {
@@ -121,7 +131,7 @@ export function render(icon) {
       if (!rings.length) continue
       const m = maskOf(rings)
       let vis = 0
-      for (let k = 0; k < NN; k++) if (m[k] && dInk[k] > HALF + 0.15) vis++
+      for (let k = 0; k < NN; k++) if (m[k] && dInk[k] > half + 0.15) vis++
       if (vis * H * H >= 1.2) cuts.push(setOf(rings))
     }
     if (cuts.length) {
@@ -179,7 +189,7 @@ export function render(icon) {
     const mask = maskOf(mainRings)
     const dEdge = distField(segsOf(mainRings.map(pts => ({ pts, closed: true }))), BAND)
     C = new Float32Array(NN)
-    for (let k = 0; k < NN; k++) C[k] = mask[k] ? Math.min(dInk[k] - HALF, dEdge[k]) : -Math.min(dEdge[k], 1)
+    for (let k = 0; k < NN; k++) C[k] = mask[k] ? Math.min(dInk[k] - half, dEdge[k]) : -Math.min(dEdge[k], 1)
     // "content": ink drawn well inside the body (text lines, glyphs, dot grids)
     for (const l of inkLines) {
       const P = l.closed ? [...l.pts, l.pts[0]] : l.pts
@@ -195,7 +205,7 @@ export function render(icon) {
       const dPlain = plain.length ? distField(segsOf(plain), BAND) : null
       const dText = distField(segsOf(textLines), BAND)
       const Cs = new Float32Array(NN)
-      for (let k = 0; k < NN; k++) Cs[k] = mask[k] ? Math.min((dPlain ? dPlain[k] : 9) - HALF, dEdge[k]) : -Math.min(dEdge[k], 1)
+      for (let k = 0; k < NN; k++) Cs[k] = mask[k] ? Math.min((dPlain ? dPlain[k] : 9) - half, dEdge[k]) : -Math.min(dEdge[k], 1)
       shineC = Cs
       avoidText = (x, y) => sample(dText, x, y) < 1.35
     }
@@ -222,7 +232,7 @@ export function render(icon) {
       }
     } catch { faceInfo = null }
   }
-  lastDebug = { face: faceInfo, area: bodyArea, dropped: dropped.length, content: faceInfo && contentPts.length ? Math.min(...contentPts.map(p => Math.hypot(p[0] - faceInfo.x, p[1] - faceInfo.y))) : null }
+  lastDebug = { weight, face: faceInfo, area: bodyArea, dropped: dropped.length, content: faceInfo && contentPts.length ? Math.min(...contentPts.map(p => Math.hypot(p[0] - faceInfo.x, p[1] - faceInfo.y))) : null }
   const expr = tune.expr || (['smile', 'smile', 'smile', 'cat', 'smile', 'joy', 'cat', 'smile'][h % 8])
 
   // cheeks sit under the ink
@@ -238,12 +248,13 @@ export function render(icon) {
     try { const d = shine(shineField(C), faceInfo, avoidText); if (d) out.push(['path', { d, stroke: v(SHINE), 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }]) } catch { /* optional */ }
   }
 
+  const inkW = W < INK ? { 'stroke-width': W } : {}
   if (inkD && split) {
     for (const P of inkPlates) {
       const d = writeSubs(drawSubs.filter(s => plateOf(s) === P))
-      if (d) out.push(['path', { d, class: 'wm-' + P.toLowerCase() }])
+      if (d) out.push(['path', { d, class: 'wm-' + P.toLowerCase(), ...inkW }])
     }
-  } else if (inkD) out.push(['path', { d: inkD }])
+  } else if (inkD) out.push(['path', { d: inkD, ...inkW }])
   // Live-icon text: the line weight of the font (1.75 at the large cap, finer at the small cap), so
   // the counters of 0 6 8 9 % stay open at 24px; one path per weight
   if (textD) {
@@ -272,7 +283,7 @@ export function render(icon) {
     if (f.shine) out.push(['path', { d: f.shine, fill: v(SHINE), stroke: 'none', class: 'wm-shine' }])
   } else if (tune.accent !== false && inkLines.length) {
     try {
-      const a = accent(dInk, inkLines, main, sBody, detail, tune.accent || (C ? 'heart' : (h & 1 ? 'sparkle' : 'heart')))
+      const a = accent(dInk, half, inkLines, main, sBody, detail, tune.accent || (C ? 'heart' : (h & 1 ? 'sparkle' : 'heart')))
       if (a) out.push(a)
     } catch { /* optional */ }
   }
@@ -347,7 +358,7 @@ function shine(C, face, avoid) {
 }
 
 // ---- accent: a little heart or sparkle in free space ------------------------
-function accent(dInk, inkLines, main, sBody, detail, kind) {
+function accent(dInk, half, inkLines, main, sBody, detail, kind) {
   // the accent floats beside the drawing, never inside it
   let bx0 = Infinity, by0 = Infinity, bx1 = -Infinity, by1 = -Infinity
   for (const l of inkLines) for (const [x, y] of l.pts) { if (x < bx0) bx0 = x; if (x > bx1) bx1 = x; if (y < by0) by0 = y; if (y > by1) by1 = y }
@@ -358,7 +369,7 @@ function accent(dInk, inkLines, main, sBody, detail, kind) {
   const O = new Float32Array(NN)
   for (let k = 0; k < NN; k++) {
     const x = gx(k % N), y = gx((k - k % N) / N)
-    let c = dInk[k] - HALF
+    let c = dInk[k] - half
     if (mask && mask[k]) c = -1
     else if (dB) c = Math.min(c, dB[k])
     O[k] = Math.min(c, x - 0.7, 23.3 - x, y - 0.7, 23.3 - y)

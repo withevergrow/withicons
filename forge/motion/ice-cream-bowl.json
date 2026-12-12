@@ -1,0 +1,55 @@
+{
+  "name": "ice-cream-bowl",
+  "intent": "the scoops wobble softly in the bowl like a fresh sundae",
+  "loop": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      20.5
+    ],
+    "amount": 0.4,
+    "duration": 2.8
+  },
+  "hover": {
+    "preset": "jelly",
+    "origin": [
+      12,
+      20.5
+    ],
+    "amount": 1
+  },
+  "parts": {
+    "A": {
+      "preset": "sway",
+      "origin": [
+        12,
+        13
+      ],
+      "amount": 0.4,
+      "delay": 0.1
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "float",
+      "amount": 0.5
+    },
+    {
+      "preset": "squish"
+    }
+  ],
+  "swap": [
+    {
+      "to": "ice-cream",
+      "effect": "slide-up"
+    },
+    {
+      "to": "ice-cream-bowl@solid",
+      "effect": "scale"
+    }
+  ]
+}

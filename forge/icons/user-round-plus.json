@@ -1,0 +1,61 @@
+{
+  "name": "user-round-plus",
+  "category": "users",
+  "description": "A round-headed person with a plus, for inviting someone, adding a contact or following.",
+  "aliases": [
+    "add-person-round",
+    "round-user-plus",
+    "invite-person",
+    "add-friend-round",
+    "person-plus",
+    "new-member",
+    "add-account",
+    "add-profile",
+    "follow-user"
+  ],
+  "synonyms": [
+    "invite",
+    "add",
+    "new user",
+    "sign up",
+    "register",
+    "join",
+    "friend request",
+    "follow",
+    "add contact",
+    "add teammate",
+    "recruit",
+    "onboard",
+    "create account"
+  ],
+  "tags": [
+    "person",
+    "user",
+    "add",
+    "invite",
+    "plus"
+  ],
+  "paths": [
+    {
+      "d": "M12.25 7.5 A3.75 3.75 0 1 1 4.75 7.5 A3.75 3.75 0 1 1 12.25 7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M2 21 A6.5 5.5 0 0 1 15 21",
+      "plate": "K"
+    },
+    {
+      "d": "M19 7.5 V12.5",
+      "plate": "S"
+    },
+    {
+      "d": "M16.5 10 H21.5",
+      "plate": "S"
+    }
+  ],
+  "fills": [
+    "M12.25 7.5 A3.75 3.75 0 1 1 4.75 7.5 A3.75 3.75 0 1 1 12.25 7.5 Z",
+    "M2 21 A6.5 5.5 0 0 1 15 21 Z"
+  ],
+  "cutouts": []
+}

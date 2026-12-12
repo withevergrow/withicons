@@ -1,36 +1,11 @@
-// forge/hand/luxe/bat.mjs — gold scalloped wings spread either side of a navy eared body with engraved eyes (the generated one fused the wings into a butterfly and the head into a knot).
-// Built with the Luxe recipe (_luxe-core build).
+// forge/hand/luxe/bat.mjs — a sapphire enamel bat with wide scalloped wings, a small eared head and gold finger bones fanning across each wing
+// (the earlier drawing had gold wings dwarfing a vase-like body).
 import { parsePath } from '../../kernel/geom.mjs'
 import { setOf } from '../../kernel/bool.mjs'
 import { build } from '../../styles/_luxe-core.mjs'
+import { TUNE } from '../../styles/_luxe-tune.mjs'
 
-const G = {
-  paths: [
-    {
-      d: 'M10.2 9.4 C8 8.2 4.8 6.4 1.2 3.9 C0.9 7.6 1.3 10.8 2.4 13.8 C3.4 12.3 4.6 11.8 5.4 12.1 C5.6 13 5.8 14 6 14.6 C6.6 13 7.4 12.4 8.3 12.5 C8.5 13.4 8.9 14.4 9.3 15.4 Z',
-      plate: 'A'
-    },
-    {
-      d: 'M 13.8 9.4C 16 8.2 19.2 6.4 22.8 3.9C 23.1 7.6 22.7 10.8 21.6 13.8C 20.6 12.3 19.4 11.8 18.6 12.1C 18.4 13 18.2 14 18 14.6C 17.4 13 16.6 12.4 15.7 12.5C 15.5 13.4 15.1 14.4 14.7 15.4Z',
-      plate: 'A'
-    },
-    {
-      d: 'M9.9 4.6 L11.3 6.9 H12.7 L14.1 4.6 V13.8 C14.1 15.7 13.2 17 12 17 C10.8 17 9.9 15.7 9.9 13.8 Z',
-      plate: 'K'
-    }
-  ],
-  fills: [
-    'M10.2 9.4 C8 8.2 4.8 6.4 1.2 3.9 C0.9 7.6 1.3 10.8 2.4 13.8 C3.4 12.3 4.6 11.8 5.4 12.1 C5.6 13 5.8 14 6 14.6 C6.6 13 7.4 12.4 8.3 12.5 C8.5 13.4 8.9 14.4 9.3 15.4 Z',
-    'M 13.8 9.4C 16 8.2 19.2 6.4 22.8 3.9C 23.1 7.6 22.7 10.8 21.6 13.8C 20.6 12.3 19.4 11.8 18.6 12.1C 18.4 13 18.2 14 18 14.6C 17.4 13 16.6 12.4 15.7 12.5C 15.5 13.4 15.1 14.4 14.7 15.4Z',
-    'M9.9 4.6 L11.3 6.9 H12.7 L14.1 4.6 V13.8 C14.1 15.7 13.2 17 12 17 C10.8 17 9.9 15.7 9.9 13.8 Z'
-  ],
-  cutouts: [
-    'M11.6 10 A0.5 0.5 0 1 1 10.6 10 A0.5 0.5 0 1 1 11.6 10 Z',
-    'M13.4 10 A0.5 0.5 0 1 1 12.4 10 A0.5 0.5 0 1 1 13.4 10 Z'
-  ]
-}
-
-function prep(name) {
+function prep(name, G) {
   const paths = G.paths.map((p, i) => ({ id: 'p' + i, d: p.d, plate: p.plate, subs: parsePath(p.d) }))
   const fills = G.fills.map(d => { const subs = parsePath(d); return { d, subs, set: setOf(subs.map(x => x.pts)) } })
   const cutouts = G.cutouts.map(d => ({ d, subs: parsePath(d) }))
@@ -38,6 +13,23 @@ function prep(name) {
   return { name, paths, fills, cutouts, lines }
 }
 
+TUNE['bat'] = { wa: 0.9, aFront: true }
+
+// wings: a leading edge that rises to the wrist and falls to the tip, three deep scallops along the trailing edge
+const WL = 'M10.75 10 C9.25 7.5 7.5 5.75 5.75 5.25 C4 4.75 2.25 5 0.75 6 C1.75 8.25 2 10.5 1.75 13 Q3.5 11 5 13.25 Q6.75 11.5 7.75 15 Q9 12.75 10.75 14 Z'
+const WR = 'M13.25 10 C14.75 7.5 16.5 5.75 18.25 5.25 C20 4.75 21.75 5 23.25 6 C22.25 8.25 22 10.5 22.25 13 Q20.5 11 19 13.25 Q17.25 11.5 16.25 15 Q15 12.75 13.25 14 Z'
+const BODY = 'M9.75 9.5 L9.75 4.5 L11.1 6.25 H12.9 L14.25 4.5 L14.25 9.5 C14.75 10.5 14.6 11.5 14.4 12.5 C14.4 15.5 13.4 18 12 18 C10.6 18 9.6 15.5 9.6 12.5 C9.4 11.5 9.25 10.5 9.75 9.5 Z'
+const G = {
+  paths: [
+    { d: WL, plate: 'K' }, { d: WR, plate: 'K' }, { d: BODY, plate: 'K' },
+    // gold finger bones fanning from each wrist to the scallop points
+    { d: 'M5.75 6.5 L2.75 11.25 M5.75 6.5 L5 11.5 M6.25 6.75 L7.75 12.75', plate: 'A' },
+    { d: 'M18.25 6.5 L21.25 11.25 M18.25 6.5 L19 11.5 M17.75 6.75 L16.25 12.75', plate: 'A' },
+  ],
+  fills: [WL, WR, BODY],
+  cutouts: ['M11.55 8.75 A0.55 0.55 0 1 1 10.45 8.75 A0.55 0.55 0 1 1 11.55 8.75 Z', 'M13.55 8.75 A0.55 0.55 0 1 1 12.45 8.75 A0.55 0.55 0 1 1 13.55 8.75 Z'],
+}
+
 export default function render(icon) {
-  return build(prep(icon.name))
+  return build(prep(icon.name, G))
 }

@@ -1,0 +1,56 @@
+{
+  "name": "map-pinned",
+  "category": "maps",
+  "description": "A location pin standing on a folded map, for a pinned place, a saved spot or a location on the map.",
+  "aliases": [
+    "pinned-location",
+    "location-on-map",
+    "pin-on-map",
+    "dropped-pin",
+    "marked-place"
+  ],
+  "synonyms": [
+    "location",
+    "place",
+    "pin",
+    "marker",
+    "geotag",
+    "address",
+    "destination",
+    "map",
+    "here",
+    "saved place",
+    "point of interest",
+    "navigation",
+    "gps",
+    "map marker"
+  ],
+  "tags": [
+    "map",
+    "pin",
+    "location",
+    "place",
+    "marker"
+  ],
+  "paths": [
+    {
+      "d": "M17 8 C17 11.25 14.75 13.75 12 16 C9.25 13.75 7 11.25 7 8 A5 5 0 0 1 17 8 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M13.75 8 A1.75 1.75 0 1 1 10.25 8 A1.75 1.75 0 1 1 13.75 8 Z",
+      "plate": "A"
+    },
+    {
+      "d": "M8 15.5 H6 L2.5 21 H21.5 L18 15.5 H16",
+      "plate": "K"
+    }
+  ],
+  "fills": [
+    "M17 8 C17 11.25 14.75 13.75 12 16 C9.25 13.75 7 11.25 7 8 A5 5 0 0 1 17 8 Z",
+    "M6 15.5 H18 L21.5 21 H2.5 Z"
+  ],
+  "cutouts": [
+    "M13.75 8 A1.75 1.75 0 1 1 10.25 8 A1.75 1.75 0 1 1 13.75 8 Z"
+  ]
+}

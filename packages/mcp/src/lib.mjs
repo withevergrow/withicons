@@ -959,7 +959,7 @@ export function styleInfo(style, icon = 'home') {
     react: `import { ${P}${s === 'line' ? '' : ' as ' + local} } from '@withicons/react${s === 'line' ? '' : '/' + s}'`,
     webComponent: `<with-icon name="${icon}"${s === 'line' ? '' : ` variant="${s}"`}></with-icon>`,
     classes: `<i class="with with-${icon}${s === 'line' ? '' : ' with-' + s}"></i>`,
-    ...(g.packages ? { files: { svgAndNodes: g.packages.core, prebuiltSvg: g.packages.static, classes: g.packages.classes, nodes: g.nodes } } : {}),
+    ...(g.packages ? { files: { svgAndNodes: g.packages.core, prebuiltSvg: g.packages.static, classes: g.packages.classes, nodes: g.nodes, ...(g.dirs && g.dirs.static ? { prebuiltSvgDir: g.dirs.static } : {}) } } : {}),
     zip: g.zip || `${SITE}/downloads/with-icons-${s}.zip`,
     ...((GUIDE.stylePalettes || {})[s] ? { stylePalettes: GUIDE.stylePalettes[s].map(p => ({ id: p.id, name: p.name, tags: p.tags, colors: p.colors })), stylePalettesHow: `role colours: pass colors to get_icon / export_icon (CLI: --colors "c1=#…,c2=#…"), or set --with-${s}-<role> on a parent` } : {}),
     ...(s === 'duo' && GUIDE.duoPresets ? { presets: duoPresets() } : {}),

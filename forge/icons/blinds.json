@@ -1,0 +1,61 @@
+{
+  "name": "blinds",
+  "category": "home",
+  "description": "Window blinds with a head rail, horizontal slats and a pull cord, for shades, privacy and smart-home covers.",
+  "aliases": [
+    "window-blinds",
+    "venetian-blinds",
+    "shades",
+    "window-shade",
+    "roller-blind",
+    "shutters",
+    "curtains",
+    "louvers"
+  ],
+  "tags": [
+    "home",
+    "window",
+    "interior",
+    "privacy",
+    "smart-home"
+  ],
+  "paths": [
+    {
+      "d": "M2.5 3.5 H21.5",
+      "plate": "K"
+    },
+    {
+      "d": "M4 8 H17 M4 12.5 H17 M4 17 H17",
+      "plate": "K"
+    },
+    {
+      "d": "M20 3.5 V20",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M4 3.5 H17 V17 H4 Z"
+  ],
+  "cutouts": [
+    "M5 8 H16",
+    "M5 12.5 H16"
+  ],
+  "synonyms": [
+    "blind",
+    "window",
+    "window covering",
+    "privacy",
+    "shade",
+    "smart blinds",
+    "close blinds",
+    "open blinds",
+    "slats",
+    "sunshade",
+    "darken",
+    "blackout",
+    "jalousie",
+    "pleated",
+    "home automation",
+    "cover"
+  ]
+}

@@ -1,6 +1,6 @@
 # @withicons/holiday
 
-6 styles (`utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`) of with icons for all 1000 icons:
+6 styles (`utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`) of with icons for all 1200 icons:
 standalone SVG files and IconNode data, plus their CSS class icons, laid out like [`@withicons/core`](https://www.npmjs.com/package/@withicons/core),
 which holds the older styles and the shared API (`toSvg`, `resolve`, `search`, metadata, palettes; its `styles.json`
 says which package holds each style). The newest styles have packages of their own because jsDelivr serves at most 150 MB per package.
@@ -24,8 +24,9 @@ CDN: `https://cdn.jsdelivr.net/npm/@withicons/holiday@latest/dist/svg/utsav/home
 | `dist/nodes/<style>.js` (`.cjs`) | IconNode data: one tree-shakable named export per icon plus `nodes` / default |
 | `dist/classes/with-<style>.css`, `dist/classes/<style>/<name>.css` | CSS class icons (`<i class="with with-home with-utsav">`); the @withicons/classes loader finds them by itself |
 
-Every framework package (`@withicons/react`, `vue`, `svelte`, `angular`, `solid`) and `@withicons/web`, `@withicons/static`
-hold every style, these included.
+Every framework package (`@withicons/react`, `vue`, `svelte`, `angular`, `solid`) holds every style, these included.
+`@withicons/web` and `@withicons/static` carry them through `@withicons/web-plus` and `@withicons/static-plus`.
+
 
 `glass`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `soft3d`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine` draw real SVG gradients: a `<defs>` of `linearGradient` / `radialGradient` whose stop
 colours are the same CSS variables, so palettes and `--with-*` overrides recolour them too. Every inline copy gets its own

@@ -1,0 +1,43 @@
+{
+  "name": "baggage-claim",
+  "intent": "the suitcase rides the carousel belt round and round",
+  "loop": {
+    "preset": "breathe",
+    "amount": 0.25,
+    "duration": 3
+  },
+  "hover": {
+    "preset": "nudge",
+    "dir": 0,
+    "amount": 0.8
+  },
+  "parts": {
+    "A": {
+      "preset": "pass",
+      "dir": 0,
+      "amount": 0.6,
+      "duration": 2.8,
+      "delay": 0
+    }
+  },
+  "deco": "float",
+  "alt": [
+    {
+      "preset": "bounce",
+      "amount": 0.5
+    },
+    {
+      "preset": "pop"
+    }
+  ],
+  "swap": [
+    {
+      "to": "luggage",
+      "effect": "slide-up"
+    },
+    {
+      "to": "plane-landing",
+      "effect": "fade"
+    }
+  ]
+}

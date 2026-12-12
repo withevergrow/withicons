@@ -1,0 +1,36 @@
+{
+  "name": "map-pinned",
+  "intent": "the pin drops onto the map",
+  "loop": {
+    "preset": "bounce",
+    "amount": 0.6,
+    "duration": 1.6
+  },
+  "hover": {
+    "preset": "bounce"
+  },
+  "alt": [
+    {
+      "preset": "pop"
+    },
+    {
+      "preset": "float"
+    }
+  ],
+  "swap": [
+    {
+      "to": "map-pin",
+      "effect": "fade"
+    },
+    {
+      "to": "map",
+      "effect": "slide-up"
+    }
+  ],
+  "parts": {
+    "A": {
+      "preset": "pulse",
+      "amount": 0.8
+    }
+  }
+}

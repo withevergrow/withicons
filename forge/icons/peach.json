@@ -1,0 +1,59 @@
+{
+  "name": "peach",
+  "category": "food",
+  "description": "A round peach with its crease and a leaf, for fruit, summer and soft peachy colours.",
+  "aliases": [
+    "peaches",
+    "nectarine",
+    "apricot",
+    "peach-fruit",
+    "stone-fruit-peach"
+  ],
+  "tags": [
+    "food",
+    "fruit",
+    "summer",
+    "nature"
+  ],
+  "paths": [
+    {
+      "d": "M12 7.5 C8 5.5 3.5 8 3.5 13.25 C3.5 18 7.5 21.5 12 21.5 C16.5 21.5 20.5 18 20.5 13.25 C20.5 8 16 5.5 12 7.5 Z",
+      "plate": "K"
+    },
+    {
+      "d": "M12 7.5 C9.75 10 9.25 13.5 10.25 16.5",
+      "plate": "A"
+    },
+    {
+      "d": "M12 7.5 C12.25 5 14.25 3 17.5 3 C17.25 5.5 15 7.25 12 7.5 Z",
+      "plate": "A"
+    }
+  ],
+  "fills": [
+    "M12 7.5 C8 5.5 3.5 8 3.5 13.25 C3.5 18 7.5 21.5 12 21.5 C16.5 21.5 20.5 18 20.5 13.25 C20.5 8 16 5.5 12 7.5 Z",
+    "M12 7.5 C12.25 5 14.25 3 17.5 3 C17.25 5.5 15 7.25 12 7.5 Z"
+  ],
+  "cutouts": [
+    "M12 7.5 C9.75 10 9.25 13.5 10.25 16.5"
+  ],
+  "synonyms": [
+    "fruit",
+    "fresh fruit",
+    "summer",
+    "orchard",
+    "juicy",
+    "sweet",
+    "georgia",
+    "peachy",
+    "peach colour",
+    "peach fuzz",
+    "healthy",
+    "produce",
+    "grocery",
+    "smoothie",
+    "cobbler",
+    "kawaii",
+    "emoji",
+    "momo"
+  ]
+}

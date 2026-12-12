@@ -10,7 +10,8 @@ const INK = 'var(--with-brutal-ink, var(--with-brutal-ink, #16130F))'
 const C1 = 'var(--with-brutal-c1, #FFD23F)', C2 = 'var(--with-brutal-c2, #FF6BA8)'
 const C4 = 'var(--with-brutal-c4, #3DDC97)', ACC = 'var(--with-brutal-accent, #FF8A3D)'
 const TINT = 'var(--with-brutal-tint, #FFF4D6)'
-const W = K.W, O = K.OFF, S = K.SHIFT
+// lighter pen + shorter shadow than the house 2.2 / 1.25 so the colour fills are not swallowed by ink
+const W = 1.6, O = 0.95, S = -0.5
 const f = n => +n.toFixed(2)
 const AR = { M: 2, L: 2, T: 2, C: 6, S: 4, Q: 4, A: 7, H: 1, V: 1, Z: 0 }
 function sh(d, dx, dy) {
