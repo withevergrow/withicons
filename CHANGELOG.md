@@ -6,30 +6,24 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
-Planned as 0.6.0.
+## 0.7.0 - 2026-12-12
 
 ### Added
 - 200 icons (1,200 in all), each with motion and 20-30 palettes: the most popular icons still missing, for example
   `plumbob` (a faceted floating crystal), `arrow-big-down`, `badge-plus`, `chart-radar`, `chart-treemap`, `folder-git`,
   `message-circle-reply`, `person-walking`, `castle`, `ferris-wheel`, `avocado`, `taco`, `whale`, `octopus`, `skateboard`.
-- Review pass over every icon in every style: about 1,700 weak drawings redrawn by hand (`forge/hand/<style>/<icon>.mjs`);
-  `plumbob` is drawn by hand in every colour style.
-- 250 icons (1,000 in all), each with motion and palettes: the everyday UI, file, chart, text-editing, weather, food and sport
-  icons people reach for most (for example `airplay`, `calendar-search`, `chart-spline`, `clipboard-pen`, `file-diff`,
-  `git-graph`, `list-tree`, `panel-right-close`, `spell-check`, `wifi-low`).
-- `@withicons/loaders`: 50 animated loaders (common, creative, festival) and 15 icon morph sequences, drawn in every style.
-  One self-contained SVG each (pure CSS animation, `prefers-reduced-motion` respected): `<img>`, inline, `<with-loader>`,
-  React and Vue. The Loader Studio is on the site (`loaders.html`), and the MCP has `get_loader`.
-- Hand-drawn overrides: about 3,300 icons are now drawn by hand in the styles where the generated drawing read badly
-  (`forge/hand/<style>/<icon>.mjs`, contract in `forge/HAND.md`, checked in CI by `node forge/tools/hand.mjs check --all`).
+- Review pass over every icon in every style: about 2,800 drawings drawn or redrawn by hand (`forge/hand/<style>/<icon>.mjs`),
+  including every new icon where the generated drawing read badly. `plumbob` is drawn by hand in every colour style.
 
 ### Changed
 - Soft 3D: depth follows the drawing's thickness (thin parts are no longer blown into slabs), rounder volume for organic
-  objects, and about 170 icons redrawn by hand. In the 3D styles, slashes (`-off`) and badges sit in front of an intact
+  objects, and about 220 icons drawn by hand. In the 3D styles, slashes (`-off`) and badges sit in front of an intact
   object instead of cutting it apart (`bluetooth-off`, `calendar-off`, `calendar-search`, `candy-bucket`, `certificate`, ...).
-- The class files of `glass` and `gothic` moved from `@withicons/classes` to `@withicons/classes-plus` to keep every package under
-  jsDelivr's 150 MB limit (one 149.9 MB budget everywhere). `with-loader.js` finds them automatically; direct CSS links change package.
-  `skeuo`'s class files stay in `@withicons/classes`.
+- Brutal and kawaii: the outline weight adapts to the drawing, 2.2 on simple icons and down to 1.5 on dense ones, so
+  colour and gaps stay visible (`christmas-tree`, `snowflake`, `dna`, `wreath`, ...). Simple icons are unchanged.
+- `rat` is redrawn as a clear side-view rat (arched body, snout, ear, eye, feet, curling tail) in every style.
+- `skeuo`'s class files are back in `@withicons/classes` (they moved to `@withicons/classes-plus` in 0.6.0); `glass` and
+  `gothic` stay in classes-plus. `with-loader.js` finds them automatically; direct CSS links to skeuo change package back.
 - `soft3d`'s `<with-icon>` data and static files moved into `@withicons/soft3d`: `dist/web/` (was `@withicons/web-plus/dist/`,
   `data/soft3d.js` and `icons/soft3d/`) and `dist/static/` (was `@withicons/static-plus/dist/`: `sprite-soft3d.svg`,
   `svg/soft3d/`). `<with-icon>`, `with-icons.js` and bundled apps find them by themselves (`@withicons/web` now depends on
@@ -40,6 +34,25 @@ Planned as 0.6.0.
   `@withicons/mcp/data/<file>.json` subpaths are now `@withicons/mcp/data/<file>.json.gz`.
 - The framework packages (react, vue, svelte, angular, solid) declare their icon exports once (`dist/style-icons.d.ts`,
   `.d.cts`); each style's `index.d.ts` re-exports it. Same types, names and docs, much smaller packages.
+- Search: new icons do not take over words that belong to existing icons ("searching", "charts", "now playing", "mice",
+  "restaurant", ...), and the search evaluation set credits a new icon where it is the honest answer ("upload photo" ->
+  `image-up`, "set alarm" -> `alarm-clock-plus`, "track order" -> `package-search`).
+
+## 0.6.0 - 2026-10-19
+
+### Added
+- 250 icons (1,000 in all), each with motion and palettes: the everyday UI, file, chart, text-editing, weather, food and sport
+  icons people reach for most (for example `airplay`, `calendar-search`, `chart-spline`, `clipboard-pen`, `file-diff`,
+  `git-graph`, `list-tree`, `panel-right-close`, `spell-check`, `wifi-low`).
+- `@withicons/loaders`: 50 animated loaders (common, creative, festival) and 15 icon morph sequences, drawn in every style.
+  One self-contained SVG each (pure CSS animation, `prefers-reduced-motion` respected): `<img>`, inline, `<with-loader>`,
+  React and Vue. The Loader Studio is on the site (`loaders.html`), and the MCP has `get_loader`.
+- Hand-drawn overrides: about 3,300 icons are now drawn by hand in the styles where the generated drawing read badly
+  (`forge/hand/<style>/<icon>.mjs`, contract in `forge/HAND.md`, checked in CI by `node forge/tools/hand.mjs check --all`).
+
+### Changed
+- The class files of `glass`, `skeuo` and `gothic` moved from `@withicons/classes` to `@withicons/classes-plus` to keep every package under
+  jsDelivr's 150 MB limit (one 145 MB budget everywhere). `with-loader.js` finds them automatically; direct CSS links change package.
 - 85 icons redrawn (skeleton reworks), among them the avatars, `black-cat`, `salad`, `oven`, `firecracker`, `jalebi`,
   `rose-bouquet`, `zap-off` and `camera-off`. Names and aliases are unchanged (`firecracker` keeps `anar`, `anaar`,
   `flowerpot-cracker`, `fountain-cracker`, `cone-firecracker`).

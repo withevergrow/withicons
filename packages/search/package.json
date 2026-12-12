@@ -1,6 +1,6 @@
 {
   "name": "@withicons/search",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "Fast, typo-tolerant, dependency-free search engine and prebuilt index for the with icons library (1200 icons x 34 styles).",
   "license": "MIT",
   "author": {
