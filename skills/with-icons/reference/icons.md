@@ -526,13 +526,13 @@ and search only, and are never exports. Every icon exists in all 34 styles (line
 | `calendar-check` | `CalendarCheck` | booked, scheduled, event-confirmed, booking-confirmed, date-confirmed, rsvp, reservation |
 | `calendar-clock` | `CalendarClock` | schedule-time, event-time, appointment-time, date-time, datetime, meeting-time, time-slot, schedule-later |
 | `calendar-cog` | `CalendarCog` | calendar-settings, schedule-settings, calendar-preferences, calendar-config, event-settings, manage-calendar, calendar-gear, booking-settings |
+| `calendar-dates` | `CalendarDates` | calendar-dates-range, date-picker-range, booking-range, calendar-interval, start-end-date, calendar-period |
 | `calendar-days` | `CalendarDays` | month-view, dates, days, date-grid, calendar-grid, monthly |
 | `calendar-fold` | `CalendarFold` | calendar-page, calendar-sheet, page-curl-calendar, tear-off-calendar, calendar-note, date-page, agenda-page |
 | `calendar-heart` | `CalendarHeart` | special-date, date-night, favorite-date, favourite-date, wedding-date, save-the-date, love-calendar, favorite-event |
 | `calendar-minus` | `CalendarMinus` | calendar-remove, remove-date, event-minus, remove-day, calendar-subtract, subtract-day, date-minus |
 | `calendar-off` | `CalendarOff` | calendar-disabled, calendar-slash, no-events, no-schedule, schedule-off, events-off, scheduling-off, no-calendar |
 | `calendar-plus` | `CalendarPlus` | add-event, new-event, add-to-calendar, create-event, schedule-event, new-appointment, book-meeting |
-| `calendar-range` | `CalendarRange` | calendar-dates-range, date-picker-range, booking-range, calendar-interval, start-end-date, calendar-period |
 | `calendar-search` | `CalendarSearch` | find-event, search-events, find-date, search-date, date-search, event-search, check-availability, find-slot |
 | `calendar-span` | `CalendarSpan` | date-range, date-span, period, date-period, range-picker, date-range-picker, time-range, from-to |
 | `calendar-x` | `CalendarX` | cancel-event, event-cancelled, event-canceled, cancelled, canceled, remove-event, delete-event, unavailable |
