@@ -21,7 +21,7 @@ typically 434 bytes):
 ```
 
 `https://cdn.jsdelivr.net/npm/@withicons/static@latest/dist/svg/<style>/<name>.svg`. `@latest` always serves the newest release; for a
-fixed look, put a version number in its place (e.g. `@0.7.0`). For icons that follow your text colour, use `<with-icon>` from `@withicons/web` (`dist/cdn.js`, which
+fixed look, put a version number in its place (e.g. `@0.7.1`). For icons that follow your text colour, use `<with-icon>` from `@withicons/web` (`dist/cdn.js`, which
 also fetches one small file per icon) or inline the SVG.
 
 ## Sprite
@@ -36,7 +36,7 @@ serve it yourself. Serve `node_modules/@withicons/static/dist/sprite-line.svg` f
 
 - Symbol ids are `with-<name>`. Icons use `currentColor`, so set `color` on the outer `<svg>` (or any parent).
 - Browsers block `<use>` of a sprite on another origin, so copy the sprite next to your pages (or inline it in the HTML with `style="display:none"`).
-- One sprite per style: `sprite-line.svg` (~504 KB), `sprite-solid.svg` (~1707 KB), `sprite-duo.svg` (~935 KB), `sprite-gloss.svg` (~1894 KB), `sprite-engrave.svg` (~2850 KB), `sprite-blueprint.svg` (~1579 KB), `sprite-sketch.svg` (~1559 KB), `sprite-glass.svg` (~6705 KB), `sprite-kawaii.svg` (~1832 KB), `sprite-sticker.svg` (~3264 KB), `sprite-pixel.svg` (~1166 KB), `sprite-retro.svg` (~2827 KB), `sprite-luxe.svg` (~7865 KB), `sprite-bauhaus.svg` (~1553 KB), `sprite-skeuo.svg` (~6568 KB), `sprite-anime.svg` (~3861 KB), `sprite-gothic.svg` (~9384 KB), `sprite-pastel.svg` (~4693 KB), `sprite-coquette.svg` (~8053 KB), `sprite-plush.svg` (~6499 KB), `sprite-clay.svg` (~9725 KB), `sprite-bento.svg` (~5054 KB), `sprite-suite.svg` (~3498 KB), `sprite-dock.svg` (~7744 KB), `sprite-liquid.svg` (~8897 KB), `sprite-chrome.svg` (~8685 KB), `sprite-soft3d.svg` (~10963 KB), `sprite-brutal.svg` (~3664 KB), `sprite-utsav.svg` (~4184 KB), `sprite-rangoli.svg` (~3138 KB), `sprite-halloween.svg` (~5994 KB), `sprite-christmas.svg` (~5815 KB), `sprite-lunar.svg` (~2982 KB), `sprite-valentine.svg` (~5119 KB).
+- One sprite per style: `sprite-line.svg` (~504 KB), `sprite-solid.svg` (~1707 KB), `sprite-duo.svg` (~935 KB), `sprite-gloss.svg` (~1894 KB), `sprite-engrave.svg` (~2850 KB), `sprite-blueprint.svg` (~1579 KB), `sprite-sketch.svg` (~1559 KB), `sprite-glass.svg` (~6705 KB), `sprite-kawaii.svg` (~1832 KB), `sprite-sticker.svg` (~3264 KB), `sprite-pixel.svg` (~1166 KB), `sprite-retro.svg` (~2827 KB), `sprite-luxe.svg` (~7865 KB), `sprite-bauhaus.svg` (~1553 KB), `sprite-skeuo.svg` (~6567 KB), `sprite-anime.svg` (~3861 KB), `sprite-gothic.svg` (~9384 KB), `sprite-pastel.svg` (~4693 KB), `sprite-coquette.svg` (~8053 KB), `sprite-plush.svg` (~6499 KB), `sprite-clay.svg` (~9725 KB), `sprite-bento.svg` (~5054 KB), `sprite-suite.svg` (~3498 KB), `sprite-dock.svg` (~7744 KB), `sprite-liquid.svg` (~8897 KB), `sprite-chrome.svg` (~8685 KB), `sprite-soft3d.svg` (~10963 KB), `sprite-brutal.svg` (~3664 KB), `sprite-utsav.svg` (~4184 KB), `sprite-rangoli.svg` (~3138 KB), `sprite-halloween.svg` (~5994 KB), `sprite-christmas.svg` (~5815 KB), `sprite-lunar.svg` (~2982 KB), `sprite-valentine.svg` (~5119 KB).
 
 ## Notes on single files
 

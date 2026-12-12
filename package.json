@@ -2,7 +2,7 @@
   "name": "egopenicons-monorepo",
   "private": true,
   "type": "module",
-  "withiconsVersion": "0.7.0",
+  "withiconsVersion": "0.7.1",
   "workspaces": [
     "packages/*"
   ],

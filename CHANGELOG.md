@@ -6,6 +6,14 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
+## 0.7.1 - 2026-12-12
+
+### Fixed
+- The new static icon `calendar-range` is renamed `calendar-dates`: its name clashed with the live icon
+  `calendar-range` (`@withicons/dynamic`, since 0.2.0), which keeps its name. 0.7.0 was tagged but never published,
+  so this is the first release with the 0.7.0 changes below.
+- CI now runs the live-icon check (`check-dynamic`) on every pull request, not only at release.
+
 ## 0.7.0 - 2026-12-12
 
 ### Added
