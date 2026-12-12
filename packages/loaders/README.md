@@ -10,7 +10,7 @@ Design your own in the **Loader Studio**: https://withicons.com/loaders.html
 ## The one-liner (no install, no JS)
 
 ```html
-<img src="https://cdn.jsdelivr.net/npm/@withicons/loaders@0.7.0/dist/svg/line/spinner.svg" width="32" height="32" alt="Loading">
+<img src="https://cdn.jsdelivr.net/npm/@withicons/loaders@0.7.1/dist/svg/line/spinner.svg" width="32" height="32" alt="Loading">
 ```
 
 Swap `line` for any style (line, solid, duo, gloss, engrave, blueprint, sketch, glass, kawaii, sticker, pixel, retro, luxe, bauhaus, skeuo, anime, gothic, pastel, coquette, plush, clay, bento, suite, dock, liquid, chrome, soft3d, brutal, utsav, rangoli, halloween, christmas, lunar, valentine) and `spinner` for any loader name below.
@@ -18,7 +18,7 @@ Swap `line` for any style (line, solid, duo, gloss, engrave, blueprint, sketch, 
 ## Web component (themeable, any framework)
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@withicons/loaders@0.7.0/dist/cdn/loaders.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@withicons/loaders@0.7.1/dist/cdn/loaders.js"></script>
 <with-loader name="orbit" variant="glass" size="48" speed="1.2" color="#7c5cff"></with-loader>
 <with-loader morph="file,cloud-upload,check-circle" effect="slide-up"></with-loader>
 ```

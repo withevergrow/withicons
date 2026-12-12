@@ -14193,7 +14193,7 @@
    "batch": "new-54"
   },
   {
-   "name": "calendar-range",
+   "name": "calendar-dates",
    "category": "time",
    "description": "A calendar with a marked start and end for a date range.",
    "aliases": [

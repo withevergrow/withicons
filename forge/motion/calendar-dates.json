@@ -1,5 +1,5 @@
 {
-  "name": "calendar-range",
+  "name": "calendar-dates",
   "intent": "the range stretches across the days and settles",
   "loop": {
     "preset": "pulse",
@@ -47,7 +47,7 @@
       "effect": "fade"
     },
     {
-      "to": "calendar-range@solid",
+      "to": "calendar-dates@solid",
       "effect": "scale"
     }
   ]

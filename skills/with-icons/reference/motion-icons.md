@@ -206,13 +206,13 @@ Generated, do not edit by hand. How to use these: [motion.md](motion.md). Pass t
 | `calendar-check` | pulse | pop | `calendar`, `calendar-check@solid` | the check stamps onto the page, confirming the date |
 | `calendar-clock` | pulse | pop | `calendar`, `clock` | the little clock ticks on the calendar page |
 | `calendar-cog` | breathe | pop | `calendar`, `settings`, `calendar-cog@solid` | the gear turns slowly as the schedule gets set up |
+| `calendar-dates` | pulse | zoom | `calendar-span`, `calendar`, `calendar-dates@solid` | the range stretches across the days and settles |
 | `calendar-days` | pulse | pop | `calendar`, `calendar-check`, `calendar-plus` | the day dots swell softly, a calm month at a glance |
 | `calendar-fold` | sway | flip | `calendar`, `calendar-days`, `calendar-fold@solid` | the page corner lifts like a sheet about to turn |
 | `calendar-heart` | pulse | beat | `calendar`, `heart`, `calendar-heart@solid` | the heart beats on the page like a date you look forward to |
 | `calendar-minus` | pulse | pop | `calendar-plus`, `calendar`, `calendar-x` | the minus slides off the page like an event being removed |
 | `calendar-off` | pulse | shake | `calendar`, `calendar-x` | rests with nothing planned while the slash holds; shakes no on hover |
 | `calendar-plus` | pulse | pop | `calendar-check`, `calendar`, `calendar-plus@solid` | the plus pops onto the page like a new event being added |
-| `calendar-range` | pulse | zoom | `calendar-span`, `calendar`, `calendar-range@solid` | the range stretches across the days and settles |
 | `calendar-search` | pulse | tilt | `calendar`, `search`, `calendar-check` | the lens scans across the page looking for a free date |
 | `calendar-span` | pulse | pop | `calendar-days`, `calendar` | the highlighted span of days sweeps across the page |
 | `calendar-x` | pulse | shake | `calendar-check`, `calendar` | the cross stamps onto the page; shakes no on hover |

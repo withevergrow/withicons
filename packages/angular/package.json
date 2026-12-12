@@ -1,6 +1,6 @@
 {
   "name": "@withicons/angular",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "1200 icons x 34 styles for Angular: a standalone <with-icon> component plus tree-shakable icon data.",
   "license": "MIT",
   "author": {
