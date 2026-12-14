@@ -105,7 +105,7 @@ jobs:
           exit $fail
       - name: Live icons through these styles (forge/dynamic/*.mjs; also catches live/static name clashes)
         run: node forge/tools/check-dynamic.mjs --styles ${{ matrix.styles }}
-      - name: Loaders through these styles (forge/loaders/*.mjs: compile, size caps, determinism)
+      - name: "Loaders through these styles (forge/loaders/*.mjs: compile, size caps, determinism)"
         run: node forge/tools/check-loaders.mjs --styles ${{ matrix.styles }} --quiet
       - name: Lint animation specs (forge/motion/*.json)
         if: matrix.extra && hashFiles('forge/tools/check-motion.mjs') != ''
