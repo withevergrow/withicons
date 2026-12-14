@@ -1806,17 +1806,15 @@ ${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><
       const foot = (y = 596) => `<text x="64" y="${y}" font-family="${MONO}" font-size="20" letter-spacing="1" fill="${MUTED}">withicons.com · free · MIT · powered by <tspan fill="${GOLD}" font-weight="700">Evergrow</tspan></text>`
       const fitTitle = (t, max = 1072, base = 92) => Math.min(base, Math.floor(max / (t.length * 0.56)))
       const cards = []
-      cards.push(['default', () => {
-        const pick = ['home', 'heart', 'bell', 'camera', 'star', 'rocket', 'search', 'calendar', 'trash', 'mail', 'settings', 'palette', 'sun', 'gift'].filter(n => BY[n])
-        const grid = pick.slice(0, 12).map((n, k) => { const s = STYLES[k % NS], cx = 728 + (k % 4) * 112, cy = 92 + Math.floor(k / 4) * 112; return `<rect x="${cx}" y="${cy}" width="96" height="96" rx="26" fill="${s.hex}"/>${nested(n, s.name, cx + 22, cy + 22, 52, '#FFFFFF')}` }).join('')
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg()}
-${wordmark(64, 56, 1.25, HEX.line)}
-<text x="62" y="300" font-family="${SANS}" font-weight="900" font-size="72" letter-spacing="-2" fill="${INK}">Free icons for</text>
-<text x="62" y="380" font-family="${SANS}" font-weight="900" font-size="72" letter-spacing="-2" fill="${INK}">slides, docs &amp; sites</text>
-<rect x="62" y="402" width="420" height="14" rx="7" fill="${SUN}"/>
-<text x="64" y="470" font-family="${SANS}" font-size="30" fill="${MUTED}">${ICONS.length} icons · ${NS} styles · click to copy</text>
-${grid}${foot()}</svg>`
-      }])
+      // the home page card (default) has its own design and fonts (forge/tools/og-cards.mjs, og-kit.mjs) and renders below
+      const { font: kitFont, fontKey } = await import('./og-kit.mjs')
+      const { makeKit, wordmarkFrom } = await import('./og-kit.mjs')
+      const { seoCards } = await import('./og-cards.mjs')
+      // the newer batches (new-50 on) get the same design on their icon pages; older icons keep the card below
+      const batchNo = Object.fromEntries((manifest.icons || []).map(e => [e.name, Number((/^new-(\d+)$/.exec(e.batch || '') || [])[1])]))
+      const NEW_CARD = new Set(ICONS.filter(i => batchNo[i.name] >= 50).map(i => i.name))
+      const kitCards = seoCards({ kit: await makeKit(), wordmark: wordmarkFrom(SITE), ICONS: ICONS.filter(i => NEW_CARD.has(i.name)), BY, STYLES, NS, CATS, inCat, catTitle, akaOf, lumOf, INNER,
+        nested: (n, s, x, y, size, c) => nested(n, s, +x.toFixed(1), +y.toFixed(1), +size.toFixed(1), c) })
       for (const s of STYLES) cards.push([`style-${s.name}`, () => {
         const pick = SHOWCASE.slice(0, 12)
         const grid = pick.map((n, k) => { const cx = 640 + (k % 4) * 128, cy = 70 + Math.floor(k / 4) * 128; return `<rect x="${cx}" y="${cy}" width="112" height="112" rx="30" fill="#FFFFFF" fill-opacity=".14"/>${nested(n, s.name, cx + 24, cy + 24, 64, '#FFFFFF')}` }).join('')
@@ -1836,7 +1834,7 @@ ${wordmark(64, 56, 1.25, HEX.line)}
 <text x="62" y="290" font-family="${SANS}" font-weight="900" font-size="${fitTitle(T, 1072, 100)}" letter-spacing="-3" fill="${INK}">${xmlEsc(T)}</text>
 ${row}${foot()}</svg>`
       }])
-      for (const i of ICONS) cards.push([i.name, () => {
+      for (const i of ICONS.filter(j => !NEW_CARD.has(j.name))) cards.push([i.name, () => {
         const T = `${i.title} icon`, aka = akaOf(i).slice(0, 4).join(' · ')
         return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg()}
 ${wordmark(64, 48, 1.1, HEX.line)}
@@ -1852,10 +1850,16 @@ ${tiles(i.name, 64, NS > 8 ? 318 : 340)}${foot(604)}</svg>`
         keep.add(`${key}.png`)
         if (ogc[key] !== h || !fs.existsSync(f)) { jobs.push({ svg, file: f }); ogc[key] = h }
       }
-      if (jobs.length) {
-        const threads = Math.max(1, Math.min(8, (os.cpus()?.length || 2) - 1, Math.ceil(jobs.length / 8)))
-        await Promise.all(Array.from({ length: threads }, (_, k) => jobs.filter((_, i) => i % threads === k)).map(sl => new Promise((ok, fail) => {
-          const w = new Worker(SELF, { workerData: { withSeoOg: true, jobs: sl, font: fontOpt } })
+      const kitJobs = []
+      for (const [key, make] of kitCards) {
+        const svg = make(), h = sha('png8-kit-v1/' + svg + fontKey), f = path.join(SITE, 'og', `${key}.png`)
+        keep.add(`${key}.png`)
+        if (ogc[key] !== h || !fs.existsSync(f)) { kitJobs.push({ svg, file: f }); ogc[key] = h }
+      }
+      for (const [list, font] of [[jobs, fontOpt], [kitJobs, kitFont]]) if (list.length) {
+        const threads = Math.max(1, Math.min(8, (os.cpus()?.length || 2) - 1, Math.ceil(list.length / 8)))
+        await Promise.all(Array.from({ length: threads }, (_, k) => list.filter((_, i) => i % threads === k)).map(sl => new Promise((ok, fail) => {
+          const w = new Worker(SELF, { workerData: { withSeoOg: true, jobs: sl, font } })
           w.once('message', m => { ogMade += m; ok(); w.terminate() }); w.once('error', fail)
         })))
       }
