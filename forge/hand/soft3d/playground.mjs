@@ -1,59 +1,109 @@
-// forge/hand/soft3d/playground.mjs: a soft3d playground slide: a blue ladder with three rungs climbing to a platform with a hand rail, and a thick red slide curving down to the right and running out flat, replacing the generated tangle of red strokes that read as a boot.
-const N = 'playground'
-import { parsePath, setD } from '../../kernel/geom.mjs'
-import { unionSets, setOf, roundStrokeSet } from '../../kernel/bool.mjs'
-const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
-const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const gid = n => `wg-soft3d-${N}-${n}`
-const G = `url(#${gid(0)})`
-// the style's curvature light: lit at the upper left, shaded toward the lower right
-const GLOSS = ['radialGradient', { id: gid(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]]
-// union of closed shapes (path strings or region sets) -> one outline
-const toSet = s => typeof s === 'string' ? setOf(parsePath(s).map(p => p.pts)) : s
-const U = (...ss) => setD(unionSets(ss.map(toSet)), 0.03)
-const pill = (pts, w) => roundStrokeSet(pts, w)
-// shift absolute path data
-const mv = (d, dx, dy) => d.replace(/([MLCQAHVZ])([^MLCQAHVZ]*)/g, (m, c, a) => {
-  const n = a.trim() ? a.trim().split(/[\s,]+/).map(Number) : []
-  return c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')
-})
-const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ln = (d, c, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
-const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, 'fill-opacity': op }, cls)
-const oval = (cx, cy, rx, ry) => `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`
-const circ = (cx, cy, r) => oval(cx, cy, r, r)
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-// soft contact shadow on the floor
-const ground = (cx, cy, rx, ry) => [[1, 0.06], [0.8, 0.08], [0.58, 0.11]].map(([s, o]) => tone(oval(cx, cy, rx * s, ry * s), SH, o, 'wm-shadow'))
-// a soft body: its wall (thickness) dropped below, then the face with the curvature light and an optional soft edge
-const body = (d, c, { dy = 0.8, cls = 'wm-k', g = G, edge = 0 } = {}) => [
-  ...(dy ? [P(mv(d, 0, dy), { fill: c }, cls), tone(mv(d, 0, dy), SH, 0.32, cls)] : []),
-  P(d, { fill: c }, cls), P(d, { fill: g }, cls),
-  ...(edge ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.6, 'stroke-opacity': edge, 'stroke-linejoin': 'round' }, cls)] : []),
-]
-const SLIDE = v('c1', '#E5483F'), FRAME = v('c2', '#3D7EE0')
-const bez = (p0, p1, p2, p3, n = 24) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, u = 1 - t; return [0, 1].map(k => u * u * u * p0[k] + 3 * u * u * t * p1[k] + 3 * u * t * t * p2[k] + t * t * t * p3[k]) })
-const LANE = [...bez([10.6, 8.2], [14.6, 8.2], [14.2, 18.4], [18.8, 18.4]), [21.2, 18.4]]
-const SLIDED = setD(pill(LANE, 2.9), 0.03)
-const RAILS = U(pill([[4.2, 20.2], [4.2, 4.2]], 1.6), pill([[9, 20.2], [9, 4.2]], 1.6))
-const RUNGS = U(pill([[4.4, 16.4], [8.8, 16.4]], 1.3), pill([[4.4, 12.6], [8.8, 12.6]], 1.3))
-const DECK = rr(3.4, 7.6, 8.6, 2, 0.9)
+// forge/hand/soft3d/playground.mjs — a soft 3D playground set: a chunky yellow platform on two blue posts with a ladder of thick rungs, a green roof on top, and a wide red slide curving down to the right and running out flat on its own little leg, all standing on one ground shadow, instead of the spindly ladder with no base.
+
+// ---- a small soft3d hand toolkit: the style's recipe (contact shadow, lower-right wall, face + light gradient, lit / shaded
+// edges, raised parts with occlusion, round rods with a shaded underside and a lit top line)
+const f = n => { const v = Math.round(n * 100) / 100; return String(Object.is(v, -0) ? 0 : v) }
+const col = (r, hex) => `var(--with-soft3d-${r}, ${hex})`
+const SH = col('shadow', '#1D2130'), SN = col('shine', '#FFFFFF')
+const q = (x, y) => `${f(x)} ${f(y)}`
+// move an absolute M L C Q A Z path by (dx, dy)
+const mv = (d, dx = 0, dy = 0) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+// rounded rectangle (r scalar or [tl, tr, br, bl]), clockwise
+const rr = (x, y, w, h, r) => {
+  const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r]
+  let d = `M${q(x + a, y)}L${q(x + w - b, y)}`
+  if (b) d += `A${f(b)} ${f(b)} 0 0 1 ${q(x + w, y + b)}`
+  d += `L${q(x + w, y + h - c)}`
+  if (c) d += `A${f(c)} ${f(c)} 0 0 1 ${q(x + w - c, y + h)}`
+  d += `L${q(x + e, y + h)}`
+  if (e) d += `A${f(e)} ${f(e)} 0 0 1 ${q(x, y + h - e)}`
+  d += `L${q(x, y + a)}`
+  if (a) d += `A${f(a)} ${f(a)} 0 0 1 ${q(x + a, y)}`
+  return d + 'Z'
+}
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+const poly = (...p) => 'M' + p.map(([x, y]) => q(x, y)).join('L') + 'Z'
+const towards = (p, o, t) => { const l = Math.hypot(o[0] - p[0], o[1] - p[1]) || 1; return [p[0] + (o[0] - p[0]) * t / l, p[1] + (o[1] - p[1]) * t / l] }
+// polygon with rounded corners
+const rpoly = (pts, r) => {
+  const n = pts.length
+  let d = ''
+  pts.forEach((p, i) => {
+    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
+    const t = Math.min(ri, Math.hypot(p[0] - a[0], p[1] - a[1]) / 2, Math.hypot(p[0] - b[0], p[1] - b[1]) / 2)
+    d += (i ? 'L' : 'M') + q(...towards(p, a, t)) + 'Q' + q(...p) + ' ' + q(...towards(p, b, t))
+  })
+  return d + 'Z'
+}
+
+function kit(name) {
+  const out = [], used = new Set(), gid = n => `wg-soft3d-${name}-${n}`, url = n => (used.add(n), `url(#${gid(n)})`)
+  const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+  const defs = ['defs', {}, [
+    // 0 face light from the upper left
+    ['radialGradient', { id: gid(0), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
+    // 1 round body / sphere
+    ['radialGradient', { id: gid(1), cx: 0.36, cy: 0.3, r: 0.78 }, [stop(0, SN, 0.6), stop(0.42, SN, 0.04), stop(0.75, SH, 0.06), stop(1, SH, 0.32)]],
+    // 2 a horizontal cylinder (rolled across its height)
+    ['linearGradient', { id: gid(2), x1: 0, y1: 0, x2: 0, y2: 1 }, [stop(0, SN, 0.2), stop(0.28, SN, 0.55), stop(0.55, SN, 0), stop(1, SH, 0.34)]],
+  ]]
+  const put = (d, a, cls = 'wm-k') => out.push(['path', { d, ...a, class: cls }])
+  const k = {
+    url, put,
+    ground(cx, cy, rx, ry = 1.2) {
+      ;[[1, 0.06], [0.8, 0.08], [0.58, 0.11]].forEach(([s, o]) => put(ell(cx, cy, rx * s, ry * s), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+    },
+    // extruded body: wall to the lower right, face, light
+    slab(d, c, { dx = 0, dy = 0.8, cls = 'wm-k', g = 0, ws = 0.32, rim = 0.22, n = 3 } = {}) {
+      if (dx || dy) {
+        const W = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+        const fr = n === 1 ? { 'fill-rule': 'evenodd' } : {}
+        put(W, { fill: c, ...fr }, cls); put(W, { fill: SH, 'fill-opacity': ws, ...fr }, cls)
+      }
+      put(d, { fill: c, 'fill-rule': 'evenodd' }, cls)
+      if (g !== null) put(d, { fill: url(g), 'fill-rule': 'evenodd' }, cls)
+      if (rim) put(d, { fill: 'none', stroke: SH, 'stroke-width': 0.4, 'stroke-opacity': rim }, cls)
+    },
+    // a part standing on a face: occlusion, short wall, lifted face
+    raise(d, c, { lift = 0.4, cls = 'wm-k', g = 0, occ = 0.24 } = {}) {
+      put(mv(d, 0.15, 0.3), { fill: SH, 'fill-opacity': occ, 'fill-rule': 'evenodd' }, cls)
+      k.slab(mv(d, 0, -lift), c, { dy: lift, cls, g, ws: 0.34, rim: 0.18, n: 1 })
+    },
+    tone(d, c, op = 1, cls = 'wm-k') { put(d, op < 1 ? { fill: c, 'fill-opacity': op, 'fill-rule': 'evenodd' } : { fill: c, 'fill-rule': 'evenodd' }, cls) },
+    line(d, c, w, op = 1, cls = 'wm-k') { put(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls) },
+    lit(d, op = 0.6, w = 0.55, cls = 'wm-shine') { k.line(d, SN, w, op, cls) },
+    dark(d, op = 0.35, w = 0.5, cls = 'wm-k') { k.line(d, SH, w, op, cls) },
+    // a round rod along a path: shaded underside, body, lit top line
+    rod(d, c, w, { cls = 'wm-k', hi = 0.55, lo = 0.3, off = 0.3 } = {}) {
+      k.line(mv(d, off * 0.6, off), c, w, 1, cls)
+      k.line(mv(d, off * 0.6, off), SH, w, lo, cls)
+      k.line(d, c, w, 1, cls)
+      if (hi) k.line(mv(d, -w * 0.14, -w * 0.18), SN, w * 0.32, hi, cls)
+    },
+    nodes: () => [['defs', {}, defs[2].filter(g => used.has(+g[1].id.split('-').pop()))], ...out],
+  }
+  return k
+}
 export default function render() {
-  return [
-    ['defs', {}, [GLOSS]],
-    ...ground(12, 21.4, 10, 1.2),
-    // the leg under the slide's run-out
-    ln('M16.6 17.4V20.2', FRAME, 1.4),
-    // ladder: rails rising into the hand rail, rungs and the platform
-    ...body(RUNGS, FRAME, { dy: 0.5 }),
-    ...body(RAILS, FRAME, { dy: 0.6 }),
-    ln('M3.85 5V19.2M8.65 5V19.2', SN, 0.5, 0.55, 'wm-shine'),
-    ...body(DECK, FRAME, { dy: 0.7 }),
-    ln('M4.4 8.2H11', SN, 0.5, 0.6, 'wm-shine'),
-    // the slide
-    ...body(SLIDED, SLIDE, { dy: 0.9 }),
-    ln(LANE.slice(1, -1).map((p, i) => (i ? 'L' : 'M') + f(p[0] - 0.1) + ' ' + f(p[1] - 0.6)).join(''), SN, 0.6, 0.6, 'wm-shine'),
-  ]
+  const k = kit('playground')
+  const C1 = col('c1', '#E8433A'), C2 = col('c2', '#2F7FD8'), C3 = col('c3', '#F5C431'), C4 = col('c4', '#3FAE5A')
+  k.ground(12.3, 21.3, 10.4, 1.25)
+  // posts and ladder rungs
+  for (const x of [4.6, 10.6]) k.rod(`M${q(x, 6.5)}L${q(x, 20.4)}`, C2, 1.5, { off: 0.3 })
+  for (const y of [14, 17.2]) k.rod(`M${q(5.2, y)}L${q(10, y)}`, C2, 1.1, { off: 0.25 })
+  // slide: a thick red chute from the platform down and out to the right, with its leg
+  k.rod('M19.6 17.4L19.6 20.4', C2, 1.2, { off: 0.25 })
+  const CH = 'M10.8 10.4C14.2 10.4 14.8 17.3 18.2 17.6L21.4 17.6'
+  k.line(mv(CH, 0.2, 0.9), C1, 2.6)
+  k.line(mv(CH, 0.2, 0.9), SH, 2.6, 0.35)
+  k.line(CH, C1, 2.6)
+  k.line(mv(CH, 0, -0.35), SN, 1, 0.45, 'wm-shine')
+  // platform
+  k.slab(rr(3, 9.6, 9.4, 2.4, 0.9), C3, { dx: 0.2, dy: 0.8 })
+  k.lit('M4 10.3L11.4 10.3', 0.7, 0.5)
+  // roof
+  k.slab(rpoly([[7.6, 2.4], [12.6, 6.8], [2.6, 6.8]], [0.9, 0.9, 0.9]), C4, { dx: 0.2, dy: 0.7 })
+  k.lit('M3.9 6.2L7.3 3.2', 0.7, 0.55)
+  return k.nodes()
 }
