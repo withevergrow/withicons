@@ -1,4 +1,4 @@
-// forge/hand/soft3d/cable.mjs: a fat puffy cord in an S between two chunky plugs (one pointing up, one down) with gold prongs and coloured collars.
+// forge/hand/soft3d/cable.mjs: two chunky white plug heads (one up, one down) with clear metal prongs, joined by a smooth blue cable in one S curve.
 const N = 'cable'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
@@ -35,18 +35,18 @@ const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14, dx, dy) => [P(wall(d, dx, 
   ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
 // a puffy tube along a centre line: wall, body, light
 const tube = (d, c, w, cls = 'wm-k') => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(1), w, 1, cls)]
-const CORD = v('c1', '#4C8DF0'), PLUG = v('c2', '#EEF1F5'), PIN = v('c3', '#E9B43A')
+const CORD = v('c1', '#4C8DF0'), PLUG = v('c2', '#F3F5F8'), PIN = v('c3', '#C3CAD6')
 const plug = (x, y, up) => {
-  const py = up ? y - 2.6 : y + 6.6
+  const py = up ? y - 3 : y + 7
   return [
-    ...solid(rr(x + 0.9, py, 1.1, 2.6, 0.5), PIN, 'wm-a', 1, 0, 0.2, 0.3), ...solid(rr(x + 3, py, 1.1, 2.6, 0.5), PIN, 'wm-a', 1, 0, 0.2, 0.3),
-    ...solid(rr(x, y, 5, 6.6, 1.8), PLUG, 'wm-a', 0, 0.22),
-    ...solid(rr(x - 0.3, up ? y + 4.2 : y + 0.2, 5.6, 2.2, 1.1), CORD, 'wm-a', 1, 0.12),
-    S(`M${x + 1} ${up ? y + 1.2 : y + 3}V${up ? y + 3 : y + 5}`, SN, 0.6, 0.8, 'wm-shine')]
+    ...solid(rr(x + 1.1, py, 1.3, 3, 0.55), PIN, 'wm-a', 2, 0.3, 0.2, 0.3), ...solid(rr(x + 3.6, py, 1.3, 3, 0.55), PIN, 'wm-a', 2, 0.3, 0.2, 0.3),
+    ...solid(rr(x, y, 6, 7, 2), PLUG, 'wm-a', 0, 0.3),
+    ...solid(up ? rr(x + 1.6, y + 6.4, 2.8, 1.8, 0.8) : rr(x + 1.6, y - 1.2, 2.8, 1.8, 0.8), CORD, 'wm-a', 0, 0.12),
+    S(`M${x + 1.2} ${y + 1.6}V${y + 4.4}`, SN, 0.7, 0.85, 'wm-shine')]
 }
 export default function render() {
-  return [['defs', {}, GR()], ...ground(12, 22, 9.4, 0.85),
-    ...tube('M6.5 10C6.5 19.5 17.5 4.5 17.5 14', CORD, 3.3),
-    S('M6 12.4C6.6 15.4 8.6 15.4 10.4 13.6', SN, 0.6, 0.55, 'wm-shine'),
-    ...plug(4, 4.4, true), ...plug(15, 12.8, false)]
+  return [['defs', {}, GR()], ...ground(12, 22.2, 9.6, 0.8),
+    ...tube('M6 13C6 19 12 19 12 13.2C12 7.4 18 7.4 18 11.8', CORD, 2.4),
+    S('M6.6 15.2C7.4 17 9.2 17.2 10.5 16.2', SN, 0.5, 0.55, 'wm-shine'),
+    ...plug(3, 6.2, true), ...plug(15, 11.8, false)]
 }

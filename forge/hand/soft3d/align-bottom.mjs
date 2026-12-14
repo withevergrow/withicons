@@ -1,4 +1,4 @@
-// forge/hand/soft3d/align-bottom.mjs: two puffy pill bars (tall coral, short amber) resting on a rounded baseline bar, lit from the upper left.
+// forge/hand/soft3d/align-bottom.mjs: two puffy bars (tall and short, one colour like the other align icons) standing on a darker emphasised baseline rail.
 const N = 'align-bottom'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
@@ -35,13 +35,11 @@ const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14, dx, dy) => [P(wall(d, dx, 
   ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
 // a puffy tube along a centre line: wall, body, light
 const tube = (d, c, w, cls = 'wm-k') => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(1), w, 1, cls)]
-const C1 = v('c1', '#F5A524'), C2 = v('c2', '#EE5A3C'), BASE = v('c4', '#7C8AA3')
+const C = v('c1', '#8A66DE'), RAIL = v('c3', '#4F5873')
+const bar = (x, y, w, h) => [...solid(rr(x, y, w, h, 2.4), C, 'wm-a'), S(`M${f(x + 1.4)} ${f(y + 2.3)}V${f(y + Math.max(2.5, h * 0.5))}`, SN, 0.7, 0.7, 'wm-shine')]
 export default function render() {
-  return [['defs', {}, GR()], ...ground(12, 21.9, 9.6, 0.9),
-    ...solid(rr(4.5, 2.8, 6, 15.4, 3), C2, 'wm-a'),
-    S('M6.1 5.6V14.6', SN, 0.7, 0.7, 'wm-shine'),
-    ...solid(rr(13.5, 8.6, 6, 9.6, 3), C1, 'wm-a'),
-    S('M15.1 11.4V14.8', SN, 0.7, 0.7, 'wm-shine'),
-    ...solid(rr(2.4, 18.9, 19.2, 2.4, 1.2), BASE, 'wm-k', 1),
-    S('M3.8 19.6H17', SN, 0.45, 0.6, 'wm-shine')]
+  return [['defs', {}, GR()], ...ground(12, 22.2, 9.6, 0.85),
+    ...bar(4.4, 2.6, 6.2, 17.6), ...bar(13.4, 9.4, 6.2, 10.8),
+    ...solid(rr(2, 18.8, 20, 2.8, 1.4), RAIL, 'wm-k', 0),
+    S('M3.6 19.6H12.5', SN, 0.55, 0.6, 'wm-shine')]
 }
