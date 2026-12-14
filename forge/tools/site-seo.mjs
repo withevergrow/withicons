@@ -1806,13 +1806,12 @@ ${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><
       const foot = (y = 596) => `<text x="64" y="${y}" font-family="${MONO}" font-size="20" letter-spacing="1" fill="${MUTED}">withicons.com · free · MIT · powered by <tspan fill="${GOLD}" font-weight="700">Evergrow</tspan></text>`
       const fitTitle = (t, max = 1072, base = 92) => Math.min(base, Math.floor(max / (t.length * 0.56)))
       const cards = []
-      // the home page card (default) has its own design and fonts (forge/tools/og-cards.mjs, og-kit.mjs) and renders below
+      // the home page card (default) and every icon card: own design and fonts (forge/tools/og-cards.mjs, og-kit.mjs), rendered below
       const { font: kitFont, fontKey } = await import('./og-kit.mjs')
       const { makeKit, wordmarkFrom } = await import('./og-kit.mjs')
       const { seoCards } = await import('./og-cards.mjs')
-      // the newer batches (new-50 on) get the same design on their icon pages; older icons keep the card below
-      const batchNo = Object.fromEntries((manifest.icons || []).map(e => [e.name, Number((/^new-(\d+)$/.exec(e.batch || '') || [])[1])]))
-      const NEW_CARD = new Set(ICONS.filter(i => batchNo[i.name] >= 50).map(i => i.name))
+      // every icon page card uses the same design (forge/tools/og-cards.mjs)
+      const NEW_CARD = new Set(ICONS.map(i => i.name))
       const kitCards = seoCards({ kit: await makeKit(), wordmark: wordmarkFrom(SITE), ICONS: ICONS.filter(i => NEW_CARD.has(i.name)), BY, STYLES, NS, CATS, inCat, catTitle, akaOf, lumOf, INNER,
         nested: (n, s, x, y, size, c) => nested(n, s, +x.toFixed(1), +y.toFixed(1), +size.toFixed(1), c) })
       for (const s of STYLES) cards.push([`style-${s.name}`, () => {
@@ -1833,15 +1832,6 @@ ${wordmark(64, 56, 1.25, HEX.line)}
 <text x="1136" y="96" text-anchor="end" font-family="${MONO}" font-size="20" letter-spacing="3" fill="${MUTED}">${inCat(c).length} ICONS · ${NS} STYLES</text>
 <text x="62" y="290" font-family="${SANS}" font-weight="900" font-size="${fitTitle(T, 1072, 100)}" letter-spacing="-3" fill="${INK}">${xmlEsc(T)}</text>
 ${row}${foot()}</svg>`
-      }])
-      for (const i of ICONS.filter(j => !NEW_CARD.has(j.name))) cards.push([i.name, () => {
-        const T = `${i.title} icon`, aka = akaOf(i).slice(0, 4).join(' · ')
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg()}
-${wordmark(64, 48, 1.1, HEX.line)}
-<text x="1136" y="88" text-anchor="end" font-family="${MONO}" font-size="20" letter-spacing="3" fill="${MUTED}">${xmlEsc(i.category.toUpperCase())} · FREE · SVG &amp; PNG</text>
-<text x="62" y="236" font-family="${SANS}" font-weight="900" font-size="${fitTitle(T, 1072, 96)}" letter-spacing="-3" fill="${INK}">${xmlEsc(T)}</text>
-${aka ? `<text x="66" y="292" font-family="${SANS}" font-size="28" fill="${MUTED}">also: ${xmlEsc(aka)}</text>` : ''}
-${tiles(i.name, 64, NS > 8 ? 318 : 340)}${foot(604)}</svg>`
       }])
       fs.mkdirSync(path.join(SITE, 'og'), { recursive: true })
       const keep = new Set(), jobs = []

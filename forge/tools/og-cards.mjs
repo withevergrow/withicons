@@ -1,6 +1,5 @@
 // forge/tools/og-cards.mjs: the home page's Open Graph card (site/og/default.png, 1200x630), drawn as SVG and rendered by
-// site-seo.mjs, and the same design for the icon pages of the newer batches (the other icon, style and category cards are
-// still drawn in site-seo.mjs).
+// site-seo.mjs, and the same design for every icon page (the style and category cards are still drawn in site-seo.mjs).
 //
 // One layout for every card: a text column on the left (wordmark, label, fitted title, details) and an artwork panel on
 // the right (a hero tile plus a grid of tiles). The column is 520px wide and every line in it is measured (og-kit.mjs),
@@ -93,7 +92,7 @@ export function seoCards(d) {
     return svgOpen() + column({ title: 'Free icons for slides, docs & sites', max: 76, maxLines: 2, underline: true, sub: `${nIcons} icons · ${NS} styles · click to copy`, chips: ['SVG', 'PNG', 'REACT', 'FIGMA', 'MIT'] }) +
       mosaic(items, 'SOFT 3D') + foot() + '</svg>'
   }])
-  // icon pages of the newer batches (newCard() in site-seo.mjs picks them); older icons keep their original card
+  // one card per icon page
   for (const i of ICONS) cards.push([i.name, () => {
     const hs = heroStyle(i.name), mix = mixFor(i.name, hs)
     const aka = akaOf(i)
