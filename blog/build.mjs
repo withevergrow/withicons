@@ -95,7 +95,10 @@ const ORDER = ['best-free-icon-libraries', 'with-icons-vs-font-awesome', 'with-i
   'free-icon-in-logo', 'sell-products-with-free-icons', 'icon-button-size-and-labels', 'svg-sprites', 'svg-icons-in-css', 'icon-inside-input-field',
   'canva-transparent-png', 'instagram-highlight-covers', 'custom-emoji-and-stickers', 'icons-in-excel-and-google-sheets', 'change-folder-icon-mac-windows',
   'icon-resolution-for-print', 'emoji-vs-icons', 'how-to-design-an-icon', 'animate-svg-icons', 'optimize-svg-icons-svgo', 'migrate-icon-font-to-svg',
-  'visual-schedule-icons']
+  'visual-schedule-icons',
+  // 2026-12-18 round 3: "X icons" searches (blog/STRATEGY.md section 8)
+  'free-icon-pack', 'icon-meanings', 'user-icons', 'menu-icons', 'arrow-icons', 'business-icons', 'shopping-icons',
+  'weather-icons', 'medical-icons', 'education-icons']
 const FEATURED = 'best-free-icon-libraries' // the index hero story, whatever the dates
 const rank = s => (ORDER.indexOf(s) + 1 || 999)
 posts.sort((a, b) => b.date.localeCompare(a.date) || rank(a.slug) - rank(b.slug) || a.slug.localeCompare(b.slug))

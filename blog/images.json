@@ -1518,5 +1518,65 @@
   "alt": "A laminated First and Then board on a wooden table, with a kawaii pencil card labelled Writing under First, an arrow, a kawaii playground card labelled Playtime under Then, hook-and-loop dots showing, and a finished envelope with a check mark beside the board",
   "license": "with icons artwork (MIT)",
   "designed": true
+ },
+ "h-weather-icons": {
+  "alt": "Artwork of a soft blue sky with a large 3D sun and cloud, and a frosted forecast widget showing a partly cloudy icon at 19 degrees and an hourly strip from sunny spells to showers to a clear night",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-user-icons": {
+  "alt": "Artwork of an app window with an account button in its header and an open account menu showing a chosen avatar, initials and a neutral user placeholder, with user, add-user and team icon tiles floating beside it",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-shopping-icons": {
+  "alt": "Artwork of three large cards showing a shopping cart with a count badge of 3, a shopping bag and a shopping basket, with a sale tag, a heart and a delivery truck floating around them",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-free-icon-pack": {
+  "alt": "Artwork of an open cardboard box with with icons tiles in several styles popping out of it, an SVG tag and a PNG tag hanging from its side and an MIT badge on the front",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-arrow-icons": {
+  "alt": "Artwork: big tiles of an arrow, a chevron and a triangle with hand-written labels, surrounded by a dropdown field with a down chevron, a pagination bar, an external link chip and undo and redo buttons",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-menu-icons": {
+  "alt": "Artwork: a hamburger menu tile turning into a close X tile, beside an app card with a labelled Menu button and list rows with vertical three-dot menus, one open showing Edit, Share and Delete",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-business-icons": {
+  "alt": "Artwork of a results slide in a white window with three stat cards for revenue, clients and target over a rising bar chart, a big teal 3D growth arrow at its corner, and 3D target, handshake and briefcase icons floating on a blue background",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-education-icons": {
+  "alt": "Artwork of a green chalkboard titled Today with five sticker-style subject cards for reading, maths, science, art and music, an apple on its wooden ledge, and cute graduation cap, backpack and pencil icons floating beside it",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-business-icons-stat-cards": {
+  "alt": "A slide with four white stat cards in a row, each with a violet icon in a soft circle, a big number and a short label: +40% revenue, 12 new clients, 96% on target and Q3 launch",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-education-icons-worksheet": {
+  "alt": "A printed science worksheet with a microscope icon in the header, the title Science: Plants, Name and Date lines, three questions each marked with a small pencil, book or lightbulb icon and answer lines, and a cute star sticker in the corner",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-medical-icons": {
+  "alt": "Artwork of a calm teal background with floating 3D stethoscope, pill, tooth, syringe and heart pulse icons around a green plus tile, and a white clinic app card confirming an appointment on Tuesday at 10:30",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-icon-meanings": {
+  "alt": "Artwork of an open dictionary whose entries are with icons: menu, more, settings, search and alerts on the left page, share (highlighted), save, hidden, power and delete on the right, with a large question mark icon, a heart and a star floating beside it",
+  "license": "with icons artwork (MIT)",
+  "designed": true
  }
 }
