@@ -123,7 +123,39 @@ export async function makeKit() {
     }
     return out
   }
-  return { measure, fit, clip, fitList, text, title, pill, pills }
+  // Everything on a finished card that touches something it should not: [] when the card is clean. Boxes are the real ink
+  // boxes (resvg), for every line of text, tile, pill, icon and the wordmark. Rules: text stays inside the canvas margin,
+  // two texts never touch, and a text is either wholly inside a tile / pill or clear of it and of every icon.
+  const inkMemo = new Map()
+  const ink = el => {
+    if (!inkMemo.has(el)) {
+      const b = new Resvg(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${el}</svg>`, { font }).getBBox()
+      inkMemo.set(el, b ? [b.x, b.y, b.x + b.width, b.y + b.height] : null)
+    }
+    return inkMemo.get(el)
+  }
+  function overlaps(svg) {
+    const num = (el, a) => +((el.match(new RegExp(`\\s${a}="(-?[\\d.]+)"`)) || [])[1] || 0)
+    const box = el => [num(el, 'x'), num(el, 'y'), num(el, 'x') + num(el, 'width'), num(el, 'y') + num(el, 'height')]
+    let body = svg.slice(svg.indexOf('>') + 1, svg.lastIndexOf('</svg>')).replace(/<defs>[\s\S]*?<\/defs>/, '')
+    const icons = [...body.matchAll(/<svg\b[^>]*>/g)].map(m => box(m[0]))
+    body = body.replace(/<svg\b[\s\S]*?<\/svg>/g, '')
+    const texts = [...body.matchAll(/<text\b[\s\S]*?<\/text>/g)].map(m => ({ t: m[0].replace(/<[^>]+>/g, ''), b: ink(m[0]) })).filter(x => x.b)
+    const mark = body.match(/<g transform="translate\([^>]*>[\s\S]*<\/g>(?=<|$)/)
+    if (mark) texts.push({ t: '(wordmark)', b: ink(mark[0].replace(/<text\b[\s\S]*?<\/text>|<rect\b[^>]*>/g, '')) })
+    const rects = [...body.matchAll(/<rect\b[^>]*>/g)].filter(m => !/filter=/.test(m[0])).map(m => box(m[0])).filter(b => b[2] - b[0] < W)
+    const hit = (a, b, gap = 0) => a[0] < b[2] + gap && b[0] < a[2] + gap && a[1] < b[3] + gap && b[1] < a[3] + gap
+    const inside = (a, b) => a[0] >= b[0] && a[1] >= b[1] && a[2] <= b[2] && a[3] <= b[3]
+    const out = []
+    texts.forEach(({ t, b }, i) => {
+      if (b[0] < M - 8 || b[2] > W - M + 8 || b[1] < 24 || b[3] > H - 24) out.push(`"${t}" leaves the margin`)
+      texts.slice(i + 1).forEach(o => { if (hit(b, o.b, 2)) out.push(`"${t}" touches "${o.t}"`) })
+      for (const r of rects) if (hit(b, r) && !inside(b, r)) out.push(`"${t}" crosses a tile edge`)
+      for (const r of icons) if (hit(b, r)) out.push(`"${t}" touches an icon`)
+    })
+    return out
+  }
+  return { measure, fit, clip, fitList, text, title, pill, pills, overlaps }
 }
 
 // the outlined wordmark ("with" / "icons" / "powered by evergrow") from site/brand/logo.svg, hand font baked in.

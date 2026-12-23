@@ -70,7 +70,7 @@ canonical class added with a console hint. Without JavaScript, link the same fil
 
 One file per style (`with-line.css`, `with-solid.css`, `with-duo.css`, `with-gloss.css`, `with-engrave.css`, `with-blueprint.css`, `with-sketch.css`, `with-glass.css`, `with-kawaii.css`, `with-sticker.css`, `with-pixel.css`, `with-retro.css`, `with-luxe.css`, `with-bauhaus.css`, `with-skeuo.css`, `with-anime.css`, `with-gothic.css`, `with-pastel.css`, `with-coquette.css`, `with-plush.css`, `with-clay.css`, `with-bento.css`, `with-suite.css`, `with-dock.css`, `with-liquid.css`, `with-chrome.css`, `with-soft3d.css`, `with-brutal.css`, `with-utsav.css`, `with-rangoli.css`, `with-halloween.css`, `with-christmas.css`, `with-lunar.css`, `with-valentine.css`), each holding all 1200 icons
 (see the sizes below: the default `with-line.css` is 78 KB gzipped, the richest styles several hundred KB).
-`with-all.css` imports every style file: 178.9 MB (32.6 MB gzipped) in 34 requests,
+`with-all.css` imports every style file: 176.2 MB (31.6 MB gzipped) in 34 requests,
 so keep it for prototypes and offline tools, never for a production page:
 
 ```html
@@ -121,7 +121,7 @@ Use the JS runtime for live CSS variables and stroke width.
 | `with-dock.css` | 7.4 MB | 906 KB |
 | `with-liquid.css` | 17.7 MB | 2.4 MB |
 | `with-chrome.css` | 8.1 MB | 2.0 MB |
-| `with-soft3d.css` | 10.3 MB | 1.8 MB |
+| `with-soft3d.css` | 7.6 MB | 840 KB |
 | `with-brutal.css` | 3.6 MB | 765 KB |
 | `with-utsav.css` | 4.0 MB | 822 KB |
 | `with-rangoli.css` | 3.1 MB | 674 KB |
@@ -129,7 +129,7 @@ Use the JS runtime for live CSS variables and stroke width.
 | `with-christmas.css` | 5.4 MB | 896 KB |
 | `with-lunar.css` | 2.8 MB | 575 KB |
 | `with-valentine.css` | 4.8 MB | 818 KB |
-| `with-all.css` (imports every style file) | 178.9 MB | 32.6 MB |
+| `with-all.css` (imports every style file) | 176.2 MB | 31.6 MB |
 | `with-base.css` | 2 KB | 1 KB |
 | `with-icons.js` | 33 KB | 12 KB |
 | `with-loader.js` | 24 KB | 10 KB |

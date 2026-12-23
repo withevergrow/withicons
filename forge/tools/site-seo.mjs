@@ -1774,79 +1774,29 @@ ${urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${u.lastmod}</lastmod><
     if (Resvg) {
       const OGC_FILE = path.join(CACHE_DIR, 'og-cache.json')
       const ogc = (!FORCE && readJSON(OGC_FILE)) || {}
-      const FONT_DIRS = ['C:/Windows/Fonts', '/usr/share/fonts', '/usr/share/fonts/truetype/dejavu', '/System/Library/Fonts', '/Library/Fonts']
-      const want = ['seguibl.ttf', 'segoeuib.ttf', 'segoeui.ttf', 'seguisb.ttf', 'consola.ttf', 'consolab.ttf', 'DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'DejaVuSansMono.ttf']
-      const fontFiles = FONT_DIRS.flatMap(d => want.map(f => path.join(d, f))).filter(f => fs.existsSync(f))
-      const fontOpt = fontFiles.length >= 2 ? { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Segoe UI' } : { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }
-      const SANS = "'Segoe UI', 'DejaVu Sans', Arial, sans-serif", MONO = "Consolas, 'DejaVu Sans Mono', monospace"
-      const PAPER = '#FBF8F3', INK = '#111318', MUTED = '#5F6573', SUN = '#FFD23F', GOLD = '#B8965A'
       const colorize = (m, c) => resolveVars(m).replace(/currentColor/g, c)
       const nested = (n, s, x, y, size, c) => {
         const root = { ...STYLE[s].root }
         return `<svg${attrs({ x, y, width: size, height: size, viewBox: '0 0 24 24', overflow: 'visible' })}><g${attrs(Object.fromEntries(Object.entries(root).map(([k, v]) => [k, typeof v === 'string' ? colorize(v, c) : v])))}>${colorize(uniqIds(INNER(n)[s]), c)}</g></svg>`
       }
-      const xmlEsc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      // wordmark: the outlined "with" / "icons" / "powered by evergrow" groups from site/brand/logo.svg (hand font baked in)
-      const logoSrc = fs.existsSync(path.join(SITE, 'brand', 'logo.svg')) ? fs.readFileSync(path.join(SITE, 'brand', 'logo.svg'), 'utf8') : ''
-      const groups = [...logoSrc.matchAll(/<g transform="([^"]+)" fill="(#[0-9A-Fa-f]{3,6})">([\s\S]*?)<\/g>/g)].map(m => ({ tr: m[1], fill: m[2], body: m[3] }))
-      const wordmark = (x, y, scale, withC, iconsC = INK, byC = MUTED) => {
-        if (groups.length >= 3) {
-          const [w, ic, by] = groups
-          return `<g transform="translate(${x} ${y}) scale(${scale}) translate(-74 -14)"><g transform="${w.tr}" fill="${withC}">${w.body}</g><g transform="${ic.tr}" fill="${iconsC}">${ic.body}</g><g transform="${by.tr}" fill="${byC}">${by.body}</g></g>`
-        }
-        return `<text x="${x}" y="${y + 52 * scale}" font-family="${SANS}" font-weight="900" font-size="${50 * scale}" fill="${iconsC}"><tspan fill="${withC}" font-style="italic">with</tspan>icons</text>`
-      }
-      const bg = (c = PAPER) => `<rect width="1200" height="630" fill="${c}"/>`
-      // one row when it fits (7 styles), otherwise two rows filling the same 1072px band
-      const tiles = (n, x0, y0) => {
-        const own = STYLES.filter(s => INNER(n)[s.name]), cols = own.length <= 8 ? own.length : Math.ceil(own.length / 2), rows = Math.ceil(own.length / cols)
-        const gap = rows > 1 ? 14 : 15.3, w = (1072 - (cols - 1) * gap) / cols, h = rows > 1 ? 112 : w + 34, ic = rows > 1 ? 56 : w * .56
-        return own.map((s, k) => { const x = x0 + (k % cols) * (w + gap), y = y0 + Math.floor(k / cols) * (h + 12); const ink = lumOf(s.hex) > 0.55 ? '#111318' : '#FFFFFF'; return `<rect x="${x.toFixed(1)}" y="${y}" width="${w.toFixed(1)}" height="${h.toFixed(1)}" rx="${rows > 1 ? 24 : 30}" fill="${s.hex}"/>${nested(n, s.name, x + (w - ic) / 2, y + (rows > 1 ? 14 : w * .16), ic, ink)}<text x="${(x + w / 2).toFixed(1)}" y="${(y + h - (rows > 1 ? 14 : 20)).toFixed(1)}" text-anchor="middle" font-family="${MONO}" font-weight="700" font-size="${rows > 1 ? 13 : 16}" letter-spacing="${rows > 1 ? 1.5 : 2}" fill="${ink}">${s.name.toUpperCase()}</text>` }).join('')
-      }
-      const foot = (y = 596) => `<text x="64" y="${y}" font-family="${MONO}" font-size="20" letter-spacing="1" fill="${MUTED}">withicons.com · free · MIT · powered by <tspan fill="${GOLD}" font-weight="700">Evergrow</tspan></text>`
-      const fitTitle = (t, max = 1072, base = 92) => Math.min(base, Math.floor(max / (t.length * 0.56)))
-      const cards = []
-      // the home page card (default) and every icon card: own design and fonts (forge/tools/og-cards.mjs, og-kit.mjs), rendered below
+      // the home page card (default) and every icon, style and category card: one design and fonts (forge/tools/og-cards.mjs, og-kit.mjs), rendered below
       const { font: kitFont, fontKey } = await import('./og-kit.mjs')
       const { makeKit, wordmarkFrom } = await import('./og-kit.mjs')
       const { seoCards } = await import('./og-cards.mjs')
       // every icon page card uses the same design (forge/tools/og-cards.mjs)
       const NEW_CARD = new Set(ICONS.map(i => i.name))
-      const kitCards = seoCards({ kit: await makeKit(), wordmark: wordmarkFrom(SITE), ICONS: ICONS.filter(i => NEW_CARD.has(i.name)), BY, STYLES, NS, CATS, inCat, catTitle, akaOf, lumOf, INNER,
+      const kit = await makeKit(), clash = []
+      const kitCards = seoCards({ kit, wordmark: wordmarkFrom(SITE), ICONS: ICONS.filter(i => NEW_CARD.has(i.name)), BY, STYLES, NS, CATS, inCat, catTitle, akaOf, lumOf, INNER,
         nested: (n, s, x, y, size, c) => nested(n, s, +x.toFixed(1), +y.toFixed(1), +size.toFixed(1), c) })
-      for (const s of STYLES) cards.push([`style-${s.name}`, () => {
-        const pick = SHOWCASE.slice(0, 12)
-        const grid = pick.map((n, k) => { const cx = 640 + (k % 4) * 128, cy = 70 + Math.floor(k / 4) * 128; return `<rect x="${cx}" y="${cy}" width="112" height="112" rx="30" fill="#FFFFFF" fill-opacity=".14"/>${nested(n, s.name, cx + 24, cy + 24, 64, '#FFFFFF')}` }).join('')
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg(s.hex)}
-${wordmark(64, 56, 1.25, '#FFFFFF', '#FFFFFF', '#FFFFFF')}
-<text x="62" y="320" font-family="${SANS}" font-weight="900" font-size="96" letter-spacing="-3" fill="#FFFFFF">${xmlEsc(s.title)}</text>
-<text x="66" y="380" font-family="${SANS}" font-weight="700" font-size="36" fill="#FFFFFF" fill-opacity=".9">${ICONS.length} free icons · ${xmlEsc(s.groupTitle.toLowerCase())} style</text>
-<text x="64" y="590" font-family="${MONO}" font-size="20" letter-spacing="1" fill="#FFFFFF" fill-opacity=".85">withicons.com · free · MIT · powered by Evergrow</text>
-${grid}</svg>`
-      }])
-      for (const c of CATS) cards.push([`cat-${c}`, () => {
-        const items = inCat(c).slice(0, 8), T = `${catTitle(c)} icons`
-        const row = items.map((j, k) => { const s = STYLES[k % NS], x = 64 + k * 136; return `<rect x="${x}" y="380" width="120" height="120" rx="30" fill="${s.hex}"/>${nested(j.name, s.name, x + 28, 408, 64, '#FFFFFF')}` }).join('')
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${bg()}
-${wordmark(64, 56, 1.25, HEX.line)}
-<text x="1136" y="96" text-anchor="end" font-family="${MONO}" font-size="20" letter-spacing="3" fill="${MUTED}">${inCat(c).length} ICONS · ${NS} STYLES</text>
-<text x="62" y="290" font-family="${SANS}" font-weight="900" font-size="${fitTitle(T, 1072, 100)}" letter-spacing="-3" fill="${INK}">${xmlEsc(T)}</text>
-${row}${foot()}</svg>`
-      }])
       fs.mkdirSync(path.join(SITE, 'og'), { recursive: true })
-      const keep = new Set(), jobs = []
-      for (const [key, make] of cards) {
-        const svg = make(), h = sha('png8-v3/' + svg + JSON.stringify(fontOpt.fontFiles || 'sys')), f = path.join(SITE, 'og', `${key}.png`)
-        keep.add(`${key}.png`)
-        if (ogc[key] !== h || !fs.existsSync(f)) { jobs.push({ svg, file: f }); ogc[key] = h }
-      }
-      const kitJobs = []
+      const keep = new Set(), kitJobs = []
       for (const [key, make] of kitCards) {
         const svg = make(), h = sha('png8-kit-v1/' + svg + fontKey), f = path.join(SITE, 'og', `${key}.png`)
         keep.add(`${key}.png`)
-        if (ogc[key] !== h || !fs.existsSync(f)) { kitJobs.push({ svg, file: f }); ogc[key] = h }
+        if (ogc[key] !== h || !fs.existsSync(f)) { kitJobs.push({ svg, file: f }); ogc[key] = h; clash.push(...kit.overlaps(svg).map(x => `${key}: ${x}`)) }
       }
-      for (const [list, font] of [[jobs, fontOpt], [kitJobs, kitFont]]) if (list.length) {
+      if (clash.length) throw new Error(`site-seo: overlaps on ${clash.length} Open Graph cards\n  ${clash.slice(0, 40).join('\n  ')}`)
+      for (const [list, font] of [[kitJobs, kitFont]]) if (list.length) {
         const threads = Math.max(1, Math.min(8, (os.cpus()?.length || 2) - 1, Math.ceil(list.length / 8)))
         await Promise.all(Array.from({ length: threads }, (_, k) => list.filter((_, i) => i % threads === k)).map(sl => new Promise((ok, fail) => {
           const w = new Worker(SELF, { workerData: { withSeoOg: true, jobs: sl, font } })

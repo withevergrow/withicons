@@ -11,10 +11,10 @@
 
 From a CDN the page downloads only what it shows: `cdn.js` (29 KB, 10 KB gzip) plus one small file per icon
 and style it renders (`dist/icons/<style>/<name>.js`). A `line` icon is typically 274 bytes (162 gzip);
-a `soft3d` icon, the richest style, about 9.2 KB (2.1 KB gzip). Five `line` icons cost about
+a `clay` icon, the richest style, about 8.1 KB (2.0 KB gzip). Five `line` icons cost about
 11 KB gzipped in all. The URLs are versioned, so the CDN and the browser cache them for good.
 `dist/index.js` works from a CDN too (it switches to the same per-icon files when it is served from one) but also carries
-the bundler chunk table (210 KB, 23 KB gzip).
+the bundler chunk table (206 KB, 23 KB gzip).
 
 Or with a bundler:
 
@@ -54,8 +54,8 @@ Unknown names render nothing and log one console warning with the nearest matche
 | import | what | size |
 |---|---|---|
 | `@withicons/web/cdn` (`dist/cdn.js`) | element; every icon loads its own file (`dist/icons/<style>/<name>.js`). For `<script type="module">` from a CDN or a self-hosted copy of `dist/` | 29 KB (10 KB gzip) + ~162 bytes gzip per `line` icon shown |
-| `@withicons/web` (`dist/index.js`) | element + lazy per-style chunks (`dist/data/<style>.js`); per-icon files when served unbundled from a CDN | 210 KB (23 KB gzip) + one chunk per style used: `line` 349 KB (73 KB gzip), the largest 349 KB (73 KB gzip); a heavy style loads one small shard per icon used (~40 KB, at most 109 KB / 34 KB gzip) |
-| `@withicons/web/full` (`dist/full.js`) | every style registered up front (static imports of the chunks), adds sync `svg(name, opts)` | every icon of every style: ~158 MB (32 MB gzip). For scripts and tools, never for a web page |
+| `@withicons/web` (`dist/index.js`) | element + lazy per-style chunks (`dist/data/<style>.js`); per-icon files when served unbundled from a CDN | 206 KB (23 KB gzip) + one chunk per style used: `line` 349 KB (73 KB gzip), the largest 349 KB (73 KB gzip); a heavy style loads one small shard per icon used (~40 KB, at most 131 KB / 34 KB gzip) |
+| `@withicons/web/full` (`dist/full.js`) | every style registered up front (static imports of the chunks), adds sync `svg(name, opts)` | every icon of every style: ~156 MB (31 MB gzip). For scripts and tools, never for a web page |
 
 A style's chunk loads once, the first time an icon of that style renders. The heavy styles (`solid`, `duo`, `gloss`, `engrave`, `blueprint`, `sketch`, `glass`, `kawaii`, `sticker`, `pixel`, `retro`, `luxe`, `bauhaus`, `skeuo`, `anime`, `gothic`, `pastel`, `coquette`, `plush`, `clay`, `bento`, `suite`, `dock`, `liquid`, `chrome`, `soft3d`, `brutal`, `utsav`, `rangoli`, `halloween`, `christmas`, `lunar`, `valentine`)
 are split into shards of a few icons each (`dist/data/<style>/<n>.js`): an icon loads only its own shard, so one `luxe`
@@ -110,7 +110,7 @@ so you can re-theme a page, a section or one icon without touching the SVG:
 | `dock` | `--with-dock-accent` #FF3B30, `--with-dock-c1` #2F7DF6, `--with-dock-c2` #FFD166, `--with-dock-c3` #FFD23F, `--with-dock-c4` #D5F4EF, `--with-dock-ink` #14182B, `--with-dock-shadow` #118237, `--with-dock-shine` #FFFFFF, `--with-dock-tint` #DCE8FF |
 | `liquid` | `--with-liquid-accent` #FF5F8F, `--with-liquid-c1` #4A9DFF, `--with-liquid-c2` #A77BFF, `--with-liquid-c3` #1C3F9E, `--with-liquid-c4` #FF7EC1, `--with-liquid-edge` #B9E6FF, `--with-liquid-ink` #2A1414, `--with-liquid-shadow` #0C1A3A, `--with-liquid-shine` #FFFFFF, `--with-liquid-tint` #EAF6FF |
 | `chrome` | `--with-chrome-accent` #FF3E9E, `--with-chrome-c1` #8794AA, `--with-chrome-c2` #5E6A82, `--with-chrome-c3` #3E4556, `--with-chrome-c4` #CDB9A4, `--with-chrome-edge` #F4F7FC, `--with-chrome-ink` #10131B, `--with-chrome-shadow` #1A1E2A, `--with-chrome-shine` #FFFFFF, `--with-chrome-tint` #DCE5F2 |
-| `soft3d` | `--with-soft3d-accent` #FF6A4D, `--with-soft3d-c1` #3D7EE0, `--with-soft3d-c2` #EEF1F5, `--with-soft3d-c3` #3A404C, `--with-soft3d-c4` #BFC7D2, `--with-soft3d-edge` #FFF8EE, `--with-soft3d-ink` #2B2F3A, `--with-soft3d-shadow` #1D2130, `--with-soft3d-shine` #FFFFFF, `--with-soft3d-tint` #A9D8F2 |
+| `soft3d` | `--with-soft3d-accent` #E8392E, `--with-soft3d-c1` #8A66DE, `--with-soft3d-c2` #FF8A4C, `--with-soft3d-c3` #3A404C, `--with-soft3d-c4` #BFC7D2, `--with-soft3d-edge` #FFFFFF, `--with-soft3d-ink` #2B2F3A, `--with-soft3d-shadow` #1D2130, `--with-soft3d-shine` #FFFFFF, `--with-soft3d-tint` #FFF7E6 |
 | `brutal` | `--with-brutal-accent` #FF8A3D, `--with-brutal-c1` #FFD23F, `--with-brutal-c2` #FF6BA8, `--with-brutal-c3` #4D7CFE, `--with-brutal-c4` #3DDC97, `--with-brutal-ink` #16130F, `--with-brutal-shine` #FFFDF5, `--with-brutal-tint` #DDB89C |
 | `utsav` | `--with-utsav-accent` #D4A017, `--with-utsav-c1` #F59E0B, `--with-utsav-c2` #F97316, `--with-utsav-c3` #E11D74, `--with-utsav-c4` #0F766E, `--with-utsav-edge` #F4C95D, `--with-utsav-ink` #3B0A45, `--with-utsav-shadow` #5E3518, `--with-utsav-shine` #FFF4DC, `--with-utsav-tint` #E8B48C |
 | `rangoli` | `--with-rangoli-accent` #FFC21A, `--with-rangoli-c1` #FFB21F, `--with-rangoli-c2` #F2462C, `--with-rangoli-c3` #E81F7A, `--with-rangoli-c4` #7B2FE0, `--with-rangoli-edge` #FFE9AE, `--with-rangoli-ink` #2B1660, `--with-rangoli-shadow` #5A1240, `--with-rangoli-shine` #FFFFFF, `--with-rangoli-tint` #FFF3D8 |

@@ -8,6 +8,7 @@
 //   node blog/tools/hero-art.mjs --only=slug,slug --preview   look first: .preview/heroes/<slug>.jpg (+ -og.jpg, m-*.jpg)
 //   node blog/tools/hero-art.mjs --only=slug --preview --guides    the same with the crop / reserved zones drawn on
 //   node blog/tools/hero-art.mjs [--only=...]                   final files + images.json (one writer at a time)
+//   node blog/tools/hero-art.mjs --og [--only=...] [--preview]  only the social cards (h-<slug>-og.jpg)
 //
 // Needs Google Chrome (puppeteer-core drives it). Spec format and safe zones: blog/tools/hero-kit.mjs.
 import fs from 'fs'
@@ -26,7 +27,7 @@ const IMAGES = path.join(BLOG, 'images')
 const REGISTRY = path.join(BLOG, 'images.json')
 const args = process.argv.slice(2)
 const ONLY = (args.find(a => a.startsWith('--only=')) || '').slice(7).split(',').filter(Boolean)
-const PREV = args.includes('--preview'), GUIDES = args.includes('--guides')
+const PREV = args.includes('--preview'), GUIDES = args.includes('--guides'), OG = args.includes('--og')
 const CHROME = process.env.CHROME || ['C:/Program Files/Google/Chrome/Application/chrome.exe', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', '/usr/bin/google-chrome'].find(p => fs.existsSync(p))
 const CATS = { comparisons: 'Comparison', guides: 'Guide', basics: 'Design basics', code: 'Icons in code', ai: 'AI & tools' }
 const CAT_STYLE = { comparisons: 'line', guides: 'solid', basics: 'duo', code: 'blueprint', ai: 'gloss' }
@@ -74,19 +75,38 @@ function guides() {
 <div style="${z}top:0;bottom:0;left:0;width:135px;background:rgba(0,0,255,.2)"></div><div style="${z}top:0;bottom:0;right:0;width:135px;background:rgba(0,0,255,.2)"></div>
 <div style="${z}left:0;bottom:0;width:700px;height:400px;background:repeating-linear-gradient(45deg,rgba(255,200,0,.35) 0 14px,transparent 14px 28px)"></div>`
 }
-// social card: the hero scaled to 1200 wide (y 80..920 of the stage shows), plus a title card in the reserved corner
+// social card: the title in its own column on the left, the artwork beside it (its safe area, x 135..1465 and y 80..920 of
+// the stage), so no text ever sits on the picture. checkOg() measures the finished card and refuses any overlap.
+const ART = { x: 436, y: 90, w: 720, h: 450 }
 function ogPage(spec, post) {
-  const st = CAT_STYLE[post.category] || 'line', col = C[st]
+  const st = CAT_STYLE[post.category] || 'line', col = C[st], k = ART.w / 1330
   const title = esc(post.ogTitle || post.cardTitle || post.title)
-  return page(spec, `<div style="position:absolute;left:0;top:-60px;width:1600px;height:1000px;transform:scale(.75);transform-origin:0 0">${stage(spec)}</div>
-<div class="og-card"><span class="og-eyebrow" style="color:${col.text}"><i style="background:${col.c}"></i>${CATS[post.category] || 'Journal'}</span><strong>${title}</strong><span class="og-brand"><img src="${url(path.join(ROOT, 'site', 'brand', 'logo.svg'))}" alt="">Journal</span></div>`, 1200, 630, `
-.og-card { position: absolute; left: 34px; bottom: 34px; width: 470px; box-sizing: border-box; padding: 26px 28px 22px; border-radius: 26px; background: ${PAPER}; box-shadow: 0 30px 70px -30px rgba(17,19,24,.6); border: 1px solid rgba(17,19,24,.06); font-family: var(--font-display); color: ${INK}; }
+  return page(spec, `<div class="og-art"><div style="position:absolute;left:${-135 * k}px;top:${ART.h / 2 - 500 * k}px;width:1600px;height:1000px;transform:scale(${k});transform-origin:0 0">${stage(spec)}</div></div>
+<div class="og-col"><img class="og-mark" src="${url(path.join(ROOT, 'site', 'brand', 'logo.svg'))}" alt=""><div class="og-mid"><span class="og-eyebrow" style="color:${col.text}"><i style="background:${col.c}"></i>${CATS[post.category] || 'Journal'}</span><strong>${title}</strong></div><span class="og-foot">withicons.com · Journal</span></div>`, 1200, 630, `
+.og-art { position: absolute; left: ${ART.x}px; top: ${ART.y}px; width: ${ART.w}px; height: ${ART.h}px; border-radius: 32px; overflow: hidden; box-shadow: 0 0 0 1.5px rgba(17,19,24,.08), 0 30px 60px -34px rgba(17,19,24,.45); }
+.og-col { position: absolute; left: 60px; top: ${ART.y}px; width: 340px; height: ${ART.h}px; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start; font-family: var(--font-display); color: ${INK}; }
+.og-mark { height: 58px; margin-left: -4px; }
+.og-mid { width: 100%; }
 .og-eyebrow { display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--font-display); text-transform: uppercase; letter-spacing: .08em; }
 .og-eyebrow i { width: 12px; height: 12px; border-radius: 4px; }
-.og-card strong { display: block; margin: 14px 0 18px; font-weight: 800; font-size: ${title.length > 60 ? 30 : title.length > 42 ? 34 : 38}px; line-height: 1.06; letter-spacing: -.03em; text-wrap: balance; }
-.og-brand { display: flex; align-items: center; gap: 10px; font: 600 18px/1 var(--font-display); color: #5A606D; }
-.og-brand img { height: 26px; }`)
+.og-col strong { display: block; margin-top: 18px; font-weight: 800; font-size: 56px; line-height: 1.04; letter-spacing: -.035em; text-wrap: balance; }
+.og-foot { font: 600 19px/1 var(--font-display); color: #5A606D; }`)
 }
+// shrinks the title until it fits its column (longest word and height), then returns what still touches something: [] = clean
+const checkOg = () => tab.evaluate(() => {
+  const $ = q => document.querySelector(q), t = $('.og-col strong'), mid = $('.og-mid')
+  let px = 56
+  while (px > 26 && (t.scrollWidth > t.clientWidth || mid.offsetHeight > 300)) t.style.fontSize = `${--px}px`
+  const text = el => { const r = document.createRange(); r.selectNodeContents(el); return r.getBoundingClientRect() }
+  const box = { mark: $('.og-mark').getBoundingClientRect(), eyebrow: text($('.og-eyebrow')), title: text(t), foot: text($('.og-foot')), art: $('.og-art').getBoundingClientRect() }
+  const k = Object.keys(box), out = []
+  k.forEach((a, i) => {
+    const A = box[a]
+    if (A.left < 40 || A.top < 40 || A.right > 1160 || A.bottom > 590) out.push(`${a} leaves the margin`)
+    for (const b of k.slice(i + 1)) { const B = box[b]; if (A.left < B.right + 8 && B.left < A.right + 8 && A.top < B.bottom && B.top < A.bottom) out.push(`${a} touches ${b}`) }
+  })
+  return out
+})
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--allow-file-access-from-files', '--hide-scrollbars', '--force-color-profile=srgb'] })
 const tab = await browser.newPage()
@@ -95,6 +115,7 @@ async function shot(html, name, w, h, opts) {
   await tab.setViewport({ width: w, height: h, deviceScaleFactor: opts.dpr || 1 })
   await tab.goto(url(f), { waitUntil: 'load' })
   await tab.evaluate(async () => { await document.fonts.ready; await Promise.all([...document.images].map(i => i.decode().catch(() => {}))) })
+  if (opts.og) { const bad = await checkOg(); if (bad.length) throw new Error(`${name}: ${bad.join(', ')}`) }
   return tab.screenshot({ type: opts.type, quality: opts.quality, clip: { x: 0, y: 0, width: w, height: h } })
 }
 // highest quality that fits the page-weight caps (blog/tools/cap-images.py: 300 KB / 120 KB)
@@ -121,16 +142,19 @@ for (const job of jobs) {
   const html = page(spec, stage(spec, kind), 1600, 1000)
   const og = kind === 'hero' ? ogPage(spec, post) : null
   const name = kind === 'hero' ? slug : key
-  if (PREV) {
+  if (OG) {   // only the social cards
+    if (!og) continue
+    fs.writeFileSync(path.join(PREV ? PREVIEW : IMAGES, PREV ? `${name}-og.jpg` : `${key}-og.jpg`), await shot(og, name + '-og', 1200, 630, { type: 'jpeg', quality: 84, og: true }))
+  } else if (PREV) {
     fs.writeFileSync(path.join(PREVIEW, `${name}.jpg`), await shot(html, name, 1600, 1000, { type: 'jpeg', quality: 86 }))
-    if (og) fs.writeFileSync(path.join(PREVIEW, `${name}-og.jpg`), await shot(og, name + '-og', 1200, 630, { type: 'jpeg', quality: 86 }))
+    if (og) fs.writeFileSync(path.join(PREVIEW, `${name}-og.jpg`), await shot(og, name + '-og', 1200, 630, { type: 'jpeg', quality: 86, og: true }))
     console.log(`  preview ${key}: .preview/heroes/${name}.jpg${og ? `, ${name}-og.jpg` : ''}`)
   } else {
     const big = await fit(html, name, 1600, 1000, 1, 300_000)
     const small = await fit(html, name + '-800', 1600, 1000, 0.5, 120_000)
     fs.writeFileSync(path.join(IMAGES, `${key}-1600.webp`), big)
     fs.writeFileSync(path.join(IMAGES, `${key}-800.webp`), small)
-    if (og) fs.writeFileSync(path.join(IMAGES, `${key}-og.jpg`), await shot(og, name + '-og', 1200, 630, { type: 'jpeg', quality: 84 }))
+    if (og) fs.writeFileSync(path.join(IMAGES, `${key}-og.jpg`), await shot(og, name + '-og', 1200, 630, { type: 'jpeg', quality: 84, og: true }))
     const b = spec.base ? reg[spec.base] : spec.credit || {}
     made[key] = { alt: spec.alt, ...(b.by ? { by: b.by, profile: b.profile, source: b.source, license: b.license } : { license: 'with icons artwork (MIT)' }), ...(spec.base ? { base: spec.base } : spec.photoFile ? { photoFile: spec.photoFile } : {}), designed: true }
     console.log(`  ${key}: ${Math.round(big.length / 1000)} KB / ${Math.round(small.length / 1000)} KB`)
@@ -139,5 +163,5 @@ for (const job of jobs) {
 }
 await browser.close()
 // re-read the registry just before writing, so entries added meanwhile are kept
-if (!PREV) { const now = JSON.parse(fs.readFileSync(REGISTRY, 'utf8')); fs.writeFileSync(REGISTRY, JSON.stringify({ ...now, ...made }, null, 1) + '\n') }
+if (!PREV && !OG) { const now = JSON.parse(fs.readFileSync(REGISTRY, 'utf8')); fs.writeFileSync(REGISTRY, JSON.stringify({ ...now, ...made }, null, 1) + '\n') }
 console.log(`hero-art: ${n} image${n === 1 ? '' : 's'} ${PREV ? 'previewed' : 'written'}`)
