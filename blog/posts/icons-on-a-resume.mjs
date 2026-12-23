@@ -4,6 +4,7 @@ export default {
   slug: 'icons-on-a-resume',
   category: 'guides',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-icons-on-a-resume',
   stickers: [['briefcase', 'duo'], ['graduation-cap', 'solid'], ['mail', 'gloss']],
   title: 'Should you use icons on a resume? How to do it well',
@@ -30,7 +31,7 @@ export default {
     { q: 'Should I send my resume as Word or PDF?', a: 'Follow the job listing first. If it does not say, Indeed notes that a .docx file helps applicant tracking systems read your details correctly. Whichever you send, check that the text can be selected and copied.' },
   ],
   sources: [
-    { title: 'Indeed Career Guide: ATS-friendly resume tips (checked October 2026)', url: 'https://www.indeed.com/career-advice/resumes-cover-letters/automated-screening-resume' },
+    { title: 'Indeed Career Guide: ATS-friendly resume tips (checked December 2026)', url: 'https://www.indeed.com/career-advice/resumes-cover-letters/automated-screening-resume' },
     { title: 'Jobscan: ATS resume formatting mistakes to avoid', url: 'https://www.jobscan.co/blog/ats-formatting-mistakes/' },
     { title: 'University at Buffalo School of Management, Career Resource Center: ATS-friendly résumés', url: 'https://management.buffalo.edu/career-resource-center/students/preparation/tools/correspondence/resume/electronic.html' },
     { title: 'HR Dive: Eye tracking study shows recruiters look at resumes for 7 seconds (Ladders, 2018)', url: 'https://www.hrdive.com/news/eye-tracking-study-shows-recruiters-look-at-resumes-for-7-seconds/541582/' },

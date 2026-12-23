@@ -4,6 +4,7 @@ export default {
   slug: 'instagram-highlight-covers',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-instagram-highlight-covers',
   stickers: [['heart', 'kawaii'], ['shopping-bag', 'sticker'], ['star', 'gloss']],
   title: 'Instagram highlight cover size, and how to add covers without posting',

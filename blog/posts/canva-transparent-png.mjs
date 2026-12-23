@@ -4,25 +4,26 @@ export default {
   slug: 'canva-transparent-png',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-canva-transparent-png',
   stickers: [['image', 'gloss'], ['lock', 'duo'], ['sparkles', 'sticker']],
   title: 'Can you download a transparent PNG from Canva for free?',
   cardTitle: 'Transparent PNGs from Canva Free',
   h1: 'Can you download a transparent PNG from <em>Canva for free</em>?',
   dek: 'Short answer: not with Canva Free. Here is exactly which plans can, why your PNG still comes out white, the honest workarounds, and how to get transparent icons into Canva without paying.',
-  description: 'Canva Free cannot download transparent PNGs: the toggle is for Pro, Teams, Education and Nonprofits. Here are honest workarounds and free transparent icons.',
+  description: 'Canva Free cannot download transparent PNGs: the toggle is for paid, Education and Nonprofits plans. Honest workarounds and free transparent icons.',
   keywords: ['canva transparent png free', 'canva transparent background free', 'canva png white background', 'canva transparent background greyed out', 'download transparent png canva without pro', 'transparent icons for canva'],
   about: ['Canva', 'Transparency (graphic)', 'Portable Network Graphics', 'Scalable Vector Graphics'],
   related: ['icon-black-or-white-background', 'png-to-svg', 'icons-in-presentations'],
   tldr: [
-    '<strong>No, not on Canva Free.</strong> Canva’s help centre says downloading with a transparent background is only for Canva Pro, Teams, Business, Education and Nonprofits. SVG downloads are paid too.',
-    '<strong>Free for some people:</strong> Canva Education is free for verified teachers, and Canva Nonprofits gives registered nonprofits Pro features for free.',
+    '<strong>No, not on Canva Free.</strong> Canva’s help centre says downloading with a transparent background is only for Canva Pro, Teams, Business, Enterprise, Education and Nonprofits. SVG downloads are paid too.',
+    '<strong>Free for some people:</strong> Canva Education is free for verified K-12 teachers, and Canva Nonprofits gives registered nonprofits Pro features for free.',
     '<strong>Canva Docs can never</strong> download with a transparent background, on any plan.',
     '<strong>On Free you can still</strong> upload transparent PNG and SVG files and use them in designs, or export on a flat colour and remove it in another app (with some edge cleanup).',
     `<strong>Need a transparent icon?</strong> Do not make it in Canva. Download it see-through from with icons (${N_ICONS} icons, ${N_STYLES} styles, free) and upload it.`,
   ],
   faq: [
-    { q: 'Can I make a transparent background in Canva for free?', a: 'You can design with transparent elements on Canva Free, but you cannot download the design with a transparent background. That toggle is only on Pro, Teams, Business, Education and Nonprofits plans. On Free, a PNG download comes out with a background, white by default.' },
+    { q: 'Can I make a transparent background in Canva for free?', a: 'You can design with transparent elements on Canva Free, but you cannot download the design with a transparent background. That toggle is only on Pro, Teams, Business, Enterprise, Education and Nonprofits plans. On Free, a PNG download comes out with a background, white by default.' },
     { q: 'Why is the transparent background option greyed out in Canva?', a: 'Canva lists three reasons: you are not on a paid plan, you have not chosen PNG as the file type, or you are in Canva Docs, which cannot download transparent backgrounds at all. On a paid plan, choose PNG and the toggle appears.' },
     { q: 'Why does my Canva PNG still have a white background on Pro?', a: 'Turning on the toggle is not enough if the design has a background. Canva says to set the background colour to white or delete any background image or element first, then download as PNG with Transparent background switched on.' },
     { q: 'Is Canva’s background remover free?', a: 'No. Canva’s help centre says Background Remover is included with paid plans. On Free, use a background remover on your computer instead, such as Remove background in Windows Paint or the Remove Background button in Preview on a Mac.' },
@@ -30,19 +31,19 @@ export default {
     { q: 'How do I get free transparent icons into Canva?', a: 'Download the icon as an SVG or a see-through PNG from a free library like with icons, then in Canva open Uploads, choose Upload files, and click the icon to add it. Filled SVG styles can be recoloured inside Canva.' },
   ],
   sources: [
-    { title: 'Canva Help: Download design with transparent background (plans, Canva Docs), checked Nov 2026', url: 'https://www.canva.com/help/transparent-background/' },
-    { title: 'Canva Help: Download or save designs (transparent background and SVG are paid options), checked Nov 2026', url: 'https://www.canva.com/help/download-or-purchase/' },
-    { title: 'Canva Help: Choose the right download file type, checked Nov 2026', url: 'https://www.canva.com/help/download-file-types/' },
-    { title: 'Canva Help: Remove photo and video backgrounds (paid plans only), checked Nov 2026', url: 'https://www.canva.com/help/background-remover/' },
+    { title: 'Canva Help: Download design with transparent background (plans, Canva Docs), checked Dec 2026', url: 'https://www.canva.com/help/transparent-background/' },
+    { title: 'Canva Help: Download or save designs (transparent background and SVG are paid options), checked Dec 2026', url: 'https://www.canva.com/help/download-or-purchase/' },
+    { title: 'Canva Help: Choose the right download file type, checked Dec 2026', url: 'https://www.canva.com/help/download-file-types/' },
+    { title: 'Canva Help: Remove photo and video backgrounds (paid plans only), checked Dec 2026', url: 'https://www.canva.com/help/background-remover/' },
     { title: 'Canva Help: Upload formats and requirements (PNG, SVG), checked Nov 2026', url: 'https://www.canva.com/help/upload-formats-requirements/' },
-    { title: 'Canva Education (free for verified teachers), checked Nov 2026', url: 'https://www.canva.com/education/' },
-    { title: 'Canva Nonprofits (Pro features free for registered nonprofits), checked Nov 2026', url: 'https://www.canva.com/canva-for-nonprofits/' },
+    { title: 'Canva Education (free for verified K-12 teachers), checked Dec 2026', url: 'https://www.canva.com/education/' },
+    { title: 'Canva Nonprofits (Pro features free for registered nonprofits), checked Dec 2026', url: 'https://www.canva.com/canva-for-nonprofits/' },
     { title: 'Microsoft Support: Make a picture transparent in Word (Set Transparent Color), checked Nov 2026', url: 'https://support.microsoft.com/en-us/word/make-a-picture-transparent-in-word' },
     { title: 'Apple Support: Remove a background in Preview on Mac, checked Nov 2026', url: 'https://support.apple.com/guide/preview/remove-a-background-or-extract-an-image-prvw15636/mac' },
     { title: 'Windows Insider Blog: Background removal in Paint (7 Sep 2023)', url: 'https://blogs.windows.com/windows-insider/2023/09/07/background-removal-in-paint-begins-rolling-out-to-windows-insiders/' },
   ],
   body: () => `
-${p(`<span class="lede">No: Canva Free cannot download a PNG with a transparent background. Canva’s help centre says the <strong>Transparent background</strong> toggle is only for Canva Pro, Teams, Business, Education and Nonprofits, and that Canva Docs cannot do it on any plan. On Free you can still upload and use transparent PNG and SVG files inside your designs, and if what you need is a see-through icon, the easiest route is to download it transparent from an icon library and skip Canva’s export altogether.</span>`)}
+${p(`<span class="lede">No: Canva Free cannot download a PNG with a transparent background. Canva’s help centre says the <strong>Transparent background</strong> toggle is only for Canva Pro, Teams, Business, Enterprise, Education and Nonprofits, and that Canva Docs cannot do it on any plan. On Free you can still upload and use transparent PNG and SVG files inside your designs, and if what you need is a see-through icon, the easiest route is to download it transparent from an icon library and skip Canva’s export altogether.</span>`)}
 ${p('Below: exactly who can download transparent PNGs, why the file still comes out white even on Pro, the honest workarounds for Free, and how to bring free transparent icons into Canva.')}
 
 ${h2('Can Canva Free download a transparent PNG?')}
@@ -52,14 +53,14 @@ ${art('m-canva-transparent-png-download-panel', 'On Canva Free the Transparent b
 
 ${h2('Which Canva plans can download transparent backgrounds?')}
 ${table(['Plan', 'Transparent PNG', 'SVG download', 'Background Remover', 'Cost'], [
-  ['Canva Free', no(), no(), no(), 'Free'],
+  ['Canva Free', no(), no(), meh('Paid; limited free try'), 'Free'],
   ['Canva Pro', yes(), yes(), yes(), 'Paid (free trial offered)'],
-  ['Canva Teams and Business', yes(), yes(), yes(), 'Paid'],
-  ['Canva Education', yes(), yes(), yes(), 'Free for verified teachers'],
+  ['Canva Teams, Business and Enterprise', yes(), yes(), yes(), 'Paid'],
+  ['Canva Education', yes(), yes(), yes(), 'Free for verified K-12 teachers'],
   ['Canva Nonprofits', yes(), yes(), yes(), 'Free for registered nonprofits'],
   ['Canva Docs (any plan)', no('Never'), meh('n/a'), meh('n/a'), '-'],
-], 'What each Canva plan can do with transparency, from Canva’s help centre (checked November 2026).')}
-${p('Two rows are worth a second look. <strong>Canva Education</strong> is free for teachers who sign up with an education email or upload proof of employment; Canva verifies them within a few days. <strong>Canva Nonprofits</strong> gives registered nonprofits all Pro features free for up to 50 people. If either fits you, this whole problem goes away.')}
+], 'What each Canva plan can do with transparency, from Canva’s help centre (checked December 2026).')}
+${p('Two rows are worth a second look. <strong>Canva Education</strong> is free for K-12 teachers (colleges and universities do not qualify) who verify with proof of employment, such as a teaching licence or school ID. <strong>Canva Nonprofits</strong> gives registered nonprofits all Pro features free for up to 50 people. If either fits you, this whole problem goes away.')}
 ${p('If you only need a transparent export once, Canva offers a free trial of its paid plans on the download screen. That is a perfectly reasonable choice; just set a reminder before it renews.')}
 
 ${h2('Why does my Canva PNG still have a white background?')}
@@ -97,7 +98,7 @@ ${styleRow('star', '', { styles: ['line', 'solid', 'duo', 'gloss', 'sticker', 'k
 ${p(`Using the icons in slides too? ${L.post('icons-in-presentations', 'Our guide to icons in presentations')} covers sizes and styles that read well from the back of a room.`)}
 
 ${h2('The short answer')}
-${p(`Canva Free cannot download transparent PNGs; Pro, Teams, Business, Education and Nonprofits can, and Canva Docs never can. On Free, either get the transparent piece from its source (for icons, ${L.icons(`all ${N_ICONS} with icons`)} download see-through PNG or SVG for free), or export on a flat colour and remove it in Paint, Photos, Preview or PowerPoint, checking the edges. Turning an icon you already have into a vector? See ${L.post('png-to-svg', 'how to convert a PNG to SVG')}.`)}
+${p(`Canva Free cannot download transparent PNGs; Pro, Teams, Business, Enterprise, Education and Nonprofits can, and Canva Docs never can. On Free, either get the transparent piece from its source (for icons, ${L.icons(`all ${N_ICONS} with icons`)} download see-through PNG or SVG for free), or export on a flat colour and remove it in Paint, Photos, Preview or PowerPoint, checking the edges. Turning an icon you already have into a vector? See ${L.post('png-to-svg', 'how to convert a PNG to SVG')}.`)}
 ${cta('Transparent icons for your Canva designs', `${N_ICONS} free icons in ${N_STYLES} styles. Download a see-through PNG or an SVG and upload it to Canva. No sign-up, MIT licensed.`, ['image', 'heart', 'star', 'sparkles', 'gift', 'palette'])}
 `,
 }

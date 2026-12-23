@@ -5,7 +5,7 @@ const cell = (name, label) => `${icon(name, 'duo', 28)} <strong>${label}</strong
 export default {
   slug: 'medical-icons',
   category: 'guides',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-medical-icons',
   stickers: [['stethoscope', 'soft3d'], ['pill', 'clay'], ['heart-pulse', 'glass']],
   title: 'Medical icons: free healthcare icons for clinics, apps and leaflets',

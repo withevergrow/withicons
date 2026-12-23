@@ -3,7 +3,7 @@ import { p, h2, h3, ul, iconGrid, styleRow, table, yes, no, meh, callout, steps,
 export default {
   slug: 'free-icon-pack',
   category: 'guides',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-free-icon-pack',
   stickers: [['package-open', 'sticker'], ['folder-archive', 'gloss'], ['download', 'kawaii']],
   title: 'Free icon pack: what to look for, and how to download one as a ZIP',

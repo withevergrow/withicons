@@ -4,6 +4,7 @@ export default {
   slug: 'svg-sprites',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-svg-sprites',
   stickers: [['layers', 'duo'], ['link', 'blueprint'], ['palette', 'sticker']],
   title: 'How do SVG sprites work in 2026? symbol, use, colours and CDNs',
@@ -30,16 +31,16 @@ export default {
     { q: 'Are SVG sprites better than icon components?', a: 'Not better, different. Sprites avoid repeating icon code in the HTML and need no JavaScript, which suits static sites and CMS templates. Components (React, Vue and others) ship only the icons you import and are easier to type and check. Many sites use components in the app and a sprite for static pages.' },
   ],
   sources: [
-    { title: 'MDN: the use element (same-origin note, xlink:href deprecated, data: URIs), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use' },
-    { title: 'MDN: xlink:href (deprecated), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/xlink:href' },
+    { title: 'MDN: the use element (same-origin note, xlink:href deprecated, data: URIs), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Element/use' },
+    { title: 'MDN: xlink:href (deprecated), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/xlink:href' },
     { title: 'W3C SVG 2: the use element and its shadow tree', url: 'https://www.w3.org/TR/SVG2/struct.html' },
     { title: 'Chrome for Developers: Migrate away from data URLs in SVG use (Chrome 120)', url: 'https://developer.chrome.com/blog/migrate-way-from-data-urls-in-svg-use' },
     { title: 'Mozilla Bugzilla 1806964: Restrict SVG use to prevent data: URLs (fixed in Firefox 122)', url: 'https://bugzilla.mozilla.org/show_bug.cgi?id=1806964' },
-    { title: 'MDN browser compatibility data for use (href: Safari 12.1; data URI removed Chrome 120, Firefox 122), checked November 2026', url: 'https://github.com/mdn/browser-compat-data' },
-    { title: 'MDN: Using CSS custom properties (custom properties inherit), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties' },
+    { title: 'MDN browser compatibility data for use (href: Safari 12.1; data URI removed Chrome 120, Firefox 122), checked December 2026', url: 'https://github.com/mdn/browser-compat-data' },
+    { title: 'MDN: Using CSS custom properties (custom properties inherit), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties' },
     { title: 'Stack Overflow: Cross-domain SVG sprite (question 32850536)', url: 'https://stackoverflow.com/questions/32850536/cross-domain-svg-sprite' },
     { title: 'Stack Overflow: Multiple colours in SVG sprite (question 31056134)', url: 'https://stackoverflow.com/questions/31056134/multiple-colours-in-svg-sprite' },
-    { title: 'with icons: @withicons/static on npm (sprites per style), checked November 2026', url: 'https://www.npmjs.com/package/@withicons/static' },
+    { title: 'with icons: @withicons/static on npm (sprites per style), checked December 2026', url: 'https://www.npmjs.com/package/@withicons/static' },
   ],
   body: () => `
 ${p(`<span class="lede">An SVG sprite is one SVG file that holds many icons, each inside a <code>&lt;symbol&gt;</code> with its own id. You show an icon with <code>&lt;svg&gt;&lt;use href="sprite.svg#home"/&gt;&lt;/svg&gt;</code>. In 2026 three rules cover almost every problem: use plain <code>href</code> (not <code>xlink:href</code>), serve the sprite from your own site because browsers block <code>&lt;use&gt;</code> across domains, and colour icons with <code>currentColor</code> and CSS variables, which do pass into the copied shapes.</span>`)}
@@ -83,8 +84,8 @@ ${table(['What you write', 'Chrome', 'Firefox', 'Safari', 'Use it?'], [
   ['<code>&lt;use href="#id"&gt;</code>', 'Since 50', 'Yes', 'Since 12.1', yes('Yes')],
   ['<code>&lt;use xlink:href="#id"&gt;</code>', 'Yes', 'Yes', 'Yes', meh('Deprecated, only for old files')],
   ['<code>&lt;use href="data:…"&gt;</code>', 'Removed in 120', 'Removed in 122', 'Never', no('No')],
-  ['<code>&lt;use href="file.svg"&gt;</code> (no #id)', 'Since 137', 'No', 'No', meh('Not yet portable')],
-], 'Browser support for use references, from MDN’s compatibility data (checked November 2026)')}
+  ['<code>&lt;use href="file.svg"&gt;</code> (no #id)', 'Since 137', 'No', 'Since 27', meh('Not yet portable')],
+], 'Browser support for use references, from MDN’s compatibility data (checked December 2026)')}
 
 ${h2('How do I change the colour of an icon from a sprite?')}
 ${p(`Draw the symbol with <code>currentColor</code>, then set the CSS <code>color</code> on the outer <code>&lt;svg&gt;</code> or any parent. The icon follows your text colour, hover colour and dark mode, exactly as an inline icon would. Our ${L.post('change-svg-icon-color-css', 'guide to changing SVG colour with CSS')} covers this method in depth.`)}

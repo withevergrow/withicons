@@ -4,6 +4,7 @@ export default {
   slug: 'best-figma-icon-libraries',
   category: 'comparisons',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-best-figma-icon-libraries',
   stickers: [['pen-tool', 'duo'], ['layers', 'gloss'], ['component', 'solid']],
   title: 'The best Figma icon libraries in 2026: plugins, files and free SVG',
@@ -16,7 +17,7 @@ export default {
   related: ['best-free-icon-libraries', 'consistent-icons', 'svg-vs-png-icons'],
   tldr: [
     '<strong>Best all-in-one Figma icon plugin:</strong> Iconify, free, with over 300,000 open-source icons from hundreds of sets. Check each set’s licence, because a few need a credit.',
-    '<strong>Best single sets with official Figma plugins:</strong> Lucide (clean outline), Phosphor (six weights), Tabler (over 6,000 icons) and Font Awesome (needs a free account and token).',
+    '<strong>Best single sets with official Figma plugins:</strong> Lucide (clean outline), Phosphor (six weights), Tabler (over 7,000 icons) and Font Awesome (needs a free account and token).',
     '<strong>Best ready-made component files:</strong> Hugeicons (6,000+ free icons as components with variants), Heroicons and Bootstrap Icons (official Figma Community files).',
     `<strong>Best for one look across Figma, slides and code, in ${N_STYLES} styles:</strong> with icons. There is no plugin: you click Copy SVG and paste, and it lands as editable vectors.`,
     'Whatever you pick, resize icons with the Scale tool (K) so the line thickness grows with them, and turn the ones you reuse into components.',
@@ -37,7 +38,7 @@ export default {
     { title: 'Phosphor homepage README: six weights, MIT', url: 'https://github.com/phosphor-icons/homepage' },
     { title: '@phosphor-icons/core 2.1.1 (icon count)', url: 'https://unpkg.com/@phosphor-icons/core@2.1.1/' },
     { title: 'Tabler docs: Figma plugin (size, colour, stroke width)', url: 'https://docs.tabler.io/icons/plugins/figma.md' },
-    { title: 'Tabler Icons README: 6,257 icons, adjustable stroke, MIT', url: 'https://github.com/tabler/tabler-icons' },
+    { title: 'Tabler Icons README: over 7,000 icons, adjustable stroke, MIT', url: 'https://github.com/tabler/tabler-icons' },
     { title: 'Font Awesome docs: Figma plugin (free account, API token, Pro icons)', url: 'https://docs.fontawesome.com/desktop/add-icons/figma-plugin' },
     { title: 'Font Awesome Free licence (GitHub)', url: 'https://github.com/FortAwesome/Font-Awesome/blob/7.x/LICENSE.txt' },
     { title: 'Hugeicons FAQ: Figma icons (free plugin and file, components, variants)', url: 'https://hugeicons.com/faq/figma-icons' },
@@ -50,7 +51,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">The best Figma icon library depends on how you like to work. If you want every open-source icon in one panel, install the free Iconify plugin. If you want one polished set, Lucide, Phosphor, Tabler and Font Awesome all have official plugins, and Hugeicons, Heroicons and Bootstrap Icons publish ready-made Figma files. If you want one look that matches across Figma, slides and code, with icons gives you ${N_STYLES} styles that paste in as editable vectors, with no plugin at all.</span>`)}
-${p(`This guide compares the three ways icons get into Figma (plugins, community files and copy-paste SVG), then the sets themselves. It covers what designers actually trip over: icons that arrive flattened, lines that go thin when scaled, components and variants, swapping styles, and licences. Every third-party fact comes from the library’s own site, docs or GitHub, checked in November 2026.`)}
+${p(`This guide compares the three ways icons get into Figma (plugins, community files and copy-paste SVG), then the sets themselves. It covers what designers actually trip over: icons that arrive flattened, lines that go thin when scaled, components and variants, swapping styles, and licences. Every third-party fact comes from the library’s own site, docs or GitHub, checked in November and December 2026.`)}
 ${callout('note', `We make ${L.icons('with icons')}, one of the sets below. We say plainly where it is weaker: it has no Figma plugin and no component file yet.`, 'Who wrote this')}
 
 ${h2('What is the best icon library for Figma?')}
@@ -58,9 +59,9 @@ ${table(['Library', 'How it gets into Figma', 'Free icons', 'Styles', 'Licence',
   ['Iconify', 'Free official plugin', 'Over 300,000 (many sets)', 'Depends on the set', 'Each set’s own', meh('Some sets')],
   ['Lucide', 'Official plugin', 'Over 2,000', '1 outline', 'ISC', yes('No')],
   ['Phosphor', 'Official plugin', 'About 1,500', '6 weights', 'MIT', yes('No')],
-  ['Tabler Icons', 'Official plugin', 'Over 6,000', 'Outline + filled, adjustable stroke', 'MIT', yes('No')],
+  ['Tabler Icons', 'Official plugin', 'Over 7,000', 'Outline + filled, adjustable stroke', 'MIT', yes('No')],
   ['Font Awesome', 'Official plugin (free account + token)', 'Over 2,000', 'Solid, Regular, Brands', 'CC BY 4.0', meh('Built into the files')],
-  ['Hugeicons', 'Free plugin + free Figma file', '6,000+', '1 free (10 in Pro)', 'MIT (free set)', yes('No')],
+  ['Hugeicons', 'Free plugin + free Figma file', '6,000+', '1 free (11 in Pro)', 'MIT (free set)', yes('No')],
   ['Heroicons', 'Official Community file', '316', 'Outline, solid, mini, micro', 'MIT', yes('No')],
   ['Bootstrap Icons', 'Official Community file', 'Over 2,000', 'Outline + fill', 'MIT', yes('No')],
   ['Material Symbols', 'SVG download from Google, or via Iconify', 'Over 2,500', '3 + fill and weight axes', 'Apache 2.0', yes('No')],

@@ -9,6 +9,7 @@ export default {
   slug: 'free-holiday-icons',
   category: 'guides',
   date: '2026-10-12',
+  updated: '2026-12-23',
   hero: 'h-free-holiday-icons',
   stickers: [['jack-o-lantern', 'halloween'], ['diya', 'rangoli'], ['christmas-tree', 'christmas']],
   title: 'Free holiday and festival icons for every celebration',
@@ -22,7 +23,7 @@ export default {
   tldr: [
     `<strong>with icons has ${N_FEST} festival icons</strong> across five sets: Halloween (${nCat('halloween')}), Indian festivals (${nCat('indian-festivals')}), Christmas (${nCat('christmas')}), Lunar New Year (${nCat('lunar-new-year')}) and Valentine’s Day (${nCat('valentines')}).`,
     `<strong>Six holiday styles</strong> (Utsav, Rangoli, Halloween, Christmas, Lunar and Valentine) can dress all ${N_ICONS} icons for the season, so a calendar or a cart matches the decorations.`,
-    `Coming up: Halloween ${DATES.halloween.short}, Diwali ${DATES.diwali.short}, Christmas ${DATES.christmas.short}, Lunar New Year ${DATES.lunar.short} and Valentine’s Day ${DATES.valentine.short}.`,
+    `Coming up: Lunar New Year ${DATES.lunar.short}, Valentine’s Day ${DATES.valentine.short}, Diwali ${DATES.diwali.short}, Halloween ${DATES.halloween.short} and Christmas ${DATES.christmas.short}.`,
     'Everything is free under the MIT licence, for personal and commercial use, with no credit needed. Copy, PNG and SVG are one click each.',
   ],
   faq: [
@@ -34,7 +35,7 @@ export default {
   ],
   sources: [
     { title: 'with icons: Holidays style group', url: 'https://withicons.com/styles/halloween.html' },
-    { title: 'SmartPuja: Diwali 2026 date (8 November 2026)', url: 'https://www.smartpuja.com/blog/diwali-2026-date' },
+    { title: 'Prokerala: Diwali 2027 date (29 October 2027)', url: 'https://www.prokerala.com/festivals/diwali.html' },
     { title: 'Hong Kong Observatory: Gregorian-Lunar calendar conversion table', url: 'https://www.hko.gov.hk/en/gts/time/conversion.htm' },
     { title: 'with icons licence (MIT)', url: 'https://withicons.com/license.html' },
   ],
@@ -45,14 +46,14 @@ ${styleRow('gift', 'One gift icon, six holiday styles: Utsav, Rangoli, Halloween
 ${stats([[N_FEST, 'festival icons'], [HOLIDAY_STYLES.length, 'holiday styles'], [N_ICONS, 'icons in every style'], [N_STYLES, 'styles in all']])}
 
 ${h2('When should you use each festival icon set?')}
-${p('Here is the festive calendar for the 2026 to 2027 season, with a sensible time to start each campaign. Dates were checked in October 2026; festivals that follow a lunar calendar move every year.')}
+${p('Here is the festive calendar for 2027, with a sensible time to start each campaign. Dates were checked in December 2026 and are listed in calendar order; festivals that follow a lunar calendar move every year.')}
 ${table(['Festival', 'Date', 'Start your posts', 'Style', 'Guide'], [
-  ['Halloween', DATES.halloween.day, 'Early October', L.style('halloween'), L.post('free-halloween-icons', 'Halloween icons')],
-  ['Diwali', `${DATES.diwali.day} (Dhanteras on 6 November)`, 'Mid October', `${L.style('utsav')} or ${L.style('rangoli')}`, L.post('free-diwali-icons', 'Diwali icons')],
-  ['Christmas', DATES.christmas.day, 'Mid November', L.style('christmas'), L.post('free-christmas-icons', 'Christmas icons')],
   ['Lunar New Year', `${DATES.lunar.day} (Year of the Goat)`, 'Mid January', L.style('lunar'), L.post('free-lunar-new-year-icons', 'Lunar New Year icons')],
   ['Valentine’s Day', DATES.valentine.day, 'Late January', L.style('valentine'), L.post('free-valentines-day-icons', 'Valentine’s icons')],
-], 'Festive calendar, 2026 to 2027')}
+  ['Diwali', `${DATES.diwali.day} (Dhanteras on 27 October)`, 'Mid October', `${L.style('utsav')} or ${L.style('rangoli')}`, L.post('free-diwali-icons', 'Diwali icons')],
+  ['Halloween', DATES.halloween.day, 'Early October', L.style('halloween'), L.post('free-halloween-icons', 'Halloween icons')],
+  ['Christmas', DATES.christmas.day, 'Mid November', L.style('christmas'), L.post('free-christmas-icons', 'Christmas icons')],
+], 'Festive calendar for 2027')}
 ${callout('note', 'Lunar New Year and Valentine’s Day are only eight days apart in 2027. If you run both, plan the two campaigns together so they do not compete for the same week.')}
 
 ${h2('Halloween icons')}

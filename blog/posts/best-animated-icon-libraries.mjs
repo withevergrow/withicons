@@ -4,6 +4,7 @@ export default {
   slug: 'best-animated-icon-libraries',
   category: 'comparisons',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-best-animated-icon-libraries',
   stickers: [['bell-ring', 'glass'], ['heart', 'gloss'], ['sparkles', 'soft3d']],
   title: 'The best animated icon libraries in 2026, honestly compared',
@@ -17,13 +18,13 @@ export default {
   tldr: [
     '<strong>Richest motion:</strong> Lordicon. Over 49,000 hand-animated Lottie icons, 9,700+ of them free with a credit to the author; PRO costs $8 a month billed yearly and removes the credit.',
     '<strong>Free, no credit, for React:</strong> useAnimations (300 Lottie micro animations, MIT) and lucide-animated (350+ Lucide icons animated with Motion, MIT, installed with the shadcn CLI).',
-    '<strong>Most variety:</strong> LottieFiles (free animations under the Lottie Simple License, credit not required) and IconScout (1.6M+ Lottie animations, free ones need a credit). Icons8 has 7,800 animated icons, free with a link.',
+    '<strong>Most variety:</strong> LottieFiles (free animations under the Lottie Simple License, credit not required) and IconScout (1.6M+ Lottie animations, free ones need a credit). Icons8 has thousands of animated icons, free with a link.',
     `<strong>Every icon moving, in every style:</strong> with icons (our own set). All ${N_ICONS} icons have their own CSS motion in all ${N_STYLES} styles, plus GIF, MP4 and Lottie downloads for slides. MIT, no credit.`,
     '<strong>Format matters more than brand:</strong> CSS or animated SVG is lightest for websites, Lottie suits rich app animation, GIF is the safe choice for slides and email.',
   ],
   faq: [
     { q: 'What is the best animated icon library?', a: `It depends on the job. Lordicon has the richest, most illustrated motion but asks for a credit on its free plan. useAnimations and lucide-animated are free MIT sets for React. LottieFiles and IconScout have the widest variety. with icons animates all ${N_ICONS} of its icons in ${N_STYLES} styles with light CSS, free with no credit.` },
-    { q: 'Is Lordicon free?', a: 'Partly. Lordicon’s free plan includes 9,700+ animated icons that you can use commercially, but you must credit the author. The PRO plan ($8 a month billed yearly, or $16 billed monthly, when we checked in November 2026) removes the credit and unlocks the full library of over 49,000 icons.' },
+    { q: 'Is Lordicon free?', a: 'Partly. Lordicon’s free plan includes 9,700+ animated icons that you can use commercially, but you must credit the author. The PRO plan ($8 a month billed yearly, or $16 billed monthly, when we checked in December 2026) removes the credit and unlocks the full library of over 49,000 icons.' },
     { q: 'What is a good free Lordicon alternative?', a: 'If you want free animated icons without a credit line, try useAnimations (MIT, Lottie), lucide-animated (MIT, React and Motion) or with icons (MIT, CSS motion in every style). LottieFiles also has free icon animations whose licence does not require credit. None of them matches Lordicon’s illustrated detail, so compare a few icons side by side.' },
     { q: 'Are Lottie icons better than animated SVG icons?', a: 'Not better, different. Lottie files can carry complex, hand-timed animation made in After Effects, but they need a player script on the page. Animated SVG or CSS icons are smaller and need no player, but the motion is simpler, like a ring, beat, spin or nudge. For most website buttons and menus, CSS motion is enough.' },
     { q: 'Do animated icons work in PowerPoint and Google Slides?', a: 'Yes, as GIFs. Slide apps do not run website code or Lottie players, so download the GIF (or an MP4 video for Keynote and PowerPoint). Lordicon, LottieFiles, IconScout, Icons8 and with icons all offer GIF downloads.' },
@@ -54,19 +55,19 @@ export default {
   body: () => `
 ${p(`<span class="lede">The best animated icon library depends on what you are making. Lordicon has the richest hand-made motion, useAnimations and lucide-animated are the best free picks for React, LottieFiles and IconScout have the most variety, and with icons is the one to choose if you want every icon in a set to move, in many styles, with no credit and no player script.</span>`)}
 ${p('Below: one honest table, the file formats in plain words, a short review of each library and a way to choose. Still deciding whether to animate at all? Start with ' + L.post('animated-icons', 'when animated icons help and when they hurt') + '.')}
-${callout('note', `We make ${L.icons('with icons')}, one of the libraries below. We have tried to be fair and we say where others are better. Every competitor fact comes from the library’s own website, docs or GitHub page, checked in November 2026. Prices and counts change, so check before you buy.`, 'Who wrote this')}
+${callout('note', `We make ${L.icons('with icons')}, one of the libraries below. We have tried to be fair and we say where others are better. Every competitor fact comes from the library’s own website, docs or GitHub page, checked in November 2026, and the prices and counts rechecked in December 2026. Prices and counts change, so check before you buy.`, 'Who wrote this')}
 
 ${h2('Which animated icon library is best?')}
 ${table(['Library', 'Best for', 'Animated icons', 'Format', 'Free use', 'Paid plan'], [
   ['Lordicon', 'Rich, illustrated, hand-timed motion', 'Over 49,000 (9,700+ free)', 'Lottie, played by <code>&lt;lord-icon&gt;</code>; GIF, MP4, SVG and more', meh('Credit the author'), 'PRO $8/mo, billed yearly'],
-  ['LottieFiles', 'Huge variety from many creators', '2,077 free icon animations', 'Lottie JSON, dotLottie, GIF, MP4', yes('Credit not required'), 'From $19.99/user/mo, billed yearly (tools)'],
+  ['LottieFiles', 'Huge variety from many creators', 'Thousands of free icon animations', 'Lottie JSON, dotLottie, GIF, MP4', yes('Credit not required'), 'Paid plans from about $10 to $20/user/mo, billed yearly (tools)'],
   ['IconScout', 'One shop for icons, 3D and Lottie', '1.6M+ Lottie animations (all kinds)', 'Lottie JSON, GIF, MP4, AEP', no('Credit required'), 'From $14.99/user/mo, billed yearly'],
-  ['Icons8', 'Animated icons that match Icons8 styles', '7,800', 'GIF, Lottie JSON, After Effects', no('Link to icons8.com'), 'Paid plans remove the link'],
+  ['Icons8', 'Animated icons that match Icons8 styles', 'Thousands', 'GIF, Lottie JSON, After Effects', no('Link to icons8.com'), 'Paid plans remove the link'],
   ['useAnimations', 'Free Lottie micro interactions in React', '300', 'Lottie JSON, static SVG, React', yes('MIT, no credit'), 'None, it is free'],
   ['lucide-animated', 'Animated Lucide icons for shadcn/ui', '350+', 'React components (Motion)', yes('MIT, no credit'), 'None, it is free'],
   ['Animate UI', 'Animated shadcn/ui parts, icons included', 'Not stated', 'React components (Motion)', meh('Free, but no reselling'), 'None, it is free'],
   ['with icons', 'Every icon moving, in every style', `${N_ICONS}, each in ${N_STYLES} styles`, 'CSS (animated SVG); GIF, MP4, WebM, Lottie downloads', yes('MIT, no credit'), 'None, it is free'],
-], 'Animated icon libraries at a glance (checked November 2026). Counts are quoted the way each library states them. “Free use” describes the free plan; every paid plan listed removes the credit.')}
+], 'Animated icon libraries at a glance (checked November and December 2026). Counts are quoted the way each library states them. “Free use” describes the free plan; every paid plan listed removes the credit.')}
 
 ${h2('Lottie, GIF or CSS: which animated icon format should you use?')}
 ${p('The same moving bell can arrive in four very different files. The format decides how heavy the icon is, whether you can recolour it, and where it will play.')}
@@ -75,7 +76,7 @@ ${table(['Format', 'How it moves', 'Weight', 'Recolour', 'Plays in'], [
   ['<strong>Lottie (JSON)</strong>', 'A player script draws each frame', 'Medium: the file plus a player script', meh('Via the player or an editor'), 'Websites and apps, with a player'],
   ['<strong>GIF</strong>', 'Still frames shown in a loop', 'Heaviest for its quality, no soft edges', no('Baked in'), 'Slides, email, chat'],
   ['<strong>MP4 / WebM</strong>', 'A short video', 'Medium, usually in a box', no('Baked in'), 'Keynote, PowerPoint, social posts'],
-], 'Animated icon formats compared (checked November 2026)')}
+], 'Animated icon formats compared (checked December 2026)')}
 ${p(`<strong>Lottie</strong> is an animation saved as a JSON data file, usually made in Adobe After Effects. It can hold detailed, hand-timed motion, which is why Lordicon and LottieFiles use it, but it needs a small player library to run. useAnimations says its React player is about 8 kB gzipped. <strong>CSS motion</strong> is a few instructions the browser already understands, so there is nothing extra to load. The trade-off is simpler moves: ring, beat, spin, float, nudge.`)}
 ${motionGrid(['bell-ring', 'heart', 'loader', 'refresh'], 'duo', 'Pure CSS motion, no player. Pause them with the button, or switch on reduce motion and they stay still.', { trigger: 'loop' })}
 
@@ -86,14 +87,14 @@ ${p(`The best-known animated icon library: over 49,000 icons, animated by hand i
 ${p(`<strong>The catch:</strong> the free licence allows commercial use but requires credit to the author. PRO costs $8 a month billed yearly ($16 billed monthly). If detail and character matter most, Lordicon is the one to beat. Our ${L.alt('lordicon', 'Lordicon alternative page')} goes deeper.`)}
 
 ${h3('2. LottieFiles: best for sheer variety')}
-${p('The home of the Lottie format and a huge community library. Its icons category listed 2,077 free icon animations when we checked, as Lottie JSON, dotLottie, GIF or MP4. Free public files come under the Lottie Simple License: commercial use allowed, credit encouraged but not required. Paid plans add editing, hosting and team tools.')}
+${p('The home of the Lottie format and a huge community library. Its free icons category lists thousands of animations, as Lottie JSON, dotLottie, GIF or MP4. Free public files come under the Lottie Simple License: commercial use allowed, credit encouraged but not required. Paid plans add editing, hosting and team tools.')}
 ${p('<strong>The catch:</strong> the animations come from many creators, so ten icons may not match. Brilliant for one hero animation, less so for a whole interface.')}
 
 ${h3('3. IconScout: best when you also need 3D and illustrations')}
 ${p('A large marketplace for icons, 3D assets, illustrations and Lottie. Its pricing page lists 1.6M+ animations in Lottie JSON, GIF, MP4 and After Effects formats, plus a colour editor. Its help centre says attribution is mandatory for free animations. The Individual plan is $14.99 per user a month billed yearly.')}
 
 ${h3('4. Icons8: best for animated icons that match Icons8 styles')}
-${p(`Icons8 lists 7,800 animated icons in GIF, Lottie JSON and After Effects formats. They match its static styles. Free use requires a link to icons8.com; a paid plan removes it. Our ${L.alt('icons8', 'Icons8 alternative page')} covers its licence in more detail.`)}
+${p(`Icons8 lists thousands of animated icons in GIF, Lottie JSON and After Effects formats. They match its static styles. Free use requires a link to icons8.com; a paid plan removes it. Our ${L.alt('icons8', 'Icons8 alternative page')} covers its licence in more detail.`)}
 
 ${h3('5. useAnimations: best free Lottie icons for React')}
 ${p('useAnimations offers 300 free micro animations as Lottie files, each with a built-in interaction (loop, click toggle, hover and so on). It is MIT licensed, attribution is appreciated but not required, and you can install icons with npm (<code>react-useanimations</code>), add them with the shadcn CLI or use the JSON in any Lottie player. Its docs also say what each interaction does when reduced motion is preferred, which few libraries spell out.')}

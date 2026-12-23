@@ -4,6 +4,7 @@ export default {
   slug: 'free-icons-no-attribution',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-free-icons-no-attribution',
   stickers: [['badge-check', 'gloss'], ['quote', 'duo'], ['heart', 'sticker']],
   title: 'Free icons with no attribution: which sets need no credit?',
@@ -27,7 +28,7 @@ export default {
     { q: 'Do I need to credit MIT-licensed icons on my website?', a: 'No. MIT asks you to keep its copyright and licence notice with copies of the files or code, for example in a repository or a template you share. Showing an icon on a website, in an app, on a slide or in print needs no visible credit.' },
     { q: 'Do I need to credit Icons8 icons?', a: 'On the free plan, yes: Icons8 asks for a link to icons8.com wherever you use its icons, such as the site footer, an app’s About screen or a slide. A paid plan removes the link, and Icons8 says icons downloaded while subscribed can be used without attribution after you cancel.' },
     { q: 'What happens if I forget to add a required credit?', a: 'You are using the icon outside its licence. The fix is simple: add the credit now, buy the plan that removes it, or replace the icons with ones that need no credit. It is far easier to sort this out early than after a launch.' },
-    { q: 'Is this legal advice?', a: 'No. It is a friendly summary by an icon library, checked against each licence and help page in November 2026. For anything high-stakes, read the licence itself or ask a lawyer.' },
+    { q: 'Is this legal advice?', a: 'No. It is a friendly summary by an icon library, checked against each licence and help page in December 2026. For anything high-stakes, read the licence itself or ask a lawyer.' },
   ],
   sources: [
     { title: 'The MIT License (Open Source Initiative)', url: 'https://opensource.org/license/mit' },
@@ -59,7 +60,7 @@ export default {
   body: () => `
 ${p(`<span class="lede">Free icons with no attribution are easy to find once you know the licence names. Icons under <strong>MIT, ISC, Apache 2.0 or CC0</strong> need no credit line: that includes Lucide, Heroicons, Tabler, Phosphor, Bootstrap Icons, Material Symbols and ${L.icons('with icons')}. Icons under <strong>CC BY</strong>, and the free plans of marketplaces like Flaticon, Icons8 and The Noun Project, do need one.</span>`)}
 ${p('This guide explains what attribution actually means, gives you one table of popular sets and whether each needs a credit, and shows the three ways out if you already used icons that do.')}
-${callout('note', 'We are an icon library, not lawyers, so please take this as a friendly map rather than legal advice. We checked every licence and help page in November 2026. For anything high-stakes, read the licence itself or ask a professional.', 'A quick, kind disclaimer')}
+${callout('note', 'We are an icon library, not lawyers, so please take this as a friendly map rather than legal advice. We checked every licence and help page in December 2026. For anything high-stakes, read the licence itself or ask a professional.', 'A quick, kind disclaimer')}
 
 ${h2('What does attribution mean for icons?')}
 ${p('Attribution simply means <strong>saying who made it</strong>, like the photographer’s name under a newspaper photo. When a licence asks for attribution, you add a short credit line wherever the icon appears, or in a credits section nearby.')}
@@ -83,7 +84,7 @@ ${table(['Licence', 'Visible credit?', 'What it does ask', 'Commercial use?'], [
   ['CC BY 3.0 / 4.0', no('Yes'), 'Credit the creator, link the licence, say if you changed it', yes('Yes')],
   ['CC BY-NC', no('Yes'), 'Credit, and no commercial use at all', no('No')],
   ['Marketplace free plans', no('Yes'), 'A credit or link, set by the company', meh('Yes, with limits')],
-], 'Common icon licences and the credit they ask for (checked November 2026).')}
+], 'Common icon licences and the credit they ask for (checked December 2026).')}
 ${p(`The key detail is the difference between <strong>showing</strong> an icon and <strong>sharing the files</strong>. MIT, ISC and Apache 2.0 only care about the second: if you pass the icon files or code on, keep the little licence file with them. A website, an app screen, a slide or a poster needs no visible credit. Our guide ${L.post('free-icons-commercial-use', 'Can I use free icons commercially?')} explains each licence in more depth.`)}
 
 ${h2('Which popular icon sets need no credit?')}
@@ -91,7 +92,7 @@ ${table(['Icon set', 'Licence (free use)', 'Credit needed?', 'Good to know'], [
   ['with icons', 'MIT', yes('No'), `${N_ICONS} icons in ${N_STYLES} styles, PNG and SVG`],
   ['Lucide', 'ISC (MIT for Feather icons)', yes('No'), 'The default set in shadcn/ui'],
   ['Heroicons', 'MIT', yes('No'), 'By the makers of Tailwind CSS'],
-  ['Tabler Icons', 'MIT', yes('No'), 'Over 6,200 icons, outline and filled'],
+  ['Tabler Icons', 'MIT', yes('No'), 'Over 7,000 icons, outline and filled'],
   ['Phosphor', 'MIT', yes('No'), 'Six weights of each icon'],
   ['Bootstrap Icons', 'MIT', yes('No'), 'Over 2,000 icons'],
   ['Material Symbols', 'Apache 2.0', yes('No'), 'Google says a credit is welcome, not required'],
@@ -103,7 +104,7 @@ ${table(['Icon set', 'Licence (free use)', 'Credit needed?', 'Good to know'], [
   ['Icons8 (free)', 'Icons8 licence', no('Yes, a link to icons8.com'), 'Paid plan removes it'],
   ['The Noun Project (free)', 'CC BY 3.0', no('Yes, the creator'), 'Noun Pro removes it'],
   ['Streamline (free)', 'Streamline Free License', no('Yes, credit + link'), 'Pro removes it'],
-], 'Popular icon sets and whether their free version needs a credit (checked November 2026).')}
+], 'Popular icon sets and whether their free version needs a credit (checked December 2026).')}
 ${callout('tip', `Want the full picture of where each set lives and which formats you get? Our post on ${L.post('where-to-get-free-svg-icons', 'where to get free SVG icons')} compares eleven sites side by side.`)}
 
 ${h2('Can I use Flaticon without attribution?')}

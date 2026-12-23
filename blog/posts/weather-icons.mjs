@@ -5,7 +5,7 @@ const sym = (name, label) => `${icon(name, 'duo', 30)} <strong>${label}</strong>
 export default {
   slug: 'weather-icons',
   category: 'basics',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-weather-icons',
   stickers: [['cloud-sun', 'soft3d'], ['snowflake', 'sticker'], ['cloud-lightning', 'clay']],
   title: 'Weather icons: what every forecast symbol means (free SVG set)',

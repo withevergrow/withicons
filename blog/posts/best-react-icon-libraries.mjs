@@ -4,6 +4,7 @@ export default {
   slug: 'best-react-icon-libraries',
   category: 'comparisons',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-best-react-icon-libraries',
   stickers: [['code', 'duo'], ['component', 'gloss'], ['layers', 'solid']],
   title: 'The best React icon library in 2026: 10 libraries compared',
@@ -16,7 +17,7 @@ export default {
   related: ['with-icons-vs-lucide', 'best-free-icon-libraries', 'with-icons-vs-heroicons'],
   tldr: [
     '<strong>Best default for most React apps:</strong> lucide-react. Over 2,000 clean outline icons, ISC licence, typed, tree-shakable, and the default in shadcn/ui.',
-    '<strong>Most free MIT icons:</strong> Tabler (over 6,200, with filled versions of over 1,000). <strong>Most weights:</strong> Phosphor (6). <strong>Tailwind projects:</strong> Heroicons (316 icons, 4 sizes).',
+    '<strong>Most free MIT icons:</strong> Tabler (over 7,000, with filled versions of over 1,000). <strong>Most weights:</strong> Phosphor (6). <strong>Tailwind projects:</strong> Heroicons (316 icons, 4 sizes).',
     '<strong>react-icons</strong> bundles 31 icon sets in one package. Handy for prototypes, but each set keeps its own licence (some need a credit) and the bundled copies can lag behind the originals.',
     '<strong>Next.js App Router:</strong> Heroicons, Tabler and with icons are plain components that render on the server. Phosphor has a <code>/ssr</code> entry, lucide-react 1.x and MUI icons are client components, and Iconify draws in the browser only.',
     `<strong>One family in many looks:</strong> with icons (our set) has ${N_ICONS} icons in ${N_STYLES} styles, ${N_SVGS} SVGs, MIT. Fewer icons than Tabler, Phosphor or Lucide.`,
@@ -25,7 +26,7 @@ export default {
     { q: 'What is the best icon library for React?', a: 'For most apps, lucide-react: over 2,000 consistent outline icons, typed and tree-shakable, ISC licensed, and the default in shadcn/ui. Pick Tabler if you need the most free MIT icons, Phosphor for six weights, Heroicons for Tailwind projects, MUI icons for Material UI apps and Font Awesome for brand logos.' },
     { q: 'lucide-react vs react-icons: which is better?', a: 'lucide-react is one consistent set, maintained by its own team and always current. react-icons wraps 31 different sets (including an older copy of Lucide) behind one install. Use lucide-react for a product UI that should look consistent, and react-icons when you want to borrow icons from many sets during a prototype. Check each set’s licence in react-icons, because some, like Font Awesome and Game Icons, are CC BY.' },
     { q: 'Which React icon library works best with the Next.js App Router?', a: 'Libraries made of plain components with no React context render in Server Components with no setup: Heroicons, Tabler and with icons. Phosphor works when you import from @phosphor-icons/react/ssr. lucide-react 1.x and MUI icons are marked as client components, which works but sends their code to the browser. Font Awesome needs a small CSS setup in your root layout, and Iconify renders only in the browser.' },
-    { q: 'Which React icon library has the most icons?', a: 'Iconify gives access to over 300,000 icons from more than 200 sets, loaded from its API. Among single sets, Tabler (over 6,200, MIT) and Hugeicons Free (6,000+, MIT) are the largest. react-icons bundles 31 sets in one package.' },
+    { q: 'Which React icon library has the most icons?', a: 'Iconify gives access to over 300,000 icons from more than 200 sets, loaded from its API. Among single sets, Tabler (over 7,000, MIT) and Hugeicons Free (6,000+, MIT) are the largest. react-icons bundles 31 sets in one package.' },
     { q: 'Are React icon libraries free for commercial use?', a: 'All ten in this guide allow commercial use. lucide-react is ISC; Heroicons, Phosphor, Tabler, MUI icons, Hugeicons Free and with icons are MIT. Font Awesome Free icons are CC BY 4.0, with the credit already in the files. In react-icons and Iconify, every icon set keeps its own licence.' },
     { q: 'Do React icon libraries make my bundle bigger?', a: 'Only by the icons you use, if you import them by name. lucide-react, react-icons, Phosphor, Tabler, Hugeicons and with icons all document tree-shaking. Avoid importing a whole set as an object or loading every icon for dynamic names unless you really need it.' },
   ],
@@ -35,7 +36,7 @@ export default {
     { title: 'Lucide icon design specification (24 × 24 grid, 2px stroke)', url: 'https://lucide.dev/contribute/icons/specification' },
     { title: 'Lucide React: getting started (imports, props, tree-shaking)', url: 'https://lucide.dev/guide/react/getting-started' },
     { title: 'Lucide React: migration from v0 (brand icons removed)', url: 'https://lucide.dev/guide/react/migration' },
-    { title: 'lucide-react 1.70.0 Icon component source ("use client")', url: 'https://unpkg.com/lucide-react@1.70.0/dist/esm/Icon.mjs' },
+    { title: 'lucide-react 1.96.0 Icon component source ("use client")', url: 'https://unpkg.com/lucide-react@1.96.0/dist/esm/Icon.mjs' },
     { title: 'react-icons README (31 icon sets, licences, versions)', url: 'https://github.com/react-icons/react-icons' },
     { title: 'Heroicons README (React imports)', url: 'https://github.com/tailwindlabs/heroicons' },
     { title: 'Heroicons website (316 icons)', url: 'https://heroicons.com' },
@@ -44,7 +45,7 @@ export default {
     { title: 'Tabler Icons README (icon counts, MIT)', url: 'https://github.com/tabler/tabler-icons' },
     { title: '@tabler/icons-react README (props, TypeScript)', url: 'https://github.com/tabler/tabler-icons/tree/main/packages/icons-react' },
     { title: 'MUI: Material Icons (count, themes, imports, peer dependencies)', url: 'https://mui.com/material-ui/material-icons/' },
-    { title: '@mui/icons-material 9.5.0 Home icon source ("use client")', url: 'https://unpkg.com/@mui/icons-material@9.5.0/Home.js' },
+    { title: '@mui/icons-material 9.6.0 Home icon source ("use client")', url: 'https://unpkg.com/@mui/icons-material@9.6.0/Home.js' },
     { title: 'Font Awesome docs: set up with React', url: 'https://docs.fontawesome.com/web/use-with/react' },
     { title: 'Font Awesome docs: use React with Next.js', url: 'https://docs.fontawesome.com/web/use-with/react/use-with' },
     { title: 'Font Awesome Free licence (GitHub)', url: 'https://github.com/FortAwesome/Font-Awesome/blob/7.x/LICENSE.txt' },
@@ -56,7 +57,7 @@ export default {
   body: () => `
 ${p(`<span class="lede">The best React icon library for most apps is lucide-react: over 2,000 consistent outline icons, typed, tree-shakable and the default in shadcn/ui. Pick Tabler if you need the most free MIT icons, Phosphor for six weights of every icon, Heroicons for a small polished Tailwind set, MUI icons if you already use Material UI, and Font Awesome when you need brand logos. Pick ${L.icons('with icons')} when you want one family of icons in many looks.</span>`)}
 ${p('A React icon library turns each icon into a component, so you write <code>&lt;Bell /&gt;</code> instead of pasting SVG code. The differences show up in four places: how many icons you get, how many looks, how you import them, and how they behave in the Next.js App Router.')}
-${callout('note', `We make with icons, one of the ten libraries below. We have tried to be fair and we say where others are stronger. Every competitor fact comes from the library’s own website, README or npm package, checked in November 2026 (links at the bottom).`, 'Who wrote this')}
+${callout('note', `We make with icons, one of the ten libraries below. We have tried to be fair and we say where others are stronger. Every competitor fact comes from the library’s own website, README or npm package, checked in December 2026 (links at the bottom).`, 'Who wrote this')}
 
 ${h2('How do the 10 most popular React icon libraries compare?')}
 ${table(['Library', 'npm package', 'Icons', 'Styles', 'Licence'], [
@@ -64,13 +65,13 @@ ${table(['Library', 'npm package', 'Icons', 'Styles', 'Licence'], [
   ['react-icons', '<code>react-icons</code>', '31 bundled sets', 'Whatever each set has', meh('MIT package; each set keeps its own')],
   ['Heroicons', '<code>@heroicons/react</code>', '316', '4 (outline, solid, mini, micro)', yes('MIT')],
   ['Phosphor', '<code>@phosphor-icons/react</code>', 'About 1,500', '6 weights', yes('MIT')],
-  ['Tabler Icons', '<code>@tabler/icons-react</code>', 'Over 6,200', '2 (outline, filled for over 1,000)', yes('MIT')],
+  ['Tabler Icons', '<code>@tabler/icons-react</code>', 'Over 7,000', '2 (outline, filled for over 1,000)', yes('MIT')],
   ['MUI icons', '<code>@mui/icons-material</code>', 'Over 2,000', '5 themes', yes('MIT')],
   ['Font Awesome', '<code>@fortawesome/react-fontawesome</code>', 'Over 2,000 free', '3 free (solid, regular, brands)', meh('Icons CC BY 4.0, credit in the files')],
-  ['Hugeicons', '<code>@hugeicons/react</code>', '6,000+ free', '1 free (10 in Pro)', yes('MIT (free set)')],
+  ['Hugeicons', '<code>@hugeicons/react</code>', '6,000+ free', '1 free (11 in Pro)', yes('MIT (free set)')],
   ['Iconify', '<code>@iconify/react</code>', 'Over 300,000 from 200+ sets', 'Whatever each set has', meh('MIT component; each set keeps its own')],
   ['with icons', '<code>@withicons/react</code>', `${N_ICONS}`, `${N_STYLES} (3 interface + ${N_STYLES - 3} creative)`, yes('MIT')],
-], 'Ten React icon libraries at a glance (checked November 2026). MUI’s icon search listed 2,164 icons.')}
+], 'Ten React icon libraries at a glance (checked December 2026). MUI’s icon search listed 2,164 icons.')}
 ${p(`If you want the same comparison without the React angle, our ${L.post('best-free-icon-libraries', 'guide to the best free icon libraries')} covers slides, docs and design tools too.`)}
 
 ${h2('How do you import icons in each React library?')}
@@ -86,7 +87,7 @@ ${table(['Library', 'How you import', 'Next.js App Router'], [
   ['Hugeicons', '<code>&lt;HugeiconsIcon icon={Home01Icon} /&gt;</code>', meh('Not documented')],
   ['Iconify', '<code>&lt;Icon icon="mdi:home" /&gt;</code>', no('Renders in the browser only')],
   ['with icons', '<code>import { Home } from \'@withicons/react\'</code>', yes('Plain components, no <code>\'use client\'</code>')],
-], 'How each library is imported, and how it behaves in Server Components (checked November 2026). All ten ship TypeScript types.')}
+], 'How each library is imported, and how it behaves in Server Components (checked December 2026). All ten ship TypeScript types.')}
 ${p('Why does the last column matter? In the Next.js App Router, pages are Server Components by default: they run on the server and send finished HTML. A plain icon component simply becomes an <code>&lt;svg&gt;</code> in that HTML. A component marked <code>\'use client\'</code> still works, but its code also travels to the browser. One that fetches icons at runtime, like Iconify’s, shows nothing until the browser has loaded it.')}
 ${p('Also worth knowing: Phosphor’s README warns that root imports can make some bundlers process all 9,000+ of its icon modules in development, and suggests Next.js’s <code>optimizePackageImports</code>. with icons ships each style as one module, so it needs no such setting.')}
 
@@ -96,13 +97,13 @@ ${faceOff('lucide', { concepts: ['home', 'search', 'settings', 'bell', 'heart', 
 ${p('react-icons is great for prototypes: you can try many sets without installing anything new. For a finished product, three things push most teams towards a single set:')}
 ${ul([
   '<strong>Licences differ per set.</strong> Most are MIT or Apache, but Font Awesome and Game Icons are CC BY and Typicons is CC BY-SA, which ask for a credit.',
-  '<strong>Copies can lag behind.</strong> Its README lists 1,215 Lucide icons and 5,237 Tabler icons, while Lucide itself now has over 2,000 and Tabler over 6,200.',
+  '<strong>Copies can lag behind.</strong> Its README lists 1,215 Lucide icons and 5,237 Tabler icons, while Lucide itself now has over 2,000 and Tabler over 7,000.',
   '<strong>Mixing sets shows.</strong> Icons from different families have different line weights and corners, so a toolbar built from three sets looks slightly off.',
 ])}
 ${p(`So: lucide-react for a consistent product UI, react-icons for quick experiments. If you like Lucide but want more than outlines, our ${L.post('with-icons-vs-lucide', 'with icons vs Lucide')} comparison goes deeper.`)}
 
 ${h2('Which React icon library has the most icons and styles?')}
-${p('If you keep needing rare icons, size matters. <strong>Tabler</strong> is the biggest single free MIT set here, with over 6,200 outline icons and filled versions of over 1,000. <strong>Hugeicons</strong> gives 6,000+ free icons in one rounded style, and its paid Pro plan adds 60,000+ icons in 10 styles. <strong>Iconify</strong> goes further: one component that loads any of over 300,000 icons from more than 200 sets, fetched from its API as you use them.')}
+${p('If you keep needing rare icons, size matters. <strong>Tabler</strong> is the biggest single free MIT set here, with over 7,000 icons, including more than 1,300 filled versions. <strong>Hugeicons</strong> gives 6,000+ free icons in one rounded style, and its paid Pro plan adds 66,000+ icons in 11 styles. <strong>Iconify</strong> goes further: one component that loads any of over 300,000 icons from more than 200 sets, fetched from its API as you use them.')}
 ${p('For several looks of the same icon, <strong>Phosphor</strong> is the classic answer: six weights, picked with a <code>weight</code> prop.')}
 ${rivalStyles('phosphor', ['home', 'heart', 'star', 'bell'], 'Phosphor’s six weights. You switch with one prop, for example weight="duotone".')}
 ${p(`with icons takes the idea further in a different direction. Each icon is drawn once and rendered into ${N_STYLES} styles: line, solid and duo for interfaces, plus creative styles for heroes, empty states and marketing pages. In React, every style is its own import path, such as <code>@withicons/react/solid</code>.`)}
@@ -130,7 +131,7 @@ ${prosCons('with icons', {
     ['Outside code too', `The same icons are on every icon page as PNG and SVG downloads, for slides, docs and Figma. See the ${L.icon('home', 'home icon')} page for an example.`],
   ],
   cons: [
-    ['Fewer icons', `${N_ICONS} icons is far fewer than Tabler (over 6,200), Lucide (over 2,000) or Phosphor (about 1,500). If you need rare icons, those sets are more likely to have them.`],
+    ['Fewer icons', `${N_ICONS} icons is far fewer than Tabler (over 7,000), Lucide (over 2,000) or Phosphor (about 1,500). If you need rare icons, those sets are more likely to have them.`],
     ['No brand logos', 'There are no company logos at all. Use Font Awesome Brands or Simple Icons for those.'],
     ['Not an iconLibrary option in shadcn/ui', `The shadcn CLI cannot install it for you, so you swap icons by hand. Our ${L.post('shadcn-ui-icons', 'shadcn/ui icons guide')} shows how.`],
     ['Creative styles need room', 'Styles like gloss, glass or pixel are made for 32px and up. For small interface icons, stick to line, solid or duo.'],

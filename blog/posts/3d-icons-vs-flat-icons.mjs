@@ -7,6 +7,7 @@ export default {
   slug: '3d-icons-vs-flat-icons',
   category: 'basics',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-3d-icons-vs-flat-icons',
   stickers: [['gem', 'luxe'], ['rocket', 'glass'], ['star', 'gloss']],
   title: '3D icons vs flat icons: which should you use in 2026?',

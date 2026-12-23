@@ -6,7 +6,7 @@ const ic = name => `${icon(name, 'line', 24)} ${L.icon(name)}`
 export default {
   slug: 'arrow-icons',
   category: 'basics',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-arrow-icons',
   stickers: [['arrow-right', 'solid'], ['chevron-down', 'duo'], ['refresh', 'line']],
   title: 'Arrow icons: chevron vs arrow vs caret, and which one to use',

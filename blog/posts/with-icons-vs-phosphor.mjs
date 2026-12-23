@@ -9,6 +9,7 @@ export default {
   slug: 'with-icons-vs-phosphor',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-phosphor',
   stickers: [['sliders', 'duo'], ['heart', 'gloss'], ['compass', 'blueprint']],
   title: `with icons vs Phosphor: 6 weights or ${N_STYLES} styles, which suits you?`,
@@ -58,7 +59,7 @@ ${table(['', 'with icons', 'Phosphor'], [
   ['Mobile and desktop', no('Not yet'), yes('Flutter and SwiftUI (official), React Native (community)')],
   ['Design tools', meh('SVG and PNG from every icon page'), yes('Figma, Sketch and Penpot plugins')],
   ['Help for AI assistants', yes('MCP server, llms.txt, agent skill'), no('None official found')],
-], 'with icons and Phosphor, side by side (checked October 2026)')}
+], 'with icons and Phosphor, side by side (checked December 2026)')}
 
 ${h2('What do Phosphor and with icons icons look like side by side?')}
 ${p('Tables only tell half the story, so here are the real icons. Each pair shows our icon on top and Phosphor’s below, taken from Phosphor’s official core package (version 2.1.1). We matched our everyday line style with Phosphor’s Regular weight, because that is the look most people start with.')}

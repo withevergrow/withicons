@@ -11,6 +11,7 @@ export default {
   slug: 'icon-styles-explained',
   category: 'basics',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-icon-styles-explained',
   stickers: [['star', 'gloss'], ['heart', 'kawaii'], ['rocket', 'retro']],
   title: 'Line, solid, duotone and more: icon styles explained with pictures',

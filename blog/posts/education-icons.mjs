@@ -5,7 +5,7 @@ const cell = (name, label) => `${icon(name, 'duo', 28)} <strong>${label}</strong
 export default {
   slug: 'education-icons',
   category: 'guides',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-education-icons',
   stickers: [['graduation-cap', 'kawaii'], ['microscope', 'sticker'], ['book-open', 'plush']],
   title: 'Education icons: free school and classroom icons for teachers',

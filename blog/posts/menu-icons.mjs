@@ -5,7 +5,7 @@ const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</stron
 export default {
   slug: 'menu-icons',
   category: 'basics',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-menu-icons',
   stickers: [['menu', 'solid'], ['more-vertical', 'duo'], ['close', 'line']],
   title: 'Hamburger menu icon, kebab and meatballs: which menu icon to use',

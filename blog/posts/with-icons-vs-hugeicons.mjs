@@ -4,6 +4,7 @@ export default {
   slug: 'with-icons-vs-hugeicons',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-hugeicons',
   stickers: [['layers', 'gloss'], ['coins', 'duo'], ['sparkles', 'sketch']],
   title: `with icons vs Hugeicons: 6,000 free icons or ${N_STYLES} free styles?`,
@@ -17,23 +18,23 @@ export default {
   tldr: [
     '<strong>Pick Hugeicons</strong> if you want the biggest free catalogue in a single, friendly outline style: over 6,000 Stroke Rounded icons under MIT.',
     `<strong>Pick with icons</strong> if you want many looks for free: ${N_ICONS} icons, each in ${N_STYLES} matching styles (${N_SVGS} SVGs), all MIT, with no paid tier.`,
-    'Hugeicons’ other 9 styles (solid, bulk, duotone, twotone and sharp variants) and its 60,000+ Pro icons need a paid plan: $99 a year, or $1,197 one time for Pro Plus.',
+    'Hugeicons’ other 10 styles (solid, bulk, duotone, twotone and sharp variants) and its 66,000+ Pro icons need a paid plan: $99 a year, or $1,197 one time for Pro Plus.',
     'Both free sets can be used in commercial work without a visible credit. Both offer an MCP server so AI assistants can find real icon names.',
     'If a single outline style is all you need, Hugeicons Free is hard to beat on size. If you want filled, tinted or illustrated icons without paying, with icons is the simpler deal.',
   ],
   faq: [
     { q: 'Is Hugeicons free for commercial use?', a: 'Yes, the free part is. Hugeicons’ free Stroke Rounded icons are released under the MIT License, so you can use them in personal and commercial projects. If you share the source files themselves, keep the MIT notice with them. The Pro icons are a separate product with their own paid licence.' },
-    { q: 'How many free icons does Hugeicons have?', a: 'Hugeicons says its free package has over 6,000 icons, all in the Stroke Rounded style. When we downloaded the free npm package (version 4.3.5) in October 2026, it contained a little over 6,000 icon files.' },
+    { q: 'How many free icons does Hugeicons have?', a: 'Hugeicons says its free package has over 6,000 icons, all in the Stroke Rounded style. When we downloaded the free npm package (version 4.5.1) in December 2026, it contained about 6,100 icon files.' },
     { q: 'Does Hugeicons Free include solid or filled icons?', a: 'No. The free Hugeicons package has one style, Stroke Rounded, which is an outline style. The solid, bulk, duotone, twotone and sharp styles are part of Hugeicons Pro. with icons includes a filled (solid) and a tinted (duo) version of every icon for free.' },
-    { q: 'How much does Hugeicons Pro cost?', a: 'When we checked in October 2026, Hugeicons Pro cost $99 a year for one seat, and Pro Plus cost $1,197 as a one-time payment with lifetime access to the files. Both unlock 60,000+ icons in 10 styles. Team seats are priced separately. Check the pricing page for current numbers.' },
+    { q: 'How much does Hugeicons Pro cost?', a: 'When we checked in December 2026, Hugeicons Pro cost $99 a year for one seat, and Pro Plus cost $1,197 as a one-time payment with lifetime access to the files. Both unlock 66,000+ icons in 11 styles. Team seats are priced separately. Check the pricing page for current numbers.' },
     { q: 'Is with icons a good Hugeicons alternative?', a: `It is if you mostly need everyday interface and business icons and you want more than one style without paying. with icons has ${N_ICONS} icons in ${N_STYLES} styles, all free under MIT. If you need thousands of specific icons, Hugeicons Free has about ${timesOurs(6000)} times as many.` },
-    { q: 'Hugeicons vs Lucide: which is bigger?', a: 'Hugeicons Free is bigger. It lists over 6,000 free icons, while Lucide’s README says 1600+ and its website showed 2,029 when we checked in November 2026. Both are free outline sets. Lucide uses the ISC licence and is the default in shadcn/ui; Hugeicons Free uses MIT.' },
+    { q: 'Hugeicons vs Lucide: which is bigger?', a: 'Hugeicons Free is bigger. It lists over 6,000 free icons, while Lucide’s website says 2000+ and its npm package (lucide-static 1.96.0) lists 2,212 when we checked in December 2026. Both are free outline sets. Lucide uses the ISC licence and is the default in shadcn/ui; Hugeicons Free uses MIT.' },
     { q: 'Can I mix Hugeicons and with icons on one page?', a: 'You can, and both licences allow it, but the line weights and corner shapes differ, so mixed icons can look slightly off. Keep each set to its own area of the page, or pick one set per screen.' },
   ],
   sources: [
-    { title: 'Hugeicons pricing (checked October 2026)', url: 'https://hugeicons.com/pricing' },
+    { title: 'Hugeicons pricing (checked December 2026)', url: 'https://hugeicons.com/pricing' },
     { title: 'Hugeicons licence agreement', url: 'https://hugeicons.com/license-agreement' },
-    { title: 'lucide.dev (Lucide icon count, checked November 2026)', url: 'https://lucide.dev/' },
+    { title: 'lucide.dev (Lucide icon count, checked December 2026)', url: 'https://lucide.dev/' },
     { title: 'Hugeicons on GitHub (README and LICENSE.md)', url: 'https://github.com/hugeicons/hugeicons' },
     { title: 'npm: @hugeicons/core-free-icons', url: 'https://www.npmjs.com/package/@hugeicons/core-free-icons' },
     { title: 'npm: @hugeicons/mcp-server', url: 'https://www.npmjs.com/package/@hugeicons/mcp-server' },
@@ -42,23 +43,23 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">Hugeicons vs with icons: which should you use? Choose <strong>Hugeicons</strong> if you want the biggest free set of outline icons: over 6,000 icons in one style, under the MIT licence. Choose <strong>${L.icons('with icons')}</strong> if you want fewer icons (${N_ICONS}) but every one in ${N_STYLES} matching styles, all free under MIT with nothing behind a paywall.</span>`)}
-${p(`Hugeicons lives up to its name: its paid catalogue goes past 60,000 icons. But the two sets give you very different things for free. Hugeicons gives you lots of icons in <strong>one</strong> style and sells the other nine. with icons gives you fewer icons, each in <strong>${N_STYLES}</strong> styles, and nothing is locked. Below, we show the real icons side by side and walk through price, licence, looks and tools.`)}
+${p(`Hugeicons lives up to its name: its paid catalogue goes past 66,000 icons. But the two sets give you very different things for free. Hugeicons gives you lots of icons in <strong>one</strong> style and sells the other ten. with icons gives you fewer icons, each in <strong>${N_STYLES}</strong> styles, and nothing is locked. Below, we show the real icons side by side and walk through price, licence, looks and tools.`)}
 
 ${h2('How do Hugeicons and with icons compare at a glance?')}
 ${table(['', 'with icons', 'Hugeicons'], [
   ['Price', yes('Free, everything'), meh('Free tier. Pro $99/year or Pro Plus $1,197 one time')],
   ['Free icons', `${N_ICONS} icons × ${N_STYLES} styles = ${N_SVGS} SVGs`, yes('Over 6,000 icons')],
   ['Free styles', yes(`${N_STYLES}: line, solid and duo for interfaces, plus ${N_STYLES - 3} creative styles such as glass, pixel, retro, kawaii and luxe`), meh('1: Stroke Rounded')],
-  ['Paid catalogue', 'None, there is nothing to upgrade to', '60,000+ icons in 10 styles'],
+  ['Paid catalogue', 'None, there is nothing to upgrade to', '66,000+ icons in 11 styles'],
   ['Licence of the free icons', yes('MIT, no visible credit'), yes('MIT, no visible credit')],
   ['Developer packages', yes('React, Vue, Svelte, Angular, Solid, web component'), yes('React, Vue, Svelte, Angular, React Native, Flutter and more')],
   ['Copy or download for slides', yes('Copy image, PNG and SVG in any colour'), yes('Copy and download SVG, pick colour and size')],
   ['Help for AI assistants', yes('MCP server, llms.txt, agent skill'), yes('MCP server and an agent skill')],
-], 'with icons and Hugeicons, side by side (checked October 2026)')}
+], 'with icons and Hugeicons, side by side (checked December 2026)')}
 
 ${h2('What is Hugeicons?')}
-${p('Hugeicons is an icon library built by a design team that sells a Pro plan. Every icon sits on a 24 × 24 grid, and the whole collection comes in ten styles. Hugeicons describes them as Stroke, Solid, Bulk, Duotone and Twotone, across rounded, sharp and standard families.')}
-${p('The free part is one of those ten: <strong>Stroke Rounded</strong>, a soft outline style with rounded line ends. It is a genuinely large free set, with over 6,000 icons, released under the MIT licence. Everything else, including the solid and duotone versions of those same icons, is part of Hugeicons Pro.')}
+${p('Hugeicons is an icon library built by a design team that sells a Pro plan. Every icon sits on a 24 × 24 grid, and the whole collection comes in eleven styles. Hugeicons describes them as Stroke, Solid, Bulk, Duotone and Twotone, across rounded, standard and sharp families.')}
+${p('The free part is one of those eleven: <strong>Stroke Rounded</strong>, a soft outline style with rounded line ends. It is a genuinely large free set, with over 6,000 icons, released under the MIT licence. Everything else, including the solid and duotone versions of those same icons, is part of Hugeicons Pro.')}
 ${faceOff('hugeicons', { caption: 'Real Hugeicons Free icons (Stroke Rounded, bottom) next to the with icons line style (top). Both are outline sets on a 24 × 24 grid, so they feel close. Look closer: Hugeicons’ lines are a touch thinner (1.5px against our 1.75px) and its corners softer and rounder, like the pillow-shaped house, while with icons adds small details such as the door. Notice the names too: Hugeicons uses names like Home01Icon and FavouriteIcon, so search its site rather than guess.' })}
 ${p('Hugeicons also has official packages for most popular frameworks, a free Figma file and plugin, a web app for browsing, and icon pages where you can copy or download an SVG in the colour and size you want.')}
 
@@ -84,14 +85,14 @@ ${p(`with icons uses MIT for everything, because there is only one tier. Website
 ${callout('tip', `Licences can be confusing. Our guide ${L.post('free-icons-commercial-use', 'Can I use free icons commercially?')} explains MIT, ISC, CC BY and the rest in everyday words.`)}
 
 ${h2('How much does Hugeicons Pro cost?')}
-${p('When we checked the pricing page in October 2026, Hugeicons had three plans:')}
+${p('When we checked the pricing page in December 2026, Hugeicons had three plans:')}
 ${ul([
   '<strong>Free</strong>: over 6,000 Stroke Rounded icons, the web app, developer formats and free design plugins.',
-  '<strong>Pro</strong>: $99 a year for one seat. 60,000+ icons in 10 styles, the full plugins, and hosted npm packages with usage allowances (listed as 300K pageviews and 2GB bandwidth).',
+  '<strong>Pro</strong>: $99 a year for one seat. 66,000+ icons in 11 styles, the full plugins, and hosted npm packages with usage allowances (listed as 300K pageviews and 2GB bandwidth).',
   '<strong>Pro Plus</strong>: $1,197 as a one-time payment for one seat, with lifetime access to the files and higher allowances.',
 ])}
-${p('Teams buy extra seats. None of this is unusual: it is how many premium icon sets work, and $99 a year is fair for 60,000 icons if you need them. Just know it before you design your whole product around a style that is only in Pro.')}
-${callout('note', 'Prices change. We checked Hugeicons’ pricing page in October 2026. Look at it again before you buy.')}
+${p('Teams buy extra seats. None of this is unusual: it is how many premium icon sets work, and $99 a year is fair for 66,000 icons if you need them. Just know it before you design your whole product around a style that is only in Pro.')}
+${callout('note', 'Prices change. We checked Hugeicons’ pricing page in December 2026. Look at it again before you buy.')}
 ${figure('huge3', 'A big catalogue is great for variety. A small, matched one is great for consistency. Most projects need one more than the other.')}
 
 ${h2(`6,000 icons vs ${N_ICONS}: does the number matter?`)}
@@ -120,10 +121,10 @@ ${prosCons('Hugeicons', { lib: 'hugeicons', pros: [
   ['Free to use commercially', 'The free icons use the MIT licence, so you can use them in client work and products without showing a credit.'],
   ['Ready for developers now', 'Official packages for React, Vue, Svelte, Angular and React Native are on npm today, and SolidJS and Flutter libraries are listed too.'],
   ['Helpful for AI tools', 'An official MCP server and an agent skill help coding assistants find and use real Hugeicons names.'],
-  ['Room to grow', 'If you need more later, Pro unlocks 60,000+ icons in 10 styles from the same family.'],
+  ['Room to grow', 'If you need more later, Pro unlocks 66,000+ icons in 11 styles from the same family.'],
 ], cons: [
   ['Only one style is free', 'Free means outline only. The filled and duotone versions of the same icons are in Pro, so a filled active tab needs a paid plan or a second icon set.'],
-  ['Pro is a real cost', 'When we checked, Pro was $99 a year per seat and Pro Plus $1,197 one time. Fair for 60,000 icons, but worth knowing before you design around a Pro style.'],
+  ['Pro is a real cost', 'When we checked, Pro was $99 a year per seat and Pro Plus $1,197 one time. Fair for 66,000 icons, but worth knowing before you design around a Pro style.'],
   ['Made for interfaces, not decoration', 'The free style is a clean outline for apps. There is no glossy or hand-drawn option for posters, slides or hero sections.'],
   ['Pro files come with rules', 'The Pro licence does not let you share the source files or hand them to users as separate icons, and each seat is for one person.'],
 ] })}
@@ -134,7 +135,7 @@ ${prosCons('with icons', { pros: [
   ['Great for slides and docs', 'Every icon page has Copy image, PNG and SVG buttons in any colour, plus guides for PowerPoint, Google Slides and Canva.'],
   ['Search in everyday words', 'Typing “bin” finds trash and “gear” finds settings, so anyone can find the right icon fast.'],
 ], cons: [
-  ['A much smaller catalogue', `There are ${N_ICONS} icons against Hugeicons’ 6,000+ free ones, about a twelfth as many. Everyday ideas are covered, but niche icons may be missing.`],
+  ['A much smaller catalogue', `There are ${N_ICONS} icons against Hugeicons’ 6,000+ free ones, so theirs is about ${timesOurs(6100)} times as big. Everyday ideas are covered, but niche icons may be missing.`],
   ['No brand logos', 'You will not find company or social media logos here, so you may need a brand icon set alongside.'],
   ['Web only', 'There are no React Native or Flutter packages, so for mobile apps you use the SVG files yourself.'],
   ['Newer, with a smaller community', `There are fewer tutorials built around it so far. And the ${N_STYLES - 3} creative styles are made for 32px and up, not for tiny buttons.`],

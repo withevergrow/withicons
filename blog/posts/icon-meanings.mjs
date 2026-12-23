@@ -7,7 +7,7 @@ const COLS = ['Icon', 'What it means', 'Don’t use it for']
 export default {
   slug: 'icon-meanings',
   category: 'basics',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-icon-meanings',
   stickers: [['help-circle', 'duo'], ['menu', 'sticker'], ['share-2', 'gloss']],
   title: 'Icon meanings: 63 common icons and what they mean',

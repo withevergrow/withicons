@@ -5,7 +5,7 @@ const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</stron
 export default {
   slug: 'shopping-icons',
   category: 'basics',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-shopping-icons',
   stickers: [['shopping-cart', 'gloss'], ['shopping-bag', 'clay'], ['tag', 'sticker']],
   title: 'Shopping cart icon or bag? A guide to free ecommerce icons',

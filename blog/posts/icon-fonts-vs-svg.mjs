@@ -4,6 +4,7 @@ export default {
   slug: 'icon-fonts-vs-svg',
   category: 'basics',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-icon-fonts-vs-svg',
   stickers: [['type', 'solid'], ['image', 'duo'], ['code', 'sketch']],
   title: 'Icon fonts vs SVG icons: which should you use, and are fonts bad?',
@@ -43,7 +44,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">For most websites and apps, SVG icons are the better choice. They stay sharp at every size, can use more than one colour, work with screen readers, and do not disappear when a font is blocked or fails to load. Icon fonts still work, and they make sense in a few cases, such as editors that only let you add class names, older Font Awesome sites and quick prototypes.</span>`)}
-${p(`That is the short answer. Below we explain what an icon font actually is (in plain words), the five problems that pushed teams like GitHub to SVG, when a font is still a reasonable pick, and how you can keep the easy “class name” style without a font at all. We checked the facts from Font Awesome, Lucide, Google and others in November 2026. If you are choosing between SVG and PNG files instead, read our ${L.post('svg-vs-png-icons', 'SVG vs PNG guide')}.`)}
+${p(`That is the short answer. Below we explain what an icon font actually is (in plain words), the five problems that pushed teams like GitHub to SVG, when a font is still a reasonable pick, and how you can keep the easy “class name” style without a font at all. We checked the facts from Font Awesome, Lucide, Google and others in December 2026. If you are choosing between SVG and PNG files instead, read our ${L.post('svg-vs-png-icons', 'SVG vs PNG guide')}.`)}
 
 ${h2('What is an icon font?')}
 ${p('An icon font is a font where the “letters” are little pictures. Instead of an A, the font draws a house. Instead of a B, it draws a heart. You load the font on your page, add a short tag with a class name, and the icon appears, sized and coloured just like text.')}
@@ -57,7 +58,7 @@ ${table(['', 'Icon font', 'SVG icons'], [
   ['Screen readers', meh('Hide the character and add a label (some sets do it for you)'), yes('Hide it or name it, simple')],
   ['Download size', meh('Often the whole set at once'), yes('Only the icons you use')],
   ['Easy to add', yes('One file and a class name'), meh('Paste code, use components or class files')],
-], 'Icon fonts vs SVG icons at a glance (checked November 2026)')}
+], 'Icon fonts vs SVG icons at a glance (checked December 2026)')}
 
 ${h2('Why did most teams move from icon fonts to SVG?')}
 ${p('GitHub described its own switch in a 2016 post about its Octicons, and the reasons are the same ones writers like Chris Coyier (CSS-Tricks, 2014) and Tyler Sticka (Cloud Four, 2015) listed. Here they are in everyday words.')}

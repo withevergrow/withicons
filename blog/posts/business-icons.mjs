@@ -5,7 +5,7 @@ const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</stron
 export default {
   slug: 'business-icons',
   category: 'guides',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-business-icons',
   stickers: [['trending-up', 'soft3d'], ['handshake', 'clay'], ['target', 'luxe']],
   title: 'Business icons: the free set for decks, reports and websites',

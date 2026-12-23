@@ -4,6 +4,7 @@ export default {
   slug: 'migrate-icon-font-to-svg',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-migrate-icon-font-to-svg',
   stickers: [['type', 'solid'], ['replace', 'duo'], ['check-circle', 'sketch']],
   title: 'How do I migrate from an icon font to SVG icons? A step-by-step plan',
@@ -29,7 +30,7 @@ export default {
     { q: 'How do I test an icon font migration?', a: 'Take before-and-after screenshots of key pages (a visual test tool such as Playwright’s toHaveScreenshot makes this repeatable), check that every icon-only button still has an accessible name, try Windows high-contrast mode, block web fonts to prove nothing depends on them, and search the code for leftover old class names.' },
   ],
   sources: [
-    { title: 'Font Awesome Free 7.3.1 on jsDelivr: package contents (svgs, webfonts, css; checked November 2026)', url: 'https://www.jsdelivr.com/package/npm/@fortawesome/fontawesome-free' },
+    { title: 'Font Awesome Free 7.3.1 on jsDelivr: package contents (svgs, webfonts, css; checked December 2026)', url: 'https://www.jsdelivr.com/package/npm/@fortawesome/fontawesome-free' },
     { title: 'Font Awesome Free licence file (Icons CC BY 4.0, Fonts SIL OFL 1.1, Code MIT)', url: 'https://github.com/FortAwesome/Font-Awesome/blob/7.x/LICENSE.txt' },
     { title: 'Font Awesome docs: Web Fonts + CSS vs SVG + JS', url: 'https://docs.fontawesome.com/web/dig-deeper/webfont-vs-svg' },
     { title: 'FontForge docs: Python module (open, glyph.export, glyph.unicode)', url: 'https://fontforge.org/docs/scripting/python/fontforge.html' },
@@ -40,7 +41,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">To move from an icon font to SVG, do not start by converting the font. List the icon classes your code actually uses, map each one to an SVG icon, then swap the markup one area at a time: components if you use React, Vue or Svelte, a sprite for static pages, or drop-in CSS classes if you want to keep your <code>&lt;i class&gt;</code> tags. Test with screenshots and a screen reader, and only then delete the font.</span>`)}
-${p(`The old answers to this question are about FontForge’s legacy scripting language, Java’s Batik toolkit, or a Font Awesome 4 <code>.woff2</code>. They stop at “now you have SVG files” and skip the hard part: renaming, sizing and replacing hundreds of tags without breaking the site. This guide covers the whole job as of November 2026. If you are still deciding <em>whether</em> to move, our post on ${L.post('icon-fonts-vs-svg', 'icon fonts vs SVG')} explains the reasons; here we assume you have decided.`)}
+${p(`The old answers to this question are about FontForge’s legacy scripting language, Java’s Batik toolkit, or a Font Awesome 4 <code>.woff2</code>. They stop at “now you have SVG files” and skip the hard part: renaming, sizing and replacing hundreds of tags without breaking the site. This guide covers the whole job as of December 2026. If you are still deciding <em>whether</em> to move, our post on ${L.post('icon-fonts-vs-svg', 'icon fonts vs SVG')} explains the reasons; here we assume you have decided.`)}
 
 ${h2('Why are teams still moving off icon fonts?')}
 ${p('In one line each, because the full story is in the post linked above: fonts can fail to load or get blocked (and the icon turns into an empty box), they render like text so small icons can look soft, each icon is one colour, a page often downloads the whole set, and screen readers can trip over the hidden character. SVG fixes all five. If your icons are already showing as squares, our post on ' + L.post('icons-showing-as-squares', 'icons showing as squares') + ' helps you patch that first.')}
@@ -55,7 +56,7 @@ ${p('Remove the modifier classes from that list (<code>fa-solid</code>, <code>fa
 ${h2('Step 2: Do I have to extract SVGs from the font file?')}
 ${p('Usually not. Look for the original SVGs first:')}
 ${ul([
-  '<strong>Font Awesome:</strong> the free npm package (<code>@fortawesome/fontawesome-free</code>, version 7.3.1 in November 2026) ships an <code>svgs/</code> folder with every free icon as a file, beside <code>webfonts/</code>.',
+  '<strong>Font Awesome:</strong> the free npm package (<code>@fortawesome/fontawesome-free</code>, version 7.3.1 in December 2026) ships an <code>svgs/</code> folder with every free icon as a file, beside <code>webfonts/</code>.',
   '<strong>IcoMoon or Fontello:</strong> these tools build fonts from SVGs you uploaded or picked, so the project file or the original SVGs are the source.',
   '<strong>A font your team made long ago:</strong> ask the designer. The SVGs often still exist somewhere.',
 ])}
@@ -92,7 +93,7 @@ ${code(`<!-- one line in the page: links only the icons the page shows -->
 
 <!-- before -->  <i class="fa-solid fa-house fa-fw"></i>
 <!-- after  -->  <i class="with with-home with-solid with-fw"></i>`)}
-${p(`Prefer no JavaScript? Link one stylesheet per style instead (<code>with-line.css</code> is 65 KB gzipped for every line icon), or bundle only the files for the icons you use from <code>npm i @withicons/classes</code>. During the migration, Font Awesome-style names such as <code>with-house</code> also work: the loader adds the right class and leaves a hint in the console, so you can switch to the canonical name later. The ${L.guide('html', 'HTML guide')} has the full set-up.`)}
+${p(`Prefer no JavaScript? Link one stylesheet per style instead (<code>with-line.css</code> is 78 KB gzipped for every line icon), or bundle only the files for the icons you use from <code>npm i @withicons/classes</code>. During the migration, Font Awesome-style names such as <code>with-house</code> also work: the loader adds the right class and leaves a hint in the console, so you can switch to the canonical name later. The ${L.guide('html', 'HTML guide')} has the full set-up.`)}
 ${art('m-migrate-icon-font-to-svg-class-swap', 'Same tag, new class: the icon font is gone, the markup stays.', { brief: 'A before/after strip. Left: a code card showing <i class="fa-solid fa-house fa-fw"> with a font-file icon (with icons type icon) and a small note "font file, one colour". Right: <i class="with with-home with-solid with-fw"> with the rendered with icons solid home icon and a note "real SVG via CSS mask". A curved arrow between them labelled "change the class names only". Clean editor styling, no third-party logos.' })}
 ${h3('The component path')}
 ${p(`In a framework app, use components so you also get typed props and tree-shaking: <code>npm i @withicons/react</code> and <code>import { Home } from '@withicons/react'</code> (Vue, Svelte, Angular and Solid have matching packages). A codemod or an AI coding tool can do most of this rewrite if you give it the name table from step 3. For React specifics, see ${L.post('svg-icons-in-react-and-nextjs', 'SVG icons in React and Next.js')}.`)}

@@ -4,6 +4,7 @@ export default {
   slug: 'with-icons-vs-lucide',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-lucide',
   stickers: [['pen-tool', 'line'], ['swap', 'duo'], ['palette', 'gloss']],
   title: 'with icons vs Lucide: should you switch from the default icons?',
@@ -31,15 +32,15 @@ export default {
     { q: 'Lucide vs Hugeicons: which should I pick?', a: 'Both are free outline sets. Hugeicons Free is larger (over 6,000 Stroke Rounded icons, MIT) and sells more styles in Pro. Lucide (over 2,000 icons, ISC) is fully free and is the shadcn/ui default. Pick by which look you prefer and which icons you need.' },
   ],
   sources: [
-    { title: 'Lucide website (icon count, packages, checked October 2026)', url: 'https://lucide.dev' },
+    { title: 'Lucide website (icon count, packages, checked December 2026)', url: 'https://lucide.dev' },
     { title: 'Lucide on GitHub (README)', url: 'https://github.com/lucide-icons/lucide' },
     { title: 'Lucide licence', url: 'https://lucide.dev/license' },
     { title: 'Lucide icon design specification (24 × 24 grid, 2px stroke)', url: 'https://lucide.dev/contribute/icons/specification' },
     { title: 'Lucide llms.txt', url: 'https://lucide.dev/llms.txt' },
-    { title: 'npm: lucide-static (the icons shown side by side)', url: 'https://www.npmjs.com/package/lucide-static' },
+    { title: 'npm: lucide-static 1.96.0 (the icons shown side by side; 2,212 icons, checked December 2026)', url: 'https://www.npmjs.com/package/lucide-static' },
     { title: 'shadcn/ui manual installation (lucide-react, iconLibrary)', url: 'https://ui.shadcn.com/docs/installation/manual' },
     { title: 'Feather icons (icon count)', url: 'https://feathericons.com' },
-    { title: 'Hugeicons pricing (free icon count, checked October 2026)', url: 'https://hugeicons.com/pricing' },
+    { title: 'Hugeicons pricing (free icon count, checked December 2026)', url: 'https://hugeicons.com/pricing' },
     { title: `with icons library (${N_ICONS} icons, ${N_STYLES} styles)`, url: 'https://withicons.com/icons.html' },
     { title: 'with icons license (MIT)', url: 'https://withicons.com/license.html' },
   ],
@@ -51,14 +52,14 @@ ${h2('How do Lucide and with icons compare?')}
 ${table(['', 'with icons', 'Lucide'], [
   ['Price', yes('Free'), yes('Free')],
   ['Licence', yes('MIT, no visible credit'), yes('ISC (Feather-derived icons MIT), no visible credit')],
-  ['Number of icons', `${N_ICONS} icons × ${N_STYLES} styles = ${N_SVGS} SVGs`, yes('Over 2,000 (the site listed 2,029)')],
+  ['Number of icons', `${N_ICONS} icons × ${N_STYLES} styles = ${N_SVGS} SVGs`, yes('Over 2,000 (2,212 in the npm package)')],
   ['Styles', yes(`${N_STYLES}: line, solid and duo for interfaces, plus ${N_STYLES - 3} creative styles such as gloss, glass, pixel, retro and luxe`), meh('1 outline style (stroke width adjustable)')],
   ['Default stroke', '1.75px on a 24 × 24 grid', '2px on a 24 × 24 grid'],
   ['Framework packages', yes('React, Vue, Svelte, Angular, Solid, web component'), yes('React, Vue, Svelte, Solid, Preact, Angular, Astro, React Native, plain JS')],
   ['Built into shadcn/ui', no('No, but works alongside it'), yes('Yes, the default')],
   ['Ready for slides and docs', yes('Copy image, PNG and SVG in any colour'), meh('Copy SVG code from the site')],
   ['Help for AI assistants', yes('MCP server, llms.txt, agent skill'), meh('llms.txt (no official MCP server found)')],
-], 'with icons and Lucide, side by side (checked October 2026)')}
+], 'with icons and Lucide, side by side (checked December 2026)')}
 
 ${h2('What do Lucide icons look like next to with icons?')}
 ${p('Tables only tell you so much, so here are the real icons. Each pair shows a with icons line icon on top and the matching icon from Lucide’s official package underneath, with both names, so you can judge the look for yourself.')}
@@ -110,7 +111,7 @@ ${p('Both sets are free, well made and easy to use, so the choice comes down to 
 ${prosCons('Lucide', {
   lib: 'lucide',
   pros: [
-    ['Huge range', `Over 2,000 icons (the site listed 2,029), about ${timesOurs(1857)} times our ${N_ICONS}. If you need something niche, Lucide is far more likely to have the exact icon.`],
+    ['Huge range', `Over 2,000 icons (the npm package lists 2,212), about ${timesOurs(2212)} times our ${N_ICONS}. If you need something niche, Lucide is far more likely to have the exact icon.`],
     ['Ready in almost every framework', 'There are official packages for React, Vue, Svelte, Solid, Preact, Angular, Astro, React Native and plain JavaScript, and you can install them today.'],
     ['Already in shadcn/ui', 'If your app uses shadcn/ui, Lucide is there from day one and every example uses it. Zero setup.'],
     ['Consistent by design', 'A written rulebook (24 × 24 grid, 2px lines, rounded ends) keeps every icon looking like part of the same family.'],

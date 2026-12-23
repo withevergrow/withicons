@@ -8,6 +8,7 @@ export default {
   slug: 'free-halloween-icons',
   category: 'guides',
   date: '2026-10-12',
+  updated: '2026-12-23',
   hero: 'h-free-halloween-icons',
   stickers: [['jack-o-lantern', 'halloween'], ['ghost', 'halloween'], ['bat', 'halloween']],
   title: `Free Halloween icons: ${N} spooky SVGs plus ${N_ICONS} in a Halloween style`,
@@ -22,7 +23,7 @@ export default {
     `<strong>with icons has ${N} Halloween icons</strong>, from a jack-o’-lantern and a ghost to a cauldron, a coffin and a candy bucket, free under the MIT licence.`,
     `<strong>There is also a Halloween style</strong>: all ${N_ICONS} icons, even a calendar or a cart, redrawn in pumpkin orange and witch purple with candle-lit carvings and slime drips.`,
     'Use them for party invitations, shop banners, social posts, newsletters and slides. Copy, PNG and SVG are one click each, and no credit is needed.',
-    `Halloween 2026 falls on ${DATES.halloween.day}. Two live demo invitations show the icons on real pages.`,
+    `The next Halloween is ${DATES.halloween.day}. Two live demo invitations show the icons on real pages.`,
   ],
   faq: [
     { q: 'Are these Halloween icons really free for commercial use?', a: `Yes. ${LICENCE} You can put them on flyers, shop sites, packaging and paid templates.` },
@@ -38,7 +39,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">You can get free Halloween icons from ${L.icons('with icons')}: ${N} spooky icons such as a jack-o’-lantern, a ghost, a bat and a witch hat, plus a Halloween style that redraws all ${N_ICONS} icons in pumpkin orange and witch purple. They download as SVG or PNG, and the MIT licence lets you use them in personal and commercial work without a credit.</span>`)}
-${p(`This guide shows every Halloween icon, how the style compares with other looks, where these icons work best and how to get them into an invitation, a slide or a website. Halloween 2026 is on ${DATES.halloween.day}, so there is still time for the flyer.`)}
+${p(`This guide shows every Halloween icon, how the style compares with other looks, where these icons work best and how to get them into an invitation, a slide or a website. The next Halloween is on ${DATES.halloween.day}, so there is plenty of time to plan the flyer.`)}
 ${iconGrid(SPOOKY, 'halloween', `All ${N} icons in the ${catLink('halloween', 'Halloween category')}, shown in the Halloween style. Tap any one to open it.`)}
 ${stats([[N, 'Halloween icons'], [N_ICONS, 'icons in the Halloween style'], [N_STYLES, 'styles for each icon'], ['0', 'sign-ups or credits needed']])}
 

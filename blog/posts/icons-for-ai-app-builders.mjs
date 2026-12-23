@@ -4,6 +4,7 @@ export default {
   slug: 'icons-for-ai-app-builders',
   category: 'ai',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-icons-for-ai-app-builders',
   stickers: [['bot', 'duo'], ['wand', 'gloss'], ['sparkles', 'glass']],
   title: 'Icons for Lovable, v0, Bolt and Cursor: which icon library to use',
@@ -46,17 +47,17 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">Most AI app builders reach for Lucide icons, because v0 and many other tools build on shadcn/ui, and Lucide is shadcn/ui’s default icon set. That is a fine start. The trouble begins when the AI guesses an icon name from memory and gets it wrong. Give it a real icon list to check (one line in its settings, an MCP server or an llms.txt link) and it stops guessing.</span>`)}
-${p(`This guide is for anyone “vibe coding”, which means building an app by describing it to an AI tool such as Lovable, v0, Bolt or Cursor instead of writing every line yourself. You do not need to read code to follow it. We checked each tool’s own documentation in November 2026, and where a tool does not say something, we say so instead of guessing. (Want the background on why chat assistants make names up? Our ${L.post('ai-assistants-and-icons', 'guide to icons from AI assistants')} covers that in depth.)`)}
+${p(`This guide is for anyone “vibe coding”, which means building an app by describing it to an AI tool such as Lovable, v0, Bolt or Cursor instead of writing every line yourself. You do not need to read code to follow it. We checked each tool’s own documentation in December 2026, and where a tool does not say something, we say so instead of guessing. (Want the background on why chat assistants make names up? Our ${L.post('ai-assistants-and-icons', 'guide to icons from AI assistants')} covers that in depth.)`)}
 
 ${h2('Which icon library do Lovable, v0, Bolt and Cursor use?')}
-${p('Here is what each tool’s own docs say, as of November 2026. An icon library is simply a collection of matching icons with fixed names that your app installs like any other building block.')}
+${p('Here is what each tool’s own docs say, as of December 2026. An icon library is simply a collection of matching icons with fixed names that your app installs like any other building block.')}
 ${table(['Tool', 'What its docs say', 'Icons you will usually find', 'Where to set your own'], [
   ['<strong>v0</strong> (Vercel)', '“v0 uses Next.js, React, TypeScript, Tailwind CSS, and shadcn/ui.”', '<code>lucide-react</code>, the shadcn/ui default', 'Instructions (the + menu in the prompt bar)'],
   ['<strong>Lovable</strong>', 'A React stack (TanStack Start for new apps since May 2026, React + Vite before). No icon library is named.', 'Check <code>package.json</code>', 'Project settings > Instructions'],
   ['<strong>Bolt</strong>', 'No default icon library is named in its help centre.', 'Check <code>package.json</code>', 'Knowledge (account, project or team)'],
   ['<strong>Cursor</strong>', 'An editor, not a template: it uses what your project already has.', 'Whatever is installed', '<code>AGENTS.md</code> or <code>.cursor/rules</code>'],
   ['<strong>Claude Code</strong> and other coding agents', 'Same as Cursor: they follow your project.', 'Whatever is installed', '<code>AGENTS.md</code> / <code>CLAUDE.md</code>, or the agent skill'],
-], 'Default icons in popular AI app builders (from each tool’s docs, checked November 2026)')}
+], 'Default icons in popular AI app builders (from each tool’s docs, checked December 2026)')}
 ${p('The pattern is simple. Tools that start from shadcn/ui inherit Lucide. Tools that work inside your own code use whatever is already there. And when there is nothing there yet, the AI picks a library by itself, without telling you, so it pays to name the one you want.')}
 ${callout('tip', 'Not sure what your app uses? Ask the builder: “Which icon library is installed in this project, and which icon names do we use?” Or open the file called <code>package.json</code> and look for words like <code>lucide-react</code>, <code>@heroicons/react</code> or <code>@withicons/react</code>.')}
 
@@ -105,7 +106,7 @@ Check every name against https://withicons.com/llms.txt first.
 Use the line style, and the solid style for the selected item.
 If no icon fits, tell me instead of making a name up.`, 'prompt')}
 ${h3('Bolt')}
-${p('Add this to Project knowledge (or Account knowledge, to cover every project). Bolt can also connect custom MCP servers under Connectors; its docs list API-key and sign-in options, and ours needs neither, so if the connector will not save, the knowledge line alone still does the job.')}
+${p('Add this to Project knowledge (or Account knowledge, to cover every project). Bolt can also connect custom MCP servers under Connectors (Connectors (MCP) page, then a custom server with its URL, transport and authentication). Ours is public, so choose no authentication. If the connector will not save, the knowledge line alone still does the job.')}
 ${code(`Icon library: with icons (npm i @withicons/react).
 Before using an icon, confirm the name exists at
 https://withicons.com/icons/<name>.html. Never guess names.

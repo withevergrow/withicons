@@ -9,6 +9,7 @@ export default {
   slug: 'dark-mode-icons',
   category: 'basics',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-dark-mode-icons',
   stickers: [['moon', 'glass'], ['sun-moon', 'duo'], ['lamp', 'solid']],
   title: 'Icons in dark mode: what changes and how to get it right',

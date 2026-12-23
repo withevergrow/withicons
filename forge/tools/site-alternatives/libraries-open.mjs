@@ -166,7 +166,7 @@ export const OPEN_LIBS = [
     facts: {
       license: ['ISC; icons that came from Feather are also MIT', [3]],
       price: ['Free', [1]],
-      count: ['Over 2,000 (the site search listed 2,029 when checked in November 2026; the README still says “1600+”)', [1, 2]],
+      count: ['Over 2,000 (the npm package listed 2,212 when checked in December 2026)', [1, 2]],
       styles: ['One stroke style on a 24 × 24 canvas; size, colour and stroke width are adjustable', [4]],
       frameworks: ['Official packages for React, Vue, Svelte, Solid, Angular, Preact, Astro, React Native and vanilla JS', [5]],
       classes: ['An icon font via <code>lucide-static</code> (<code>&lt;i class="icon-house"&gt;</code>), which the docs don’t recommend for high-traffic production', [6]],
@@ -366,12 +366,12 @@ export const OPEN_LIBS = [
   /* ───────────────────────── Tabler Icons ───────────────────────── */
   {
     slug: 'tabler', name: 'Tabler Icons', kind: 'open', color: 'solid', mark: 'Ti', url: 'https://tabler.io/icons', searchQ: 'photo',
-    known: 'the largest free MIT stroke set: over 6,000 icons in outline and filled styles on a 24 × 24 grid, with packages for almost every framework.',
-    hub: { license: 'MIT', price: 'Free; optional paid bundles', count: 'over 6,000', styles: '2 (outline, filled)', classes: 'Yes (ti ti-*)', ai: 'None official found' },
+    known: 'the largest free MIT stroke set: over 7,000 icons in outline and filled styles on a 24 × 24 grid, with packages for almost every framework.',
+    hub: { license: 'MIT', price: 'Free; optional paid bundles', count: 'over 7,000', styles: '2 (outline, filled)', classes: 'Yes (ti ti-*)', ai: 'None official found' },
     facts: {
       license: ['MIT', [3]],
       price: ['Icons free; optional one-time paid bundles ($9 compiled files, $69 with templates and illustrations, as listed)', [1]],
-      count: ['Over 6,000 (“over 6200”; 6,220 on the site when checked)', [2, 1]],
+      count: ['Over 7,000 (5,719 outline and 1,376 filled in the npm package when checked in December 2026)', [2, 1]],
       styles: ['Outline and Filled, on a 24 × 24 grid with a 2 px stroke', [1]],
       frameworks: ['React, Vue, Svelte, Solid, Preact, Angular, React Native and Astro packages; web font, sprite, PNG and PDF', [2]],
       classes: ['Yes, with the web font: <code>&lt;i class="ti ti-home"&gt;&lt;/i&gt;</code>', [2]],
@@ -388,7 +388,7 @@ export const OPEN_LIBS = [
       ['@tabler/icons 3.48.0 icons.json (names)', 'https://unpkg.com/@tabler/icons@3.48.0/icons.json'],
     ],
     them: [
-      'You want the biggest free MIT stroke set: over 6,000 icons, very actively maintained.',
+      'You want the biggest free MIT stroke set: over 7,000 icons, very actively maintained.',
       `You need a niche icon that a ${N}-icon set won’t have.`,
       'You want packages for nearly every framework, plus PNG and PDF exports.',
     ],
@@ -409,7 +409,7 @@ export const OPEN_LIBS = [
       styleNote: 'Tabler <b>outline</b> → our <b>Line</b>; <code>-filled</code> → <b>with-solid</b>. Tabler strokes are 2 px; ours default to 1.75 and can be changed in the components.',
     },
     faq: [
-      [`Tabler has 6,000+ icons. Why pick a set with ${N}?`, `Because a smaller set is quicker to search and every icon is drawn in ${NS} matching styles. If you need a rare icon, Tabler is a great choice, and the two can be used side by side.`],
+      [`Tabler has 7,000+ icons. Why pick a set with ${N}?`, `Because a smaller set is quicker to search and every icon is drawn in ${NS} matching styles. If you need a rare icon, Tabler is a great choice, and the two can be used side by side.`],
     ],
   },
 ]

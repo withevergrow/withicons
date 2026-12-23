@@ -8,6 +8,7 @@ export default {
   slug: 'free-christmas-icons',
   category: 'guides',
   date: '2026-10-12',
+  updated: '2026-12-23',
   hero: 'h-free-christmas-icons',
   stickers: [['christmas-tree', 'christmas'], ['snowman', 'christmas'], ['bauble', 'christmas']],
   title: `Free Christmas icons: ${N} festive SVGs and a cosy Christmas style`,
@@ -22,7 +23,7 @@ export default {
     `<strong>with icons has ${N} Christmas icons</strong>: a tree, bauble, wreath, stocking, snowman, gingerbread man, reindeer, sleigh, nutcracker and more, free under the MIT licence.`,
     `<strong>The Christmas style</strong> redraws all ${N_ICONS} icons in cranberry, pine and gold, with snow resting on every top edge, candy-cane stripes and a sprig of holly.`,
     'Good for holiday emails, gift guides, shop banners, cards, party invites and end-of-year slides.',
-    `Christmas Day 2026 is ${DATES.christmas.day}. Start holiday emails and gift guides in November.`,
+    `Christmas Day falls on ${DATES.christmas.day}. Start holiday emails and gift guides in November.`,
   ],
   faq: [
     { q: 'Can I use these Christmas icons on products I sell?', a: `Yes. ${LICENCE} That includes printed cards, gift tags, templates and shop pages.` },
@@ -38,7 +39,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">Free Christmas icons are available from ${L.icons('with icons')}: ${N} festive icons such as a Christmas tree, a bauble, a wreath, a stocking and a snowman, plus a Christmas style that dresses all ${N_ICONS} icons in cranberry, pine and gold with a cap of snow. You can copy them or download SVG and PNG files, and the MIT licence means no fee and no credit, even for commercial use.</span>`)}
-${p(`Below you will find the full set, the Christmas style next to a few alternatives, ideas for where to use them and the quickest way to get them into an email, a card or a website. Christmas Day 2026 is on ${DATES.christmas.day}, and most shops start their holiday campaigns in mid-November.`)}
+${p(`Below you will find the full set, the Christmas style next to a few alternatives, ideas for where to use them and the quickest way to get them into an email, a card or a website. The next one to plan for is ${DATES.christmas.day}, and most shops start their holiday campaigns in mid-November.`)}
 ${iconGrid(XMAS, 'christmas', `All ${N} icons in the ${catLink('christmas', 'Christmas category')}, shown in the Christmas style.`)}
 ${stats([[N, 'Christmas icons'], [N_ICONS, 'icons in the Christmas style'], [N_STYLES, 'styles for each icon'], ['MIT', 'free licence, no credit']])}
 

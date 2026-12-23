@@ -107,7 +107,7 @@ const groups = () => [
       ['CC0', yes('Yes'), yes('Yes'), 'Public domain artwork'],
       ['CC BY', yes('Yes'), no('Credit required'), 'Noun Project free icons, Font Awesome Free'],
       ['Marketplace free plan', yes('Usually'), no('Credit or link'), 'Flaticon, Icons8'],
-    ], 'Common icon licences (checked October 2026)'),
+    ], 'Common icon licences (checked December 2026)'),
   },
 ]
 
@@ -115,6 +115,7 @@ export default {
   slug: 'icon-glossary',
   category: 'basics',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-icon-glossary',
   stickers: [['book-open', 'gloss'], ['type', 'duo'], ['bookmark', 'solid']],
   title: 'Icon design glossary: the terms you need, in plain English',

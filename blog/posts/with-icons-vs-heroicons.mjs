@@ -7,6 +7,7 @@ export default {
   slug: 'with-icons-vs-heroicons',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-heroicons',
   stickers: [['zap', 'solid'], ['ruler', 'blueprint'], ['star', 'gloss']],
   title: 'with icons vs Heroicons: two small icon sets, compared honestly',

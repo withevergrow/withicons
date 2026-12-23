@@ -8,6 +8,7 @@ export default {
   slug: 'free-lunar-new-year-icons',
   category: 'guides',
   date: '2026-10-12',
+  updated: '2026-12-23',
   hero: 'h-free-lunar-new-year-icons',
   stickers: [['red-lantern', 'lunar'], ['red-envelope', 'lunar'], ['mandarin-orange', 'lunar']],
   title: 'Free Lunar New Year icons: lanterns, red envelopes and lucky gold',

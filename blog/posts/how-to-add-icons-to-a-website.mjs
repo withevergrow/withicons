@@ -4,6 +4,7 @@ export default {
   slug: 'how-to-add-icons-to-a-website',
   category: 'guides',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-how-to-add-icons-to-a-website',
   stickers: [['globe', 'gloss'], ['upload', 'duo'], ['code', 'blueprint']],
   title: 'How to add icons to your website (no coding needed)',
@@ -17,7 +18,7 @@ export default {
   tldr: [
     '<strong>The universal method:</strong> download the icon as a PNG with a see-through background and upload it with your site builder’s Image block. It works everywhere.',
     '<strong>Sharper option:</strong> use SVG where your platform accepts it. Wix, Webflow and Framer take SVG files; WordPress blocks SVG uploads by default.',
-    '<strong>Squarespace and Shopify</strong> image uploads do not list SVG, so use a PNG, or paste the SVG code into a code block.',
+    '<strong>Squarespace’s</strong> image uploads do not list SVG, and Shopify takes SVG but cannot resize it, so use a PNG, or paste the SVG code into a code block.',
     '<strong>Plain HTML:</strong> paste the SVG code straight into your page. It stays sharp and takes your text colour.',
     'with icons has free PNG and SVG downloads on every icon page, and npm packages and a CDN for developers.',
   ],
@@ -49,9 +50,9 @@ ${table(['Platform', 'SVG file upload?', 'Best choice', 'Our guide'], [
   ['Squarespace', no('Not in image uploads'), 'PNG, 256 px', L.guide('wix-squarespace', 'Squarespace guide')],
   ['Webflow', yes('Yes'), 'SVG, or SVG code in a Code Embed', L.guide('webflow', 'Webflow guide')],
   ['Framer', yes('Yes, paste or drag'), 'Copy SVG and paste', L.guide('framer', 'Framer guide')],
-  ['Shopify', meh('Not listed for theme images'), 'PNG', '(see below)'],
+  ['Shopify', meh('Allowed, but not resized'), 'PNG', '(see below)'],
   ['Plain HTML', yes('Yes'), 'SVG code pasted into the page', L.guide('html', 'HTML guide')],
-], 'Which icon file to use on each website platform (checked October 2026)')}
+], 'Which icon file to use on each website platform (checked December 2026)')}
 ${callout('tip', 'Downloading a PNG? Pick a size about two to three times bigger than you will show it. A 64 px PNG shown at 24 px stays crisp on sharp phone and laptop screens.')}
 
 ${h2('How do you add icons to WordPress?')}
@@ -64,7 +65,7 @@ ${p(`A heads-up on the second method: WordPress only lets trusted roles (like ad
 
 ${h2('How do you add icons to Wix?')}
 ${p('Wix is SVG-friendly. In the editor, click <strong>Media</strong> on the left, then <strong>Upload Media</strong>, choose your SVG file and add it to the page. Wix treats it as “vector art”, so it stays sharp at any size.')}
-${p(`Even better, Wix can recolour simple vector art: select the icon, click the Design icon, and change the fill colour. That works best with single-colour icons such as the line and solid styles. Wix says it sorts uploads by their colours, and if it cannot classify an SVG, the colour options will not appear. In that case, just download the icon again in the colour you want. See our ${L.guide('wix-squarespace', 'Wix and Squarespace guide')}.`)}
+${p(`Even better, Wix can recolour simple vector art: select the icon, click the Design icon, and change the fill colour. That works best with single-colour icons such as the line and solid styles. Wix caps SVG uploads at 250 KB and rejects SVGs with embedded PNG or JPEG images, which our icons do not have. Wix says it sorts uploads by their colours, and if it cannot classify an SVG, the colour options will not appear. In that case, just download the icon again in the colour you want. See our ${L.guide('wix-squarespace', 'Wix and Squarespace guide')}.`)}
 ${figure('landing1', 'Most site builders work the same way: add an image element, upload the icon, resize it. The file type is the only real difference.')}
 
 ${h2('How do you add icons to Squarespace?')}
@@ -83,7 +84,7 @@ ${h3('Framer')}
 ${p(`Framer is the easiest of all. Click <strong>Copy SVG</strong> on the icon page, click on your Framer canvas and paste (Ctrl+V, or ⌘+V on a Mac). The icon arrives as a graphic you can resize and recolour. You can also drag an .svg file straight onto the canvas. See the ${L.guide('framer', 'Framer guide')}.`)}
 
 ${h2('What about Shopify and other store builders?')}
-${p('Shopify’s help centre lists JPEG, PNG, GIF, HEIC and WebP as the supported formats for theme images, so a PNG is the safe choice for image settings in the theme editor. Upload it where the section asks for an image, or add it under Content, then Files.')}
+${p('Shopify’s help centre lists JPEG, PNG, GIF, HEIC and WebP as the supported formats for theme images, so a PNG is the safe choice for image settings in the theme editor. Shopify also accepts SVG files on paid plans, but it cannot resize or crop them. Upload it where the section asks for an image, or add it under Content, then Files.')}
 ${p('Many Shopify themes also include a Custom Liquid or custom HTML section, where pasted SVG code works like it does on a plain HTML page. Other store and site builders follow the same pattern: if there is an Image block, a PNG will work; if there is a code or embed block, SVG code usually will too.')}
 
 ${h2('How do you add icons to a plain HTML website?')}

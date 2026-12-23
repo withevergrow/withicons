@@ -4,6 +4,7 @@ export default {
   slug: 'emoji-vs-icons',
   category: 'basics',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-emoji-vs-icons',
   stickers: [['smile', 'kawaii'], ['party-popper', 'sticker'], ['thumbs-up', 'soft3d']],
   title: 'Emoji vs icons: which to use, and can you use emoji commercially?',
@@ -33,10 +34,10 @@ export default {
     { title: 'Microsoft Style Guide: emoji, emoticons (updated October 2026)', url: 'https://learn.microsoft.com/en-us/style-guide/a-z-word-list-term-collections/e/emoticons-emoji' },
     { title: 'Apple Software License Agreement for macOS Tahoe 26, section E. Fonts', url: 'https://www.apple.com/legal/sla/docs/macOSTahoe.pdf' },
     { title: 'Emojipedia: Licensing', url: 'https://emojipedia.org/licensing' },
-    { title: 'Google Noto Emoji (GitHub, licence section)', url: 'https://github.com/googlefonts/noto-emoji' },
-    { title: 'Microsoft Fluent Emoji (GitHub, MIT licence)', url: 'https://github.com/microsoft/fluentui-emoji' },
-    { title: 'Twemoji, maintained fork (GitHub, CC BY 4.0 graphics)', url: 'https://github.com/jdecked/twemoji' },
-    { title: 'OpenMoji FAQ (CC BY-SA 4.0)', url: 'https://openmoji.org/faq/' },
+    { title: 'Google Noto Emoji (GitHub, licence section; Apache 2.0 images rechecked December 2026)', url: 'https://github.com/googlefonts/noto-emoji' },
+    { title: 'Microsoft Fluent Emoji (GitHub, MIT licence; rechecked December 2026)', url: 'https://github.com/microsoft/fluentui-emoji' },
+    { title: 'Twemoji, maintained fork (GitHub, CC BY 4.0 graphics; version 17.0.3 rechecked December 2026)', url: 'https://github.com/jdecked/twemoji' },
+    { title: 'OpenMoji FAQ (CC BY-SA 4.0; rechecked December 2026)', url: 'https://openmoji.org/faq/' },
   ],
   body: () => `
 ${p(`<span class="lede">Use <strong>emoji</strong> for tone in chat, comments and social captions, one or two at the end of a sentence. Use <strong>icons</strong> in documents, slides, apps, print and anywhere the look has to match: an icon looks the same on every device, takes your brand colours and can be labelled or hidden for screen readers. And if you want emoji artwork in a logo, a product or an ad, skip Apple’s and pick an openly licensed set like Microsoft Fluent Emoji (MIT) or Google Noto Emoji (Apache 2.0).</span>`)}

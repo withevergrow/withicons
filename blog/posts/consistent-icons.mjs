@@ -4,6 +4,7 @@ export default {
   slug: 'consistent-icons',
   category: 'basics',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-consistent-icons',
   stickers: [['check-circle', 'solid'], ['layers', 'duo'], ['sparkles', 'gloss']],
   title: 'Why mixing icon sets looks cheap (and how to fix it in an afternoon)',

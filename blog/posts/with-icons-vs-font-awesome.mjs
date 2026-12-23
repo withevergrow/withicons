@@ -9,6 +9,7 @@ export default {
   slug: 'with-icons-vs-font-awesome',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-font-awesome',
   stickers: [['flag', 'solid'], ['swap', 'duo'], ['heart', 'gloss']],
   title: 'with icons vs Font Awesome: which free icon set should you use?',
@@ -30,7 +31,7 @@ export default {
     { q: 'What is the best free alternative to Font Awesome?', a: `It depends on what you need. If your project mostly uses everyday interface and business icons and you want several matching styles under the MIT license with no credit, with icons is a strong choice: ${N_ICONS} icons in ${N_STYLES} styles, all free. If you need brand logos or thousands of niche icons, Font Awesome Free is still hard to replace. Our guide to the best free icon libraries compares more options.` },
     { q: 'Is Font Awesome free for commercial use?', a: 'Yes. Font Awesome Free icons use the CC BY 4.0 license, which allows commercial use as long as Font Awesome is credited, and the credit notes already inside the files count. Pro icons need a paid plan. Always read the license page for the version you use.' },
     { q: 'Do I have to credit Font Awesome when I use the free icons?', a: 'Font Awesome Free icons are licensed under CC BY 4.0, which asks for credit. Font Awesome says the credit comments already inside its files are enough, so for normal use you do not need to add anything. with icons uses the MIT license and does not ask for any visible credit.' },
-    { q: 'How much does Font Awesome Pro cost?', a: 'When we checked in October 2026, Font Awesome’s paid plans started at $48 a year (Starter), with Solo at $96 and Team at $192 a year when paid yearly. Prices change, so check the Font Awesome plans page before you buy.' },
+    { q: 'How much does Font Awesome Pro cost?', a: 'When we checked in December 2026, Font Awesome’s paid plans started at $48 a year (Starter), with Solo at $96 and Team at $192 a year when paid yearly. Prices change, so check the Font Awesome plans page before you buy.' },
     { q: 'Can I use both icon sets on the same website?', a: 'You can, but it usually looks a little off, because the two sets use different line weights and corner shapes. If you mix, keep each set to its own area of the page.' },
     { q: 'How do I switch from Font Awesome to with icons?', a: 'Make a list of the Font Awesome icons you use, then find each match in the with icons library (search understands common Font Awesome names like “house” or “gear”). The alternatives page also has a name map to speed things up.' },
   ],
@@ -56,7 +57,7 @@ ${table(['', 'with icons', 'Font Awesome Free'], [
   ['Brand logos', no('No'), yes('Yes, a large Brands set')],
   ['Ready for slides and docs', yes('Copy as image, PNG and SVG downloads'), meh('SVG downloads from each icon page')],
   ['Works with AI assistants', yes('MCP server, llms.txt, agent skill'), meh('Agent tools and docs llms.txt')],
-], 'with icons and Font Awesome Free, side by side (checked October 2026)')}
+], 'with icons and Font Awesome Free, side by side (checked December 2026)')}
 
 ${h2('What is Font Awesome?')}
 ${p('Font Awesome started as an “icon font”: a font where every letter is a picture. You add one line to your website and then write something like <code>&lt;i class="fa-solid fa-house"&gt;</code> to show a house. That trick made it hugely popular with web designers. Here is what that house, and eleven other everyday icons, actually look like next to ours.')}
@@ -71,9 +72,9 @@ ${p(`The first three with icons styles (line, solid and duo) are for buttons, me
 ${stats([[`${N_ICONS}`, 'hand-drawn icons'], [`${N_STYLES}`, 'matching styles'], [N_SVGS, 'SVG files in total'], ['$0', 'and no credit needed']])}
 
 ${h2('Is Font Awesome free, and how much does Pro cost?')}
-${p('Both sets are free to start, but they make money differently. <strong>Font Awesome</strong> is “freemium”. The free set is generous, but the nicer styles and most of the catalogue sit behind a subscription. When we checked in October 2026, plans started at $48 a year (Starter), with Solo at $96 and Team at $192 when paid yearly.')}
+${p('Both sets are free to start, but they make money differently. <strong>Font Awesome</strong> is “freemium”. The free set is generous, but the nicer styles and most of the catalogue sit behind a subscription. When we checked in December 2026, plans started at $48 a year (Starter), with Solo at $96 and Team at $192 when paid yearly.')}
 ${p(`<strong>with icons</strong> is simply free. Every one of the ${N_ICONS} icons, in every one of the ${N_STYLES} styles, costs nothing, for personal or commercial work. There is no Pro tier to upsell you to.`)}
-${callout('note', 'Prices change. We checked Font Awesome’s pricing page in October 2026. Look at their plans page for today’s numbers before you decide.')}
+${callout('note', 'Prices change. We checked Font Awesome’s pricing page in December 2026. Look at their plans page for today’s numbers before you decide.')}
 
 ${h2('Can you use Font Awesome and with icons in commercial projects?')}
 ${p('Yes, both. A license is just the rulebook for using the icons. Here is the plain-English version.')}

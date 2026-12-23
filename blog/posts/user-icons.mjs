@@ -5,7 +5,7 @@ const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</stron
 export default {
   slug: 'user-icons',
   category: 'basics',
-  date: '2026-12-18',
+  date: '2026-12-23',
   hero: 'h-user-icons',
   stickers: [['user-circle', 'gloss'], ['users', 'clay'], ['avatar-person', 'kawaii']],
   title: 'User icon guide: profile, account, avatar and people icons (free)',

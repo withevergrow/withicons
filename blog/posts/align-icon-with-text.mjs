@@ -4,6 +4,7 @@ export default {
   slug: 'align-icon-with-text',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-align-icon-with-text',
   stickers: [['align-center', 'duo'], ['type', 'solid'], ['ruler', 'blueprint']],
   title: 'How do I vertically align an icon with text in CSS? (2026)',
@@ -29,12 +30,12 @@ export default {
     { q: 'What size should an icon be next to text?', a: 'Size it in <code>em</code> so it follows the text: <code>1em</code> matches the font size, and <code>1.25em</code> suits most buttons. With 16 px text that gives 16 or 20 px icons. Size in pixels only when the icon must stay fixed whatever the text size.' },
   ],
   sources: [
-    { title: 'MDN: text-box (Baseline 2026, newly available since August 2026), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box' },
+    { title: 'MDN: text-box (Baseline 2026, newly available since August 2026), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/text-box' },
     { title: 'MDN: Firefox 154 release notes (text-box support, 18 August 2026)', url: 'https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/154' },
-    { title: 'Can I use: text-box-trim (Chrome 133, Safari 18.2, Firefox 154), checked November 2026', url: 'https://caniuse.com/css-text-box-trim' },
+    { title: 'Can I use: text-box-trim (Chrome 133, Safari 18.2, Firefox 154), checked December 2026', url: 'https://caniuse.com/css-text-box-trim' },
     { title: 'Chrome for Developers: CSS text-box-trim', url: 'https://developer.chrome.com/blog/css-text-box-trim' },
-    { title: 'MDN: vertical-align (baseline, middle and length values), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/vertical-align' },
-    { title: 'Web platform features explorer: the cap and lh units, checked November 2026', url: 'https://web-platform-dx.github.io/web-features-explorer/features/cap/' },
+    { title: 'MDN: vertical-align (baseline, middle and length values), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/vertical-align' },
+    { title: 'Web platform features explorer: the cap and lh units, checked December 2026', url: 'https://web-platform-dx.github.io/web-features-explorer/features/cap/' },
     { title: 'Iconify docs: inline icons and vertical-align -0.125em', url: 'https://iconify.design/docs/icon-components/svg-framework/inline.html' },
     { title: 'Stack Overflow: How do you align text with SVG elements? (question 37742099)', url: 'https://stackoverflow.com/questions/37742099/how-do-you-align-text-with-svg-elements' },
   ],
@@ -77,7 +78,7 @@ ${table(['Value', 'What it lines up', 'How it looks with a 1em icon'], [
   ['<code>-0.125em</code>', 'Bottom of the icon one eighth of the font size below the baseline', yes('Balanced in most fonts')],
   ['<code>text-bottom</code>', 'Bottom of the icon on the bottom of the text area', meh('Usually sits low')],
   ['<code>top: 2px</code> (with <code>position: relative</code>)', 'Whatever 2 pixels happened to fix on one screen', no('Breaks when the font or size changes')],
-], 'vertical-align values for an icon inside a line of text (checked November 2026)')}
+], 'vertical-align values for an icon inside a line of text (checked December 2026)')}
 ${p('The <code>-0.125em</code> value is a rule of thumb rather than a standard, but a widely shared one: Iconify’s docs recommend it for inline icons, and our own CSS classes use it. Because it is in <code>em</code>, it scales with the text instead of being tied to one size.')}
 ${code(`.inline-icon {
   width: 1em;

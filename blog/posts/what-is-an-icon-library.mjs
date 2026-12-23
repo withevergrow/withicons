@@ -4,6 +4,7 @@ export default {
   slug: 'what-is-an-icon-library',
   category: 'basics',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-what-is-an-icon-library',
   stickers: [['library', 'gloss'], ['layout-grid', 'duo'], ['search', 'solid']],
   title: 'What is an icon library? A plain-English guide for non-designers',
@@ -81,7 +82,7 @@ ${table(['Kind', 'Cost', 'Use without a credit', 'Examples'], [
   ['Open source', yes('Free'), yes('Yes'), `with icons (MIT), Lucide (ISC), Heroicons, Phosphor, Tabler (MIT), Material Symbols (Apache 2.0)`],
   ['Free with credit', yes('Free'), no('Credit or link needed'), 'Flaticon and Icons8 free plans, The Noun Project (CC BY 3.0)'],
   ['Paid or Pro', no('Subscription'), yes('Yes, once paid'), 'Font Awesome Pro, Flaticon Premium, Noun Pro'],
-], 'The three kinds of icon library, checked October 2026')}
+], 'The three kinds of icon library, checked December 2026')}
 ${p(`Font Awesome sits in between: its free icons use the CC BY 4.0 licence, which normally means giving credit, but its licence says the credit already inside the files is enough. For the full picture, read our ${L.post('free-icons-commercial-use', 'guide to free icons for commercial use')}.`)}
 ${callout('note', 'Open source does not mean “anything goes”. MIT, for example, asks you to keep the licence notice with copies of the files themselves. It does not ask for a visible credit on your slide or website.')}
 
@@ -114,10 +115,10 @@ ${table(['Library', 'Free icons', 'Free styles', 'Licence', 'Read more'], [
   ['Lucide', 'Over 2,000', '1 (adjustable stroke)', 'ISC', L.post('with-icons-vs-lucide', 'vs Lucide')],
   ['Heroicons', '316', 'Outline, solid, mini, micro', 'MIT', L.post('with-icons-vs-heroicons', 'vs Heroicons')],
   ['Phosphor', 'About 1,500', '6 weights', 'MIT', L.post('with-icons-vs-phosphor', 'vs Phosphor')],
-  ['Tabler Icons', 'Over 6,000', '2 (outline, filled)', 'MIT', L.post('with-icons-vs-tabler-icons', 'vs Tabler')],
+  ['Tabler Icons', 'Over 7,000', '2 (outline, filled)', 'MIT', L.post('with-icons-vs-tabler-icons', 'vs Tabler')],
   ['Flaticon', 'Over 18 million icons and stickers', 'Thousands (many artists)', 'Own licence, credit on free plan', L.post('with-icons-vs-flaticon', 'vs Flaticon')],
   ['The Noun Project', 'Millions', 'Thousands (many artists)', 'CC BY 3.0 free; paid licence', L.alt('noun-project', 'Noun Project alternative')],
-], 'Popular icon libraries at a glance (checked October 2026)')}
+], 'Popular icon libraries at a glance (checked December 2026)')}
 ${p('Being honest about trade-offs: if you need brand logos, Font Awesome has them and we do not. If you need thousands of rare icons, Tabler or a marketplace like Flaticon has far more. If you are building an Android app, Material Symbols matches the platform.')}
 ${p(`Where with icons stands out is one tidy set for code, slides and documents, in ${N_STYLES} styles, with no credit line. You can also ${L.page('ai.html', 'ask AI assistants to pick icons')} from the real list.`)}
 
