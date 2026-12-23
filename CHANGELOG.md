@@ -8,8 +8,8 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## 0.7.3 - 2026-12-23
 
-The first release of every package since 0.6.0: 0.7.2 reached npm for 9 of the 21 packages only, so the 0.7.0 to 0.7.2
-changes below are new for the rest (react, vue, svelte, solid, web, static, search, mcp, motion, loaders, the CLI, ...).
+0.7.0 and 0.7.1 were tagged but never published, and 0.7.2 reached npm in stages: a package you last saw at 0.6.0 also brings the
+0.7.0 to 0.7.2 changes below.
 
 ### Changed
 - Soft 3D: the whole set was reviewed and 906 icons are drawn or redrawn by hand. Cutouts are filled, boxy shapes are gone,
