@@ -6,6 +6,21 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
+## 0.7.3 - 2026-12-23
+
+The first release of every package since 0.6.0: 0.7.2 reached npm for 9 of the 21 packages only, so the 0.7.0 to 0.7.2
+changes below are new for the rest (react, vue, svelte, solid, web, static, search, mcp, motion, loaders, the CLI, ...).
+
+### Changed
+- Soft 3D: the whole set was reviewed and 906 icons are drawn or redrawn by hand. Cutouts are filled, boxy shapes are gone,
+  faces follow the emoticon look, and badges and slashes sit in front of an intact object (`trending-up`, `library`, `gift`,
+  `eraser`, `pin`, `voicemail`, `wallet`, `paint-bucket`, ...). Names and variables are unchanged.
+- Clay: 25 weather icons are drawn by hand.
+
+### Fixed
+- Releases: npm's own error is always shown, a package npm refuses no longer holds back the ones that do not depend on it,
+  and the Trusted Publishing settings are checked before the build.
+
 ## 0.7.2 - 2026-12-12
 
 ### Fixed
