@@ -1,4 +1,4 @@
-import { p, h2, h3, ul, iconGrid, styleRow, table, yes, no, meh, callout, steps, doDont, verdict, code, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
+import { p, h2, h3, ul, iconGrid, styleRow, table, yes, no, meh, callout, steps, doDont, verdict, code, cta, art, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
 
 export default {
   slug: 'free-icon-pack',
@@ -72,6 +72,7 @@ ${table(['Download', 'What is inside', 'Best for'], [
   ['<strong>One icon</strong>', 'Any icon page: Copy image, PNG download (pick the size up to 1,024 px and the colour), SVG download, Copy SVG code.', 'One or two icons, a custom colour, print'],
   ['<strong>npm / CDN</strong>', `Every icon in every style (${N_SVGS} SVGs) as React, Vue, Svelte, Angular and Solid components, a web component, CSS classes, sprites and standalone SVGs.`, 'Developers'],
 ], 'with icons downloads, December 2026. Every file is MIT licensed.')}
+${art('m-free-icon-pack-zip-contents', 'The Line style ZIP, unzipped. Every style ZIP has the same four things; only the drawings change.', { brief: 'An opened style ZIP folder: svg/, index.html viewer, LICENSE.txt, README.txt' })}
 ${callout('note', `<p>The SVG files are self-contained: their colours are written in, so they look the same in an image tag, Figma, Keynote or PowerPoint. Need white icons, or your brand colour? Pick the colour on an icon page before downloading, or recolour the SVG in your design tool.</p>`, 'Colour in a ZIP')}
 
 ${h2('Which style should I download?')}
@@ -98,6 +99,7 @@ ${h3('2. SVG included, or PNG only?')}
 ${p(`A PNG-only pack works until you need a bigger size or a different colour. Then it goes blurry or stays the wrong shade. Flaticon, for example, lists free downloads as PNG, with SVG in Premium. If a pack has no SVG, check whether its PNGs come at the size you need. Our ${L.post('svg-vs-png-icons', 'SVG vs PNG guide')} explains the trade-off.`)}
 ${h3('3. Do the icons really match?')}
 ${p(`Open five random icons side by side. Same stroke thickness? Same rounded or sharp corners? Same amount of detail? “Mega packs” stitched from many authors often fail this test. Our ${L.post('consistent-icons', 'guide to consistent icons')} shows what to look for.`)}
+${art('m-free-icon-pack-matching-vs-mixed', 'Same screen, same words. With one style the icons sit quietly together; with a different style in every spot, each one fights for attention.', { brief: 'The same small screen with icons from one style and from clashing styles' })}
 ${h3('4. Is it from the real author?')}
 ${p('Download from the author’s own site, npm or GitHub. Re-uploads on download portals may drop the licence, bundle someone else’s paid icons, or add files you never asked for. An icon ZIP should contain images, a licence and a readme. Nothing that installs or runs.')}
 ${doDont(

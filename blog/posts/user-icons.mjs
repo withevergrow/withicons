@@ -1,4 +1,4 @@
-import { p, h2, ul, icon, iconGrid, styleRow, sizeRamp, table, yes, no, meh, callout, doDont, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
+import { p, h2, ul, art, icon, iconGrid, styleRow, sizeRamp, table, yes, no, meh, callout, doDont, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
 
 const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</strong>`
 
@@ -73,6 +73,8 @@ ${ul([
   `<strong>Account settings:</strong> ${L.icon('user-cog')}, so it does not get confused with app-wide settings (a plain gear).`,
 ])}
 
+${art('m-user-icons-app-screen', 'One screen, five different jobs. Because each icon has its own job, nobody has to guess which little person does what.', { brief: 'An app screen annotated with where each user icon belongs' })}
+
 ${h2('Which icons mean add user, remove user and verified user?')}
 ${p('A small badge on the figure turns it into an action. These badges are close to universal, so they work across products:')}
 ${iconGrid(['user-plus', 'user-minus', 'user-x', 'user-check', 'user-search', 'user-pen', 'user-lock', 'user-star', 'user-clock', 'user-heart', 'user-key', 'users-x'], 'duo', 'Badged user icons: add, remove, block or delete, verified, find, edit, locked, favourite, pending, follow, access, and remove a group.')}
@@ -112,6 +114,7 @@ ${table(['Option', 'Tells people apart', 'Works with no upload', 'Best for'], [
   ['Generic user icon', no('No'), yes('Yes'), 'Signed-out state, placeholders, actions, navigation.'],
 ], 'Photo, initials or icon: what each one is good at.')}
 ${p('A common, sensible fallback chain: show the photo if there is one, else initials on a colour picked from the user’s ID (so it stays the same), else the neutral user-circle.')}
+${art('m-user-icons-fallback-chain', 'The same circle, three cases: photo first, then initials, then the neutral placeholder. The avatar with braids stands in for a real photo here.', { brief: 'Photo, then initials, then neutral user-circle placeholder' })}
 
 ${h2('What size should a user icon be?')}
 ${p(`Use the same size as the other icons around it: 16 to 20 px inline with text, 24 px in toolbars and headers, 32 to 48 px for placeholders in lists and cards. Avatars on a profile page can go much bigger, and that is where the creative styles shine. Our ${L.post('icon-sizes-guide', 'icon sizes guide')} explains the full ramp.`)}

@@ -1,4 +1,4 @@
-import { p, h2, ul, icon, iconGrid, styleRow, table, callout, doDont, verdict, code, cta, L, N_ICONS, N_STYLES } from '../lib/blocks.mjs'
+import { p, h2, ul, art, swapGrid, icon, iconGrid, styleRow, table, callout, doDont, verdict, code, cta, L, N_ICONS, N_STYLES } from '../lib/blocks.mjs'
 
 const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</strong>`
 
@@ -71,6 +71,7 @@ ${table(['Icon', 'Use it for', 'Watch out for'], [
   [cell('package-check', 'Delivered'), 'Order status: delivered or complete.', 'Pair it with package for "shipped" so the steps read in order.'],
   [cell('store', 'Store'), 'Store locator, "pick up in store", seller pages.', 'Not the same as "home": keep the home icon for the homepage.'],
 ], 'What each store icon is for.')}
+${art('m-shopping-icons-shop-page', 'The set at work on one page: a heart saves, stars rate, and the header and the button use the same cart with the same word.', { brief: 'A shop header and product card using the set' })}
 ${p(`Payment brand logos (Visa, PayPal, Apple Pay and so on) and social media logos are not in with icons, and that is on purpose: we draw no brand logos. Use the official badges your payment provider or platform gives you, which also keeps you inside their brand rules.`)}
 
 ${h2('How do I show a count badge on a cart icon?')}
@@ -82,6 +83,7 @@ ${ul([
   '<strong>Hide it at zero</strong>, or show an empty cart. A badge that says "0" is noise.',
   '<strong>Count items, consistently.</strong> Decide whether "2 mugs" is 1 or 2, and match the number in the cart page.',
 ])}
+${art('m-shopping-icons-count-badge', 'Same cart, different badges. The top row stays readable at a glance; each badge below it breaks one rule.', { brief: 'Count badges done well and badly' })}
 ${p(`For your developer, the accessible version is short: the button gets one name that includes the count, the icon is hidden from screen readers, and adding a product is announced. WCAG 2.2 calls these "status messages" (success criterion 4.1.3).`)}
 ${code(`<a href="/cart" class="cart">
   <svg aria-hidden="true">…</svg>
@@ -99,6 +101,7 @@ ${doDont(
   '<p>Mix a cart in the header with a bag on the button. Use a star for "save". Show "0" on an empty cart. Rely on colour alone for "in stock" or "sold out". Use payment logos you redrew yourself.</p>',
 )}
 ${p(`That last "it worked" moment is a nice place for a little motion. Every with icons icon has an optional hover or loop animation, and the ${L.post('animated-icons', 'animated icons post')} explains when motion helps and when it just distracts.`)}
+${swapGrid([['heart', 'heart@solid'], ['shopping-cart', 'check'], ['shopping-bag', 'shopping-bag@solid']], 'line', 'Tap or click to try it, tap again to switch back: the heart fills when an item is saved, the cart turns into a check when it is added, and the bag fills once it holds something.')}
 
 ${h2('Which style of shopping cart icon fits my store?')}
 ${p(`For the store interface, ${L.style('line')} is the calm default and ${L.style('solid')} works well for the active state or small badges. For banners, emails and social posts, a richer style can carry your brand: ${L.style('clay')} for soft and friendly, ${L.style('gloss')} for bright and playful, ${L.style('sticker')} for a handmade shop. Every icon comes in all ${N_STYLES} styles, so the cart in your header and the one in your holiday sale banner match.`)}

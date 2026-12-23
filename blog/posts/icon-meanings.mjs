@@ -1,4 +1,4 @@
-import { p, h2, h3, ul, icon, iconGrid, styleRow, table, callout, doDont, cta, L, N_ICONS, N_STYLES } from '../lib/blocks.mjs'
+import { p, h2, h3, ul, icon, iconGrid, styleRow, table, callout, doDont, cta, art, swapGrid, L, N_ICONS, N_STYLES } from '../lib/blocks.mjs'
 
 // one dictionary row: the icon (linked to its page), what it means, when not to use it
 const row = (name, label, means, avoid) => [`${icon(name, 'line', 26)} ${L.icon(name, `<strong>${label}</strong>`)}`, means, avoid]
@@ -46,6 +46,8 @@ export default {
 ${p(`<span class="lede">Most interface icons follow a small shared vocabulary: three lines open the main menu, three dots show more actions, a gear opens settings, a magnifying glass searches, and a box with an arrow (or three joined dots) shares. Below are 63 of the most common app and computer icons, grouped by the job they do, each with what it means and when not to use it. Every icon here is a free ${L.icons('with icons')} icon (MIT licence, no attribution), so you can also copy or download any of them.</span>`)}
 ${p(`Usability researchers at Nielsen Norman Group found that only a handful of icons, such as home, print and the magnifying glass for search, are close to universally understood. Everything else is learned, so this dictionary gives the meaning most people will expect.`)}
 ${iconGrid(['menu', 'more-horizontal', 'settings', 'search', 'share-2', 'share', 'heart', 'star', 'bookmark', 'eye-off', 'power', 'bluetooth'], 'line', 'The icons people ask about most. Each tile links to its icon page.')}
+
+${art('m-icon-meanings-phone-labelled', 'Eleven icons on one everyday screen, and what each one tells you before you tap it.', { brief: 'A phone screen with its icons labelled by meaning' })}
 
 ${h2('What do navigation icons mean?')}
 ${p(`Navigation icons move you around: home, back, into a menu or out of a screen. All of them are in the ${L.page('categories/navigation.html', 'navigation category')}.`)}
@@ -122,6 +124,8 @@ ${table(COLS, [
   row('shield-check', 'Protected (shield with tick)', 'Secured, verified, protected by a security feature.', 'Insurance claims without a label.'),
   row('fingerprint', 'Fingerprint', 'Sign in or confirm with your fingerprint or biometrics.', 'Identity in general.'),
 ], 'Security and privacy icons and their meanings.')}
+${p('Many icons come in on and off pairs. The usual pattern: a line through the icon means off, hidden or muted, and the padlock simply opens.')}
+${swapGrid([['eye', 'eye-off'], ['bell', 'bell-off'], ['lock', 'unlock'], ['wifi', 'wifi-off']], 'line', 'Tap a tile to switch it, tap again to switch back: show and hide, alerts on and muted, locked and unlocked, online and offline.')}
 
 ${h2('What do device and connection icons mean?')}
 ${p(`These are the computer icons you see in status bars and system menus. Find them in the ${L.page('categories/devices.html', 'devices category')}.`)}
@@ -137,10 +141,11 @@ ${table(COLS, [
   row('power', 'Power (circle broken by a line)', 'Turn on or off, shut down, standby.', 'Log out of an account.'),
   row('volume-off', 'Muted (speaker with a cross)', 'Sound is off.', 'Microphone muted (use a microphone with a line).'),
 ], 'Device and connection icons and their meanings.')}
-${p('Two facts people often ask about: the power symbol comes from binary: a line for 1 (on) and a circle for 0 (off), standardised internationally in IEC 60417. and the three-line menu icon dates back to the Xerox Star workstation around 1981, where designer Norm Cox drew it as a simple list.')}
+${p('Two facts people often ask about: the power symbol comes from binary: a line for 1 (on) and a circle for 0 (off), standardised internationally in IEC 60417, and the three-line menu icon dates back to the Xerox Star workstation around 1981, where designer Norm Cox drew it as a simple list.')}
 
 ${h2('Which icons get confused most?')}
 ${p(`A few pairs trip everyone up, even big apps. Here are the short answers; our ${L.post('choosing-the-right-icon', 'guide to choosing the right icon')} goes deeper.`)}
+${art('m-icon-meanings-look-alikes', 'The heart, star and bookmark look like neighbours but do different jobs. The two share icons look different but do the same one.', { brief: 'Heart, star, bookmark and the two share icons side by side with short meanings' })}
 ${h3('Heart vs star vs bookmark')}
 ${p('A heart says “I like this”, a star says “rate it” or “add to favourites”, and a bookmark says “save it for later”. They swap meanings between apps: in November 2015 Twitter replaced its star “favourite” with a heart “like”, and many users complained.')}
 ${iconGrid(['heart', 'star', 'bookmark', 'thumbs-up'], 'solid', 'Like, favourite or rate, save for later, approve. In Solid, the style many apps use for the “on” state.')}

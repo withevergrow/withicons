@@ -75,11 +75,13 @@ ${table(['Content type', 'Icon', 'Tip'], [
   [cell('chart-bar-increasing', 'Progress'), L.icon('chart-bar-increasing'), 'Pair with a percentage so it is not icon-only.'],
   [cell('certificate', 'Certificate'), L.icon('certificate'), 'Save it for the very end: it marks completion.'],
 ], 'A simple icon key for a course page. Explain it once at the top of the course.')}
+${art('m-education-icons-course-page', 'The icon key on an example course page: one icon per type of content, always with a word, and the length or due date written out.', { brief: 'An online course page: a list of reading, video lesson, quiz, assignment and certificate, each with a line icon, a label and a detail, next to a video player and a progress bar with a percentage.' })}
 ${callout('note', `<p>Building the LMS or course site yourself? The same icons ship as React, Vue, Svelte and web components, plus CSS classes. Our ${L.post('how-to-add-icons-to-a-website', 'guide to adding icons to a website')} shows the no-code and code routes.</p>`)}
 
 ${h2('Which icon style is best for young kids, and which for older students?')}
 ${p(`Every with icons icon comes in ${N_STYLES} styles, so you can match the mood to the age group without changing which icon means what. Here is the same backpack in the styles teachers pick most often.`)}
 ${styleRow('backpack', `The ${L.icon('backpack')} icon from playful to grown-up. Choose one per age group and keep it.`, { styles: ['kawaii', 'sticker', 'plush', 'pastel', 'sketch', 'duo', 'line', 'solid'] })}
+${art('m-education-icons-style-by-age', 'One topic, two ages: big Kawaii pictures to tick for young children, small Line icons beside written questions for older students. The sun, water and air icons stay the same.', { brief: 'Two worksheets on what plants need: big kawaii pictures with tick boxes for young children, and small line icons beside written questions for older students.' })}
 ${verdict({
   a: ['Kawaii, Sticker or Plush', ['you teach nursery, kindergarten or early primary', 'it is a reward chart, a sticker sheet, a welcome sign or a classroom label', 'icons are shown big (posters, cards, slides)']],
   b: ['Line or Duo', ['you teach secondary school, university or adults', 'it is an LMS, a course page, a timetable or a school website', 'icons are small, many, or printed in black and white']],

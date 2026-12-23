@@ -1,4 +1,4 @@
-import { p, h2, ul, icon, iconGrid, styleRow, table, yes, no, meh, callout, steps, doDont, cta, L, N_ICONS, N_STYLES } from '../lib/blocks.mjs'
+import { p, h2, ul, icon, iconGrid, art, styleRow, table, yes, no, meh, callout, steps, doDont, cta, L, N_ICONS, N_STYLES } from '../lib/blocks.mjs'
 
 const cell = (name, label) => `${icon(name, 'duo', 28)} <strong>${label}</strong>`
 
@@ -72,7 +72,7 @@ ${p('According to the International Committee of the Red Cross (ICRC), any use n
 ${p('Who may use it? Mainly the medical services of armed forces, and the national Red Cross and Red Crescent societies and the ICRC themselves. Some civilian hospitals can be authorised by their government. A dental practice, a pharmacy app or an insurance landing page is not on that list.')}
 ${callout('warn', `<p>Avoid a red cross or red plus on a white background anywhere in a health product: logo, app icon, map pin or button. Use a <strong>green cross</strong>, a <strong>plus in your brand colour</strong> (blue, teal, purple), or better, a <strong>specific icon</strong> such as ${L.icon('stethoscope', 'stethoscope')}, ${L.icon('pill', 'pill')} or ${L.icon('tooth', 'tooth')}. Rules and penalties differ by country, so for a logo, check your national law or ask a lawyer. We are not lawyers, and this is not legal advice.</p>`, 'The practical rule')}
 ${p(`An honest note about our own icons: the ${L.icon('hospital', 'hospital')}, ${L.icon('ambulance', 'ambulance')}, ${L.icon('briefcase-medical', 'first aid kit')} and ${L.icon('hospital-bed', 'hospital bed')} icons include a plus-shaped cross. In the everyday styles it takes whatever colour you give it. A few colourful styles, Soft 3D in particular, paint it red on white by default, which looks a lot like the emblem. If you use those, pick a different palette on the icon page, or choose a style where you set the colour yourself.`)}
-${styleRow('briefcase-medical', `The ${L.icon('briefcase-medical', 'first aid kit')} in six styles. Line, Solid and Duo use your own colour; check the cross colour in multi-colour styles such as ${L.style('soft3d', 'Soft 3D')} before you use them.`, { styles: ['line', 'solid', 'duo', 'kawaii', 'glass', 'soft3d'] })}
+${styleRow('briefcase-medical', `The ${L.icon('briefcase-medical', 'first aid kit')} in six styles. Line, Solid and Duo use your own colour. We left ${L.style('soft3d', 'Soft 3D')} out of this row on purpose, because its default cross is red on white.`, { styles: ['line', 'solid', 'duo', 'kawaii', 'glass', 'clay'] })}
 
 ${h2('What should pharmacy icons look like?')}
 ${p('In much of Europe the green cross is the familiar sign over a pharmacy door, and some countries regulate who may display it. In apps and leaflets you rarely need it at all: a pill, a capsule or a labelled pill bottle tells people “medicines” directly, works in every country and avoids any emblem question. Pair the pill bottle with “Refill” or “Prescriptions”, and a calendar or clock icon for dose reminders.')}
@@ -87,6 +87,7 @@ ${ul([
   `<strong>Big enough to see and tap.</strong> 24 px is a sensible minimum in apps, larger in leaflets. Our ${L.post('accessible-icons', 'accessible icons guide')} covers contrast and touch targets.`,
   '<strong>Screen readers need names.</strong> Icon-only buttons need a text label for assistive technology; decorative icons next to text should be hidden from it.',
 ])}
+${art('m-medical-icons-leaflet', 'The same four facts, before and after. A specific icon helps people find the line; the plain label tells them what to do.', { brief: 'An appointment leaflet twice: a dense paragraph in formal language, then the same points as four steps with one icon and one plain label each.' })}
 ${doDont(
   '<p>Use a specific icon with a plain-language label, calm colours for routine care, red only for genuine emergencies, and the same icon for the same thing everywhere.</p>',
   '<p>Use a red cross as decoration, put an alarming red icon next to a routine reminder, rely on colour alone for “normal” versus “high”, or use icons without words on a leaflet.</p>',
@@ -100,6 +101,7 @@ ${ul([
   `<strong>Emergency only:</strong> red, with the ${L.icon('ambulance', 'ambulance')} or ${L.icon('alert-triangle', 'warning')} icon and the emergency number in words.`,
   '<strong>Never colour alone:</strong> WCAG, the web accessibility guidelines, asks that colour is not the only way information is shown. Add a word, a shape or a number.',
 ])}
+${art('m-medical-icons-calm-or-alarm', 'Match the tone to the urgency. A check-up reminder in red frightens people for nothing; an emergency notice in quiet grey gets missed. Words and icons carry the message too, not only the colour.', { brief: 'Two messages, a routine reminder and a real emergency, each shown in a tone that fits and one that does not, with words and icons as well as colour.' })}
 ${table(['Situation', 'Calm icon choice', 'Avoid'], [
   ['Appointment reminder', yes('Calendar, teal or blue'), no('Red alarm or warning icon')],
   ['Results are ready', yes('Clipboard, neutral colour'), no('Red alert before the patient reads')],

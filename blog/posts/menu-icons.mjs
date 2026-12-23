@@ -1,4 +1,4 @@
-import { p, h2, ul, icon, iconGrid, styleRow, sizeRamp, table, yes, no, meh, callout, steps, doDont, code, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
+import { p, h2, ul, icon, iconGrid, styleRow, sizeRamp, swapGrid, art, table, yes, no, meh, callout, steps, doDont, code, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
 
 const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</strong>`
 
@@ -55,6 +55,7 @@ ${table(['Icon', 'Nicknames', 'What it opens', 'Where it lives'], [
   [cell('panel-left-open', 'Sidebar toggle'), 'Expand sidebar, show panel', 'A sidebar that is part of the layout', 'Dashboards and desktop apps'],
 ], 'The six menu icons people mix up most, and the job of each.')}
 ${p('The food names are informal, and nobody will grade you on them. What matters is the split underneath: one icon is about <em>where you can go</em> (navigation), the dots are about <em>what you can do</em> (actions). Keep those two jobs on different icons and most confusion disappears.')}
+${art('m-menu-icons-what-each-opens', 'What people expect behind each icon: places behind the hamburger, actions for one item behind the dots, and a set of tiles behind the grid (here apps, in a shop or file manager the grid view).', { brief: 'Hamburger, vertical dots and grid side by side, each with the menu it opens: navigation drawer, actions for one item, app switcher.' })}
 
 ${h2('What does the three lines icon mean?')}
 ${p(`Three stacked lines mean “there is a menu of places hidden here”. The ${L.icon('menu', 'menu icon')} is usually credited to Norm Cox, who drew it for the Xerox Star workstation around 1981, and it became everywhere when phones made screens too narrow for a row of links. Today almost everyone online has met it.`)}
@@ -81,10 +82,12 @@ ${callout('note', `<p>with icons draws its grid as four rounded tiles (${L.icon(
 
 ${h2('Should the menu icon turn into an X?')}
 ${p(`Yes, that is the clearest pattern. When the drawer is open, the same button shows the ${L.icon('close', 'close (X)')} icon in the same place, so it reads as one switch: lines to open, X to close. Many sites animate the three lines into an X. That is a nice touch, but the swap alone does the job, and it should stay still for people who turn on reduced motion.`)}
+${swapGrid([['menu', 'close']], 'line', 'Tap or click to open, then again to close: the lines morph into an X in the same spot. With reduced motion on, it simply swaps.')}
 ${p('A drawer that covers the page also needs its own way out: the X, a tap on the dimmed background, and the Escape key on a keyboard. And whenever the menu closes, move the keyboard focus back to the button that opened it, so nobody gets lost on the page.')}
 
 ${h2('Should I add the word “Menu” to the hamburger icon?')}
 ${p('If there is room, yes. The icon plus the word is understood by people who have never met three lines, by older users, and by anyone in a hurry. It also gives the button an accessible name without any extra work. Many mobile sites put a small “Menu” under or beside the lines, and it costs only a few pixels.')}
+${art('m-menu-icons-label-and-target', 'The same menu button done two ways. The soft circle is a 44 px fingertip and the dashed line marks the area that reacts to a tap.', { brief: 'A labelled Menu button with its 48 px touch area next to a tiny bare 16 px icon, with a tick and a cross.' })}
 ${p(`If you keep the icon on its own (common in tight app bars), it still needs a name that screen readers can announce, usually through <code>aria-label</code>. Our ${L.post('icon-button-size-and-labels', 'guide to icon button sizes and labels')} goes deeper on this, and ${L.post('accessible-icons', 'accessible icons')} covers the rest of the basics.`)}
 
 ${h2('How do I make a hamburger menu accessible?')}

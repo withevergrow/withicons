@@ -1,4 +1,4 @@
-import { p, h2, ul, icon, iconGrid, styleRow, sizeRamp, table, callout, steps, doDont, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
+import { p, h2, ul, icon, iconGrid, motionGrid, art, styleRow, sizeRamp, table, callout, steps, doDont, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
 
 const sym = (name, label) => `${icon(name, 'duo', 30)} <strong>${label}</strong>`
 
@@ -73,7 +73,8 @@ ${iconGrid(['cloud-drizzle', 'cloud-rain', 'cloud-sun-rain', 'cloud-rain-wind', 
 
 ${h2('How are day and night weather icons different?')}
 ${p('Weather services keep separate symbols for day and night, because a sun at 11 pm looks wrong. The UK Met Office, for example, gives “clear night” and “sunny day” their own codes. The rule is simple: after sunset, swap the sun for a moon and keep everything else.')}
-${iconGrid(['sun', 'moon', 'cloud-sun', 'cloud-moon', 'cloud-sun-rain', 'cloud-moon-rain', 'sunrise', 'sunset'], 'duo', 'Day and night pairs: clear, partly cloudy, showers, plus sunrise and sunset for the day’s timeline.')}
+${art('m-weather-icons-day-night', `The same weather at 2 pm and 11 pm. Only the sun changes: ${L.icon('cloud-sun', 'cloud-sun')} becomes ${L.icon('cloud-moon', 'cloud-moon')}, ${L.icon('cloud-sun-rain', 'cloud-sun-rain')} becomes ${L.icon('cloud-moon-rain', 'cloud-moon-rain')}, and the cloud and rain stay put.`, { brief: 'Two rows of the same three conditions, clear, partly cloudy and showers: a light sky panel for day with sun icons, a dark panel for night with moon icons, a word under each.' })}
+${iconGrid(['sunrise', 'sunset', 'moon-star', 'sun-moon'], 'duo', 'Icons for the edges of the day: sunrise, sunset, a starry night, and the half sun, half moon.')}
 ${p(`There is a ${L.icon('moon-star', 'moon with a star')} too, which works nicely for “clear and starry” or a bedtime screen, and a ${L.icon('sun-moon', 'half sun, half moon')} that most people read as a light or dark mode switch rather than weather. Keep that one for theme toggles.`)}
 
 ${h2('Which icons show temperature, humidity, wind and UV?')}
@@ -109,6 +110,7 @@ ${ul([
   '<strong>Hourly strip:</strong> a row of small icons, one per hour, each with a temperature under it and sometimes a rain percentage. Night hours switch to moon icons.',
   '<strong>Daily list:</strong> one icon per day, with the high and low as a bar or two numbers. Here the icon usually shows the day’s “worst” or most typical weather.',
 ])}
+${art('m-weather-icons-five-day', 'A daily forecast that answers everything at a glance: icon, word, high, low and chance of rain. Wednesday and Thursday both show rain, but 40% and 90% are very different plans. Example numbers.', { brief: 'A five-day forecast card, Monday to Friday, with one icon a day, the condition in words, high, low and chance of rain.' })}
 ${p('The hourly strip is where icons work hardest. They are small (often 20 to 28 pixels), so simple, chunky shapes win. Fine details like tiny drizzle dots and snowflakes start to look alike at small sizes, which is one more reason to keep a label or number beside each one.')}
 ${sizeRamp(['sun', 'cloud-sun', 'cloud-rain', 'cloud-snow', 'cloud-lightning'], [16, 20, 24, 32, 48], 'solid', `Five forecast icons at 16 to 48 px in the Solid style, which holds up best in a tight hourly strip. More on picking sizes in our ${L.post('icon-sizes-guide', 'icon sizes guide')}.`)}
 
@@ -129,6 +131,7 @@ ${doDont(
 ${h2('Where can I get free weather icons in SVG?')}
 ${p(`The with icons ${L.page('categories/weather.html', 'weather category')} has every symbol in this guide, each in ${N_STYLES} styles (${N_SVGS} SVGs across the whole library), as SVG, PNG and code for React, Vue and more. It is MIT licensed: free for personal and commercial apps, no credit line, no account. Search understands everyday words too, so “rainy”, “overcast” or “twister” find the right icon.`)}
 ${p(`Want animated weather icons? Meteocons by Bas Milius is a lovely free set under the MIT licence (keep its copyright notice in your source files), with animated SVG versions. Several of our weather icons also have their own optional motion: see ${L.page('free/animated-icons.html', 'free animated icons')}. Note that with icons has no weather service brand logos, so for a provider credit use the provider’s own artwork and follow their rules.`)}
+${motionGrid(['sun', 'cloud-rain', 'wind', 'cloud-lightning', 'cloud-snow'], 'duo', 'Each icon’s own loop: turning rays, falling rain, gusts, a flashing bolt, drifting snow. They stay still if your device asks for reduced motion.', { trigger: 'loop' })}
 ${iconGrid(['sunrise', 'sunset', 'rainbow', 'snowflake', 'umbrella', 'thermometer-sun', 'thermometer-snowflake', 'tornado'], 'clay', 'A few extras from the weather set in the Clay style, nice for slides and newsletters.')}
 ${cta('Get the free weather icons', `Sun to tornado, day and night, in ${N_STYLES} styles. ${N_ICONS} icons in all, SVG and PNG, MIT licensed, no sign-up, no credit needed.`, ['sun', 'cloud-sun', 'cloud-rain', 'snowflake', 'cloud-lightning', 'moon'])}
 `,

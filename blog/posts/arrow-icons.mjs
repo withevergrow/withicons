@@ -1,4 +1,4 @@
-import { p, h2, ul, icon, iconGrid, styleRow, table, yes, no, meh, callout, doDont, code, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
+import { p, h2, ul, icon, iconGrid, styleRow, motionGrid, art, table, yes, no, meh, callout, doDont, code, cta, L, N_ICONS, N_STYLES, N_SVGS } from '../lib/blocks.mjs'
 
 const cell = (name, label) => `${icon(name, 'line', 28)} <strong>${label}</strong>`
 const ic = name => `${icon(name, 'line', 24)} ${L.icon(name)}`
@@ -46,6 +46,7 @@ export default {
   body: () => `
 ${p(`<span class="lede">Arrow icons come in three families: arrows (a shaft and a head) mean “move or go”, chevrons (only the head) mean “next” or “open”, and carets (small filled triangles) mark dropdowns and sort order next to text. Use a left arrow or chevron for back, a down chevron for dropdowns and accordions, an arrow leaving a box for external links, and mirror direction arrows in right-to-left languages. with icons has the whole set free: MIT licensed, no attribution, every arrow in ${N_STYLES} styles.</span>`)}
 ${p(`Arrows are the icons nobody thinks about until they point the wrong way. A dropdown with a right arrow, a back button that is a chevron on one screen and an arrow on the next, a “download” that looks like “scroll down”: these small mix-ups make an interface feel slightly off. Below are the conventions that most apps and sites share, with the real icons from the ${L.page('categories/arrows.html', 'arrows category')} and the ${L.page('categories/navigation.html', 'navigation category')} of with icons.`)}
+${art('m-arrow-icons-right-arrow-for-the-job', 'One screen, two sets of arrows. On the right, each arrow promises something else: undo instead of back, skip instead of next, “go there” instead of a list, scroll instead of a new site.', { brief: 'The same booking screen with the right and the wrong arrow for back, next, dropdown and external link, with a tick and a cross.' })}
 
 ${h2('What is the difference between an arrow, a chevron and a caret?')}
 ${iconGrid(['arrow-right', 'chevron-right', 'play', 'arrow-big-right', 'circle-arrow-right', 'chevrons-right'], 'line', 'Arrow, chevron, a filled triangle, a big block arrow, a circled arrow and a double chevron.')}
@@ -94,6 +95,7 @@ ${table(['Action', 'Icon', 'Notes'], [
   ['Enter / return', ic('corner-down-left'), 'The Return key: submit a line or start a new one.'],
 ], 'Action arrows and what each one usually means. Click any name to get the icon.')}
 ${p('Undo and back are the pair people confuse most. Undo reverses an action you just did (deleting a word, moving a shape). Back takes you to the previous screen. They need different icons, and undo should always have redo nearby.')}
+${motionGrid(['download', 'upload', 'undo', 'redo', 'refresh', 'external-link'], 'line', 'Hover, focus or tap: each arrow moves the way it points, which helps tell them apart. Download drops, upload lifts, undo steps back and refresh turns once.', { trigger: 'hover' })}
 
 ${h2('Should arrow icons be flipped in right-to-left languages?')}
 ${p('In Arabic, Hebrew, Persian and Urdu, people read from right to left, and interfaces flip with them: “back” points right and “next” points left. Arrows that show direction in reading order should be mirrored too. Material Design and Apple’s Human Interface Guidelines both give the same broad advice:')}
@@ -102,6 +104,7 @@ ${ul([
   '<strong>Do not mirror:</strong> media playback controls (play, fast-forward and rewind follow the direction of tape, not of text), clocks and anything that turns clockwise because time does, icons of real objects, and anything with letters or numbers inside.',
   '<strong>Up and down arrows</strong> (download, upload, sort) stay as they are, because vertical direction does not change.',
 ])}
+${art('m-arrow-icons-rtl-mirroring', 'The whole layout swaps sides, but only the direction arrows flip. Play, the clock and download move across and keep their shape.', { brief: 'The same chat screen left to right and right to left, with a middle column saying which icons flip and which stay.' })}
 ${p('On the web, one line of CSS mirrors the icons you choose when the page is set to right to left. Add a class to the ones that should flip:')}
 ${code(`[dir="rtl"] .flip-rtl { transform: scaleX(-1); }`, 'css')}
 ${p(`Newer browsers also support the <code>:dir(rtl)</code> selector for the same thing. Because every with icons arrow is drawn on the same 24 by 24 grid and centred, a flipped arrow lines up exactly where the original was.`)}

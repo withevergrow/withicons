@@ -79,10 +79,12 @@ ${table(['Context', 'Style to use', 'Why'], [
   ['Internal tools, enterprise software', `${L.style('suite')}`, 'Office-suite style colour icons that sit well in serious product interfaces.'],
   ['Pitch deck cover, hero slide, launch', `${L.style('soft3d')}, ${L.style('clay')} or ${L.style('luxe')}`, 'Big, dimensional icons that work as illustrations at 96 px and up.'],
 ], 'A starting point. Whichever you pick, use it for the whole document.')}
+${art('m-business-icons-style-per-context', 'The same growth icon in three jobs: Line beside report text, small Solid icons in dashboard rows, and one big Soft 3D icon on a pitch cover. Example numbers only.', { brief: 'Three mockups in a row: a report page with a line growth icon, a dashboard with small solid icons in its rows, and a dark pitch cover with one big Soft 3D growth icon. Each is labelled with the context and the style.' })}
 ${callout('tip', `<p>Mixing is fine across documents, not within one. A sales team might use Soft 3D on the pitch deck cover and Line inside the proposal PDF. What breaks the look is a line icon, a 3D icon and a clip-art icon on the same slide. Our post on ${L.post('consistent-icons', 'why mixing icon sets looks cheap')} goes deeper.</p>`)}
 
 ${h2('How do I make a consistent set of icons across a whole deck?')}
 ${p('Consistency is what makes a deck look designed rather than assembled. It comes down to a few decisions you make once, at the start, and then stop thinking about.')}
+${art('m-business-icons-mixed-vs-matched', 'The same slide twice. Only the icons changed: one style, one size and one colour make it look planned.', { brief: 'The same slide with four icons (growth, team, ideas, partners) side by side: mixed styles, sizes and colours with a cross, versus one line style, one size and one blue with a tick.' })}
 ${steps([
   ['Pick one library and one style', `Every icon from the same source and the same style. With one library you will not run out halfway through: with icons has ${N_ICONS} icons, all drawn on the same grid.`],
   ['Make an icon list', 'Write down each recurring idea (growth, team, cost, next steps) and the one icon that stands for it. Reuse that icon every time the idea comes back, on every slide.'],
