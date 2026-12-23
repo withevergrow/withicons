@@ -1,114 +1,44 @@
-// forge/hand/soft3d/smartphone-message.mjs — an upright slate phone with a glossy blue screen and a coral chat bubble with a tail and three dots overlapping its top-right corner, replacing the generated bent slab with a detached blob.
-import { BASE, COLORS as C } from '../../styles/_soft3d-tune.mjs'
-
-// ---- a tiny hand toolkit that paints the style's own recipe (contact shadow, lower wall, face + curvature gradient,
-// lit / shaded bevel strokes, raised parts with a little occlusion) for front-facing slabs
-const f = n => { const v = Math.round(n * 100) / 100; return String(Object.is(v, -0) ? 0 : v) }
-const col = (r, hex) => `var(--with-soft3d-${r}, ${hex || BASE[r]})`
-// a shape is a list of segments; coordinates come in pairs (M L Q C) or A rx ry rot large sweep x y; no H / V
-const dd = (S, dx = 0, dy = 0) => S.map(([c, ...a]) => c === 'Z' ? 'Z' : c === 'A'
-  ? 'A' + [f(a[0]), f(a[1]), a[2], a[3], a[4], f(a[5] + dx), f(a[6] + dy)].join(' ')
-  : c + a.map((v, i) => f(v + (i % 2 ? dy : dx))).join(' ')).join('')
-const rr = (x, y, w, h, r) => {
-  const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r]
-  const s = [['M', x + a, y], ['L', x + w - b, y]]
-  if (b) s.push(['A', b, b, 0, 0, 1, x + w, y + b])
-  s.push(['L', x + w, y + h - c])
-  if (c) s.push(['A', c, c, 0, 0, 1, x + w - c, y + h])
-  s.push(['L', x + e, y + h])
-  if (e) s.push(['A', e, e, 0, 0, 1, x, y + h - e])
-  s.push(['L', x, y + a])
-  if (a) s.push(['A', a, a, 0, 0, 1, x + a, y])
-  s.push(['Z'])
-  return s
+// forge/hand/soft3d/smartphone-message.mjs: the family slate smartphone with a pale screen and the glossy blue typing bubble of message-square-more popping out of its upper-right corner.
+const N = 'smartphone-message'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, 'fill-opacity': op }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+// pillow light from the upper left (0) and a soft diagonal tone (1)
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const GR = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => tone(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
+// a soft solid: its rounded wall to the lower right, the face, the light
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.65, n = 3) => {
+  const w = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+  return [P(w, { fill: c }, cls), tone(w, SH, 0.34, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
 }
-const disc = (cx, cy, r) => [['M', cx - r, cy], ['A', r, r, 0, 1, 0, cx + r, cy], ['A', r, r, 0, 1, 0, cx - r, cy], ['Z']]
-const towards = (p, q, t) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * t / l, p[1] + (q[1] - p[1]) * t / l] }
-// a polygon with rounded corners (radius r, or one per corner)
-const rpoly = (pts, r) => {
-  const n = pts.length, s = []
-  pts.forEach((p, i) => {
-    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
-    const t = Math.min(ri, Math.hypot(p[0] - a[0], p[1] - a[1]) / 2, Math.hypot(p[0] - b[0], p[1] - b[1]) / 2)
-    s.push([i ? 'L' : 'M', ...towards(p, a, t)], ['Q', ...p, ...towards(p, b, t)])
-  })
-  s.push(['Z'])
-  return s
-}
-
-function kit(name) {
-  const out = [], gid = `wg-soft3d-${name}-0`, gid1 = `wg-soft3d-${name}-1`
-  const stop = (o, r, op) => ['stop', op === 1 ? { offset: o, 'stop-color': col(r) } : { offset: o, 'stop-color': col(r), 'stop-opacity': op }]
-  const defs = ['defs', {}, [['radialGradient', { id: gid, cx: 0.34, cy: 0.26, r: 0.92 },
-    [stop(0, 'shine', 0.58), stop(0.38, 'shine', 0.06), stop(0.7, 'shadow', 0), stop(1, 'shadow', 0.26)]]]]
-  const lin = ['linearGradient', { id: gid1, x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, 'shine', 0.5), stop(0.48, 'shine', 0.06), stop(1, 'shadow', 0.34)]]
-  let glass = false
-  const put = (d, a, cls) => out.push(['path', { d, ...a, class: cls }])
-  const k = {
-    // soft elliptical contact shadow on the floor
-    ground(cx, cy, rx, ry) {
-      const e = (s, op) => put(dd([['M', cx - rx * s, cy], ['A', rx * s, ry * s, 0, 1, 0, cx + rx * s, cy], ['A', rx * s, ry * s, 0, 1, 0, cx - rx * s, cy], ['Z']]), { fill: col('shadow'), 'fill-opacity': op }, 'wm-shadow')
-      e(1, 0.06); e(0.8, 0.08); e(0.58, 0.11)
-    },
-    // a body slab: lower wall, face, curvature gradient. `wall` is the screen drop of the thickness
-    slab(S, role, hex, { wall = 0.8, cls = 'wm-k', dy = 0, gloss = true } = {}) {
-      if (wall) {
-        put(dd(S, 0, dy + wall), { fill: col(role, hex) }, cls)
-        put(dd(S, 0, dy + wall), { fill: col('shadow'), 'fill-opacity': 0.32 }, cls)
-      }
-      put(dd(S, 0, dy), { fill: col(role, hex), 'fill-rule': 'evenodd' }, cls)
-      if (gloss) put(dd(S, 0, dy), { fill: `url(#${gid})`, 'fill-rule': 'evenodd' }, cls)
-    },
-    // a part standing on the face: occlusion, short wall, lifted face
-    raise(S, role, hex, { lift = 0.35, cls = 'wm-a', gloss = true } = {}) {
-      put(dd(S, 0.12, 0.22), { fill: col('shadow'), 'fill-opacity': 0.26 }, 'wm-k')
-      put(dd(S), { fill: col(role, hex) }, cls)
-      put(dd(S), { fill: col('shadow'), 'fill-opacity': 0.34 }, cls)
-      put(dd(S, 0, -lift), { fill: col(role, hex), 'fill-rule': 'evenodd' }, cls)
-      if (gloss) put(dd(S, 0, -lift), { fill: `url(#${gid})`, 'fill-rule': 'evenodd' }, cls)
-    },
-    // flat paint over a shape (a recess, a tone)
-    tone(S, role, op, { cls = 'wm-k', hex, dy = 0 } = {}) { put(dd(S, 0, dy), { fill: col(role, hex), 'fill-opacity': op }, cls) },
-    // strokes: lit edge (shine) and shaded edge (shadow)
-    lit(S, op = 0.5, w = 0.57, cls = 'wm-shine') { put(dd(S), { fill: 'none', stroke: col('shine'), 'stroke-width': w, 'stroke-opacity': op, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cls) },
-    dark(S, op = 0.4, w = 0.57, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col('shadow'), 'stroke-width': w, 'stroke-opacity': op, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cls) },
-    // bevel of a rounded rectangle at its face offset dy: lit on the upper left, shaded on the lower right
-    bevel(x, y, w, h, r, dy = 0, { i = 0.3, cls = 'wm-k', sw = 0.57 } = {}) {
-      const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r], ri = v => Math.max(0.2, v - i)
-      const X0 = x + i, X1 = x + w - i, Y0 = y + i + dy, Y1 = y + h - i + dy
-      k.lit([['M', X0, Y1 - e], ['L', X0, Y0 + a], ['A', ri(a), ri(a), 0, 0, 1, x + a, Y0]], 0.38, sw, cls === 'wm-a' ? 'wm-a' : 'wm-shine')
-      k.lit([['M', x + a, Y0], ['L', x + w - b, Y0]], 0.57, sw, cls === 'wm-a' ? 'wm-a' : 'wm-shine')
-      k.dark([['M', x + w - b, Y0], ['A', ri(b), ri(b), 0, 0, 1, X1, y + b + dy], ['L', X1, Y1 - c], ['A', ri(c), ri(c), 0, 0, 1, x + w - c, Y1], ['L', x + e, Y1]], 0.41, sw, cls)
-    },
-    // a round-capped stroke in a role colour (a frame, a handle)
-    stroke(S, role, hex, w, op = 1, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col(role, hex), 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls) },
-    // a glassy screen or glossy inset: flat colour, diagonal sheen, a thin shaded rim
-    screen(S, role, hex, { cls = 'wm-k', dy = 0 } = {}) {
-      put(dd(S, 0, dy), { fill: col(role, hex) }, cls)
-      glass = true
-      put(dd(S, 0, dy), { fill: `url(#${gid1})` }, cls)
-      put(dd(S, 0, dy), { fill: 'none', stroke: col('shadow'), 'stroke-width': 0.4, 'stroke-opacity': 0.45, 'stroke-linejoin': 'round' }, cls)
-    },
-    // a dashed stitch line
-    stitch(S, role, hex, op = 0.7, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col(role, hex), 'stroke-width': 0.42, 'stroke-opacity': op, 'stroke-dasharray': '0.9 0.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls) },
-    disc, rr, rpoly,
-    nodes: () => [glass ? ['defs', {}, [...defs[2], lin]] : defs, ...out],
-  }
-  return k
-}
-
-export default function render() {
-  const k = kit('smartphone-message')
-  k.ground(10.5, 21.2, 7.4, 1)
-  k.slab(rr(4.2, 4, 11.4, 16.8, 2.5), 'c1', '#555E6E', { wall: 0.8 })
-  k.bevel(4.2, 4, 11.4, 16.8, 2.5)
-  k.screen(rr(5.5, 5.9, 8.8, 13, 1.2), 'c2', '#3D8BFF')
-  k.tone([['M', 6, 13.2], ['L', 9.8, 6.4], ['L', 11.8, 6.4], ['L', 6, 16.4], ['Z']], 'shine', 0.15, { cls: 'wm-shine' })
-  // chat bubble with a tail pointing down-left onto the phone
-  const B = [['M', 14.3, 1.8], ['L', 18.7, 1.8], ['A', 3, 3, 0, 0, 1, 21.7, 4.8], ['L', 21.7, 6.4], ['A', 3, 3, 0, 0, 1, 18.7, 9.4], ['L', 15.2, 9.4], ['L', 12.4, 11], ['L', 12.9, 8.7], ['A', 3, 3, 0, 0, 1, 11.3, 6.4], ['L', 11.3, 4.8], ['A', 3, 3, 0, 0, 1, 14.3, 1.8], ['Z']]
-  k.tone(B, 'shadow', 0.3, { cls: 'wm-s', dy: 0.6 })
-  k.slab(B, 'accent', '#FF6A4D', { wall: 0.6, cls: 'wm-s' })
-  k.lit([['M', 11.65, 6.2], ['L', 11.65, 4.8], ['A', 2.65, 2.65, 0, 0, 1, 14.3, 2.15], ['L', 18.7, 2.15]], 0.5, 0.5, 'wm-s')
-  for (const x of [14, 16.5, 19]) k.tone(disc(x, 5.6, 0.75), 'shine', 0.95, { cls: 'wm-s' })
-  return k.nodes()
-}
+// a raised white glyph: soft drop, pale side, white face. s = stroke, f = filled
+const glyph = (list, cls, c) => [
+  ...list.map(([k, d, w]) => k === 's' ? S(mv(d, 0.3, 0.6), SH, w, 0.36, cls) : tone(mv(d, 0.3, 0.6), SH, 0.36, cls)),
+  ...list.flatMap(([k, d, w]) => { const e = mv(d, 0.1, 0.28); return k === 's' ? [S(e, SN, w, 1, cls), S(e, c, w, 0.38, cls)] : [P(e, { fill: SN }, cls), tone(e, c, 0.38, cls)] }),
+  ...list.map(([k, d, w]) => k === 's' ? S(d, SN, w, 1, cls) : P(d, { fill: SN }, cls)),
+]
+const C = v('c1', '#7A8396'), SCR = v('tint', '#CFE3FF'), MSG = v('accent', '#3B82F6')
+const BUB = 'M13.24 1.48H19.96A2.16 2.16 0 0 1 22.12 3.64V7.72A2.16 2.16 0 0 1 19.96 9.88H16.36L14.14 11.92C13.72 12.28 13.18 12.04 13.18 11.44V9.88A2.16 2.16 0 0 1 11.08 7.72V3.64A2.16 2.16 0 0 1 13.24 1.48Z'
+const DOTS = [['f', 'M12.78 5.7C12.78 5.19 13.19 4.78 13.7 4.78C14.21 4.78 14.62 5.19 14.62 5.7C14.62 6.21 14.21 6.62 13.7 6.62C13.19 6.62 12.78 6.21 12.78 5.7ZM15.68 5.7C15.68 5.19 16.09 4.78 16.6 4.78C17.11 4.78 17.52 5.19 17.52 5.7C17.52 6.21 17.11 6.62 16.6 6.62C16.09 6.62 15.68 6.21 15.68 5.7ZM18.58 5.7C18.58 5.19 18.99 4.78 19.5 4.78C20.01 4.78 20.42 5.19 20.42 5.7C20.42 6.21 20.01 6.62 19.5 6.62C18.99 6.62 18.58 6.21 18.58 5.7Z']]
+export default () => [GR, ...ground(9, 22, 6.4),
+  ...solid(rr(2.9, 3.2, 11, 18, 2.7), C, 'wm-k', 0, 0.35, 0.75),
+  tone(rr(4.05, 5.2, 8.4, 13.5, 1.3), SH, 0.35), P(rr(4.2, 5.5, 8.4, 13.3, 1.3), { fill: SCR }), P(rr(4.2, 5.5, 8.4, 13.3, 1.3), { fill: u(1) }),
+  S('M7.4 20H9.4', SH, 0.7, 0.6), S('M4.1 6.2V5.6A1.5 1.5 0 0 1 5.6 4.1H8', SN, 0.6, 0.7, 'wm-shine'),
+  // the bubble and its soft shadow on the phone
+  tone(mv(BUB, 0.5, 1.1), SH, 0.2, 'wm-s'), ...solid(BUB, MSG, 'wm-s', 0, 0.35, 0.75),
+  S('M12.1 4.72V3.82A1.38 1.38 0 0 1 13.48 2.44H14.92', SN, 0.65, 0.75, 'wm-s'), ...glyph(DOTS, 'wm-s', MSG)]

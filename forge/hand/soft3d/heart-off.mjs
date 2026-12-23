@@ -1,52 +1,40 @@
-// forge/hand/soft3d/heart-off.mjs — soft3d redraw: a whole puffy pink-red heart moved up left, with a small dark off token in the empty lower-right corner
+// forge/hand/soft3d/heart-off.mjs: the plump red heart of heart-pulse with the small red off badge standing on its lower-right side.
 const N = 'heart-off'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
 const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
 const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
-const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-// move an absolute path; wall() stacks moved copies into the lower-right thickness
-const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx = 0.4, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx, ry = 1.25) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(ry * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-// pillow light from the upper left (0), a soft diagonal tone (1), a round gloss for balls (2)
-const GR = () => ['defs', {}, [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
-  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-]]
-// a pillowy solid: wall below, the face, its light, a faint rim
-const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14, dx, dy) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
-  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
-// a puffy tube along a centre line: wall, body, light, a thin top-left gloss
-const tube = (d, c, w, cls = 'wm-k', cap = 'round') => [S(mv(d, 0.3, 0.55), c, w, 1, cls, cap), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls, cap), S(d, c, w, 1, cls, cap), S(d, u(1), w, 1, cls, cap),
-  S(mv(d, -w * 0.18, -w * 0.2), SN, w * 0.22, 0.5, 'wm-shine', cap)]
-// a ball with a specular arc
-const ball = (x, y, r, c, cls = 'wm-k') => [...solid(ell(x, y, r), c, cls, 0, 0.12), S(`M${f(x - r * 0.62)} ${f(y - r * 0.12)}A${f(r * 0.66)} ${f(r * 0.66)} 0 0 1 ${f(x - r * 0.12)} ${f(y - r * 0.62)}`, SN, f(Math.max(0.45, r * 0.2)), 0.85, 'wm-shine')]
-// the badge: a glossy token with a white halo, its own contact shadow; mark = 'bar' | 'x'
-const badge = (cx, cy, r, col, mark = 'bar') => {
-  const k = r * 0.48
-  const m = mark === 'x' ? [[cx - k, cy - k, cx + k, cy + k], [cx + k, cy - k, cx - k, cy + k]] : [[cx - r * 0.5, cy + r * 0.5, cx + r * 0.5, cy - r * 0.5]]
-  const md = m.map(([a, b, c, d]) => `M${f(a)} ${f(b)}L${f(c)} ${f(d)}`).join('')
-  return [
-    P(ell(cx + 0.35, cy + 0.75, r + 0.3), { fill: SH, 'fill-opacity': 0.14 }, 'wm-s'),
-    P(ell(cx, cy, r + 0.55), { fill: SN, 'fill-opacity': 0.94 }, 'wm-s'),
-    ...solid(ell(cx, cy, r), col, 'wm-s', 0, 0, 0.3, 0.45),
-    S(mv(md, 0.12, 0.2), SH, f(r * 0.38), 0.25, 'wm-s'),
-    S(md, SN, f(r * 0.36), 1, 'wm-s'),
-    S(`M${f(cx - r * 0.66)} ${f(cy - r * 0.2)}A${f(r * 0.7)} ${f(r * 0.7)} 0 0 1 ${f(cx - r * 0.2)} ${f(cy - r * 0.66)}`, SN, 0.4, 0.55, 'wm-shine'),
-  ]
-}
-const RED = v('accent', '#E8392E')
-const C = v('c1', '#E8506E'), DARK = v('ink', '#2B2F3A')
-const HEART = 'M10 17.6C10 17.6 2 13 2 7.9C2 5.5 3.8 3.6 6.1 3.6C7.8 3.6 9.2 4.5 10 6C10.8 4.5 12.2 3.6 13.9 3.6C16.2 3.6 18 5.5 18 7.9C18 13 10 17.6 10 17.6Z'
+const lin = (n, x1, y1, x2, y2, ...s) => ['linearGradient', { id: id(n), gradientUnits: 'userSpaceOnUse', x1: f(x1), y1: f(y1), x2: f(x2), y2: f(y2) }, s.map(a => stop(...a))]
+const rad = (n, cx, cy, r, ...s) => ['radialGradient', { id: id(n), gradientUnits: 'userSpaceOnUse', cx, cy, r }, s.map(a => stop(...a))]
+const F = (d, fill, o = 1, cls = 'wm-k') => ['path', { d, fill, ...(o < 1 ? { 'fill-opacity': o } : {}), class: cls }]
+const S = (d, stroke, w, o = 1, cls = 'wm-k') => ['path', { d, fill: 'none', stroke, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', class: cls }]
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+// a soft contact shadow: gradient 9
+const GS = () => ['radialGradient', { id: id(9), cx: 0.5, cy: 0.5, r: 0.5 }, [stop(0, SH, 0.34), stop(0.45, SH, 0.2), stop(1, SH, 0)]]
+const ground = (cx, cy, rx, ry = 1.7) => [F(ell(cx, cy, rx, ry), u(9), 1, 'wm-shadow')]
+// move an absolute path; wall() stacks close copies into one path: the solid's even thickness, no gaps
+const mv = (d, dx, dy) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
+  .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx, dy, n = 5) => Array.from({ length: n + 1 }, (_, i) => mv(d, dx * i / n, dy * i / n)).join('')
+// scale a curve path (M L C) about cx cy and nudge it: the face inside its lit rim
+const sc = (d, k, cx, cy, dx = 0, dy = 0) => d.replace(/([MLC])([^MLCZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
+  .map((x, i) => f(i % 2 ? cy + (x - cy) * k + dy : cx + (x - cx) * k + dx)).join(' '))
+const C1 = v('c1', '#EE3350'), DK = v('shadow', '#7A0A22')
+const HEART = 'M12 19.8C10.2 18.7 2.4 14.4 2.4 8.4C2.4 5.2 4.8 2.9 7.7 2.9C9.5 2.9 11.1 3.8 12 5.3C12.9 3.8 14.5 2.9 16.3 2.9C19.2 2.9 21.6 5.2 21.6 8.4C21.6 14.4 13.8 18.7 12 19.8Z'
 export default function render() {
-  return [GR(), ...ground(10.4, 20.2, 6.6, 1),
-    ...solid(HEART, C, 'wm-k', 0, 0.16, 0.45, 0.7),
-    S('M4 7.3C4.1 6.1 5 5.3 6.1 5.3', SN, 0.9, 0.85, 'wm-shine'),
-    P(ell(13.8, 6.2, 0.6, 0.45), { fill: SN, 'fill-opacity': 0.55 }, 'wm-shine'),
-    ...badge(19.1, 19, 2.75, DARK)]
+  const out = [['defs', {}, [
+    ['radialGradient', { id: id(0), gradientUnits: 'userSpaceOnUse', cx: 7.8, cy: 6.4, r: 15 }, [stop(0, SN, 0.5), stop(0.22, SN, 0.22), stop(0.48, SN, 0), stop(0.48, DK, 0), stop(0.72, DK, 0.12), stop(1, DK, 0.46)]],
+    lin(1, 0, 6, 0, 21, [0, DK, 0.45], [1, DK, 0.72]), GS(),
+  ]], ...ground(12, 21.6, 8.6, 1.5)]
+  const w = wall(HEART, 0.4, 1.2, 8), face = sc(HEART, 0.962, 12, 11, 0.12, 0.16)
+  out.push(F(w, C1), F(w, u(1)), F(HEART, C1), F(HEART, SN, 0.45), F(face, C1), F(face, u(0)))
+  out.push(S('M4.4 8.2C4.5 6.4 5.7 5.1 7.4 4.9', SN, 0.8, 0.8, 'wm-shine'))
+  // the "off" badge (same as camera-off): a glossy red button with a white bar in front of the heart
+  const cx = 17.9, cy = 17.5, r = 3.3, d = ell(cx, cy, r), bw = wall(d, 0.35, 0.65, 3), RED = v('accent', '#E8392E')
+  out[0][2].push(['radialGradient', { id: id(2), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]])
+  out.push(F(ell(cx + 0.45, cy + 0.85, r + 0.3), SH, 0.14, 'wm-s'), F(ell(cx + 0.25, cy + 0.5, r + 0.1), SH, 0.16, 'wm-s'), F(ell(cx, cy, r + 0.55), SN, 0.92, 'wm-s'))
+  out.push(F(bw, RED, 1, 'wm-s'), F(bw, SH, 0.3, 'wm-s'), F(d, RED, 1, 'wm-s'), F(d, u(2), 1, 'wm-s'))
+  out.push(S('M16.25 19.15L19.55 15.85', SH, 1.35, 0.25, 'wm-s'), S('M16.18 18.89L19.48 15.59', SN, 1.3, 1, 'wm-s'), S('M15.85 16.84A2.24 2.24 0 0 1 17.4 15.32', SN, 0.45, 0.55, 'wm-shine'))
+  return out
 }

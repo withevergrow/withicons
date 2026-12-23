@@ -1,59 +1,44 @@
-// forge/hand/soft3d/ant.mjs — a toy ant walking right, seen from the side: three clear glossy segments (a big tilted
-// abdomen with ring bands, a small thorax, a round head with a white eye and a mandible), six short chunky bent legs
-// (far ones darker) and two curled antennae. Replaces the spindly red "wire dog". Roles (ant palettes): body c1,
-// bands c2, eye shine. Motion: antennae wm-a (wiggle from the head, 18.5 8), body wm-k.
+// forge/hand/soft3d/ant.mjs — a friendly red-brown ant in profile: three round body segments, an eye and a smile, elbowed antennae and six bent legs.
 const N = 'ant'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
 const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+const INK = v('ink', '#1E2028')
 const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, extra, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
-const q = (x, y) => `${f(x)} ${f(y)}`
-const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
-// an ellipse turned by deg (baked: an arc with an x-axis rotation, no transform)
-const rell = (x, y, rx, ry, deg) => { const t = deg * Math.PI / 180, c = Math.cos(t) * rx, s = Math.sin(t) * rx
-  return `M${q(x - c, y - s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x + c, y + s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x - c, y - s)}Z` }
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const F = (d, fill, op = 1, cls = 'wm-k') => ['path', { d, fill, ...(op < 1 ? { 'fill-opacity': op } : {}), class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', cap = 'round') => ['path', { d, fill: 'none', stroke: c, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round', class: cls }]
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
 // move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
-const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+const mv = (d, dx, dy) => d.replace(/([MLCHVA])([^MLCHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
   .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx = 0.45, dy = 0.55, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.2 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+const wall = (d, dx, dy) => [1, 2, 3].map(i => mv(d, dx * i / 3, dy * i / 3)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
 // face light from the upper left (0), a diagonal tone (1)
-const GR = () => [
+const GR = n => { const s = JSON.stringify(n); return [['defs', {}, [
   ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
   ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-]
+].filter(g => s.includes(`#${g[1].id})`))], ...n] }
 // a solid: thickness wall (colour + shade), the face, its light
-const solid = (d, c, cls, g = 0, dx, dy, sh = 0.28) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': sh }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
-// a thick rounded tube along a (curved) path: wall, body, light
-const tube = (d, c, w, cls, g = 1, dx = 0.35, dy = 0.45, sh = 0.3) => [S(mv(d, dx, dy), c, w, {}, cls), S(mv(d, dx, dy), SH, w, { 'stroke-opacity': sh }, cls), S(d, c, w, {}, cls), S(d, u(g), w, {}, cls)]
-const C1 = v('c1', '#D8503A'), C2 = v('c2', '#F08A6A'), INK = v('ink', '#2A0E08')
-const lg = (d, c, sh, cls) => [S(d, c, 1.35, {}, cls), ...(sh ? [S(d, SH, 1.35, { 'stroke-opacity': sh }, cls)] : []), S(d, u(1), 1.35, {}, cls)]
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.5, sh = 0.28) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, sh, cls), F(d, c, 1, cls), F(d, u(g), 1, cls)]
+// a rounded tube along a centre line: shaded underside, body, lit upper edge
+const tube = (d, c, w, cls = 'wm-k', sh = 0.32) => [S(mv(d, w * 0.14, w * 0.2), c, w, 1, cls), S(mv(d, w * 0.14, w * 0.2), SH, w, sh, cls), S(d, c, w, 1, cls), S(mv(d, -w * 0.12, -w * 0.17), SN, w * 0.3, 0.42, cls)]
+const shine = (d, w = 0.6, op = 0.65) => S(d, SN, w, op, 'wm-shine')
+// a friendly eye: a dark oval with one catch light
+const eye = (x, y, r = 0.95, cls = 'wm-k') => [F(ell(x, y, r, r * 1.15), INK, 1, cls), F(ell(x + r * 0.28, y - r * 0.38, r * 0.34), SN, 1, cls)]
+const C1 = v('c1', '#C4523A'), C2 = v('c2', '#8E3426')
 export default function render() {
-  const out = [['defs', {}, GR()], ...ground(12, 21, 9.4)]
-  // far legs (behind, darker)
-  out.push(...lg('M14.3 13.6L17 15.6L18.4 19.4M12.6 14L13.8 16.6L14.8 19.8M11 13.8L9.4 16L9.6 19.6', C1, 0.42, 'wm-k'))
-  // antennae
-  out.push(S('M17.6 8.6L17.2 5.4L15.4 3.6', C1, 0.9, {}, 'wm-a'), S('M17.6 8.6L17.2 5.4L15.4 3.6', SH, 0.9, { 'stroke-opacity': 0.25 }, 'wm-a'))
-  out.push(S('M19.2 8.8L20.4 5.6L22.4 4.6', C1, 0.9, {}, 'wm-a'))
-  out.push(P(ell(15.4, 3.6, 0.75) + ell(22.4, 4.6, 0.75), { fill: C1 }, 'wm-a'), P(ell(15.4, 3.6, 0.75) + ell(22.4, 4.6, 0.75), { fill: u(0) }, 'wm-a'))
-  // abdomen, waist, thorax
-  const ABD = rell(6.2, 13.6, 4.2, 3.3, -18)
-  out.push(...solid(ABD, C1, 'wm-k', 0, 0.4, 0.5))
-  out.push(S('M4.6 10.6C5.6 12.4 5.6 14.6 4.4 16.6M7.4 10C8.4 12 8.4 14.4 7.2 16.6', C2, 0.55, { 'stroke-opacity': 0.75 }, 'wm-k'))
-  out.push(...solid(ell(10.6, 12.6, 1, 0.85), C1, 'wm-k', 0, 0.2, 0.3))
-  out.push(...solid(rell(13, 12.5, 2.4, 1.75, -10), C1, 'wm-k', 0, 0.3, 0.4))
-  // near legs
-  out.push(...lg('M13.8 13.4L16.2 15.8L17.2 19.8M12.8 13.8L12.4 16.8L13.2 20.4M11.8 13.6L9.6 15.6L8.2 19.6', C1, 0, 'wm-k'))
-  // head
-  const HEAD = ell(17.9, 10.9, 2.65, 2.45)
-  out.push(...solid(HEAD, C1, 'wm-k', 0, 0.35, 0.45))
-  out.push(S('M20.2 12.2L21.4 13.2L20.6 13.8', C1, 0.8, {}, 'wm-k'))
-  out.push(P(ell(18.8, 10.3, 0.85, 0.95), { fill: SN }, 'wm-k'), P(ell(19.05, 10.45, 0.45, 0.55), { fill: INK }, 'wm-k'))
-  // studio highlights
-  out.push(S('M3.4 12.6C3.6 11.4 4.4 10.5 5.6 10.1', SN, 0.6, { 'stroke-opacity': 0.65 }, 'wm-shine'))
-  out.push(S('M16 9.6C16.4 9 17 8.7 17.6 8.6', SN, 0.5, { 'stroke-opacity': 0.7 }, 'wm-shine'))
-  return out
+  return GR([
+    ...ground(12, 21.8, 9),
+    ...['M10.6 14L8.8 16.4L7 20.8', 'M12.6 14.6L13 17.2L11.4 20.8', 'M14 14L17 16.2L18.6 20.8'].flatMap(d => tube(mv(d, 1.1, -0.3), C2, 1.1, 'wm-k', 0.5)),
+    ...solid(ell(6, 11.6, 4.7, 3.9), C1),
+    S('M4 8.4C3 10.4 3 13 4 14.9M7.4 8.2C6.6 10.4 6.6 13 7.4 15', SH, 0.55, 0.22),
+    ...['M10.6 14L8 16.4L5.6 21', 'M12.4 14.6L12.2 17.4L10.4 21', 'M14 14L16.2 16.8L17 21'].flatMap(d => tube(d, C2, 1.25)),
+    ...solid(ell(12.3, 12.8, 2.9, 2.3), C1),
+    ...tube('M17 6.8L16.4 3.6L18.2 2.2', C2, 0.95, 'wm-a'), ...tube('M19.4 6.8L20.6 4L22.2 3.6', C2, 0.95, 'wm-a'),
+    ...solid(ell(18.1, 9.6, 3.7, 3.4), C1),
+    ...eye(19.2, 8.9, 0.95),
+    S('M20.9 11.2C20.4 11.9 19.6 12.2 18.7 12', INK, 0.5, 0.8),
+    shine('M2.9 10.6C3.3 9.6 4 8.9 5 8.6', 0.75, 0.7), shine('M15.7 8.6C16 7.8 16.6 7.3 17.4 7.1', 0.6, 0.7),
+  ])
 }

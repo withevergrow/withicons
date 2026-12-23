@@ -1,59 +1,66 @@
-// forge/hand/soft3d/person-walking.mjs: a chunky soft3d walker facing right in an easy upright stride: round head, thick tube torso, near arm swung back and near leg stepping forward in the body colour, far arm and leg a deeper tone behind; replaces a thin, spindly stick figure.
+// forge/hand/soft3d/person-walking.mjs: a whole soft3d figure in an easy stride to the right, arms swinging against the legs.
+import { parsePath, setD } from '../../kernel/geom.mjs'
+import { unionSets, intersectSets, setOf } from '../../kernel/bool.mjs'
 const N = 'person-walking'
 const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const url = n => `url(#${id(n)})`
 const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
 const F = (d, c, o = 1, cls = 'wm-k') => P(d, o < 1 ? { fill: c, 'fill-opacity': o } : { fill: c }, cls)
 const S = (d, c, w, o = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z` }
-// a polygon with rounded corners (r: one radius or one per corner)
-const rpoly = (pts, r) => {
-  const n = pts.length, tw = (p, q, t) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * t / l, p[1] + (q[1] - p[1]) * t / l] }
-  return pts.map((p, i) => {
-    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
-    const t = Math.min(ri, Math.hypot(p[0] - a[0], p[1] - a[1]) / 2, Math.hypot(p[0] - b[0], p[1] - b[1]) / 2)
-    const s = tw(p, a, t), e = tw(p, b, t)
-    return `${i ? 'L' : 'M'}${f(s[0])} ${f(s[1])}Q${f(p[0])} ${f(p[1])} ${f(e[0])} ${f(e[1])}`
-  }).join('') + 'Z'
+const toSet = s => typeof s === 'string' ? setOf(parsePath(s, 0.08).map(p => p.pts)) : s
+const U = (...ss) => setD(unionSets(ss.map(toSet)), 0.012)
+const INT = (a, b) => setD(intersectSets(toSet(a), toSet(b)), 0.012)
+// a tapered limb: round joints [x, y, r] joined by their common tangents
+const limb = (...js) => {
+  const hull = ([ax, ay, ar], [bx, by, br]) => {
+    const L = Math.hypot(bx - ax, by - ay), t = Math.atan2(by - ay, bx - ax), k = Math.acos((ar - br) / L), pts = [], n = 40
+    for (let i = 0; i <= n; i++) { const a = t + k + (2 * Math.PI - 2 * k) * i / n; pts.push([ax + ar * Math.cos(a), ay + ar * Math.sin(a)]) }
+    for (let i = 0; i <= n; i++) { const a = t - k + 2 * k * i / n; pts.push([bx + br * Math.cos(a), by + br * Math.sin(a)]) }
+    return setOf([pts])
+  }
+  return unionSets(js.slice(1).map((j, i) => hull(js[i], j)))
 }
 // move absolute path data
 const mv = (d, dx, dy) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g, (m, c, a) => {
   const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
   return c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')
 })
-// 0 the soft dome light (upper left), 1 the diagonal face light, 2 glass
+// 0 the soft dome light (upper left), 1 the diagonal face light
 const GRADS = () => ['defs', {}, [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
   ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.36), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-  ['radialGradient', { id: id(2), cx: 0.36, cy: 0.3, r: 0.8 }, [stop(0, SN, 0.75), stop(0.3, SN, 0.15), stop(0.6, SH, 0.05), stop(1, SH, 0.45)]],
 ]]
+// keep only the gradients the drawing uses
 const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
 const ground = (cx, cy, rx, ry = 1) => [[1, 0.06], [0.78, 0.08], [0.56, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
 // a soft solid: its thickness (a shaded copy dropped below), the face, the light, a thin contact rim
-const solid = (d, c, { dx = 0, dy = 0.8, g = 0, cls = 'wm-k', rim = 0, dark = 0.36 } = {}) => [
+const solid = (d, c, { dx = 0, dy = 0.75, g = 0, cls = 'wm-k', rim = 0.28, dark = 0.34 } = {}) => [
   ...(dx || dy ? [F(mv(d, dx, dy), c, 1, cls), F(mv(d, dx, dy), SH, dark, cls)] : []),
   F(d, c, 1, cls), F(d, url(g), 1, cls),
   ...(rim ? [S(d, SH, 0.4, rim, cls)] : []),
 ]
-// a round tube: contact shade, body, dark lower core, lit ridge
-const tube = (d, c, w, cls = 'wm-k', shine = 0.6) => [S(mv(d, 0.2, 0.45), SH, w + 0.2, 0.2, cls), S(d, c, w, 1, cls),
-  S(mv(d, 0.16, 0.32), SH, w * 0.62, 0.12, cls), S(mv(d, 0.24, 0.46), SH, w * 0.3, 0.1, cls),
-  S(mv(d, -0.1, -0.18), SN, w * 0.6, shine * 0.16, 'wm-shine'), S(mv(d, -0.16, -0.3), SN, w * 0.28, shine * 0.3, 'wm-shine')]
-const NEAR = v('c1', '#25A99B'), FAR = v('c3', '#16786E')
+// one figure: the far limbs in shade, then torso and near leg as one smooth body, the near arm on top, the head
+const FIG = (c, far, near, arm, [hx, hy, hr]) => {
+  const A = U(arm), B = U(...near), FR = far.length ? U(...far) : ''
+  return [
+    ...(FR ? [...solid(FR, c, { dy: 0.5, rim: 0 }), F(FR, SH, 0.3)] : []),
+    ...solid(B, c, { dy: 0.55, rim: 0.2 }),
+    F(INT(mv(A, 0.25, 0.75), B), SH, 0.2),
+    ...solid(A, c, { dy: 0.4, rim: 0.2 }),
+    ...solid(ell(hx, hy, hr), c, { dy: 0.5, rim: 0.2, cls: 'wm-a' }),
+    F(ell(hx - hr * 0.36, hy - hr * 0.42, hr * 0.22), SN, 0.7, 'wm-shine'),
+  ]
+}
 export default function render() {
-  return done([GRADS(),
-    ...ground(12, 21.4, 7, 0.8),
-    // far arm (swings forward) and far leg (pushes off behind)
-    ...tube('M12.6 8.9L14.7 11.5L16.2 13.4', FAR, 2.5, 'wm-k', 0.35),
-    ...tube('M11.5 13.6L9.8 17.1L7.6 20', FAR, 2.9, 'wm-k', 0.35),
-    // torso, near leg forward, near arm back
-    ...tube('M12.8 8.4L12 13.4', NEAR, 4.3),
-    ...tube('M12.1 13.7L14.3 16.9L15.7 20.1H17.1', NEAR, 3),
-    ...tube('M12.4 9L10.6 11.8L9.4 13.7', NEAR, 2.5),
-    ...solid(ell(13.6, 4.3, 2.45), NEAR, { dy: 0.5 }),
-  ])
+  return done([GRADS(), ...ground(12, 22, 7, 0.9),
+    ...FIG(v('c1', '#2BA88F'),
+      [limb([12.4, 9.6, 1.35], [15.3, 12.2, 1.15], [18, 12.9, 1]), limb([11.6, 14, 1.9], [10.6, 17.2, 1.45], [7.6, 20, 1.15], [8.6, 20.9, 0.85])],
+      [limb([12.6, 9.6, 2.2], [11.9, 13.8, 2]), limb([12, 14, 1.95], [14.3, 17, 1.5], [15.2, 20.2, 1.2], [17.2, 20.5, 0.95])],
+      limb([12, 9.6, 1.45], [9.1, 12.2, 1.2], [8.2, 15.2, 1.05]), [13.4, 4.5, 2.6])])
 }

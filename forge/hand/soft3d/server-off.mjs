@@ -1,66 +1,60 @@
-// forge/hand/soft3d/server-off.mjs: a light grey two-unit server stack drawn whole, with a small glossy "off" button at the lower right instead of a red slash on a black stack that vanished on dark backgrounds.
-// The base object is built by the style's own solid builder (so it matches server in soft3d), slightly smaller to make
-// room; the "off" badge is a glossy accent token with a white bar and a soft contact shadow, the same badge as bell-off.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-const N = 'server-off', AS = 'server'
+// forge/hand/soft3d/server-off.mjs: the three rack units of server.mjs, whole, their lights out, with the family's raised red off badge.
+const N = 'server-off'
 const f = n => +(+n).toFixed(2)
-// scale an absolute skeleton path (M L H V C A Z) by k about (ox, oy)
-const sc = (d, k, ox, oy) => d.replace(/([MLHVCA])([^MLHVCAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'H' ? ox + (x - ox) * k : c === 'V' ? oy + (x - oy) * k : c === 'A' ? (i % 7 < 2 ? x * k : i % 7 === 5 ? ox + (x - ox) * k : i % 7 === 6 ? oy + (x - oy) * k : x) : i % 2 ? oy + (x - oy) * k : ox + (x - ox) * k).map(f).join(' '))
-const K = 0.88, O = [3,2.5]
-const PATHS = [["M5 2.5 H19 A2 2 0 0 1 21 4.5 V8 A2 2 0 0 1 19 10 H5 A2 2 0 0 1 3 8 V4.5 A2 2 0 0 1 5 2.5 Z","K"],["M5 14 H19 A2 2 0 0 1 21 16 V19.5 A2 2 0 0 1 19 21.5 H5 A2 2 0 0 1 3 19.5 V16 A2 2 0 0 1 5 14 Z","K"],["M7 6.25 V6.26 M11 6.25 H17","A"],["M7 17.75 V17.76 M11 17.75 H17","A"]]
-const FILLS = ["M5 2.5 H19 A2 2 0 0 1 21 4.5 V8 A2 2 0 0 1 19 10 H5 A2 2 0 0 1 3 8 V4.5 A2 2 0 0 1 5 2.5 Z","M5 14 H19 A2 2 0 0 1 21 16 V19.5 A2 2 0 0 1 19 21.5 H5 A2 2 0 0 1 3 19.5 V16 A2 2 0 0 1 5 14 Z"]
-const CUTS = ["M8 6.25 A1 1 0 1 1 6 6.25 A1 1 0 1 1 8 6.25 Z","M8 17.75 A1 1 0 1 1 6 17.75 A1 1 0 1 1 8 17.75 Z","M11 6.25 H17","M11 17.75 H17"]
-
-function skeleton() {
-  const ps = PATHS.map(([d, plate], i) => { const dd = sc(d, K, ...O); return { id: 'p' + i, d: dd, plate, subs: parsePath(dd) } })
-  const fs = FILLS.map(d0 => { const d = sc(d0, K, ...O), subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  return {
-    name: N, __as: AS, category: 'x', paths: ps, fills: fs,
-    cutouts: CUTS.map(d0 => { const d = sc(d0, K, ...O); return { d, subs: parsePath(d) } }),
-    lines: ps.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: fs.length ? unionSets(fs.map(x => x.set)) : [],
-  }
-}
-function fit(sk) {
-  let last = null
-  for (const lite of [0, 1, 2, 3]) {
-    try { const n = build(sk, lite, { mods: true }); if (n && n.length > 1) { last = n; if (JSON.stringify(n).length < 15000) return n } } catch { /* next */ }
-  }
-  return last
-}
-// fallback colours by role (the base's palette, re-tuned for the "off" state)
-const HEX = {"c1":"#AEB8C8","c3":"#8590A3"}
-const recolour = n => Array.isArray(n) ? n.map(recolour) : n && typeof n === 'object'
-  ? Object.fromEntries(Object.entries(n).map(([k, v]) => [k, typeof v === 'string'
-    ? v.replace(/var\(--with-soft3d-(\w+), #[0-9A-Fa-f]{3,8}\)/g, (m, r) => HEX[r] ? `var(--with-soft3d-${r}, ${HEX[r]})` : m) : recolour(v)]))
-  : n
-
-// the "off" badge
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), RED = v('accent', '#E8392E')
-const gid = 90, gu = `url(#wg-soft3d-${N}-${gid})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
 const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const GRAD = ['radialGradient', { id: `wg-soft3d-${N}-${gid}`, cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round' }, cls)
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const F = (d, c, op = 1, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const badge = (cx, cy, r = 3.3) => [
-  P(ell(cx + 0.45, cy + 0.85, r + 0.3), { fill: SH, 'fill-opacity': 0.14 }, 'wm-s'),
-  P(ell(cx + 0.25, cy + 0.5, r + 0.1), { fill: SH, 'fill-opacity': 0.16 }, 'wm-s'),
-  P(ell(cx, cy, r + 0.55), { fill: SN, 'fill-opacity': 0.92 }, 'wm-s'),
-  P(ell(cx + 0.2, cy + 0.4, r), { fill: RED }, 'wm-s'), P(ell(cx + 0.2, cy + 0.4, r), { fill: SH, 'fill-opacity': 0.3 }, 'wm-s'),
-  P(ell(cx, cy, r), { fill: RED }, 'wm-s'), P(ell(cx, cy, r), { fill: gu }, 'wm-s'),
-  S(`M${f(cx - r * 0.5)} ${f(cy + r * 0.5)}L${f(cx + r * 0.5)} ${f(cy - r * 0.5)}`, SH, 1.35, 0.25, 'wm-s'),
-  S(`M${f(cx - r * 0.52)} ${f(cy + r * 0.42)}L${f(cx + r * 0.48)} ${f(cy - r * 0.58)}`, SN, 1.3, 1, 'wm-s'),
-  S(`M${f(cx - r * 0.62)} ${f(cy - r * 0.2)}A${f(r * 0.68)} ${f(r * 0.68)} 0 0 1 ${f(cx - r * 0.15)} ${f(cy - r * 0.66)}`, SN, 0.45, 0.55, 'wm-shine'),
+// rounded rect; r is a number or [top, bottom]
+const rr = (x, y, w, h, r) => { const [a, b] = Array.isArray(r) ? r : [r, r]
+  return `M${f(x + a)} ${f(y)}H${f(x + w - a)}A${a} ${a} 0 0 1 ${f(x + w)} ${f(y + a)}V${f(y + h - b)}A${b} ${b} 0 0 1 ${f(x + w - b)} ${f(y + h)}H${f(x + b)}A${b} ${b} 0 0 1 ${f(x)} ${f(y + h - b)}V${f(y + a)}A${a} ${a} 0 0 1 ${f(x + a)} ${f(y)}Z` }
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.65, n = 4) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx, ry = 1.15) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// studio light: 0 pillow light from the upper left, 1 a diagonal tone, 2 across a drum
+const LIGHTS = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.12), stop(0.22, SN, 0.42), stop(0.5, SN, 0), stop(1, SH, 0.36)]],
 ]
-
+// the leading defs node, with only the gradients the drawing uses
+const fin = out => { const s = JSON.stringify(out); return [['defs', {}, LIGHTS().filter(g => s.includes(`#${g[1].id})`))], ...out] }
+// a pillowy solid: thickness, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', { g = 0, rim = 0.14, dx, dy } = {}) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, 0.3, cls), F(d, c, 1, cls), F(d, u(g), 1, cls),
+  ...(rim ? [S(d, INK, 0.35, rim, cls)] : [])]
+// a white raised stroke on a coloured face
+const raised = (d, w, cls = 'wm-s') => [S(mv(d, 0.14, 0.26), SH, w, 0.28, cls), S(d, SN, w, 1, cls)]
+// a white raised glyph (strokes, or a filled shape) with a soft dark edge, so it survives pale badge colours
+const edged = (d, w, cls = 'wm-s') => w ? [S(d, SH, w + 0.6, 0.34, cls), S(mv(d, 0.14, 0.26), SH, w, 0.28, cls), S(d, SN, w, 1, cls)]
+  : [S(d, SH, 0.6, 0.34, cls), F(mv(d, 0.14, 0.26), SH, 0.28, cls), F(d, SN, 1, cls)]
+// the family badge: a small raised disc lying on top of the whole object, white halo, contact shadow, thin edge
+const disc = (x, y, r, c, cls = 'wm-s') => [F(ell(x + 0.35, y + 0.75, r + 0.3), SH, 0.16, cls), F(ell(x, y, r + 0.5), SN, 0.94, cls),
+  ...solid(ell(x, y, r), c, cls, { rim: 0, dx: 0.25, dy: 0.45 }), S(ell(x, y, r), SH, 0.3, 0.22, cls),
+  S(`M${f(x - r * 0.76)} ${f(y - r * 0.24)}A${f(r * 0.8)} ${f(r * 0.8)} 0 0 1 ${f(x - r * 0.24)} ${f(y - r * 0.76)}`, SN, 0.45, 0.6, 'wm-shine')]
+// one rack unit, as in server.mjs: slab, bevel, inset panel, two status lights, drive slots
+const unit = (y, c, l1, l2) => [F(mv(rr(2.8, y, 18.4, 4.4, 1.5), 0, 0.8), c), F(mv(rr(2.8, y, 18.4, 4.4, 1.5), 0, 0.8), SH, 0.32), F(rr(2.8, y, 18.4, 4.4, 1.5), c), F(rr(2.8, y, 18.4, 4.4, 1.5), u(0)),
+  S(`M3.1 ${f(y + 2.9)}V${f(y + 1.5)}A1.2 1.2 0 0 1 4.3 ${f(y + 0.3)}H19.7`, SN, 0.55, 0.55, 'wm-shine'), S(`M20.9 ${f(y + 1.5)}V${f(y + 2.9)}A1.2 1.2 0 0 1 19.7 ${f(y + 4.1)}H4.3`, SH, 0.55, 0.4),
+  F(rr(4.3, y + 1, 15.4, 2.4, 1.2), SH, 0.72), F(ell(6.1, y + 2.2, 0.95), l1, 0.32, 'wm-a'), F(ell(6.1, y + 2.2, 0.6), l1, 1, 'wm-a'), F(ell(8.4, y + 2.2, 0.6), l2, 1, 'wm-a'),
+  F(rr(11, y + 1.75, 7.4, 0.36, 0.18) + rr(11, y + 2.45, 7.4, 0.36, 0.18), SN, 0.42)]
+// one storage drum: side, lit top disc, a status light
+const drum = (x, y, rx, h, c, led, cls = 'wm-k') => { const ry = rx * 0.32, side = `M${f(x - rx)} ${f(y)}V${f(y + h)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx)} ${f(y + h)}V${f(y)}Z`, top = ell(x, y, rx, ry)
+  return [F(mv(side, 0, 0.7), c, 1, cls), F(mv(side, 0, 0.7), SH, 0.42, cls), F(side, c, 1, cls), F(side, u(2), 1, cls),
+    F(top, c, 1, cls), F(top, SN, 0.32, cls), F(top, u(1), 1, cls), S(`M${f(x - rx + 0.2)} ${f(y + 0.2)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx - 0.2)} ${f(y + 0.2)}`, SN, 0.35, 0.6, 'wm-shine'),
+    F(ell(x + rx * 0.52, y + ry + h * 0.47, 0.6), led, 1, cls)] }
+const C = v('c1', '#5E6879'), L1 = v('c2', '#8A93A0'), BG = v('c3', '#E5383B')
 export default function render() {
-  const nodes = recolour(fit(skeleton()) || [])
-  const out = nodes[0] && nodes[0][0] === 'defs' ? [['defs', nodes[0][1] || {}, [...(nodes[0][2] || []), GRAD]], ...nodes.slice(1)] : [['defs', {}, [GRAD]], ...nodes]
-  return [...out, ...badge(17.8,17.8)]
+  return fin([
+    ...ground(12, 21.4, 9.6, 1),
+    ...[3, 9.3, 15.6].flatMap(y => unit(y, C, L1, L1)),
+    ...disc(17.5, 16.7, 4.5, BG), ...edged('M15.5 18.7L19.5 14.7', 1.5),
+  ])
 }

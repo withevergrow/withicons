@@ -1,16 +1,15 @@
 // forge/hand/soft3d/hospital-bed.mjs: a hospital bed in side view: silver head and foot boards, a thick white mattress with a pillow and
-// a mint blanket, a dark base on two castor wheels, and a red medical cross floating above. Replaces the thin pale frame that read as mush.
-// Motion: the cross is wm-s (it pulses).
+// a mint blanket, a dark base on two castor wheels, and a raised red tile with a white medical cross above. Replaces the thin pale frame that read as mush.
+// Roles: blanket c1, boards c2, tile c3, base c4, linen tint. Motion: the tile is wm-s (it pulses).
 const N = 'hospital-bed'
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#C9D0DA'), c2: v('c2', '#F6F4EF'), c3: v('c3', '#5FC2B0'), c4: v('c4', '#5D6675'), accent: v('accent', '#E5484D'), ink: v('ink', '#2B2F3A'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
+const C = { c1: v('c2', '#C9D0DA'), c2: v('tint', '#F6F4EF'), c3: v('c1', '#5FC2B0'), c4: v('c4', '#5D6675'), accent: v('c3', '#E5484D'), ink: v('ink', '#2B2F3A'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
 const g = i => `url(#wg-soft3d-${N}-${i})`
 const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
 const ln = (d, c, w, op, cls) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, 'stroke-opacity': op, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
 const E = (cx, cy, rx, ry = rx) => `M${cx - rx} ${cy}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0z`
 const R = (x0, y0, x1, y1, r) => `M${x0 + r} ${y0}H${x1 - r}A${r} ${r} 0 0 1 ${x1} ${y0 + r}V${y1 - r}A${r} ${r} 0 0 1 ${x1 - r} ${y1}H${x0 + r}A${r} ${r} 0 0 1 ${x0} ${y1 - r}V${y0 + r}A${r} ${r} 0 0 1 ${x0 + r} ${y0}Z`
-const CROSS = (x, y, a, b) => `M${x - b} ${y - a}H${x + b}V${y - b}H${x + a}V${y + b}H${x + b}V${y + a}H${x - b}V${y + b}H${x - a}V${y - b}H${x - b}Z`
 
 export default function render() {
   const n = [['defs', {}, [
@@ -43,11 +42,10 @@ export default function render() {
   n.push(P(R(5.05, 9, 10.25, 12.6, 1.8), { fill: C.shadow, 'fill-opacity': 0.24 }))
   fill(R(4.8, 8.6, 10, 12.2, 1.8), C.c2, 'wm-k', 1)
   n.push(ln('M6.2 9.5Q7.4 9.1 8.6 9.4', C.shine, 0.6, 0.85, 'wm-shine'))
-  // the red medical cross, floating above the bed
-  n.push(P(CROSS(15.6, 6.1, 3.3, 1.15), { fill: C.shadow, 'fill-opacity': 0.22 }, 'wm-s'))
-  const cr = CROSS(15.4, 5.5, 3.3, 1.15)
-  n.push(P(cr, { fill: 'none', stroke: C.c2, 'stroke-width': 1.1, 'stroke-linejoin': 'round' }, 'wm-s'))
-  n.push(P(cr, { fill: C.accent, stroke: C.accent, 'stroke-width': 0.6, 'stroke-linejoin': 'round' }, 'wm-s'), P(cr, { fill: g(1) }, 'wm-s'))
-  n.push(ln('M14.7 2.9V4.6', C.shine, 0.5, 0.7, 'wm-shine'))
+  // the red tile with a white medical cross, above the bed
+  const tile = R(11.9, 1.5, 18.9, 8.5, 1.9), cr = 'M15.4 3.1V6.9M13.5 5H17.3'
+  n.push(P(R(12.2, 2.1, 19.2, 9.1, 1.9), { fill: C.accent }, 'wm-s'), P(R(12.2, 2.1, 19.2, 9.1, 1.9), { fill: C.shadow, 'fill-opacity': 0.42 }, 'wm-s'))
+  fill(tile, C.accent, 'wm-s', 1)
+  n.push(ln(cr, C.shadow, 2.3, 0.55, 'wm-s'), ln(cr, C.shine, 1.55, 1, 'wm-s'), ln('M12.9 3.9Q12.9 2.5 14.2 2.4', C.shine, 0.5, 0.7, 'wm-shine'))
   return n
 }

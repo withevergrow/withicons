@@ -1,45 +1,36 @@
-// forge/hand/soft3d/check-square.mjs: an evenly rounded puffy green tile with a bold white check (soft drop under it) and a soft top-left glint.
+// forge/hand/soft3d/check-square.mjs: a glossy green rounded square tile with a crisp raised white check (same base as its whole family).
 const N = 'check-square'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
 const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
 const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-// a polygon with every corner rounded (radius r, quadratic corners)
-const rpoly = (pts, r) => {
-  const n = pts.length, o = []
-  for (let i = 0; i < n; i++) {
-    const [x, y] = pts[i], [px, py] = pts[(i + n - 1) % n], [nx, ny] = pts[(i + 1) % n]
-    const a = Math.hypot(px - x, py - y), b = Math.hypot(nx - x, ny - y), k = Array.isArray(r) ? r[i] : r
-    o.push([f(x + (px - x) * k / a), f(y + (py - y) * k / a), f(x), f(y), f(x + (nx - x) * k / b), f(y + (ny - y) * k / b)])
-  }
-  return 'M' + o.map(([ax, ay, cx, cy, bx, by]) => `${ax} ${ay}Q${cx} ${cy} ${bx} ${by}`).join('L') + 'Z'
-}
-// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const S = (d, c, w, op = 1, cls = 'wm-k', fill = 'none') => P(d, { fill, stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op, ...(fill === 'none' ? {} : { 'fill-opacity': op }) } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+// move an absolute path
 const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
   .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx = 0.4, dy = 0.6, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx, ry = 1.25) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(ry * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-// 0 pillow light from the upper left, 1 diagonal tone, 2 glossy sphere
-const GR = () => [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
-  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-  ['radialGradient', { id: id(2), cx: 0.36, cy: 0.3, r: 0.8 }, [stop(0, SN, 0.7), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.38)]],
-]
-// a pillowy solid: rounded wall below, the face, its light, a faint rim
-const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14, dx, dy) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
-  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
-// a puffy tube along a centre line: wall, body, light
-const tube = (d, c, w, cls = 'wm-k') => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(1), w, 1, cls)]
-const G = v('c1', '#2FBF71')
-const CK = (dx = 0, dy = 0) => `M${f(7.3 + dx)} ${f(12.3 + dy)}L${f(10.6 + dx)} ${f(15.5 + dy)}L${f(16.9 + dx)} ${f(8.9 + dy)}`
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const C1 = v('c1', '#2BB566'), SH = v('shadow', '#0B4527'), SN = v('shine', '#FFFFFF')
+// 0 pillow light from the upper left, 1 bevel: lit upper-left edge, shaded lower-right edge
+const DEFS = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.48), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.75), stop(0.45, SN, 0.1), stop(0.6, SH, 0.05), stop(1, SH, 0.3)]],
+]]
+const ground = (cx, cy, rx, ry = 1.1) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a glossy solid: thickness to the lower right, face, pillow light, bevel
+const solid = (d, side, c = C1, cls = 'wm-k') => [P(side, { fill: c }, cls), P(side, { fill: SH, 'fill-opacity': 0.42 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), S(d, u(1), 0.45, 1, cls)]
+// a raised glyph: soft drop shadow, tinted side, white face ([path, width, filled])
+const raise = (g, cls = 'wm-a') => {
+  const lay = (dx, dy, c, op) => g.map(([d, w, fill]) => w ? S(mv(d, dx, dy), c, w, op, cls, fill ? c : 'none') : P(mv(d, dx, dy), { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls))
+  return [...lay(0.25, 0.8, SH, 0.28), ...lay(0, 0.38, SN, 1), ...lay(0, 0.38, C1, 0.42), ...lay(0, 0, SN, 1)]
+}
+const BASE = 'M7.8 2.6H15.8A5 5 0 0 1 20.8 7.6V15.6A5 5 0 0 1 15.8 20.6H7.8A5 5 0 0 1 2.8 15.6V7.6A5 5 0 0 1 7.8 2.6Z'
+const SIDE = 'M7.82 2.65H16.02A5.12 5.12 0 0 1 21.14 7.77V15.96A5.12 5.12 0 0 1 16.02 21.08H7.82A5.12 5.12 0 0 1 2.7 15.96V7.77A5.12 5.12 0 0 1 7.82 2.65ZM7.94 2.91H16.14A5.12 5.12 0 0 1 21.26 8.03V16.22A5.12 5.12 0 0 1 16.14 21.34H7.94A5.12 5.12 0 0 1 2.82 16.22V8.03A5.12 5.12 0 0 1 7.94 2.91ZM8.06 3.17H16.26A5.12 5.12 0 0 1 21.38 8.29V16.48A5.12 5.12 0 0 1 16.26 21.6H8.06A5.12 5.12 0 0 1 2.94 16.48V8.29A5.12 5.12 0 0 1 8.06 3.17Z'
+const GLYPH = [['M7.17 12.22L10.46 15.41L16.64 8.51', 2.8]]
 export default function render() {
-  return [['defs', {}, GR()], ...ground(12, 21.9, 9.4, 0.95),
-    ...solid(rr(2.8, 2.6, 18, 18, 5), G, 'wm-k', 0, 0.12),
-    S(CK(0.3, 0.55), SH, 2.9, 0.3, 'wm-a'), S(CK(), SN, 2.8, 1, 'wm-a'),
-    S('M5.4 9.6C5.4 7 6.8 5.2 9.6 5.1', SN, 0.9, 0.7, 'wm-shine')]
+  return [DEFS, ...ground(12.1, 21.9, 9), ...solid(BASE, SIDE),
+    ...raise(GLYPH),
+    S('M4.7 9.4V7.6A3.1 3.1 0 0 1 7.8 4.5H9.6', SN, 0.85, 0.75, 'wm-shine'),
+  ]
 }

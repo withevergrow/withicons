@@ -23,7 +23,7 @@ export default {
     at('<div class="ph"></div>', { x: PX, y: PY, w: PW, h: PH }),
     at('Photos', { cx: 800, cy: 136, z: 3, cls: 'tt' }),
     at('', { x: PX + 26, y: 206, w: PW - 52, h: 88, z: 1, style: 'border-radius:44px;background:#F1F2F6;' }),
-    at(`<div class="pic">${icon('mountain', 'clay', 200)}</div>`, { x: PX + 26, y: 316, w: PW - 52, h: 228, z: 1 }),
+    at(`<div class="pic">${icon('mountain', 'soft3d', 200)}</div>`, { x: PX + 26, y: 316, w: PW - 52, h: 228, z: 1 }),
     at('Family trip', { cx: 800, cy: 688, z: 3, cls: 'al' }),
     at('', { x: PX, y: 742, w: PW, h: 2, z: 1, style: `background:${rgba(INK, 0.12)};` }),
     at(icon('plus', 'line', S, INK), { cx: 800, cy: 796, z: 3, style: 'line-height:0;' }),

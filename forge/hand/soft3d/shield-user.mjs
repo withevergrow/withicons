@@ -1,49 +1,36 @@
-// forge/hand/soft3d/shield-user.mjs: the puffy soft3d shield (same build as shield) carrying a large centred light person, a round head over rounded shoulders, embossed on its face.
+// forge/hand/soft3d/shield-user.mjs: a glossy blue puffy shield with a raised white person (same base as its whole family).
 const N = 'shield-user'
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
 const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
-const SHIELD = 'M12 21.5 C7.5 19.8 4.5 16.5 4.5 12 V5.5 L12 2.5 L19.5 5.5 V12 C19.5 16.5 16.5 19.8 12 21.5 Z'
-// the plain shield, built by the style's own solid builder so it matches shield in soft3d
-function skeleton() {
-  const subs = parsePath(SHIELD), set = setOf(subs.map(s => s.pts))
-  const ps = [{ id: 'p0', d: SHIELD, plate: 'K', subs }]
-  return {
-    name: N, __as: 'shield', category: 'x', paths: ps, fills: [{ d: SHIELD, subs, set }], cutouts: [],
-    lines: ps.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: unionSets([set]),
-  }
-}
-function base() {
-  let last = null
-  for (const lite of [0, 1, 2, 3]) {
-    try { const n = build(skeleton(), lite, { mods: true }); if (n && n.length > 1) { last = n; if (JSON.stringify(n).length < 13000) return n } } catch { /* next */ }
-  }
-  return last || []
-}
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const recolour = (n, hex) => Array.isArray(n) ? n.map(x => recolour(x, hex)) : n && typeof n === 'object'
-  ? Object.fromEntries(Object.entries(n).map(([k, x]) => [k, typeof x === 'string'
-    ? x.replace(/var\(--with-soft3d-(\w+), #[0-9A-Fa-f]{3,8}\)/g, (m, r) => hex[r] ? `var(--with-soft3d-${r}, ${hex[r]})` : m) : recolour(x, hex)]))
-  : n
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ln = (d, c, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
-const oval = (cx, cy, rx, ry) => `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`
-const circ = (cx, cy, r) => oval(cx, cy, r, r)
-const C2 = v('c2', '#F2F6FF')
-const SHOULDERS = 'M7.6 17.2C7.6 14.6 9.5 13 12 13C14.5 13 16.4 14.6 16.4 17.2C16.4 17.8 16 18.1 15.4 18.1H8.6C8 18.1 7.6 17.8 7.6 17.2Z'
+const S = (d, c, w, op = 1, cls = 'wm-k', fill = 'none') => P(d, { fill, stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op, ...(fill === 'none' ? {} : { 'fill-opacity': op }) } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const C1 = v('c1', '#3C82F0'), SH = v('shadow', '#0F2C6B'), SN = v('shine', '#FFFFFF')
+// 0 pillow light from the upper left, 1 bevel: lit upper-left edge, shaded lower-right edge
+const DEFS = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.48), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.75), stop(0.45, SN, 0.1), stop(0.6, SH, 0.05), stop(1, SH, 0.3)]],
+]]
+const ground = (cx, cy, rx, ry = 1.1) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a glossy solid: thickness to the lower right, face, pillow light, bevel
+const solid = (d, side, c = C1, cls = 'wm-k') => [P(side, { fill: c }, cls), P(side, { fill: SH, 'fill-opacity': 0.42 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), S(d, u(1), 0.45, 1, cls)]
+// a raised glyph: soft drop shadow, tinted side, white face ([path, width, filled])
+const raise = (g, cls = 'wm-a') => {
+  const lay = (dx, dy, c, op) => g.map(([d, w, fill]) => w ? S(mv(d, dx, dy), c, w, op, cls, fill ? c : 'none') : P(mv(d, dx, dy), { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls))
+  return [...lay(0.25, 0.8, SH, 0.28), ...lay(0, 0.38, SN, 1), ...lay(0, 0.38, C1, 0.42), ...lay(0, 0, SN, 1)]
+}
+const BASE = 'M10.9 2.45Q11.8 2.05 12.7 2.45L18.5 4.8Q19.8 5.35 19.8 6.75V11.4C19.8 16 16.9 19.2 12.7 20.95Q11.8 21.3 10.9 20.95C6.7 19.2 3.8 16 3.8 11.4V6.75Q3.8 5.35 5.1 4.8Z'
+const SIDE = 'M11 2.49Q11.92 2.08 12.84 2.49L18.78 4.9Q20.11 5.46 20.11 6.9V11.66C20.11 16.37 17.14 19.64 12.84 21.44Q11.92 21.8 11 21.44C6.7 19.64 3.73 16.37 3.73 11.66V6.9Q3.73 5.46 5.06 4.9ZM11.12 2.75Q12.04 2.34 12.96 2.75L18.9 5.16Q20.23 5.72 20.23 7.16V11.92C20.23 16.63 17.26 19.9 12.96 21.7Q12.04 22.06 11.12 21.7C6.82 19.9 3.85 16.63 3.85 11.92V7.16Q3.85 5.72 5.18 5.16ZM11.24 3.01Q12.16 2.6 13.08 3.01L19.02 5.42Q20.35 5.98 20.35 7.42V12.18C20.35 16.89 17.38 20.16 13.08 21.96Q12.16 22.32 11.24 21.96C6.94 20.16 3.97 16.89 3.97 12.18V7.42Q3.97 5.98 5.3 5.42Z'
+const GLYPH = [['M9.2 8.3A2.6 2.6 0 1 1 14.4 8.3A2.6 2.6 0 1 1 9.2 8.3Z', 0, 1], ['M7.5 16.2C7.5 13.8 9.3 12.7 11.8 12.7C14.3 12.7 16.1 13.8 16.1 16.2Z', 1, 1]]
 export default function render() {
-  const n = recolour(base(), { c1: '#3D7EE0' })
-  const head = circ(12, 9.3, 2.75)
-  return [...n,
-    tone(circ(12.3, 9.9, 2.75), SH, 0.22, 'wm-a'),
-    P(head, { fill: C2 }, 'wm-a'),
-    P(circ(11, 8.2, 0.65), { fill: SN, 'fill-opacity': 0.9 }, 'wm-shine'),
-    tone('M8.0 17.8C8.0 15.2 9.8 13.6 12.3 13.6C14.8 13.6 16.7 15.2 16.7 17.8C16.7 18.4 16.3 18.7 15.7 18.7H8.9C8.3 18.7 8.0 18.4 8.0 17.8Z', SH, 0.22, 'wm-a'),
-    P(SHOULDERS, { fill: C2 }, 'wm-a'),
-    ln('M9.2 15.6C9.8 14.6 10.7 14 11.6 13.8', SN, 0.6, 0.9, 'wm-shine'),
+  return [DEFS, ...ground(12.1, 22, 5.6), ...solid(BASE, SIDE),
+    ...raise(GLYPH),
+    S('M5.4 9V7.1Q5.4 6.25 6.2 5.9L8.4 5.05', SN, 0.85, 0.75, 'wm-shine'),
   ]
 }

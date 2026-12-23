@@ -12,7 +12,7 @@ export default {
     at(`<div class="srow">
       ${big('shopping-cart', 'gloss', 'Cart', '<span class="sbadge">3</span>')}
       <span class="sor">or</span>
-      ${big('shopping-bag', 'clay', 'Bag')}
+      ${big('shopping-bag', 'soft3d', 'Bag')}
       <span class="sor">or</span>
       ${big('shopping-basket', 'sticker', 'Basket')}
     </div>`, { x: 230, y: 200 }),

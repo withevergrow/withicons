@@ -1,102 +1,35 @@
-// forge/hand/soft3d/qr-code.mjs — a soft 3D QR tile: a white rounded card with three raised navy finder squares (ring + dot) and five chunky modules in the free corner, one of them in the accent colour, instead of the generated scatter of orange squares and grey dots.
-
-// ---- a small soft3d hand toolkit: the style's recipe (contact shadow, lower-right wall, face + light gradient, lit / shaded
-// edges, raised parts with occlusion, round rods with a shaded underside and a lit top line)
-const f = n => { const v = Math.round(n * 100) / 100; return String(Object.is(v, -0) ? 0 : v) }
-const col = (r, hex) => `var(--with-soft3d-${r}, ${hex})`
-const SH = col('shadow', '#1D2130'), SN = col('shine', '#FFFFFF')
-const q = (x, y) => `${f(x)} ${f(y)}`
-// move an absolute M L C Q A Z path by (dx, dy)
-const mv = (d, dx = 0, dy = 0) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-// rounded rectangle (r scalar or [tl, tr, br, bl]), clockwise
-const rr = (x, y, w, h, r) => {
-  const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r]
-  let d = `M${q(x + a, y)}L${q(x + w - b, y)}`
-  if (b) d += `A${f(b)} ${f(b)} 0 0 1 ${q(x + w, y + b)}`
-  d += `L${q(x + w, y + h - c)}`
-  if (c) d += `A${f(c)} ${f(c)} 0 0 1 ${q(x + w - c, y + h)}`
-  d += `L${q(x + e, y + h)}`
-  if (e) d += `A${f(e)} ${f(e)} 0 0 1 ${q(x, y + h - e)}`
-  d += `L${q(x, y + a)}`
-  if (a) d += `A${f(a)} ${f(a)} 0 0 1 ${q(x + a, y)}`
-  return d + 'Z'
-}
-const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
-const poly = (...p) => 'M' + p.map(([x, y]) => q(x, y)).join('L') + 'Z'
-const towards = (p, o, t) => { const l = Math.hypot(o[0] - p[0], o[1] - p[1]) || 1; return [p[0] + (o[0] - p[0]) * t / l, p[1] + (o[1] - p[1]) * t / l] }
-// polygon with rounded corners
-const rpoly = (pts, r) => {
-  const n = pts.length
-  let d = ''
-  pts.forEach((p, i) => {
-    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
-    const t = Math.min(ri, Math.hypot(p[0] - a[0], p[1] - a[1]) / 2, Math.hypot(p[0] - b[0], p[1] - b[1]) / 2)
-    d += (i ? 'L' : 'M') + q(...towards(p, a, t)) + 'Q' + q(...p) + ' ' + q(...towards(p, b, t))
-  })
-  return d + 'Z'
-}
-
-function kit(name) {
-  const out = [], used = new Set(), gid = n => `wg-soft3d-${name}-${n}`, url = n => (used.add(n), `url(#${gid(n)})`)
-  const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
-  const defs = ['defs', {}, [
-    // 0 face light from the upper left
-    ['radialGradient', { id: gid(0), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
-    // 1 round body / sphere
-    ['radialGradient', { id: gid(1), cx: 0.36, cy: 0.3, r: 0.78 }, [stop(0, SN, 0.6), stop(0.42, SN, 0.04), stop(0.75, SH, 0.06), stop(1, SH, 0.32)]],
-    // 2 a horizontal cylinder (rolled across its height)
-    ['linearGradient', { id: gid(2), x1: 0, y1: 0, x2: 0, y2: 1 }, [stop(0, SN, 0.2), stop(0.28, SN, 0.55), stop(0.55, SN, 0), stop(1, SH, 0.34)]],
-  ]]
-  const put = (d, a, cls = 'wm-k') => out.push(['path', { d, ...a, class: cls }])
-  const k = {
-    url, put,
-    ground(cx, cy, rx, ry = 1.2) {
-      ;[[1, 0.06], [0.8, 0.08], [0.58, 0.11]].forEach(([s, o]) => put(ell(cx, cy, rx * s, ry * s), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-    },
-    // extruded body: wall to the lower right, face, light
-    slab(d, c, { dx = 0, dy = 0.8, cls = 'wm-k', g = 0, ws = 0.32, rim = 0.22, n = 3 } = {}) {
-      if (dx || dy) {
-        const W = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-        const fr = n === 1 ? { 'fill-rule': 'evenodd' } : {}
-        put(W, { fill: c, ...fr }, cls); put(W, { fill: SH, 'fill-opacity': ws, ...fr }, cls)
-      }
-      put(d, { fill: c, 'fill-rule': 'evenodd' }, cls)
-      if (g !== null) put(d, { fill: url(g), 'fill-rule': 'evenodd' }, cls)
-      if (rim) put(d, { fill: 'none', stroke: SH, 'stroke-width': 0.4, 'stroke-opacity': rim }, cls)
-    },
-    // a part standing on a face: occlusion, short wall, lifted face
-    raise(d, c, { lift = 0.4, cls = 'wm-k', g = 0, occ = 0.24 } = {}) {
-      put(mv(d, 0.15, 0.3), { fill: SH, 'fill-opacity': occ, 'fill-rule': 'evenodd' }, cls)
-      k.slab(mv(d, 0, -lift), c, { dy: lift, cls, g, ws: 0.34, rim: 0.18, n: 1 })
-    },
-    tone(d, c, op = 1, cls = 'wm-k') { put(d, op < 1 ? { fill: c, 'fill-opacity': op, 'fill-rule': 'evenodd' } : { fill: c, 'fill-rule': 'evenodd' }, cls) },
-    line(d, c, w, op = 1, cls = 'wm-k') { put(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls) },
-    lit(d, op = 0.6, w = 0.55, cls = 'wm-shine') { k.line(d, SN, w, op, cls) },
-    dark(d, op = 0.35, w = 0.5, cls = 'wm-k') { k.line(d, SH, w, op, cls) },
-    // a round rod along a path: shaded underside, body, lit top line
-    rod(d, c, w, { cls = 'wm-k', hi = 0.55, lo = 0.3, off = 0.3 } = {}) {
-      k.line(mv(d, off * 0.6, off), c, w, 1, cls)
-      k.line(mv(d, off * 0.6, off), SH, w, lo, cls)
-      k.line(d, c, w, 1, cls)
-      if (hi) k.line(mv(d, -w * 0.14, -w * 0.18), SN, w * 0.32, hi, cls)
-    },
-    nodes: () => [['defs', {}, defs[2].filter(g => used.has(+g[1].id.split('-').pop()))], ...out],
-  }
-  return k
-}
+// forge/hand/soft3d/qr-code.mjs: a crisp white tile with the QR drawing of scan-qr-code: three finder squares and a small module checker, all on one even grid.
+const N = 'qr-code'
+const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', fill = 'none') => P(d, { fill, stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op, ...(fill === 'none' ? {} : { 'fill-opacity': op }) } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const C1 = v('c1', '#EDF1F8'), SH = v('shadow', '#2A3348'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#1D2130')
+// 0 pillow light from the upper left, 1 bevel: lit upper-left edge, shaded lower-right edge
+const DEFS = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.48), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.75), stop(0.45, SN, 0.1), stop(0.6, SH, 0.05), stop(1, SH, 0.3)]],
+]]
+const ground = (cx, cy, rx, ry = 1.1) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a glossy solid: thickness to the lower right, face, pillow light, bevel
+const solid = (d, side, c = C1, cls = 'wm-k') => [P(side, { fill: c }, cls), P(side, { fill: SH, 'fill-opacity': 0.42 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), S(d, u(1), 0.45, 1, cls)]
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+const BASE = 'M5.8 2.6H17.8A3 3 0 0 1 20.8 5.6V17.6A3 3 0 0 1 17.8 20.6H5.8A3 3 0 0 1 2.8 17.6V5.6A3 3 0 0 1 5.8 2.6Z'
+const SIDE = 'M5.78 2.65H18.06A3.07 3.07 0 0 1 21.14 5.72V18.01A3.07 3.07 0 0 1 18.06 21.08H5.78A3.07 3.07 0 0 1 2.7 18.01V5.72A3.07 3.07 0 0 1 5.78 2.65ZM5.9 2.91H18.18A3.07 3.07 0 0 1 21.26 5.98V18.27A3.07 3.07 0 0 1 18.18 21.34H5.9A3.07 3.07 0 0 1 2.82 18.27V5.98A3.07 3.07 0 0 1 5.9 2.91ZM6.02 3.17H18.3A3.07 3.07 0 0 1 21.38 6.24V18.53A3.07 3.07 0 0 1 18.3 21.6H6.02A3.07 3.07 0 0 1 2.94 18.53V6.24A3.07 3.07 0 0 1 6.02 3.17Z'
+// one finder square on a grid of modules (m = 1.92)
+const eye = (x, y) => [P(rr(x, y, 5.76, 5.76, 1.1), { fill: INK }, 'wm-a'), P(rr(x + 1.25, y + 1.25, 3.26, 3.26, 0.5), { fill: C1 }, 'wm-a'), P(rr(x + 2.06, y + 2.06, 1.64, 1.64, 0.3), { fill: INK }, 'wm-a')]
 export default function render() {
-  const k = kit('qr-code')
-  const CARD = col('tint', '#FFFFFF'), C1 = col('c1', '#2F3B5C'), C2 = col('c2', '#F2A93B')
-  k.ground(12.3, 21.6, 9.4, 1.2)
-  k.slab(rr(3, 2, 18, 18, 2.6), CARD, { dx: 0.2, dy: 0.9, rim: 0.3 })
-  k.lit('M3.7 17.5L3.7 4.6Q3.7 2.7 5.6 2.7L17.5 2.7', 0.9, 0.6)
-  // finder squares: a ring with a dot in it
-  const F = [[5, 4], [13, 4], [5, 12]]
-  k.raise(F.map(([x, y]) => rr(x, y, 6, 6, 1.5) + rr(x + 1.2, y + 1.2, 3.6, 3.6, 0.9)).join(''), C1, { lift: 0.4 })
-  k.raise(F.map(([x, y]) => rr(x + 2, y + 2, 2, 2, 0.55)).join(''), C1, { lift: 0.35 })
-  // chunky modules in the free corner
-  k.raise([[13, 12], [16.9, 12], [13, 16.1], [16.9, 16.1]].map(([x, y]) => rr(x, y, 2.1, 2.1, 0.55)).join(''), C1, { lift: 0.35, cls: 'wm-a' })
-  k.raise(rr(14.95, 14.05, 2.1, 2.1, 0.55), C2, { lift: 0.35, cls: 'wm-a' })
-  return k.nodes()
+  return [DEFS,
+    ...ground(12.1, 21.9, 9), ...solid(BASE, SIDE), S(BASE, SH, 0.35, 0.3),
+    ...eye(5.08, 4.88), ...eye(12.76, 4.88), ...eye(5.08, 12.56),
+    P([[0, 0], [2, 0], [1, 1], [0, 2], [2, 2]].map(([i, j]) => rr(12.76 + i * 1.92, 12.56 + j * 1.92, 1.92, 1.92, 0.25)).join(''), { fill: INK }, 'wm-a'),
+    S('M3.75 8V6.1A2.5 2.5 0 0 1 6.2 3.6H9', SN, 0.6, 0.95, 'wm-shine'),
+  ]
 }

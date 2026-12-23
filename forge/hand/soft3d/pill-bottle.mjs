@@ -1,5 +1,5 @@
-// forge/hand/soft3d/pill-bottle.mjs: a soft3d pharmacy bottle: an amber rounded body with a white wrap-around label (a red
-// cross and two text rows), a darker collar and a ribbed white cap; replaces a cluttered stack of rings.
+// forge/hand/soft3d/pill-bottle.mjs: a soft3d pharmacy bottle: an amber rounded body with a white wrap-around label (a white
+// cross on a small red tile and two text rows), a darker collar and a ribbed white cap; replaces a cluttered stack of rings.
 const N = 'pill-bottle'
 const r2 = n => +n.toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
@@ -24,8 +24,9 @@ export default function render() {
     // label wrapped round the body
     P('M5 11.8H19V17.4H5Z', C.shadow, 'wm-k', 0.22),
     P(LABEL, C.c3, 'wm-k'), P(LABEL, g, 'wm-k'),
-    P('M8.1 12.3H9.3V13.3H10.3V14.5H9.3V15.5H8.1V14.5H7.1V13.3H8.1Z', C.accent, 'wm-k'),
-    ln('M12 13H16.6M12 14.9H15', C.c4, 0.9, 0.85, 'wm-k'),
+    P(rr(6.4, 11.65, 4.4, 4.4, 1), C.accent, 'wm-k'), P(rr(6.4, 11.65, 4.4, 4.4, 1), g, 'wm-k'),
+    ln('M8.6 12.75V14.95M7.5 13.85H9.7', C.shadow, 1.6, 0.55, 'wm-k'), ln('M8.6 12.75V14.95M7.5 13.85H9.7', C.shine, 1, 1, 'wm-k'),
+    ln('M12.4 13H16.8M12.4 14.9H15.2', C.c4, 0.9, 0.85, 'wm-k'),
     ln('M6.6 9.4V9.9M6.6 17.8V18.3', C.shine, 0.9, 0.55),
     // collar
     P(rr(6, 5.8, 12, 2.4, 0.8), C.c1, 'wm-k'), P(rr(6, 5.8, 12, 2.4, 0.8), C.shadow, 'wm-k', 0.38),

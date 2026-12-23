@@ -20,7 +20,7 @@ export default {
     // loose tiles drifting in from the left, so the box has company
     tile('folder-archive', 'gloss', { x: 300, y: 230, size: 150, tone: 'card', rot: -6 }),
     tile('download', 'duo', { x: 500, y: 380, size: 120, tone: 'soft', rot: 8 }),
-    tile('file-image', 'clay', { x: 250, y: 430, size: 104, tone: 'card', rot: 5 }),
+    tile('file-image', 'soft3d', { x: 250, y: 430, size: 104, tone: 'card', rot: 5 }),
     // the box: back flap, body, front flaps
     at(`<div class="pk-back"></div>`, { x: BX, y: BY - 40, w: BW, h: 60, z: 0 }),
     at(`<div class="pk-body"><span class="pk-badge">${icon('badge-check', 'solid', 40, '#fff')}MIT</span></div>`, { x: BX, y: BY, w: BW, h: BH, z: 2 }),

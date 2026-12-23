@@ -1,46 +1,31 @@
-// forge/hand/soft3d/shield-half.mjs: the full puffy soft3d shield (same build as shield) with its right half in a lighter tone, split down the middle by a soft seam.
+// forge/hand/soft3d/shield-half.mjs: the family's puffy shield in two tones, deep blue and pale blue, meeting on the centre line with no slit.
 const N = 'shield-half'
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
 const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
-const SHIELD = 'M12 21.5 C7.5 19.8 4.5 16.5 4.5 12 V5.5 L12 2.5 L19.5 5.5 V12 C19.5 16.5 16.5 19.8 12 21.5 Z'
-// the plain shield, built by the style's own solid builder so it matches shield in soft3d
-function skeleton() {
-  const subs = parsePath(SHIELD), set = setOf(subs.map(s => s.pts))
-  const ps = [{ id: 'p0', d: SHIELD, plate: 'K', subs }]
-  return {
-    name: N, __as: 'shield', category: 'x', paths: ps, fills: [{ d: SHIELD, subs, set }], cutouts: [],
-    lines: ps.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: unionSets([set]),
-  }
-}
-function base() {
-  let last = null
-  for (const lite of [0, 1, 2, 3]) {
-    try { const n = build(skeleton(), lite, { mods: true }); if (n && n.length > 1) { last = n; if (JSON.stringify(n).length < 13000) return n } } catch { /* next */ }
-  }
-  return last || []
-}
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const recolour = (n, hex) => Array.isArray(n) ? n.map(x => recolour(x, hex)) : n && typeof n === 'object'
-  ? Object.fromEntries(Object.entries(n).map(([k, x]) => [k, typeof x === 'string'
-    ? x.replace(/var\(--with-soft3d-(\w+), #[0-9A-Fa-f]{3,8}\)/g, (m, r) => hex[r] ? `var(--with-soft3d-${r}, ${hex[r]})` : m) : recolour(x, hex)]))
-  : n
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ln = (d, c, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
-const oval = (cx, cy, rx, ry) => `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`
-const circ = (cx, cy, r) => oval(cx, cy, r, r)
-const C2 = v('c2', '#9CC4FF')
-const HALF = 'M12 2.5L19.5 5.5V12C19.5 16.5 16.5 19.8 12 21.5Z'
+const S = (d, c, w, op = 1, cls = 'wm-k', fill = 'none') => P(d, { fill, stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op, ...(fill === 'none' ? {} : { 'fill-opacity': op }) } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const C1 = v('c1', '#3C82F0'), SH = v('shadow', '#0F2C6B'), SN = v('shine', '#FFFFFF'), C2 = v('c2', '#A9CDFF')
+// 0 pillow light from the upper left, 1 bevel: lit upper-left edge, shaded lower-right edge
+const DEFS = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.48), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.75), stop(0.45, SN, 0.1), stop(0.6, SH, 0.05), stop(1, SH, 0.3)]],
+]]
+const ground = (cx, cy, rx, ry = 1.1) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a glossy solid: thickness to the lower right, face, pillow light, bevel
+const solid = (d, side, c = C1, cls = 'wm-k') => [P(side, { fill: c }, cls), P(side, { fill: SH, 'fill-opacity': 0.42 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), S(d, u(1), 0.45, 1, cls)]
+const BASE = 'M10.9 2.45Q11.8 2.05 12.7 2.45L18.5 4.8Q19.8 5.35 19.8 6.75V11.4C19.8 16 16.9 19.2 12.7 20.95Q11.8 21.3 10.9 20.95C6.7 19.2 3.8 16 3.8 11.4V6.75Q3.8 5.35 5.1 4.8Z'
+const SIDE = 'M11 2.49Q11.92 2.08 12.84 2.49L18.78 4.9Q20.11 5.46 20.11 6.9V11.66C20.11 16.37 17.14 19.64 12.84 21.44Q11.92 21.8 11 21.44C6.7 19.64 3.73 16.37 3.73 11.66V6.9Q3.73 5.46 5.06 4.9ZM11.12 2.75Q12.04 2.34 12.96 2.75L18.9 5.16Q20.23 5.72 20.23 7.16V11.92C20.23 16.63 17.26 19.9 12.96 21.7Q12.04 22.06 11.12 21.7C6.82 19.9 3.85 16.63 3.85 11.92V7.16Q3.85 5.72 5.18 5.16ZM11.24 3.01Q12.16 2.6 13.08 3.01L19.02 5.42Q20.35 5.98 20.35 7.42V12.18C20.35 16.89 17.38 20.16 13.08 21.96Q12.16 22.32 11.24 21.96C6.94 20.16 3.97 16.89 3.97 12.18V7.42Q3.97 5.98 5.3 5.42Z'
 export default function render() {
-  const n = recolour(base(), { c1: '#3D7EE0' })
-  return [...n,
-    tone(HALF, C2, 0.62),
-    tone('M12 2.5L19.5 5.5V9.2C17 7.6 14.6 7.1 12 7.2Z', SN, 0.18, 'wm-shine'),
-    ln('M12 3.1V20.9', SH, 0.7, 0.22),
-    ln('M12.5 3.4V20.4', SN, 0.5, 0.55, 'wm-shine'),
+  return [DEFS, ...ground(12.1, 22, 5.6), P(SIDE, { fill: C1 }), P(SIDE, { fill: SH, 'fill-opacity': 0.42 }),
+    // one face, painted in two tones, under one light and one bevel
+    P(BASE, { fill: C1 }), P('M11.8 2.25Q12.25 2.25 12.7 2.45L18.5 4.8Q19.8 5.35 19.8 6.75V11.4C19.8 16 16.9 19.2 12.7 20.95Q12.25 21.12 11.8 21.12Z', { fill: C2 }, 'wm-a'), P(BASE, { fill: u(0) }), S(BASE, u(1), 0.45),
+    S('M5.4 9V7.1Q5.4 6.25 6.2 5.9L8.4 5.05', SN, 0.85, 0.75, 'wm-shine'),
   ]
 }

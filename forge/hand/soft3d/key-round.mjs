@@ -1,46 +1,59 @@
-// forge/hand/soft3d/key-round.mjs: a slim golden key with its round bow up at the right (a clearly open hole), a slim shaft running down to the left and two crisp teeth, in the same gold as key.
+// forge/hand/soft3d/key-round.mjs — the family's golden key with a big round bow at the upper right: thick ring, clean hole, collar, straight shaft and two square teeth. Role: key c1. Motion: rocks about the bow at 15 9.
 const N = 'key-round'
+const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
-const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const gid = n => `wg-soft3d-${N}-${n}`
-const G = `url(#${gid(0)})`
-// the style's curvature light: lit at the upper left, shaded toward the lower right
-const GLOSS = ['radialGradient', { id: gid(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]]
+const SH = v('shadow', '#6B4A08')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ln = (d, c, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, 'fill-opacity': op }, cls)
-const oval = (cx, cy, rx, ry) => `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-// shift absolute path data (M L H V C Q A Z)
-const mv = (d, dx, dy) => d.replace(/([MLCQAHVZ])([^MLCQAHVZ]*)/g, (m, c, a) => {
-  const n = a.trim() ? a.trim().split(/[\s,]+/).map(Number) : []
-  return c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')
+const F = (d, c, op = 1, cls) => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
+const S = (d, c, w, op = 1, cls) => P(d, { fill: 'none', stroke: c, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}L${f(x + w - r)} ${f(y)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}L${f(x + w)} ${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}L${f(x + r)} ${f(y + h)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}L${f(x)} ${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// a polygon with rounded corners (one radius, or one per corner)
+const rp = (pts, r) => pts.map((p, i) => {
+  const a = pts.at(i - 1), b = pts[(i + 1) % pts.length], k = Array.isArray(r) ? r[i] : r
+  const to = q => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]), t = Math.min(k, l / 2) / l; return `${f(p[0] + (q[0] - p[0]) * t)} ${f(p[1] + (q[1] - p[1]) * t)}` }
+  return `${i ? 'L' : 'M'}${to(a)}Q${f(p[0])} ${f(p[1])} ${to(b)}`
+}).join('') + 'Z'
+// run a point function over an absolute M L C Q A Z path (arcs keep their radii)
+const map = (d, fn) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => {
+  const n = s.trim().split(/[\s,]+/).map(Number), o = [], k = c === 'A' ? 5 : 0
+  for (let i = 0; i < n.length; i += k + 2) o.push(...n.slice(i, i + k), ...fn(n[i + k], n[i + k + 1]).map(f))
+  return c + o.join(' ')
 })
-// soft contact shadow on the floor
-const ground = (cx, cy, rx, ry) => [[1, 0.06], [0.8, 0.08], [0.58, 0.11]].map(([s, o]) => tone(oval(cx, cy, rx * s, ry * s), SH, o, 'wm-shadow'))
-// a soft body: its wall dropped below, then the face with the curvature light
-const body = (d, c, { dy = 0.8, cls = 'wm-k', g = G } = {}) => [
-  ...(dy ? [P(mv(d, 0, dy), { fill: c }, cls), tone(mv(d, 0, dy), SH, 0.34, cls)] : []),
-  P(d, { fill: c }, cls), P(d, { fill: g }, cls),
+const mv = (d, dx, dy) => map(d, (x, y) => [x + dx, y + dy])
+const rot = (d, deg, cx = 12, cy = 12) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return map(d, (x, y) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]) }
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.58, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, 1.2 * k), SH, o, 'wm-shadow'))
+// a solid: thickness to the lower right (colour + shade), the face, its light g, a thin rim
+const blk = (d, c, { dx = 0.45, dy = 0.7, g = 0, rim = 0.25, cls, n = 3 } = {}) => {
+  const W = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+  return [...(dx || dy ? [F(W, c, 1, cls), F(W, SH, 0.42, cls)] : []), F(d, c, 1, cls), F(d, u(g), 1, cls), ...(rim ? [S(d, SH, 0.35, rim, cls)] : [])]
+}
+// a round bar along a centre line: thickness, body, shaded underside, lit upper edge
+const tube = (d, c, w, { cls, sh = 0.7 } = {}) => [S(mv(d, 0.3, 0.5), c, w, 1, cls), S(mv(d, 0.3, 0.5), SH, w, 0.45, cls), S(d, SH, w + 0.25, 0.35, cls), S(d, c, w, 1, cls),
+  S(mv(d, w * 0.1, w * 0.14), SH, w * 0.62, 0.14, cls), S(mv(d, -w * 0.08, -w * 0.1), c, w * 0.6, 1, cls), S(mv(d, -w * 0.17, -w * 0.19), SN, w * 0.2, sh, 'wm-shine')]
+// lights: 0 face from the upper left, 1 rounded, 2 cylinder across, 3 top to bottom
+const GR = [
+  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.4), stop(0.42, SN, 0.02), stop(0.62, SH, 0), stop(1, SH, 0.26)]],
+  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.28, r: 0.85 }, [stop(0, SN, 0.55), stop(0.42, SN, 0.05), stop(0.7, SH, 0), stop(1, SH, 0.32)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.12), stop(0.22, SN, 0.42), stop(0.5, SN, 0), stop(0.65, SH, 0), stop(1, SH, 0.36)]],
+  ['linearGradient', { id: id(3), x1: 0, y1: 0, x2: 0.15, y2: 1 }, [stop(0, SN, 0.42), stop(0.35, SN, 0.04), stop(0.62, SH, 0), stop(1, SH, 0.3)]],
 ]
-const GOLD = v('c1', '#E9B43A')
+// keep only the lights the drawing uses
+const fin = o => { const s = JSON.stringify(o); return [['defs', {}, GR.filter(g => s.includes(`#${g[1].id})`))], ...o] }
+const GOLD = v('c1', '#EDB52C')
+const R = d => rot(d, 135, 15.4, 8.6)
+
 export default function render() {
-  const ring = `${oval(15.5, 8, 5, 5)}${oval(15.5, 8, 2, 2)}`
-  const shaft = 'M12 11.5L4.2 19.3', t1 = 'M5.8 17.7L7.9 19.8', t2 = 'M8.3 15.2L10.4 17.3'
-  return [
-    ['defs', {}, [['linearGradient', { id: gid(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.5), stop(0.35, SN, 0.05), stop(0.65, SH, 0), stop(1, SH, 0.3)]]]],
-    ...ground(12, 21.9, 8.4, 1.2),
-    ln(shaft, GOLD, 2.5), ln(t1, GOLD, 2.3), ln(t2, GOLD, 2.3),
-    ln('M12.7 12.4L5 20.1', SH, 0.7, 0.25), ln('M6.4 18.7L8.2 20.5', SH, 0.6, 0.25), ln('M8.9 16.2L10.7 18', SH, 0.6, 0.25),
-    // bow (even-odd ring), then its gloss
-    P(ring, { fill: GOLD, 'fill-rule': 'evenodd' }), P(ring, { fill: G, 'fill-rule': 'evenodd' }),
-    // hole wall: dark upper-left rim, bright lower-right lip
-    ln('M13.5 8A2 2 0 0 1 16.9 6.6', SH, 0.6, 0.45),
-    ln('M14.2 9.6A2 2 0 0 0 17.4 8.7', SN, 0.5, 0.6, 'wm-shine'),
-    ln('M11.6 6.3C12.3 4.8 13.6 3.8 15.2 3.6', SN, 0.7, 0.85, 'wm-shine'),
-    ln('M11.3 11L4.4 17.9', SN, 0.5, 0.55, 'wm-shine'),
-    ln('M20.2 9.4C19.7 11 18.5 12.2 16.9 12.7', SH, 0.6, 0.3),
-  ]
+  return fin([
+    ...ground(12, 21.8, 8.4),
+    ...[24.6, 28.2].flatMap(x => blk(R(rp([[x, 8.6], [x + 2, 8.6], [x + 2, 5], [x, 5]], 0.45)), GOLD, { dx: 0.4, dy: 0.5 })),
+    ...tube(R('M20 8.6L31.4 8.6'), GOLD, 2.3),
+    ...blk(R(rr(20.6, 6.6, 1.7, 4, 0.6)), GOLD, { dx: 0.35, dy: 0.45 }),
+    ...tube(ell(15.4, 8.6, 4.1), GOLD, 3.1, { sh: 0.1 }),
+    S('M10.4 7.9A5.1 5.1 0 0 1 13.8 3.8', SN, 0.7, 0.9, 'wm-shine'),
+  ])
 }

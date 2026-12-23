@@ -1,54 +1,39 @@
-// forge/hand/soft3d/bone.mjs — a classic dog-treat bone lying on the diagonal: a slim shaft between four distinct round
-// knuckle lobes, in soft ivory with studio light from the upper left. Replaces the blue lumpy peanut.
-// Roles (ivory-bone palette): bone c1, the shade between the knuckles c2. Motion: the whole bone wm-k (rocks, wiggles).
+// forge/hand/soft3d/bone.mjs — one smooth cream dog bone on the diagonal: a clean shaft running into two rounded knobs at each end, no slots or joints.
 const N = 'bone'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
 const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
 const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, extra, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const F = (d, fill, op = 1, cls = 'wm-k') => ['path', { d, fill, ...(op < 1 ? { 'fill-opacity': op } : {}), class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', cap = 'round') => ['path', { d, fill: 'none', stroke: c, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round', class: cls }]
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-// a polygon (points), wound like ell() so overlapping pieces in one d union under nonzero
-const poly = pts => { const a = pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1] }, 0)
-  const q = a > 0 ? [...pts].reverse() : pts; return 'M' + q.map(p => `${f(p[0])} ${f(p[1])}`).join('L') + 'Z' }
+// a polygon with rounded corners (one radius, or one per corner)
+const rpoly = (pts, r) => pts.map((p, i) => { const a = pts.at(i - 1), b = pts[(i + 1) % pts.length], R = Array.isArray(r) ? r[i] : r
+  const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), ux = (a[0] - p[0]) / la, uy = (a[1] - p[1]) / la, wx = (b[0] - p[0]) / lb, wy = (b[1] - p[1]) / lb
+  const h = Math.acos(Math.max(-1, Math.min(1, ux * wx + uy * wy))) / 2, t = Math.min(R / Math.tan(h), la * 0.5, lb * 0.5), q = f(t * Math.tan(h)), cw = ux * wy - uy * wx < 0 ? 1 : 0
+  return `${i ? 'L' : 'M'}${f(p[0] + ux * t)} ${f(p[1] + uy * t)}A${q} ${q} 0 0 ${cw} ${f(p[0] + wx * t)} ${f(p[1] + wy * t)}` }).join('') + 'Z'
 // move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
-const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+const mv = (d, dx, dy) => d.replace(/([MLCHVA])([^MLCHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
   .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx = 0.45, dy = 0.55, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.35 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+const wall = (d, dx, dy) => [1, 2, 3].map(i => mv(d, dx * i / 3, dy * i / 3)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
 // face light from the upper left (0), a diagonal tone (1)
-const GR = (...k) => [
+const GR = n => { const s = JSON.stringify(n); return [['defs', {}, [
   ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
   ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-].filter((_, i) => !k.length || k.includes(i))
+].filter(g => s.includes(`#${g[1].id})`))], ...n] }
 // a solid: thickness wall (colour + shade), the face, its light
-const solid = (d, c, cls, g = 0, dx, dy) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.28 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
-const C1 = v('c1', '#F2E8D5'), C2 = v('c2', '#D9C7A5')
-// local frame: x along the bone, y across it; turned to rise from the lower left to the upper right
-const O = [12, 11.6], T = -40 * Math.PI / 180, ax = [Math.cos(T), Math.sin(T)], nx = [-ax[1], ax[0]]
-const at = (x, y) => [O[0] + ax[0] * x + nx[0] * y, O[1] + ax[1] * x + nx[1] * y]
-const KX = 6.3, KY = 1.95, KR = 2.45, HW = 1.5
-const knobs = [[-KX, -KY], [-KX, KY], [KX, -KY], [KX, KY]].map(([x, y]) => at(x, y))
-const BONE = poly([at(-KX, -HW), at(KX, -HW), at(KX, HW), at(-KX, HW)]) + knobs.map(([x, y]) => ell(x, y, KR)).join('')
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.5, sh = 0.28) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, sh, cls), F(d, c, 1, cls), F(d, u(g), 1, cls)]
+const shine = (d, w = 0.6, op = 0.65) => S(d, SN, w, op, 'wm-shine')
+const C1 = v('c1', '#F5E9D0')
+const K = Math.SQRT1_2, pt = (a, b) => [12 + (a + b) * K, 11.4 + (b - a) * K]
+const BONE = rpoly([[-7, 2], [7, 2], [7, -2], [-7, -2]].map(p => pt(...p)), 0.1) + [[-7, -2.4], [-7, 2.4], [7, -2.4], [7, 2.4]].map(p => ell(...pt(...p), 3)).join('')
 export default function render() {
-  const out = [['defs', {}, GR(0)], ...ground(12.4, 21.3, 8.2)]
-  out.push(...solid(BONE, C1, 'wm-k', 0, 0.5, 0.6))
-  // soft shade in the notch between each pair of knuckles
-  for (const s of [-1, 1]) {
-    const a = at(s * (KX + 0.9), 0), b = at(s * (KX + 1.9), 0)
-    out.push(S(`M${f(a[0])} ${f(a[1])}L${f(b[0])} ${f(b[1])}`, C2, 0.9, { 'stroke-opacity': 0.9 }, 'wm-k'))
-  }
-  // the shaft's underside shade and the lit top edge
-  const s0 = at(-KX + 2.2, HW - 0.45), s1 = at(KX - 2.2, HW - 0.45)
-  out.push(S(`M${f(s0[0])} ${f(s0[1])}L${f(s1[0])} ${f(s1[1])}`, C2, 0.7, { 'stroke-opacity': 0.8 }, 'wm-k'))
-  const h0 = at(-KX + 2.3, -HW + 0.5), h1 = at(KX - 2.3, -HW + 0.5)
-  out.push(S(`M${f(h0[0])} ${f(h0[1])}L${f(h1[0])} ${f(h1[1])}`, SN, 0.6, { 'stroke-opacity': 0.8 }, 'wm-shine'))
-  // a highlight on each upper knuckle
-  for (const [x, y] of [[-KX, -KY], [KX, -KY], [-KX, KY]]) {
-    const c = at(x, y), p = at(x - 0.9, y - 0.9)
-    out.push(P(ell(f(p[0] + (c[0] - p[0]) * 0.2), f(p[1] + (c[1] - p[1]) * 0.2), 0.55), { fill: SN, 'fill-opacity': 0.85 }, 'wm-shine'))
-  }
-  return out
+  return GR([
+    ...ground(11.6, 21.8, 7),
+    S(BONE, SH, 0.5, 0.3), ...solid(BONE, C1, 'wm-k', 1),
+    shine('M8.6 12.4L13.2 7.8', 0.75, 0.9),
+    shine('M3.6 13.4C3.8 12.7 4.3 12.3 5 12.2', 0.7, 0.9), shine('M13.6 4.6C13.8 3.9 14.3 3.5 15 3.4', 0.7, 0.9),
+  ])
 }

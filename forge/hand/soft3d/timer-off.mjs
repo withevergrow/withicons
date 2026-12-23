@@ -1,66 +1,69 @@
-// forge/hand/soft3d/timer-off.mjs: the whole red stopwatch (crown on a stem, long hand) with a small glossy "off" button at the lower right instead of a slash cutting it.
-// The base object is built by the style's own solid builder (so it matches timer in soft3d), slightly smaller to make
-// room; the "off" badge is a glossy accent token with a white bar and a soft contact shadow, the same badge as bell-off.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-const N = 'timer-off', AS = 'timer'
-const f = n => +(+n).toFixed(2)
-// scale an absolute skeleton path (M L H V C A Z) by k about (ox, oy)
-const sc = (d, k, ox, oy) => d.replace(/([MLHVCA])([^MLHVCAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'H' ? ox + (x - ox) * k : c === 'V' ? oy + (x - oy) * k : c === 'A' ? (i % 7 < 2 ? x * k : i % 7 === 5 ? ox + (x - ox) * k : i % 7 === 6 ? oy + (x - oy) * k : x) : i % 2 ? oy + (x - oy) * k : ox + (x - ox) * k).map(f).join(' '))
-const K = 0.92, O = [8,2]
-const PATHS = [["M20 14A8 8 0 1 1 4 14A8 8 0 1 1 20 14Z","K"],["M12 14L16 9.25","A"],["M9.75 2.25H14.25M12 2.25V6","A"]]
-const FILLS = ["M20 14A8 8 0 1 1 4 14A8 8 0 1 1 20 14Z"]
-const CUTS = []
-
-function skeleton() {
-  const ps = PATHS.map(([d, plate], i) => { const dd = sc(d, K, ...O); return { id: 'p' + i, d: dd, plate, subs: parsePath(dd) } })
-  const fs = FILLS.map(d0 => { const d = sc(d0, K, ...O), subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  return {
-    name: N, __as: AS, category: 'x', paths: ps, fills: fs,
-    cutouts: CUTS.map(d0 => { const d = sc(d0, K, ...O); return { d, subs: parsePath(d) } }),
-    lines: ps.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: fs.length ? unionSets(fs.map(x => x.set)) : [],
-  }
-}
-function fit(sk) {
-  let last = null
-  for (const lite of [0, 1, 2, 3]) {
-    try { const n = build(sk, lite, { mods: true }); if (n && n.length > 1) { last = n; if (JSON.stringify(n).length < 15000) return n } } catch { /* next */ }
-  }
-  return last
-}
-// fallback colours by role (the base's palette, re-tuned for the "off" state)
-const HEX = {}
-const recolour = n => Array.isArray(n) ? n.map(recolour) : n && typeof n === 'object'
-  ? Object.fromEntries(Object.entries(n).map(([k, v]) => [k, typeof v === 'string'
-    ? v.replace(/var\(--with-soft3d-(\w+), #[0-9A-Fa-f]{3,8}\)/g, (m, r) => HEX[r] ? `var(--with-soft3d-${r}, ${HEX[r]})` : m) : recolour(v)]))
-  : n
-
-// the "off" badge
+// forge/hand/soft3d/timer-off.mjs: the family stopwatch, whole, with a red off badge standing on the lower right corner.
+const N = 'timer-off'
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), RED = v('accent', '#E8392E')
-const gid = 90, gu = `url(#wg-soft3d-${N}-${gid})`
-const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const GRAD = ['radialGradient', { id: `wg-soft3d-${N}-${gid}`, cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round' }, cls)
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const url = n => `url(#${id(n)})`
+const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const F = (d, c, o = 1, cls = 'wm-k') => P(d, o < 1 ? { fill: c, 'fill-opacity': o } : { fill: c }, cls)
+const S = (d, c, w, o = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const badge = (cx, cy, r = 3.3) => [
-  P(ell(cx + 0.45, cy + 0.85, r + 0.3), { fill: SH, 'fill-opacity': 0.14 }, 'wm-s'),
-  P(ell(cx + 0.25, cy + 0.5, r + 0.1), { fill: SH, 'fill-opacity': 0.16 }, 'wm-s'),
-  P(ell(cx, cy, r + 0.55), { fill: SN, 'fill-opacity': 0.92 }, 'wm-s'),
-  P(ell(cx + 0.2, cy + 0.4, r), { fill: RED }, 'wm-s'), P(ell(cx + 0.2, cy + 0.4, r), { fill: SH, 'fill-opacity': 0.3 }, 'wm-s'),
-  P(ell(cx, cy, r), { fill: RED }, 'wm-s'), P(ell(cx, cy, r), { fill: gu }, 'wm-s'),
-  S(`M${f(cx - r * 0.5)} ${f(cy + r * 0.5)}L${f(cx + r * 0.5)} ${f(cy - r * 0.5)}`, SH, 1.35, 0.25, 'wm-s'),
-  S(`M${f(cx - r * 0.52)} ${f(cy + r * 0.42)}L${f(cx + r * 0.48)} ${f(cy - r * 0.58)}`, SN, 1.3, 1, 'wm-s'),
-  S(`M${f(cx - r * 0.62)} ${f(cy - r * 0.2)}A${f(r * 0.68)} ${f(r * 0.68)} 0 0 1 ${f(cx - r * 0.15)} ${f(cy - r * 0.66)}`, SN, 0.45, 0.55, 'wm-shine'),
-]
-
-export default function render() {
-  const nodes = recolour(fit(skeleton()) || [])
-  const out = nodes[0] && nodes[0][0] === 'defs' ? [['defs', nodes[0][1] || {}, [...(nodes[0][2] || []), GRAD]], ...nodes.slice(1)] : [['defs', {}, [GRAD]], ...nodes]
-  return [...out, ...badge(17.8,18)]
+// rounded rect, r a number or per corner [tl, tr, br, bl]
+const rr = (x, y, w, h, r) => {
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r], arc = (k, X, Y) => (k ? `A${f(k)} ${f(k)} 0 0 1 ${f(X)} ${f(Y)}` : '')
+  return `M${f(x + a)} ${f(y)}H${f(x + w - b)}${arc(b, x + w, y + b)}V${f(y + h - c)}${arc(c, x + w - c, y + h)}H${f(x + d)}${arc(d, x, y + h - d)}V${f(y + a)}${arc(a, x + a, y)}Z`
 }
+// an arc of radius r around (cx, cy) from angle a0 to a1 (degrees, clockwise from +x)
+const arc = (cx, cy, r, a0, a1) => {
+  const p = a => `${f(cx + r * Math.cos(a * Math.PI / 180))} ${f(cy + r * Math.sin(a * Math.PI / 180))}`
+  return `M${p(a0)}A${f(r)} ${f(r)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${p(a1)}`
+}
+// move absolute path data
+const mv = (d, dx, dy) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g, (m, c, a) => {
+  const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+  return c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')
+})
+// 0 the soft dome light (upper left), 1 the diagonal face light
+const GRADS = () => ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.36), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+// keep only the gradients the drawing uses
+const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
+const ground = (cx, cy, rx, ry = 1) => [[1, 0.06], [0.78, 0.08], [0.56, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// a soft solid: its thickness (a shaded copy dropped below), the face, the light, a thin contact rim
+const solid = (d, c, { dx = 0, dy = 0.75, g = 0, cls = 'wm-k', rim = 0.28, dark = 0.34 } = {}) => [
+  ...(dx || dy ? [F(mv(d, dx, dy), c, 1, cls), F(mv(d, dx, dy), SH, dark, cls)] : []),
+  F(d, c, 1, cls), F(d, url(g), 1, cls),
+  ...(rim ? [S(d, SH, 0.4, rim, cls)] : []),
+]
+// the family badge: a small raised disc with a light halo standing on top of the whole object, and a white glyph
+const badge = (cx, cy, r, c, glyph, w = 1.5, cls = 'wm-s') => [
+  F(ell(cx + 0.4, cy + 0.9, r + 0.5), SH, 0.18, cls), F(ell(cx, cy, r + 0.55), SN, 0.94, cls),
+  ...solid(ell(cx, cy, r), c, { dy: 0.55, cls, rim: 0 }),
+  S(arc(cx, cy, r - 0.65, 195, 255), SN, 0.5, 0.6, 'wm-shine'),
+  S(mv(glyph, cx, cy + 0.35), SH, w, 0.25, cls), S(mv(glyph, cx, cy), SN, w, 1, cls),
+]
+// the stopwatch: crown button on a stem, a side button, a round amber case with a cream dial, one red hand
+const STOPWATCH = (cx, cy, R) => {
+  const C = v('c1', '#F5A524'), MET = v('c4', '#4A5164'), RED = v('c3', '#E5483B'), k = R / 7.9, u = Math.SQRT1_2, at = q => `${f(cx + u * q)} ${f(cy - u * q)}`, r = R * 0.76, w = r * 0.86
+  return [
+    S(`M${at(R)}L${at(R + 1.3 * k)}`, MET, 1.7 * k), S(`M${at(R + 1.2 * k)}L${at(R + 1.35 * k)}`, SH, 1.7 * k, 0.2),
+    F(rr(cx - 1.1 * k, cy - R - 2 * k, 2.2 * k, 3 * k, 0.4), MET), F(rr(cx - 1.1 * k, cy - R - 2 * k, 2.2 * k, 3 * k, 0.4), SH, 0.3),
+    ...solid(rr(cx - 2.7 * k, cy - R - 3.4 * k, 5.4 * k, 2.2 * k, 1 * k), MET, { dy: 0.4 }),
+    S(`M${f(cx - 1.7 * k)} ${f(cy - R - 2.75 * k)}H${f(cx + 0.6 * k)}`, SN, 0.45, 0.6, 'wm-shine'),
+    ...solid(ell(cx, cy, R), C),
+    F(ell(cx + 0.15, cy + 0.3, r + 0.15), SH, 0.2),
+    F(ell(cx, cy, r), v('c2', '#FFF8EE')), F(ell(cx, cy, r), url(1)),
+    F(`M${f(cx)} ${f(cy)}V${f(cy - w)}A${f(w)} ${f(w)} 0 0 1 ${f(cx + w * u)} ${f(cy - w * u)}Z`, RED, 0.28),
+    F([90, 135, 180, 225, 270, 315].map(a => { const t = a * Math.PI / 180; return ell(cx + r * 0.8 * Math.sin(t), cy - r * 0.8 * Math.cos(t), (a % 90 ? 0.32 : 0.5) * k) }).join(''), MET, 0.5),
+    S(`M${f(cx)} ${f(cy + 0.35)}L${f(cx + 2.9 * k)} ${f(cy - 2.9 * k + 0.35)}`, SH, 1.3 * k, 0.16, 'wm-a'),
+    S(`M${f(cx)} ${f(cy)}L${f(cx + 2.9 * k)} ${f(cy - 2.9 * k)}`, RED, 1.3 * k, 1, 'wm-a'),
+    F(ell(cx, cy, 1.05 * k), MET, 1, 'wm-a'),
+    S(arc(cx, cy, R * 0.88, 198, 258), SN, 0.8 * k, 0.75, 'wm-shine'),
+  ]
+}
+export default function render() { return done([GRADS(), ...ground(12, 22.3, 7.6, 0.9), ...STOPWATCH(12, 13.5, 7.9), ...badge(18.6, 18.4, 3.4, v('accent', '#E5352E'), 'M-1.6 1.6L1.6 -1.6', 1.4)]) }

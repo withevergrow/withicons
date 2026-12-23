@@ -1,39 +1,34 @@
-// forge/hand/soft3d/regex.mjs: a soft3d code tile reading ".*": a thick rounded tile with a chunky embossed pale asterisk at the
-// upper right and a round amber period at the lower left; replaces a thin loose asterisk and a tiny dot.
+// forge/hand/soft3d/regex.mjs: the .* of a regular expression: an orange dot on the baseline and a six-armed blue asterisk.
 const N = 'regex'
-const r2 = n => +n.toFixed(2)
+const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#3E7BE6'), c4: v('c4', '#F2F6FF'), accent: v('accent', '#F5B53F'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
-const g = `url(#wg-soft3d-${N}-0)`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const rr = (x, y, w, h, r) => `M${r2(x + r)} ${r2(y)}H${r2(x + w - r)}A${r} ${r} 0 0 1 ${r2(x + w)} ${r2(y + r)}V${r2(y + h - r)}A${r} ${r} 0 0 1 ${r2(x + w - r)} ${r2(y + h)}H${r2(x + r)}A${r} ${r} 0 0 1 ${r2(x)} ${r2(y + h - r)}V${r2(y + r)}A${r} ${r} 0 0 1 ${r2(x + r)} ${r2(y)}Z`
-const P = (d, fill, cls, o) => ['path', o == null ? { d, fill, class: cls } : { d, fill, 'fill-opacity': o, class: cls }]
-const ln = (d, c, w, o, cls = 'wm-shine') => ['path', { d, stroke: c, 'stroke-width': w, 'stroke-opacity': o, 'stroke-linecap': 'round', fill: 'none', class: cls }]
-// asterisk: three bars through (cx, cy), arm length a
-const star = (cx, cy, a) => [90, 30, 150].map(t => {
-  const dx = a * Math.cos(t * Math.PI / 180), dy = a * Math.sin(t * Math.PI / 180)
-  return `M${r2(cx - dx)} ${r2(cy - dy)}L${r2(cx + dx)} ${r2(cy + dy)}`
-}).join('')
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.75, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.15 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a pillowy solid: wall below, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.16, dx, dy) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.32 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
+  ...(rim ? [P(d, { fill: 'none', stroke: SH, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
+// extruded type and chain: one centre line, one weight; wall, lit bevel, face, one light across the whole glyph
+const glyph = (d, c, w, cls = 'wm-k', dx = 0.4, dy = 0.8) => [S(wall(d, dx, dy), c, w, 1, cls), S(wall(d, dx, dy), SH, w, 0.36, cls),
+  S(d, c, w, 1, cls), S(d, SN, w, 0.5, cls), S(mv(d, 0.13, 0.17), c, w - 0.46, 1, cls), S(d, u(1), w, 1, cls)]
+const GR = () => ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), gradientUnits: 'userSpaceOnUse', x1: 4, y1: 2, x2: 20, y2: 22 }, [stop(0, SN, 0.3), stop(0.42, SN, 0.03), stop(0.62, SH, 0), stop(1, SH, 0.1)]],
+]]
 export default function render() {
-  const T = y => rr(2.2, y, 19.6, 16.6, 3.4)
-  const S = star(14.4, 9.8, 4.6)
-  return [
-    ['defs', {}, [['linearGradient', { id: `wg-soft3d-${N}-0`, x1: 0, y1: 0, x2: 1, y2: 1 }, [
-      stop(0, C.shine, 0.36), stop(0.42, C.shine, 0), stop(0.62, C.shadow, 0), stop(1, C.shadow, 0.24)]]]],
-    ['ellipse', { cx: 12, cy: 21.7, rx: 9.8, ry: 1.3, fill: C.shadow, 'fill-opacity': 0.08, class: 'wm-shadow' }],
-    ['ellipse', { cx: 12, cy: 21.7, rx: 6.8, ry: 0.9, fill: C.shadow, 'fill-opacity': 0.1, class: 'wm-shadow' }],
-    P(T(3.8), C.c1, 'wm-k'), P(T(3.8), C.shadow, 'wm-k', 0.4),
-    P(T(2.9), C.c1, 'wm-k'), P(T(2.9), g, 'wm-k'),
-    ln('M5.4 4H18.6', C.shine, 0.6, 0.55),
-    // asterisk: a dark underside, the pale face, a lit upper edge
-    ['path', { d: star(14.4, 10.5, 4.6), stroke: C.shadow, 'stroke-width': 3, 'stroke-opacity': 0.35, 'stroke-linecap': 'round', fill: 'none', class: 'wm-k' }],
-    ['path', { d: S, stroke: C.c4, 'stroke-width': 3, 'stroke-linecap': 'round', fill: 'none', class: 'wm-k' }],
-    ['circle', { cx: 14.4, cy: 9.8, r: 1.4, fill: C.c4, class: 'wm-k' }],
-    ln('M14 6V8.6M11 8.2L12.4 9', C.shine, 0.7, 0.8),
-    // the period
-    ['circle', { cx: 7.2, cy: 16.4, r: 2.1, fill: C.shadow, 'fill-opacity': 0.35, class: 'wm-a' }],
-    ['circle', { cx: 7.2, cy: 15.8, r: 2.1, fill: C.accent, class: 'wm-a' }],
-    ['circle', { cx: 7.2, cy: 15.8, r: 2.1, fill: g, class: 'wm-a' }],
-    ln('M6.2 15.1Q6.6 14.5 7.3 14.4', C.shine, 0.6, 0.8, 'wm-a'),
+  return [GR(),
+    ...ground(11.6, 22, 8.4),
+    ...glyph('M14.4 3.1L14.4 15.5M9.03 6.2L19.77 12.4M9.03 12.4L19.77 6.2', v('c1', '#4F7FE8'), 3.2, 'wm-k'),
+    S('M13.7 3.7V7.6', SN, 0.6, 0.65, 'wm-shine'),
+    ...solid(ell(5.2, 18, 2.5), v('c2', '#FF8A4C'), 'wm-a', 0, 0, 0.35, 0.7),
+    S('M3.53 17.7A1.7 1.7 0 0 1 4.9 16.33', SN, 0.55, 0.75, 'wm-shine'),
   ]
 }

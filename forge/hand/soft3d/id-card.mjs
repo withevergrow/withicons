@@ -1,105 +1,42 @@
-// forge/hand/soft3d/id-card.mjs — a flat identity card: a clear soft round head over rounded shoulders on a photo panel, and gold text lines, instead of the generated dark horseshoe (the raised round-dish treatment) that read as a headset.
-import { BASE, COLORS as C } from '../../styles/_soft3d-tune.mjs'
-
-// ---- a tiny hand toolkit that paints the style's own recipe (contact shadow, lower wall, face + curvature gradient,
-// lit / shaded bevel strokes, raised parts with a little occlusion) for front-facing slabs
-const f = n => { const v = Math.round(n * 100) / 100; return String(Object.is(v, -0) ? 0 : v) }
-const col = (r, hex) => `var(--with-soft3d-${r}, ${hex || BASE[r]})`
-// a shape is a list of segments; coordinates come in pairs (M L Q C) or A rx ry rot large sweep x y; no H / V
-const dd = (S, dx = 0, dy = 0) => S.map(([c, ...a]) => c === 'Z' ? 'Z' : c === 'A'
-  ? 'A' + [f(a[0]), f(a[1]), a[2], a[3], a[4], f(a[5] + dx), f(a[6] + dy)].join(' ')
-  : c + a.map((v, i) => f(v + (i % 2 ? dy : dx))).join(' ')).join('')
-const rr = (x, y, w, h, r) => {
-  const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r]
-  const s = [['M', x + a, y], ['L', x + w - b, y]]
-  if (b) s.push(['A', b, b, 0, 0, 1, x + w, y + b])
-  s.push(['L', x + w, y + h - c])
-  if (c) s.push(['A', c, c, 0, 0, 1, x + w - c, y + h])
-  s.push(['L', x + e, y + h])
-  if (e) s.push(['A', e, e, 0, 0, 1, x, y + h - e])
-  s.push(['L', x, y + a])
-  if (a) s.push(['A', a, a, 0, 0, 1, x + a, y])
-  s.push(['Z'])
-  return s
-}
-const disc = (cx, cy, r) => [['M', cx - r, cy], ['A', r, r, 0, 1, 0, cx + r, cy], ['A', r, r, 0, 1, 0, cx - r, cy], ['Z']]
-const towards = (p, q, t) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * t / l, p[1] + (q[1] - p[1]) * t / l] }
-// a polygon with rounded corners (radius r, or one per corner)
-const rpoly = (pts, r) => {
-  const n = pts.length, s = []
-  pts.forEach((p, i) => {
-    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
-    const t = Math.min(ri, Math.hypot(p[0] - a[0], p[1] - a[1]) / 2, Math.hypot(p[0] - b[0], p[1] - b[1]) / 2)
-    s.push([i ? 'L' : 'M', ...towards(p, a, t)], ['Q', ...p, ...towards(p, b, t)])
-  })
-  s.push(['Z'])
-  return s
-}
-
-function kit(name) {
-  const out = [], gid = `wg-soft3d-${name}-0`
-  const stop = (o, r, op) => ['stop', op === 1 ? { offset: o, 'stop-color': col(r) } : { offset: o, 'stop-color': col(r), 'stop-opacity': op }]
-  const defs = ['defs', {}, [['radialGradient', { id: gid, cx: 0.34, cy: 0.26, r: 0.92 },
-    [stop(0, 'shine', 0.58), stop(0.38, 'shine', 0.06), stop(0.7, 'shadow', 0), stop(1, 'shadow', 0.26)]]]]
-  const put = (d, a, cls) => out.push(['path', { d, ...a, class: cls }])
-  const k = {
-    // soft elliptical contact shadow on the floor
-    ground(cx, cy, rx, ry) {
-      const e = (s, op) => put(dd([['M', cx - rx * s, cy], ['A', rx * s, ry * s, 0, 1, 0, cx + rx * s, cy], ['A', rx * s, ry * s, 0, 1, 0, cx - rx * s, cy], ['Z']]), { fill: col('shadow'), 'fill-opacity': op }, 'wm-shadow')
-      e(1, 0.06); e(0.8, 0.08); e(0.58, 0.11)
-    },
-    // a body slab: lower wall, face, curvature gradient. `wall` is the screen drop of the thickness
-    slab(S, role, hex, { wall = 0.8, cls = 'wm-k', dy = 0, gloss = true } = {}) {
-      if (wall) {
-        put(dd(S, 0, dy + wall), { fill: col(role, hex) }, cls)
-        put(dd(S, 0, dy + wall), { fill: col('shadow'), 'fill-opacity': 0.32 }, cls)
-      }
-      put(dd(S, 0, dy), { fill: col(role, hex), 'fill-rule': 'evenodd' }, cls)
-      if (gloss) put(dd(S, 0, dy), { fill: `url(#${gid})`, 'fill-rule': 'evenodd' }, cls)
-    },
-    // a part standing on the face: occlusion, short wall, lifted face
-    raise(S, role, hex, { lift = 0.35, cls = 'wm-a', gloss = true } = {}) {
-      put(dd(S, 0.12, 0.22), { fill: col('shadow'), 'fill-opacity': 0.26 }, 'wm-k')
-      put(dd(S), { fill: col(role, hex) }, cls)
-      put(dd(S), { fill: col('shadow'), 'fill-opacity': 0.34 }, cls)
-      put(dd(S, 0, -lift), { fill: col(role, hex), 'fill-rule': 'evenodd' }, cls)
-      if (gloss) put(dd(S, 0, -lift), { fill: `url(#${gid})`, 'fill-rule': 'evenodd' }, cls)
-    },
-    // flat paint over a shape (a recess, a tone)
-    tone(S, role, op, { cls = 'wm-k', hex, dy = 0 } = {}) { put(dd(S, 0, dy), { fill: col(role, hex), 'fill-opacity': op }, cls) },
-    // strokes: lit edge (shine) and shaded edge (shadow)
-    lit(S, op = 0.5, w = 0.57, cls = 'wm-shine') { put(dd(S), { fill: 'none', stroke: col('shine'), 'stroke-width': w, 'stroke-opacity': op, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cls) },
-    dark(S, op = 0.4, w = 0.57, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col('shadow'), 'stroke-width': w, 'stroke-opacity': op, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cls) },
-    // bevel of a rounded rectangle at its face offset dy: lit on the upper left, shaded on the lower right
-    bevel(x, y, w, h, r, dy = 0, { i = 0.3, cls = 'wm-k', sw = 0.57 } = {}) {
-      const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r], ri = v => Math.max(0.2, v - i)
-      const X0 = x + i, X1 = x + w - i, Y0 = y + i + dy, Y1 = y + h - i + dy
-      k.lit([['M', X0, Y1 - e], ['L', X0, Y0 + a], ['A', ri(a), ri(a), 0, 0, 1, x + a, Y0]], 0.38, sw, cls === 'wm-a' ? 'wm-a' : 'wm-shine')
-      k.lit([['M', x + a, Y0], ['L', x + w - b, Y0]], 0.57, sw, cls === 'wm-a' ? 'wm-a' : 'wm-shine')
-      k.dark([['M', x + w - b, Y0], ['A', ri(b), ri(b), 0, 0, 1, X1, y + b + dy], ['L', X1, Y1 - c], ['A', ri(c), ri(c), 0, 0, 1, x + w - c, Y1], ['L', x + e, Y1]], 0.41, sw, cls)
-    },
-    // a round-capped stroke in a role colour (a frame, a handle)
-    stroke(S, role, hex, w, op = 1, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col(role, hex), 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls) },
-    nodes: () => [defs, ...out],
-  }
-  return k
-}
-
+// forge/hand/soft3d/id-card.mjs: a white identity card: blue header with a lanyard slot, a photo of a person on the left and three text lines on the right.
+const N = 'id-card'
+const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', fill = 'none') => P(d, { fill, stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op, ...(fill === 'none' ? {} : { 'fill-opacity': op }) } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const C1 = v('c1', '#EDF1F8'), SH = v('shadow', '#2A3348'), SN = v('shine', '#FFFFFF'), C2 = v('c2', '#3C82F0'), C3 = v('c3', '#9AA7BD'), TI = v('tint', '#CFE2FF')
+// 0 pillow light from the upper left, 1 bevel: lit upper-left edge, shaded lower-right edge
+const DEFS = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.48), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.75), stop(0.45, SN, 0.1), stop(0.6, SH, 0.05), stop(1, SH, 0.3)]],
+]]
+const ground = (cx, cy, rx, ry = 1.1) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a glossy solid: thickness to the lower right, face, pillow light, bevel
+const solid = (d, side, c = C1, cls = 'wm-k') => [P(side, { fill: c }, cls), P(side, { fill: SH, 'fill-opacity': 0.42 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), S(d, u(1), 0.45, 1, cls)]
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+const BASE = 'M4.4 4H19.2A2.4 2.4 0 0 1 21.6 6.4V16.8A2.4 2.4 0 0 1 19.2 19.2H4.4A2.4 2.4 0 0 1 2 16.8V6.4A2.4 2.4 0 0 1 4.4 4Z'
+const SIDE = 'M4.34 4.08H19.5A2.46 2.46 0 0 1 21.96 6.54V17.19A2.46 2.46 0 0 1 19.5 19.64H4.34A2.46 2.46 0 0 1 1.88 17.19V6.54A2.46 2.46 0 0 1 4.34 4.08ZM4.46 4.34H19.62A2.46 2.46 0 0 1 22.08 6.8V17.45A2.46 2.46 0 0 1 19.62 19.9H4.46A2.46 2.46 0 0 1 2 17.45V6.8A2.46 2.46 0 0 1 4.46 4.34ZM4.58 4.6H19.74A2.46 2.46 0 0 1 22.2 7.06V17.71A2.46 2.46 0 0 1 19.74 20.16H4.58A2.46 2.46 0 0 1 2.12 17.71V7.06A2.46 2.46 0 0 1 4.58 4.6Z'
+const HEAD = 'M4.4 4H19.2A2.4 2.4 0 0 1 21.6 6.4V8.5H2V6.4A2.4 2.4 0 0 1 4.4 4Z'
 export default function render() {
-  const k = kit('id-card')
-  const dy = -0.2
-  k.ground(12, 20, 9.5, 1.15)
-  // the identity card: a flat soft slab
-  k.slab(rr(2.2, 4.8, 19.6, 14.2, 2.3), 'c1', C.teal, { wall: 1, dy })
-  k.bevel(2.2, 4.8, 19.6, 14.2, 2.3, dy)
-  // the portrait: a soft round head over rounded shoulders, one cream shape on a lighter photo panel
-  k.tone(rr(4.3, 7.4, 7.6, 9.8, 1.4), 'shine', 0.2, { dy })
-  k.lit([['M', 4.5, 16.9 + dy], ['L', 4.5, 8.9 + dy], ['A', 1.2, 1.2, 0, 0, 1, 5.7, 7.6 + dy], ['L', 10.5, 7.6 + dy]], 0.3, 0.4)
-  k.raise(disc(8.1, 10.8, 2.05), 'c2', C.cream)
-  k.raise([['M', 5.2, 16.4], ['L', 5.2, 16.1], ['C', 5.2, 14.6, 6.4, 13.7, 8.1, 13.7], ['C', 9.8, 13.7, 11, 14.6, 11, 16.1], ['L', 11, 16.4], ['Z']], 'c2', C.cream)
-  // the text lines
-  k.raise(rr(13.7, 8.3, 5.9, 1.9, 0.95), 'c3', C.gold)
-  k.raise(rr(13.7, 11.9, 4.2, 1.7, 0.85), 'c3', C.gold)
-  k.raise(rr(13.7, 15.1, 5.1, 1.7, 0.85), 'c3', C.gold)
-  return k.nodes()
+  return [DEFS,
+    ...ground(12, 21.6, 9.4),
+    ...solid(BASE, SIDE), S(BASE, SH, 0.35, 0.28),
+    // header with the lanyard slot
+    S('M2.2 8.85H21.4', SH, 0.5, 0.16), P(HEAD, { fill: C2 }), P(HEAD, { fill: u(0) }), S(BASE, u(1), 0.45),
+    P(rr(9.3, 5.4, 5, 1.6, 0.8), { fill: SH, 'fill-opacity': 0.55 }), S('M10.2 7.15H13.4', SN, 0.35, 0.6),
+    // the photo
+    P(rr(4, 10.1, 6.8, 7.4, 1.4), { fill: TI }, 'wm-a'),
+    P('M4.7 17.5C4.7 15.4 5.7 14.4 7.4 14.4C9.1 14.4 10.1 15.4 10.1 17.5Z', { fill: C2 }, 'wm-a'),
+    P(ell(7.5, 12.55, 1.65), { fill: SH, 'fill-opacity': 0.18 }, 'wm-a'), P(ell(7.4, 12.25, 1.65), { fill: C2 }, 'wm-a'), P(ell(7.4, 12.25, 1.65), { fill: u(0) }, 'wm-a'),
+    // the text lines
+    S('M13.6 11.3H18.8', C2, 1.5), S('M13.6 13.9H18.4M13.6 16.4H16.6', C3, 1.3),
+    S('M3.4 7V6.6A1.4 1.4 0 0 1 4.8 5.2H7', SN, 0.6, 0.8, 'wm-shine'),
+  ]
 }

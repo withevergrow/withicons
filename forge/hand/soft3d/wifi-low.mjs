@@ -1,69 +1,57 @@
-// forge/hand/soft3d/wifi-low.mjs — weak wifi at full wifi size: a lit blue dot and one glossy blue arc, with the two outer arcs left as pale ghost tubes so the signal reads as one bar of three. Roles: live arc and dot c1, ghost arcs c2.
+// forge/hand/soft3d/wifi-low.mjs: the wifi drawing with only the first arc lit; the two upper arcs are pale see-through tracks that stay quiet on light and dark.
 const N = 'wifi-low'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, c, w, o, cls, x = {}) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...x }, cls)
-const F = (d, c, o, cls, x = {}) => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}), ...x }, cls)
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const dot = (x, y, r) => ell(x, y, r, r)
-// move an absolute path (M L H V C S Q T A Z) by dx, dy
-function off(d, dx = 0, dy = 0) {
-  const out = []
-  for (const [, c, a] of d.matchAll(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g)) {
-    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
-    out.push(c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' '))
-  }
-  return out.join('')
-}
-// a polygon with its corners rounded by r (quadratic corners)
-function rpoly(pts, r) {
-  const n = pts.length, out = []
-  for (let i = 0; i < n; i++) {
-    const p = pts[(i + n - 1) % n], c = pts[i], q = pts[(i + 1) % n]
-    const rc = Array.isArray(r) ? r[i] : r
-    const a = Math.hypot(c[0] - p[0], c[1] - p[1]), b = Math.hypot(q[0] - c[0], q[1] - c[1])
-    const ra = Math.min(rc, a / 2), rb = Math.min(rc, b / 2)
-    const s = [c[0] + (p[0] - c[0]) * ra / a, c[1] + (p[1] - c[1]) * ra / a]
-    const e = [c[0] + (q[0] - c[0]) * rb / b, c[1] + (q[1] - c[1]) * rb / b]
-    out.push(`${i ? 'L' : 'M'}${f(s[0])} ${f(s[1])}Q${f(c[0])} ${f(c[1])} ${f(e[0])} ${f(e[1])}`)
-  }
-  return out.join('') + 'Z'
-}
-const rr = (x, y, w, h, r) => rpoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], r)
-// the extruded wall: copies of the face stepping back to (vx, vy), one path
-const sweep = (d, vx, vy, k = 4) => Array.from({ length: k }, (_, i) => off(d, vx * (i + 1) / k, vy * (i + 1) / k)).join('')
-const WALL = (d, vx, vy, col, cls, dark = 0.3) => { const w = sweep(d, vx, vy); return [F(w, col, 1, cls), F(w, SH, dark, cls)] }
-// the lit face: colour, the shared light, a thin contact rim so it holds on white and on a dark page
-const FACE = (d, col, g, cls, rim = 0.4) => [F(d, col, 1, cls), F(d, url(g), 1, cls), ...(rim ? [S(d, SH, 0.5, rim, cls)] : [])]
-// a round tube: contact shade, body, dark lower core, lit ridge
-const TUBE = (d, col, w, cls, sh = 'wm-shadow') => [S(off(d, 0.3, 0.45), SH, w + 0.3, 0.2, sh), S(d, col, w, 1, cls), S(off(d, 0.22, 0.32), SH, w * 0.42, 0.2, cls), S(off(d, -0.2, -0.3), SN, w * 0.26, 0.6, 'wm-shine')]
-const GROUND = (cx, cy, rx, ry = 1) => [1, 0.78, 0.56].map((k, i) => F(ell(cx, cy, rx * k, ry * k), SH, [0.06, 0.08, 0.11][i], 'wm-shadow'))
-// 0 the object face light (corner to corner), 1 the soft dome
-const GRADS = () => ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
-  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
-]]
-// drop the shared gradients this drawing does not use
-const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
-const C1 = v('c1', '#3D7EE0'), GH = v('c2', '#B9C4D6')
-const CX = 12, CY = 18.6
-const arc = r => { const k = r * Math.SQRT1_2; return `M${f(CX - k)} ${f(CY - k)}A${r} ${r} 0 0 1 ${f(CX + k)} ${f(CY - k)}` }
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const F = (d, c, op = 1, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.65, n = 4) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx, ry = 1.15) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// studio light: 0 pillow light from the upper left, 1 a diagonal tone, 2 across a drum
+const LIGHTS = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.12), stop(0.22, SN, 0.42), stop(0.5, SN, 0), stop(1, SH, 0.36)]],
+]
+// the leading defs node, with only the gradients the drawing uses
+const fin = out => { const s = JSON.stringify(out); return [['defs', {}, LIGHTS().filter(g => s.includes(`#${g[1].id})`))], ...out] }
+// a pillowy solid: thickness, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', { g = 0, rim = 0.14, dx, dy } = {}) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, 0.3, cls), F(d, c, 1, cls), F(d, u(g), 1, cls),
+  ...(rim ? [S(d, INK, 0.35, rim, cls)] : [])]
+// a round tube along a centre line: thickness, body, a slim top-left gloss
+const tube = (d, c, w, cls = 'wm-k', gloss = d) => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls),
+  ...(gloss ? [S(mv(gloss, -w * 0.16, -w * 0.18), SN, w * 0.2, 0.5, 'wm-shine')] : [])]
+// a glossy ball with a specular arc
+const ball = (x, y, r, c, cls = 'wm-k') => [...solid(ell(x, y, r), c, cls, { rim: 0.12, dx: r * 0.13, dy: r * 0.2 }),
+  S(`M${f(x - r * 0.62)} ${f(y - r * 0.12)}A${f(r * 0.66)} ${f(r * 0.66)} 0 0 1 ${f(x - r * 0.12)} ${f(y - r * 0.62)}`, SN, Math.max(0.45, r * 0.2), 0.85, 'wm-shine')]
+// a white raised stroke on a coloured face
+const raised = (d, w, cls = 'wm-s') => [S(mv(d, 0.14, 0.26), SH, w, 0.28, cls), S(d, SN, w, 1, cls)]
+// the family badge: a small raised disc lying on top of the whole object, white halo, contact shadow, thin edge
+const disc = (x, y, r, c, cls = 'wm-s') => [F(ell(x + 0.35, y + 0.75, r + 0.3), SH, 0.16, cls), F(ell(x, y, r + 0.5), SN, 0.94, cls),
+  ...solid(ell(x, y, r), c, cls, { rim: 0, dx: 0.25, dy: 0.45 }), S(ell(x, y, r), SH, 0.3, 0.22, cls),
+  S(`M${f(x - r * 0.76)} ${f(y - r * 0.24)}A${f(r * 0.8)} ${f(r * 0.8)} 0 0 1 ${f(x - r * 0.24)} ${f(y - r * 0.76)}`, SN, 0.45, 0.6, 'wm-shine')]
+// one storage drum: side, lit top disc, a status light
+const drum = (x, y, rx, h, c, led, cls = 'wm-k') => { const ry = rx * 0.32, side = `M${f(x - rx)} ${f(y)}V${f(y + h)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx)} ${f(y + h)}V${f(y)}Z`, top = ell(x, y, rx, ry)
+  return [F(mv(side, 0, 0.7), c, 1, cls), F(mv(side, 0, 0.7), SH, 0.42, cls), F(side, c, 1, cls), F(side, u(2), 1, cls),
+    F(top, c, 1, cls), F(top, SN, 0.32, cls), F(top, u(1), 1, cls), S(`M${f(x - rx + 0.2)} ${f(y + 0.2)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx - 0.2)} ${f(y + 0.2)}`, SN, 0.35, 0.6, 'wm-shine'),
+    F(ell(x + rx * 0.52, y + ry + h * 0.47, 0.6), led, 1, cls)] }
+const C = v('c1', '#3D8BF2')
+const arc = (r, a = 45) => { const t = a * Math.PI / 180, x = r * Math.sin(t), y = r * Math.cos(t); return `M${f(12 - x)} ${f(18 - y)}A${r} ${r} 0 0 1 ${f(12 + x)} ${f(18 - y)}` }
 export default function render() {
-  const n = [GRADS(), ...GROUND(12, 21.9, 5.4, 0.8)]
-  // ghost arcs: flat, pale, with a soft inner shade so they read as empty slots
-  for (const r of [13.2, 9.3]) {
-    n.push(S(arc(r), GH, 2.7, 0.5, 'wm-deco'))
-    n.push(S(off(arc(r), 0.15, 0.25), SH, 1, 0.08, 'wm-deco'))
-  }
-  // the live arc
-  n.push(...TUBE(arc(5.4), C1, 2.7, 'wm-k'))
-  // the dot
-  n.push(F(dot(CX + 0.25, CY + 0.35, 2.1), SH, 0.22, 'wm-shadow'))
-  n.push(...FACE(dot(CX, CY, 2.1), C1, 1, 'wm-k', 0.3))
-  n.push(S('M10.9 17.9A1.3 1.3 0 0 1 11.8 17.3', SN, 0.6, 0.8, 'wm-shine'))
-  return done(n)
+  return fin([
+    ...ground(12, 21.9, 7, 1),
+    ...[13, 8.8].flatMap(r => [S(arc(r), SH, 2.6, 0.26), S(arc(r), SN, 2.2, 0.32)]),
+    ...[[4.6, 48]].flatMap(([r, a]) => [...tube(arc(r, a), C, 2.4, 'wm-k', null), S(arc(r, a), u(0), 2.4), S(arc(r + 0.45, (a || 45) * 0.6), SN, 0.55, 0.65, 'wm-shine')]),
+    ...ball(12, 18.2, 1.8, C),
+  ])
 }

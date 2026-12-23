@@ -1,71 +1,66 @@
-// forge/hand/soft3d/user-key.mjs: a soft3d person with a chunky golden key (round bow with a hole, shaft and two teeth) lying across the lower-right corner on a light halo.
-const N = 'user-key'
+// forge/hand/soft3d/user-key.mjs: a whole soft3d person with a golden key, round bow and two teeth, in front of the lower right corner.
 import { parsePath, setD } from '../../kernel/geom.mjs'
-import { unionSets, setOf, roundStrokeSet } from '../../kernel/bool.mjs'
+import { unionSets, intersectSets, setOf, roundStrokeSet } from '../../kernel/bool.mjs'
+const N = 'user-key'
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
-const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const gid = n => `wg-soft3d-${N}-${n}`
-const G = `url(#${gid(0)})`
-// the style's curvature light: upper left lit, lower right shaded
-const DEFS = ['defs', {}, [
-  ['radialGradient', { id: gid(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
-]]
-const toSet = s => typeof s === 'string' ? setOf(parsePath(s).map(p => p.pts)) : s
-const U = (...ss) => setD(unionSets(ss.map(toSet)), 0.03)
-const pill = (a, b, w) => U(roundStrokeSet([a, b], w))
-const mv = (d, dx, dy) => d.replace(/([MLCQAHVZ])([^MLCQAHVZ]*)/gi, (m, c, a) => {
-  const n = a.trim() ? a.trim().split(/[\s,]+/).map(Number) : []
-  return c.toUpperCase() + n.map((x, i) => { c = c.toUpperCase(); return f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)) }).join(' ')
-})
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const url = n => `url(#${id(n)})`
+const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ln = (d, c, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
-const oval = (cx, cy, rx, ry) => `M${f(cx - rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx + rx)} ${f(cy)}A${f(rx)} ${f(ry)} 0 1 0 ${f(cx - rx)} ${f(cy)}Z`
-const circ = (cx, cy, r) => oval(cx, cy, r, r)
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+const F = (d, c, o = 1, cls = 'wm-k') => P(d, o < 1 ? { fill: c, 'fill-opacity': o } : { fill: c }, cls)
+const S = (d, c, w, o = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
 // an arc of radius r around (cx, cy) from angle a0 to a1 (degrees, clockwise from +x)
-const arc = (cx, cy, r, a0, a1) => { const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1)
-  return `M${f(x0)} ${f(y0)}A${f(r)} ${f(r)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} 1 ${f(x1)} ${f(y1)}` }
-const ground = (cx, cy, rx, ry) => [[1, 0.06], [0.8, 0.08], [0.58, 0.11]].map(([s, o]) => tone(oval(cx, cy, rx * s, ry * s), SH, o, 'wm-shadow'))
-// a soft body: its wall dropped below, then the face with the curvature light and a thin contact rim
-const body = (d, c, { dy = 0.8, cls = 'wm-k', edge = 0.3 } = {}) => [
-  ...(dy ? [P(mv(d, 0, dy), { fill: c }, cls), tone(mv(d, 0, dy), SH, 0.32, cls)] : []),
-  P(d, { fill: c }, cls), P(d, { fill: G }, cls),
-  ...(edge ? [P(d, { fill: 'none', stroke: SH, 'stroke-width': 0.45, 'stroke-opacity': edge, 'stroke-linejoin': 'round' }, cls)] : []),
+const arc = (cx, cy, r, a0, a1) => {
+  const p = a => `${f(cx + r * Math.cos(a * Math.PI / 180))} ${f(cy + r * Math.sin(a * Math.PI / 180))}`
+  return `M${p(a0)}A${f(r)} ${f(r)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${p(a1)}`
+}
+const toSet = s => typeof s === 'string' ? setOf(parsePath(s, 0.08).map(p => p.pts)) : s
+const U = (...ss) => setD(unionSets(ss.map(toSet)), 0.012)
+const INT = (a, b) => setD(intersectSets(toSet(a), toSet(b)), 0.012)
+const tubeSet = (d, w) => roundStrokeSet(parsePath(d, 0.08)[0].pts, w)
+// move absolute path data
+const mv = (d, dx, dy) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g, (m, c, a) => {
+  const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+  return c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')
+})
+// 0 the soft dome light (upper left), 1 the diagonal face light
+const GRADS = () => ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.36), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+// keep only the gradients the drawing uses
+const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
+const ground = (cx, cy, rx, ry = 1) => [[1, 0.06], [0.78, 0.08], [0.56, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// a soft solid: its thickness (a shaded copy dropped below), the face, the light, a thin contact rim
+const solid = (d, c, { dx = 0, dy = 0.75, g = 0, cls = 'wm-k', rim = 0.28, dark = 0.34 } = {}) => [
+  ...(dx || dy ? [F(mv(d, dx, dy), c, 1, cls), F(mv(d, dx, dy), SH, dark, cls)] : []),
+  F(d, c, 1, cls), F(d, url(g), 1, cls),
+  ...(rim ? [S(d, SH, 0.4, rim, cls)] : []),
 ]
-// a soft person: pillowy shoulders under a glossy head sphere
-const person = (cx, top, s, c, cls = 'wm-k', bot = 0, round = false) => {
-  const hr = 3.7 * s, hy = top + hr, by = hy + hr + 1.3 * s, bw = 6.4 * s, bb = bot || by + 7.4 * s
-  const B = round ? `M${f(cx - bw)} ${f(bb - 1.2 * s)}C${f(cx - bw)} ${f(by + 2.2 * s)} ${f(cx - bw * 0.55)} ${f(by)} ${f(cx)} ${f(by)}C${f(cx + bw * 0.55)} ${f(by)} ${f(cx + bw)} ${f(by + 2.2 * s)} ${f(cx + bw)} ${f(bb - 1.2 * s)}C${f(cx + bw)} ${f(bb - 0.4 * s)} ${f(cx + bw - 0.5 * s)} ${f(bb)} ${f(cx + bw - 1.2 * s)} ${f(bb)}H${f(cx - bw + 1.2 * s)}C${f(cx - bw + 0.5 * s)} ${f(bb)} ${f(cx - bw)} ${f(bb - 0.4 * s)} ${f(cx - bw)} ${f(bb - 1.2 * s)}Z` : `M${f(cx - bw)} ${f(bb - 1.3 * s)}C${f(cx - bw)} ${f(by + 1.4 * s)} ${f(cx - bw * 0.62)} ${f(by)} ${f(cx)} ${f(by)}C${f(cx + bw * 0.62)} ${f(by)} ${f(cx + bw)} ${f(by + 1.4 * s)} ${f(cx + bw)} ${f(bb - 1.3 * s)}C${f(cx + bw)} ${f(bb - 0.5 * s)} ${f(cx + bw - 0.6 * s)} ${f(bb)} ${f(cx + bw - 1.4 * s)} ${f(bb)}H${f(cx - bw + 1.4 * s)}C${f(cx - bw + 0.6 * s)} ${f(bb)} ${f(cx - bw)} ${f(bb - 0.5 * s)} ${f(cx - bw)} ${f(bb - 1.3 * s)}Z`
+// the family person: a glossy head sphere over pillowy shoulders, always whole
+const person = (hx, hy, hr, x0, x1, y0, c, { bot = 21.2, round = false, cls = 'wm-k' } = {}) => {
+  const m = (x0 + x1) / 2, w = (x1 - x0) / 2, h = bot - y0, y = k => f(y0 + h * k), k = round ? 0.72 : 0.55
+  const B = `M${f(x0)} ${y(0.83)}C${f(x0)} ${y(round ? 0.24 : 0.34)} ${f(m - w * k)} ${f(y0)} ${f(m)} ${f(y0)}C${f(m + w * k)} ${f(y0)} ${f(x1)} ${y(round ? 0.24 : 0.34)} ${f(x1)} ${y(0.83)}C${f(x1)} ${y(0.93)} ${f(x1 - w * 0.1)} ${f(bot)} ${f(x1 - w * 0.23)} ${f(bot)}H${f(x0 + w * 0.23)}C${f(x0 + w * 0.1)} ${f(bot)} ${f(x0)} ${y(0.93)} ${f(x0)} ${y(0.83)}Z`
   return [
-    ...body(B, c, { dy: 0.8 * s, cls }),
-    ln(`M${f(cx - bw + 1.9 * s)} ${f(by + 3.6 * s)}C${f(cx - bw + 2.6 * s)} ${f(by + 2 * s)} ${f(cx - 2.6 * s)} ${f(by + 1.1 * s)} ${f(cx - 1.2 * s)} ${f(by + 0.9 * s)}`, SN, 0.8 * s, 0.5, 'wm-shine'),
-    tone(oval(cx, by - 0.15 * s, hr * 0.8, 0.8 * s), SH, 0.25, cls),
-    ...body(circ(cx, hy, hr), c, { dy: 0.6 * s, cls }),
-    P(circ(cx - hr * 0.4, hy - hr * 0.45, 0.8 * s), { fill: SN, 'fill-opacity': 0.7 }, 'wm-shine'),
+    ...solid(B, c, { cls, rim: 0.2 }),
+    S(`M${f(x0 + w * 0.3)} ${y(0.48)}C${f(x0 + w * 0.4)} ${y(0.3)} ${f(x0 + w * 0.58)} ${y(0.2)} ${f(x0 + w * 0.8)} ${y(0.16)}`, SN, 0.8, 0.55, 'wm-shine'),
+    F(INT(ell(m, y0 - 0.1, hr * 0.85, 1.15), B), SH, 0.28, cls),
+    ...solid(ell(hx, hy, hr), c, { dy: 0.6, cls, rim: 0.2 }),
+    F(ell(hx - hr * 0.37, hy - hr * 0.42, hr * 0.22), SN, 0.7, 'wm-shine'),
   ]
 }
-// a round 3D token (badge) with a light halo that keeps it clear of what it sits on
-const token = (cx, cy, r, c, cls = 'wm-s') => [
-  tone(circ(cx + 0.45, cy + 0.85, r + 0.4), SH, 0.16, cls),
-  tone(circ(cx, cy, r + 0.6), SN, 0.92, cls),
-  ...body(circ(cx, cy, r), c, { dy: 0.7, cls, edge: 0 }),
-  ln(arc(cx, cy, r - 0.7, 195, 255), SN, 0.6, 0.6, 'wm-shine'),
-]
-const C1 = v('c1', '#3D7EE0'), C2 = v('c2', '#F2B230')
+// the person standing left of a badge
+const WHO = (c, round) => person(9.3, 7.4, 4.1, 2.9, 15.7, 13.2, c, { round })
+// the light edge that keeps a part readable on top of the person
+const HALO = d => [F(d, SN, 0.94, 'wm-s'), S(d, SN, 1.1, 0.94, 'wm-s'), S(mv(d, 0, 0.6), SN, 1.1, 0.94, 'wm-s')]
 export default function render() {
-  const bx = 14.6, by = 17.2
-  const KEY = U(circ(bx, by, 2.9), pill([bx + 2, by], [21.4, by], 2), pill([19.3, by], [19.3, by + 2.5], 1.5), pill([21.2, by], [21.2, by + 2.1], 1.5))
-  return [DEFS, ...ground(11.5, 21.9, 9.6, 1.1),
-    ...person(9, 3.4, 1.02, C1, 'wm-k', 20.8),
-    P(KEY, { fill: 'none', stroke: SN, 'stroke-width': 1.5, 'stroke-opacity': 0.92, 'stroke-linejoin': 'round' }, 'wm-s'),
-    tone(mv(KEY, 0.35, 0.9), SH, 0.16, 'wm-s'),
-    ...body(KEY, C2, { dy: 0.7, cls: 'wm-s', edge: 0.3 }),
-    tone(circ(bx, by, 1.05), SH, 0.55, 'wm-s'),
-    ln(arc(bx, by, 1.05, 20, 120), SN, 0.45, 0.6, 'wm-s'),
-    ln(arc(bx, by, 2.15, 190, 260), SN, 0.6, 0.7, 'wm-shine'),
-    ln(`M${f(bx + 3.4)} ${f(by - 0.5)}H${f(20.6)}`, SN, 0.5, 0.55, 'wm-shine'),
-  ]
+  const x = 15.2, y = 16.8, K = U(ell(x, y, 3), tubeSet(`M${x + 2} ${y}L21.8 ${y}`, 1.9), tubeSet(`M19.4 ${y}L19.4 ${y + 2.4}`, 1.5), tubeSet(`M21.8 ${y}L21.8 ${y + 2.1}`, 1.5))
+  return done([GRADS(), ...ground(11.5, 21.9, 9.6, 1.1), ...WHO(v('c1', '#3D7EE0')), ...HALO(K),
+    ...solid(K, v('c2', '#F2B230'), { dy: 0.65, cls: 'wm-s', rim: 0.2 }),
+    F(ell(x - 0.3, y, 1.1), v('ink', '#3A3320'), 0.85, 'wm-s'), S(arc(x - 0.3, y, 1.15, 20, 130), SN, 0.35, 0.6, 'wm-s'),
+    S(arc(x, y, 2.2, 190, 260), SN, 0.6, 0.7, 'wm-shine'), S(`M${x + 3.6} ${f(y - 0.4)}H21.4`, SN, 0.45, 0.55, 'wm-shine')])
 }

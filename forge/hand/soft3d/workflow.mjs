@@ -1,106 +1,67 @@
-// forge/hand/soft3d/workflow.mjs — two matching blue node tiles (upper left, lower right) joined by one rounded elbow connector in the same hue (the part that fills), instead of two unequal blobs on a white pipe that read as plumbing.
-import { BASE, COLORS as C } from '../../styles/_soft3d-tune.mjs'
-
-// ---- a tiny hand toolkit that paints the style's own recipe (contact shadow, lower wall, face + curvature gradient,
-// lit / shaded bevel strokes, raised parts with a little occlusion) for front-facing slabs
-const f = n => { const v = Math.round(n * 100) / 100; return String(Object.is(v, -0) ? 0 : v) }
-const col = (r, hex) => `var(--with-soft3d-${r}, ${hex || BASE[r]})`
-// a shape is a list of segments; coordinates come in pairs (M L Q C) or A rx ry rot large sweep x y; no H / V
-const dd = (S, dx = 0, dy = 0) => S.map(([c, ...a]) => c === 'Z' ? 'Z' : c === 'A'
-  ? 'A' + [f(a[0]), f(a[1]), a[2], a[3], a[4], f(a[5] + dx), f(a[6] + dy)].join(' ')
-  : c + a.map((v, i) => f(v + (i % 2 ? dy : dx))).join(' ')).join('')
-const rr = (x, y, w, h, r) => {
-  const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r]
-  const s = [['M', x + a, y], ['L', x + w - b, y]]
-  if (b) s.push(['A', b, b, 0, 0, 1, x + w, y + b])
-  s.push(['L', x + w, y + h - c])
-  if (c) s.push(['A', c, c, 0, 0, 1, x + w - c, y + h])
-  s.push(['L', x + e, y + h])
-  if (e) s.push(['A', e, e, 0, 0, 1, x, y + h - e])
-  s.push(['L', x, y + a])
-  if (a) s.push(['A', a, a, 0, 0, 1, x + a, y])
-  s.push(['Z'])
-  return s
-}
-const disc = (cx, cy, r) => [['M', cx - r, cy], ['A', r, r, 0, 1, 0, cx + r, cy], ['A', r, r, 0, 1, 0, cx - r, cy], ['Z']]
-const towards = (p, q, t) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [p[0] + (q[0] - p[0]) * t / l, p[1] + (q[1] - p[1]) * t / l] }
-// a polygon with rounded corners (radius r, or one per corner)
-const rpoly = (pts, r) => {
-  const n = pts.length, s = []
-  pts.forEach((p, i) => {
-    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
-    const t = Math.min(ri, Math.hypot(p[0] - a[0], p[1] - a[1]) / 2, Math.hypot(p[0] - b[0], p[1] - b[1]) / 2)
-    s.push([i ? 'L' : 'M', ...towards(p, a, t)], ['Q', ...p, ...towards(p, b, t)])
-  })
-  s.push(['Z'])
-  return s
-}
-
-function kit(name) {
-  const out = [], gid = `wg-soft3d-${name}-0`
-  const stop = (o, r, op) => ['stop', op === 1 ? { offset: o, 'stop-color': col(r) } : { offset: o, 'stop-color': col(r), 'stop-opacity': op }]
-  const defs = ['defs', {}, [['radialGradient', { id: gid, cx: 0.34, cy: 0.26, r: 0.92 },
-    [stop(0, 'shine', 0.58), stop(0.38, 'shine', 0.06), stop(0.7, 'shadow', 0), stop(1, 'shadow', 0.26)]]]]
-  const put = (d, a, cls) => out.push(['path', { d, ...a, class: cls }])
-  const k = {
-    // soft elliptical contact shadow on the floor
-    ground(cx, cy, rx, ry) {
-      const e = (s, op) => put(dd([['M', cx - rx * s, cy], ['A', rx * s, ry * s, 0, 1, 0, cx + rx * s, cy], ['A', rx * s, ry * s, 0, 1, 0, cx - rx * s, cy], ['Z']]), { fill: col('shadow'), 'fill-opacity': op }, 'wm-shadow')
-      e(1, 0.06); e(0.8, 0.08); e(0.58, 0.11)
-    },
-    // a body slab: lower wall, face, curvature gradient. `wall` is the screen drop of the thickness
-    slab(S, role, hex, { wall = 0.8, cls = 'wm-k', dy = 0, gloss = true } = {}) {
-      if (wall) {
-        put(dd(S, 0, dy + wall), { fill: col(role, hex) }, cls)
-        put(dd(S, 0, dy + wall), { fill: col('shadow'), 'fill-opacity': 0.32 }, cls)
-      }
-      put(dd(S, 0, dy), { fill: col(role, hex), 'fill-rule': 'evenodd' }, cls)
-      if (gloss) put(dd(S, 0, dy), { fill: `url(#${gid})`, 'fill-rule': 'evenodd' }, cls)
-    },
-    // a part standing on the face: occlusion, short wall, lifted face
-    raise(S, role, hex, { lift = 0.35, cls = 'wm-a', gloss = true } = {}) {
-      put(dd(S, 0.12, 0.22), { fill: col('shadow'), 'fill-opacity': 0.26 }, 'wm-k')
-      put(dd(S), { fill: col(role, hex) }, cls)
-      put(dd(S), { fill: col('shadow'), 'fill-opacity': 0.34 }, cls)
-      put(dd(S, 0, -lift), { fill: col(role, hex), 'fill-rule': 'evenodd' }, cls)
-      if (gloss) put(dd(S, 0, -lift), { fill: `url(#${gid})`, 'fill-rule': 'evenodd' }, cls)
-    },
-    // flat paint over a shape (a recess, a tone)
-    tone(S, role, op, { cls = 'wm-k', hex, dy = 0 } = {}) { put(dd(S, 0, dy), { fill: col(role, hex), 'fill-opacity': op }, cls) },
-    // strokes: lit edge (shine) and shaded edge (shadow)
-    lit(S, op = 0.5, w = 0.57, cls = 'wm-shine') { put(dd(S), { fill: 'none', stroke: col('shine'), 'stroke-width': w, 'stroke-opacity': op, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cls) },
-    dark(S, op = 0.4, w = 0.57, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col('shadow'), 'stroke-width': w, 'stroke-opacity': op, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, cls) },
-    // bevel of a rounded rectangle at its face offset dy: lit on the upper left, shaded on the lower right
-    bevel(x, y, w, h, r, dy = 0, { i = 0.3, cls = 'wm-k', sw = 0.57 } = {}) {
-      const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r], ri = v => Math.max(0.2, v - i)
-      const X0 = x + i, X1 = x + w - i, Y0 = y + i + dy, Y1 = y + h - i + dy
-      k.lit([['M', X0, Y1 - e], ['L', X0, Y0 + a], ['A', ri(a), ri(a), 0, 0, 1, x + a, Y0]], 0.38, sw, cls === 'wm-a' ? 'wm-a' : 'wm-shine')
-      k.lit([['M', x + a, Y0], ['L', x + w - b, Y0]], 0.57, sw, cls === 'wm-a' ? 'wm-a' : 'wm-shine')
-      k.dark([['M', x + w - b, Y0], ['A', ri(b), ri(b), 0, 0, 1, X1, y + b + dy], ['L', X1, Y1 - c], ['A', ri(c), ri(c), 0, 0, 1, x + w - c, Y1], ['L', x + e, Y1]], 0.41, sw, cls)
-    },
-    // a round-capped stroke in a role colour (a frame, a handle)
-    stroke(S, role, hex, w, op = 1, cls = 'wm-k') { put(dd(S), { fill: 'none', stroke: col(role, hex), 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls) },
-    // any other paint on a shape
-    raw(S, a, cls = 'wm-k') { put(dd(S), a, cls) },
-    nodes: () => [defs, ...out],
-  }
-  return k
-}
-
+// forge/hand/soft3d/workflow.mjs: two glossy step blocks, blue start and purple finish, linked by one slate tube.
+const N = 'workflow'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const F = (d, c, op = 1, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// rounded rect; r is a number or [top, bottom]
+const rr = (x, y, w, h, r) => { const [a, b] = Array.isArray(r) ? r : [r, r]
+  return `M${f(x + a)} ${f(y)}H${f(x + w - a)}A${a} ${a} 0 0 1 ${f(x + w)} ${f(y + a)}V${f(y + h - b)}A${b} ${b} 0 0 1 ${f(x + w - b)} ${f(y + h)}H${f(x + b)}A${b} ${b} 0 0 1 ${f(x)} ${f(y + h - b)}V${f(y + a)}A${a} ${a} 0 0 1 ${f(x + a)} ${f(y)}Z` }
+// a polygon with eased corners
+const rpoly = (pts, r) => pts.map((p, i) => {
+  const n = pts.length, to = q => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + (q[0] - p[0]) * r / l, p[1] + (q[1] - p[1]) * r / l] }
+  const a = to(pts[(i + n - 1) % n]), b = to(pts[(i + 1) % n])
+  return `${i ? 'L' : 'M'}${f(a[0])} ${f(a[1])}Q${f(p[0])} ${f(p[1])} ${f(b[0])} ${f(b[1])}`
+}).join('') + 'Z'
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.65, n = 4) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx, ry = 1.15) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// studio light: 0 pillow light from the upper left, 1 a diagonal tone, 2 across a drum
+const LIGHTS = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.12), stop(0.22, SN, 0.42), stop(0.5, SN, 0), stop(1, SH, 0.36)]],
+]
+// the leading defs node, with only the gradients the drawing uses
+const fin = out => { const s = JSON.stringify(out); return [['defs', {}, LIGHTS().filter(g => s.includes(`#${g[1].id})`))], ...out] }
+// a pillowy solid: thickness, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', { g = 0, rim = 0.14, dx, dy } = {}) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, 0.3, cls), F(d, c, 1, cls), F(d, u(g), 1, cls),
+  ...(rim ? [S(d, INK, 0.35, rim, cls)] : [])]
+// a round tube along a centre line: thickness, body, a slim top-left gloss
+const tube = (d, c, w, cls = 'wm-k', gloss = d) => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls),
+  ...(gloss ? [S(mv(gloss, -w * 0.16, -w * 0.18), SN, w * 0.2, 0.5, 'wm-shine')] : [])]
+// a white raised stroke on a coloured face
+const raised = (d, w, cls = 'wm-s') => [S(mv(d, 0.14, 0.26), SH, w, 0.28, cls), S(d, SN, w, 1, cls)]
+// a white raised glyph (strokes, or a filled shape) with a soft dark edge, so it survives pale badge colours
+const edged = (d, w, cls = 'wm-s') => w ? [S(d, SH, w + 0.6, 0.34, cls), S(mv(d, 0.14, 0.26), SH, w, 0.28, cls), S(d, SN, w, 1, cls)]
+  : [S(d, SH, 0.6, 0.34, cls), F(mv(d, 0.14, 0.26), SH, 0.28, cls), F(d, SN, 1, cls)]
+// the family badge: a small raised disc lying on top of the whole object, white halo, contact shadow, thin edge
+const disc = (x, y, r, c, cls = 'wm-s') => [F(ell(x + 0.35, y + 0.75, r + 0.3), SH, 0.16, cls), F(ell(x, y, r + 0.5), SN, 0.94, cls),
+  ...solid(ell(x, y, r), c, cls, { rim: 0, dx: 0.25, dy: 0.45 }), S(ell(x, y, r), SH, 0.3, 0.22, cls),
+  S(`M${f(x - r * 0.76)} ${f(y - r * 0.24)}A${f(r * 0.8)} ${f(r * 0.8)} 0 0 1 ${f(x - r * 0.24)} ${f(y - r * 0.76)}`, SN, 0.45, 0.6, 'wm-shine')]
+// one storage drum: side, lit top disc, a status light
+const drum = (x, y, rx, h, c, led, cls = 'wm-k') => { const ry = rx * 0.32, side = `M${f(x - rx)} ${f(y)}V${f(y + h)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx)} ${f(y + h)}V${f(y)}Z`, top = ell(x, y, rx, ry)
+  return [F(mv(side, 0, 0.7), c, 1, cls), F(mv(side, 0, 0.7), SH, 0.42, cls), F(side, c, 1, cls), F(side, u(2), 1, cls),
+    F(top, c, 1, cls), F(top, SN, 0.32, cls), F(top, u(1), 1, cls), S(`M${f(x - rx + 0.2)} ${f(y + 0.2)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx - 0.2)} ${f(y + 0.2)}`, SN, 0.35, 0.6, 'wm-shine'),
+    F(ell(x + rx * 0.52, y + ry + h * 0.47, 0.6), led, 1, cls)] }
+const X = v('c1', '#3D7FE0'), Y = v('c2', '#8A66DE'), LK = v('c3', '#8A97AB')
 export default function render() {
-  const k = kit('workflow')
-  const dy = -0.3
-  k.ground(12.4, 21.3, 9.2, 1.1)
-  // the connector: out of the first tile's foot, down and round into the second tile
-  const PIPE = [['M', 6.6, 10.6], ['L', 6.6, 15], ['Q', 6.6, 17, 8.6, 17], ['L', 14, 17]]
-  k.raw(dd(PIPE, 0.2, 0.35) && PIPE.map(([c, ...a]) => [c, ...a.map((v, j) => v + (j % 2 ? 0.35 : 0.2))]), { fill: 'none', stroke: col('shadow'), 'stroke-opacity': 0.28, 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, 'wm-a')
-  k.stroke(PIPE, 'c1', C.blue, 1.7, 1, 'wm-a')
-  k.lit([['M', 6.25, 11], ['L', 6.25, 14.8]], 0.5, 0.35, 'wm-a')
-  // the tiles
-  for (const [x, y] of [[2.6, 2.8], [13.6, 13]]) {
-    k.slab(rr(x, y, 7.8, 7.8, 2.2), 'c1', C.blue, { wall: 0.8, dy })
-    k.bevel(x, y, 7.8, 7.8, 2.2, dy)
-    k.raise(rr(x + 2.5, y + 2.5, 2.8, 2.8, 1), 'c4', '#EEF4FF', { cls: 'wm-k', lift: 0.25 })
-  }
-  return k.nodes()
+  return fin([
+    ...ground(12.4, 22.2, 9, 0.8),
+    ...tube('M6.8 7V14.4A2.8 2.8 0 0 0 9.6 17.2H15', LK, 2.2, 'wm-a'),
+    ...solid(rr(2.4, 2.2, 8.8, 8.8, 2.4), X), S('M3.6 5.2A2 2 0 0 1 5.4 3.4', SN, 0.6, 0.75, 'wm-shine'),
+    ...edged(rpoly([[5.5, 4.2], [9.2, 6.6], [5.5, 9]], 0.6), 0, 'wm-k'),
+    ...solid(rr(12.6, 12.6, 8.8, 8.8, 2.4), Y), S('M13.8 15.6A2 2 0 0 1 15.6 13.8', SN, 0.6, 0.75, 'wm-shine'),
+    ...edged('M15 17.2L16.5 18.7L19.2 15.6', 1.25, 'wm-k'),
+  ])
 }

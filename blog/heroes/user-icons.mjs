@@ -13,7 +13,7 @@ export default {
   alt: 'Artwork of an app window with an account button in its header and an open account menu showing a chosen avatar, initials and a neutral user placeholder, with user, add-user and team icon tiles floating beside it',
   bg: `radial-gradient(60% 70% at 70% 40%, ${rgba(B.soft, 0.95)} 0%, transparent 70%), linear-gradient(150deg, #F7F9FF 0%, #E6ECFF 100%)`,
   art: () => [
-    tile('users', 'clay', { x: 210, y: 170, size: 170, tone: 'card', rot: -7 }),
+    tile('users', 'soft3d', { x: 210, y: 170, size: 170, tone: 'card', rot: -7 }),
     tile('user-plus', 'duo', { x: 420, y: 330, size: 130, tone: 'soft', rot: 6 }),
     tile('user-check', 'solid', { x: 230, y: 420, size: 120, tone: 'card', rot: 3 }),
     at(`<div class="uw">

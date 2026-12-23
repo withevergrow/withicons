@@ -1,54 +1,51 @@
-// forge/hand/soft3d/calendar-minus.mjs: a pillowy calendar with a red header band and graphite rings, a chunky raised red minus bar across the page (the old all-white page vanished on white).
+// forge/hand/soft3d/calendar-minus.mjs: the family calendar with a red header and one big raised red minus on its page.
 const N = 'calendar-minus'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
-const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const url = n => `url(#${id(n)})`
+const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const F = (d, c, o = 1, cls = 'wm-k') => P(d, o < 1 ? { fill: c, 'fill-opacity': o } : { fill: c }, cls)
+const S = (d, c, w, o = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-// move an absolute path (for the rounded wall under each solid)
-const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx = 0.35, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.25 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-// pillow light from the upper left (0) and a soft diagonal tone (1)
-const GR = () => [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
-  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-]
-// a pillowy solid: rounded wall below, the face, its light, a faint rim
-const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14) => [P(wall(d), { fill: c }, cls), P(wall(d), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
-  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
-// a puffy tube along a centre line: wall, body, light
-const tube = (d, c, w, cls = 'wm-k') => [S(mv(d, 0.3, 0.6), c, w, 1, cls), S(mv(d, 0.3, 0.6), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(0), w, 1, cls)]
-// a status chip (check or plus): white rim, glossy solid, a white glyph with a soft drop
-const chip = (cx, cy, r, c, glyph) => [
-  P(ell(cx + 0.45, cy + 0.85, r + 0.3), { fill: SH, 'fill-opacity': 0.14 }, 'wm-s'),
-  P(ell(cx, cy, r + 0.55), { fill: SN, 'fill-opacity': 0.92 }, 'wm-s'),
-  ...solid(ell(cx, cy, r), c, 'wm-s', 0, 0),
-  S(glyph(0.25, 0.4), SH, 1.35, 0.25, 'wm-s'), S(glyph(0, 0), SN, 1.3, 1, 'wm-s'),
-  S(`M${f(cx - r * 0.62)} ${f(cy - r * 0.2)}A${f(r * 0.68)} ${f(r * 0.68)} 0 0 1 ${f(cx - r * 0.15)} ${f(cy - r * 0.66)}`, SN, 0.45, 0.55, 'wm-shine'),
-]
-const PAGE = v('c1', '#F4F6FB'), CRED = v('c2', '#EF4B43'), RING = v('c3', '#454B5E')
-export default function render() {
-  const x = 2.6, y = 4.4, w = 18.8, h = 16, r = 3.4, hb = 5
-  const head = `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + hb)}H${f(x)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-  const out = [['defs', {}, GR()], ...ground(12.2, 21.7, 9.2), ...solid(rr(x, y, w, h, r), PAGE, 'wm-k', 0, 0.22),
-    P(head, { fill: CRED }), P(head, { fill: u(0) }),
-    P(`M${f(x)} ${f(y + hb)}H${f(x + w)}V${f(y + hb + 0.8)}H${f(x)}Z`, { fill: SH, 'fill-opacity': 0.12 }),
-    S(`M${f(x + r)} ${f(y + 0.9)}H${f(x + w - r - 1.5)}`, SN, 0.55, 0.6, 'wm-shine'),
-    P(rr(x + 0.9, y + hb + 0.8, w - 1.8, h - hb - 1.7, 2.6), { fill: SH, 'fill-opacity': 0.05 })]
-  for (const k of [0.28, 0.72]) {
-    const rx = x + w * k
-    out.push(P(ell(rx + 0.2, y + 1.9, 1.1, 0.8), { fill: SH, 'fill-opacity': 0.3 }))
-    out.push(...solid(rr(rx - 0.95, y - 2.2, 1.9, 4.6, 0.95), RING, 'wm-k', 0, 0))
-    out.push(S(`M${f(rx - 0.3)} ${f(y - 1.4)}V${f(y + 1)}`, SN, 0.4, 0.6, 'wm-shine'))
-  }
-  const bar = rr(6.6, 12.6, 10.8, 3.4, 1.7)
-  out.push(P(rr(6.9, 13.3, 10.8, 3.4, 1.7), { fill: SH, 'fill-opacity': 0.14 }, 'wm-a'), ...solid(bar, CRED, 'wm-a', 0, 0),
-    S('M8.3 13.4H13.2', SN, 0.55, 0.7, 'wm-shine'))
-  return out
+// rounded rect, r a number or per corner [tl, tr, br, bl]
+const rr = (x, y, w, h, r) => {
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r], arc = (k, X, Y) => (k ? `A${f(k)} ${f(k)} 0 0 1 ${f(X)} ${f(Y)}` : '')
+  return `M${f(x + a)} ${f(y)}H${f(x + w - b)}${arc(b, x + w, y + b)}V${f(y + h - c)}${arc(c, x + w - c, y + h)}H${f(x + d)}${arc(d, x, y + h - d)}V${f(y + a)}${arc(a, x + a, y)}Z`
 }
+// an arc of radius r around (cx, cy) from angle a0 to a1 (degrees, clockwise from +x)
+const arc = (cx, cy, r, a0, a1) => {
+  const p = a => `${f(cx + r * Math.cos(a * Math.PI / 180))} ${f(cy + r * Math.sin(a * Math.PI / 180))}`
+  return `M${p(a0)}A${f(r)} ${f(r)} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${p(a1)}`
+}
+// move absolute path data
+const mv = (d, dx, dy) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g, (m, c, a) => {
+  const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
+  return c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')
+})
+// 0 the soft dome light (upper left), 1 the diagonal face light
+const GRADS = () => ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.36), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+// keep only the gradients the drawing uses
+const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
+const ground = (cx, cy, rx, ry = 1) => [[1, 0.06], [0.78, 0.08], [0.56, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// a raised round-capped bar along a centre line: contact shade, wall, face, lit ridge
+const bar = (d, c, w, cls = 'wm-k', dy = 0.6) => [S(mv(d, 0.15, dy + 0.25), SH, w + 0.2, 0.14, cls), S(mv(d, 0, dy), c, w, 1, cls), S(mv(d, 0, dy), SH, w, 0.34, cls), S(d, c, w, 1, cls), S(mv(d, -0.1, -w * 0.2), SN, w * 0.24, 0.5, 'wm-shine')]
+// the family calendar: a white page with a wall, a coloured header band, two dark binder rings
+const CAL = (HEAD, PAGE) => {
+  const B = rr(3, 4.6, 18, 15.6, 2.5), T = rr(3, 4.6, 18, 4.2, [2.5, 2.5, 0, 0]), RING = v('ink', '#3A404C')
+  return [...ground(12, 21.6, 9.8, 1.1),
+    F(mv(B, 0.2, 0.9), PAGE), F(mv(B, 0.2, 0.9), SH, 0.36), F(B, PAGE), F(B, url(0)),
+    F(T, HEAD), F(T, url(0)),
+    S('M4 7.4C3.8 5.6 4.9 5 6.3 5H12', SN, 0.6, 0.6, 'wm-shine'),
+    S('M3.4 8.8H20.6', SH, 0.5, 0.25), S('M3.5 10V18', SN, 0.5, 0.4, 'wm-shine'),
+    F(rr(6.4, 2.4, 2, 4.6, 1) + rr(15.6, 2.4, 2, 4.6, 1), SH, 0.45),
+    ...[6.2, 15.4].flatMap(x => [F(rr(x, 2.4, 2, 4.6, 1), RING), F(rr(x, 2.4, 2, 4.6, 1), url(0))]),
+    S('M7.05 3.5V5.6M16.25 3.5V5.6', SN, 0.4, 0.5, 'wm-shine')]
+}
+export default function render() { const C = v('c2', '#E8463C'); return done([GRADS(), ...CAL(C, v('c1', '#F4F6F9')), ...bar('M8.7 14.4H15.3', C, 2.5, 'wm-a')]) }

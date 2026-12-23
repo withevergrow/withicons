@@ -1,57 +1,49 @@
-// forge/hand/soft3d/indent-increase.mjs: increase indent: a stack of four crisp bars (the middle two indented) and a separate rounded 3D arrow (wm-a) pushing right into the gap, replacing the lumpy arrow that merged with the bars. Roles: bars c1, arrow accent.
+// forge/hand/soft3d/indent-increase.mjs: four crisp rows, the middle two set in, and one clean amber arrow (wm-a, head style of arrow-right.mjs) pointing right at them. Roles: rows c1, arrow c2.
 const N = 'indent-increase'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
-const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const fill = (d, c, cls = 'wm-k', o) => P(d, { fill: c, ...(o != null ? { 'fill-opacity': o } : {}) }, cls)
-const q = (x, y) => `${f(x)} ${f(y)}`
-const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
-// rounded rect, r a number or per-corner [tl, tr, br, bl]
-function rr(x, y, w, h, r) {
-  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r]
-  const arc = (k, X, Y) => (k ? `A${f(k)} ${f(k)} 0 0 1 ${f(X)} ${f(Y)}` : '')
-  return `M${f(x + a)} ${f(y)}H${f(x + w - b)}${arc(b, x + w, y + b)}V${f(y + h - c)}${arc(c, x + w - c, y + h)}H${f(x + d)}${arc(d, x, y + h - d)}V${f(y + a)}${arc(a, x + a, y)}Z`
-}
-// a polygon with softly rounded corners
-function rpoly(pts, r) {
-  const n = pts.length, out = []
-  for (let i = 0; i < n; i++) {
-    const p = pts[(i + n - 1) % n], c = pts[i], k = pts[(i + 1) % n]
-    const a = Math.hypot(c[0] - p[0], c[1] - p[1]), b = Math.hypot(k[0] - c[0], k[1] - c[1]), ra = Math.min(r, a / 2), rb = Math.min(r, b / 2)
-    out.push(`${i ? 'L' : 'M'}${q(c[0] + (p[0] - c[0]) * ra / a, c[1] + (p[1] - c[1]) * ra / a)}Q${q(c[0], c[1])} ${q(c[0] + (k[0] - c[0]) * rb / b, c[1] + (k[1] - c[1]) * rb / b)}`)
-  }
-  return out.join('') + 'Z'
-}
-// move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
-const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const F = (d, c, o = 1, cls = 'wm-k') => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}) }, cls)
+const S = (d, c, w, o = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// move an absolute path; wall() stacks moved copies into the thickness towards the lower right
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
+  .map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' '))
 const wall = (d, dx, dy, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.2 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-// face light from the upper left (0), a diagonal tone for tubes (1)
-const GR = () => [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
-  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.4), stop(0.42, SN, 0.04), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-]
-// a solid: thickness wall (colour + shade), the face, its light, a faint ink rim
-const solid = (d, c, cls = 'wm-k', dx = 0.3, dy = 0.6, rim = 0.16) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.32 }, cls),
-  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.3, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
-// a thick rounded stroke (tick, chevron, numeral): wall, body, light
-const tube = (d, c, w, cls = 'wm-k', dx = 0.25, dy = 0.5) => [S(mv(d, dx, dy), c, w, 1, cls), S(mv(d, dx, dy), SH, w, 0.32, cls), S(d, c, w, 1, cls), S(d, u(1), w, 1, cls)]
-// a crisp list bar: softly squared ends, a wall, the face light and a glint along the top
-const bar = (x0, x1, y, c, cls = 'wm-k', h = 3, r = 1.1) => [...solid(rr(x0, y - h / 2, x1 - x0, h, r), c, cls),
-  S(`M${q(x0 + 1.1, y - h / 2 + 0.6)}H${f(x0 + (x1 - x0) * 0.5)}`, SN, 0.5, 0.7, 'wm-shine')]
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, 1.2 * k), SH, o, 'wm-shadow'))
+// a solid: thickness wall (its colour, shaded), the face, its light (gradient g), a faint rim
+const solid = (d, c, cls = 'wm-k', { g = 0, dx = 0.35, dy = 0.7, rim = 0.16, dark = 0.34 } = {}) => {
+  const w = wall(d, dx, dy)
+  return [F(w, c, 1, cls), F(w, SH, dark, cls), F(d, c, 1, cls), F(d, u(g), 1, cls), ...(rim ? [S(d, INK, 0.3, rim, cls)] : [])]
+}
+// a crisp list row with softly squared ends
+const bar = (x0, x1, y, c, h = 3) => [...solid(rr(x0, y - h / 2, x1 - x0, h, 1.1), c, 'wm-k', { dx: 0.3, dy: 0.6 }), S(`M${f(x0 + 1.1)} ${f(y - h / 2 + 0.6)}H${f(x0 + (x1 - x0) * 0.5)}`, SN, 0.5, 0.7, 'wm-shine')]
+// light from the upper left on a face (0), diagonal light on flat slabs (1)
+const GR = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.52), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.28)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.38), stop(0.42, SN, 0.02), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
+]]
 // keep only the gradients the drawing uses
-const fin = out => { const s = JSON.stringify(out.slice(1)); out[0][2] = out[0][2].filter(g => s.includes(`#${g[1].id})`)); return out }
-const BAR = v('c1', '#25A99B'), ARR = v('accent', '#FF8A5B')
+const fin = out => { const s = JSON.stringify(out.slice(1)); out[0] = ['defs', {}, out[0][2].filter(g => s.includes(`#${g[1].id})`))]; return out }
+const BAR = v('c1', '#4F86F0'), ARR = v('c2', '#F5A93B')
+// the arrow in the head style of arrow-right.mjs: round strokes of one even width, shaft and head in one path so no layer shows a seam
+const tube = (d, c, w) => {
+  const at = (k, x, y) => [S(mv(d, x, y), c, w * k, 1, 'wm-a'), S(mv(d, x, y), SN, w * k, 0.3, 'wm-a')]
+  return [...[0.3, 0.6].map(k => S(mv(d, k * 0.6, k * 1.3), c, w, 1, 'wm-a')), ...[0.6].map(k => S(mv(d, k * 0.6, k * 1.3), SH, w, 0.36, 'wm-a')),
+    ...at(1, 0, 0), S(mv(d, 0.09, 0.1), c, w * 0.84, 1, 'wm-a'), S(mv(d, -0.1, -0.12), SN, w * 0.44, 0.16, 'wm-a')]
+}
 export default function render() {
-  const arrow = rpoly([[2.4, 10.8], [5.6, 10.8], [5.6, 8.8], [9.8, 12], [5.6, 15.2], [5.6, 13.2], [2.4, 13.2]], 0.55)
-  return fin([['defs', {}, GR()], ...ground(12, 22.3, 9.8),
-    ...bar(2.6, 21.4, 4.2, BAR), ...bar(12.2, 21.4, 9.4, BAR), ...bar(12.2, 21.4, 14.6, BAR), ...bar(2.6, 21.4, 19.8, BAR),
-    ...solid(arrow, ARR, 'wm-a', 0.25, 0.5),
-    S('M3.2 11.6H6', SN, 0.5, 0.75, 'wm-shine'),
+  return fin([GR,
+    ...ground(12, 22.2, 9.6),
+    ...bar(1.8, 21.6, 3.4, BAR), ...bar(12.4, 21.6, 8.8, BAR), ...bar(12.4, 21.6, 14.2, BAR), ...bar(1.8, 21.6, 19.6, BAR),
+    ...tube('M2.9 11.4H9.4M6.6 8.6L9.4 11.4L6.6 14.2', ARR, 2.7),
+    S('M3 10.8H6.2', SN, 0.5, 0.75, 'wm-shine'),
   ])
 }

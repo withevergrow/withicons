@@ -1,54 +1,83 @@
-// forge/hand/clay/sun-snow.mjs — a bold gold clay sun at the top left with seven short orange candy rays, and a
-// smaller sky-blue clay snowflake standing clear of it at the bottom right. The generated drawing overlapped the two at the same
-// size with fragmented orange rays, muddy at 24px; here the sun leads and the snowflake (A, so it still spins on its
-// own centre) sits apart. Same model and light as the generator (_clay-core.mjs).
+// forge/hand/clay/sun-snow.mjs — the whole clay sun at the top left and a sky-blue clay snowflake standing clear of it at the bottom right (A, so
+// it spins on its own centre). The earlier drawing let the rays bite notches out of the sun. Sun c1 with c3 rays, snow c2.
+// Every object is the generator's own clay object (_clay-core.mjs), built whole and scaled into place, so shape, gloss
+// and thickness match its solo icon; nothing is cut where objects overlap.
 import { parsePath } from '../../kernel/geom.mjs'
 import { setOf } from '../../kernel/bool.mjs'
 import { build, ellD } from '../../styles/_clay-core.mjs'
-import { K } from '../../styles/_clay-model.mjs'
 
-function skeleton(name, parts, cuts = []) {
-  const paths = parts.map((p, i) => ({ id: 'p' + i, d: p.d, plate: p.plate || 'K', subs: parsePath(p.d) }))
-  const fills = parts.filter(p => p.fill).map(p => { const subs = parsePath(p.d); return { d: p.d, subs, set: setOf(subs.map(s => s.pts)) } })
-  const cutouts = cuts.map(d => ({ d, subs: parsePath(d) }))
-  return { name, paths, fills, cutouts, lines: paths.flatMap(p => p.subs.map(x => ({ pts: x.pts, closed: x.closed, plate: p.plate, pathId: p.id }))) }
-}
 const r2 = n => Math.round(n * 100) / 100
+const role = (r, hex) => `var(--with-clay-${r}, ${hex})`
 const disc = (x, y, r) => `M${x - r} ${y}A${r} ${r} 0 1 0 ${x + r} ${y}A${r} ${r} 0 1 0 ${x - r} ${y}Z`
-const tf = (x, y) => [r2((x - 12) * K.SCALE + 12 + K.TX), r2((y - 12) * K.SCALE + 12 + K.TY)]
-// recolour the fallbacks of the given roles (palettes still set the roles)
-function recolor(n, FB) {
-  if (!Array.isArray(n)) return n
-  const [tag, a, kids] = n, b = {}
-  for (const k in a) b[k] = typeof a[k] === 'string' ? a[k].replace(/var\(--with-clay-([a-z0-9]+), (#[0-9A-Fa-f]+)\)/g, (m, r, h) => `var(--with-clay-${r}, ${FB[r] || h})`) : a[k]
-  return kids ? [tag, b, kids.map(k => recolor(k, FB))] : [tag, b]
+const SUN = disc(12, 12, 4.5)
+// sun rays at the given angles (0 = right, clockwise)
+const rays = as => as.map(a => { const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return `M${r2(12 + 8 * c)} ${r2(12 + 8 * s)}L${r2(12 + 10 * c)} ${r2(12 + 10 * s)}` }).join('')
+
+// the skeleton shape the clay model expects
+function skeleton(name, parts) {
+  const paths = parts.map((p, i) => ({ id: 'p' + i, d: p.d, plate: p.plate || 'K', subs: parsePath(p.d) }))
+  const fills = paths.filter((p, i) => parts[i].fill).map(p => ({ d: p.d, subs: p.subs, set: setOf(p.subs.map(s => s.pts)) }))
+  return { name, paths, fills, cutouts: [], lines: paths.flatMap(p => p.subs.map(x => ({ pts: x.pts, closed: x.closed, plate: p.plate, pathId: p.id }))) }
+}
+// scale path data by s and move it by (tx, ty); relative segments stay relative and never drift
+function place(d, s, tx, ty) {
+  let x = 0, y = 0, X = 0, Y = 0, sx = 0, sy = 0, out = ''
+  for (const [, c, rest] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*)/g)) {
+    const v = (rest.match(/-?(?:\d+\.?\d*|\.\d+)/g) || []).map(Number)
+    if (c === 'z' || c === 'Z') { out += 'z'; x = sx; y = sy; X = r2(x * s + tx); Y = r2(y * s + ty); continue }
+    const C = c.toUpperCase(), rel = c !== C, step = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, A: 7 }[C]
+    for (let i = 0; i < v.length; i += step) {
+      const q = v.slice(i, i + step), o = [], bx = x, by = y
+      const ax = u => { x = rel ? bx + u : u; return r2(x * s + tx) }, ay = u => { y = rel ? by + u : u; return r2(y * s + ty) }
+      let nx = X, ny = Y
+      if (C === 'H') { nx = ax(q[0]); o.push(r2(nx - X)) }
+      else if (C === 'V') { ny = ay(q[0]); o.push(r2(ny - Y)) }
+      else if (C === 'A') { nx = ax(q[5]); ny = ay(q[6]); o.push(r2(q[0] * s), r2(q[1] * s), q[2], q[3], q[4], r2(nx - X), r2(ny - Y)) }
+      else for (let k = 0; k < step; k += 2) { nx = ax(q[k]); ny = ay(q[k + 1]); if (C === 'M') { o.push(nx, ny); sx = x; sy = y } else o.push(r2(nx - X), r2(ny - Y)) }
+      X = nx; Y = ny
+      out += (C === 'M' ? 'M' : C.toLowerCase()) + o.map((n, k) => (k && n >= 0 ? ' ' : '') + String(n).replace(/^(-?)0\./, '$1.')).join('')
+    }
+  }
+  return out
+}
+// one whole clay object, scaled by s so that its centre lands on (cx, cy); colours: { role: [role, fallback] }.
+// Its own floor shadow is dropped (the icon has one, under everything).
+function object(name, parts, s, cx, cy, cls, colors) {
+  const tx = cx - 12 * s, ty = cy - 11 * s, nodes = build(skeleton(name, parts))
+  const paint = (v, m) => typeof v === 'string' ? v.replace(/var\(--with-clay-([a-z0-9]+), (#[0-9A-Fa-f]+)\)/g, (_, r, h) => m[r] ? role(...m[r]) : role(r, h)) : v
+  const grads = nodes[0][2].map(([t, a, stops]) => {
+    const b = { ...a }
+    for (const k in b) if (/^(x|y|cx|cy|r|fx|fy)[12]?$/.test(k)) b[k] = r2(b[k] * s + (/x/.test(k) ? tx : /y/.test(k) ? ty : 0))
+    return [t, b, stops.map(([n, q]) => [n, { ...q, 'stop-color': paint(q['stop-color'], colors) }])]
+  })
+  const draw = nodes.slice(1).filter(n => n[1].class !== 'wm-shadow').map(([t, a]) => {
+    const b = { ...a, d: place(a.d, s, tx, ty), fill: paint(a.fill, colors), class: a.class !== 'wm-shine' ? cls : cls === 'wm-k' ? 'wm-shine' : cls + ' wm-shine' }
+    if (b['stroke-width']) b['stroke-width'] = r2(b['stroke-width'] * s)
+    return [t, b]
+  })
+  return { grads, nodes: draw }
+}
+// put the layers together: one defs node, one floor shadow { x, y, rx }, then the objects back to front
+function scene(name, floor, layers) {
+  const defs = [], out = [], { x, y, rx, hex } = floor, ry = Math.min(1.35, 0.7 + rx * 0.06), id = () => `wg-clay-${name}-${defs.length}`
+  const stop = (offset, o) => ['stop', { offset, 'stop-color': role('shadow', hex), 'stop-opacity': o }]
+  const g = id()
+  defs.push(['radialGradient', { id: g, cx: x, cy: y, r: r2(rx * 1.15), gradientUnits: 'userSpaceOnUse' }, [stop(0, 0.3), stop(0.55, 0.2), stop(1, 0)]])
+  out.push(['path', { d: ellD(x, y, rx * 1.15, ry * 1.35), fill: `url(#${g})`, class: 'wm-shadow' }])
+  out.push(['path', { d: ellD(x, y, rx * 0.7, ry * 0.62), fill: role('shadow', hex), 'fill-opacity': 0.13, class: 'wm-shadow' }])
+  for (const L of layers) {
+    if (Array.isArray(L)) { out.push(...L); continue }
+    const ids = {}
+    const use = v => typeof v === 'string' ? v.replace(/url\(#([^)]+)\)/, (_, k) => `url(#${ids[k]})`) : v
+    const used = new Set(L.nodes.flatMap(([, a]) => [a.fill, a.stroke]).map(v => (/url\(#([^)]+)\)/.exec(v || '') || [])[1]))
+    for (const [t, a, st] of L.grads) if (used.has(a.id)) { ids[a.id] = id(); defs.push([t, { ...a, id: ids[a.id] }, st]) }
+    out.push(...L.nodes.map(([t, a]) => [t, a.stroke ? { ...a, fill: use(a.fill), stroke: use(a.stroke) } : { ...a, fill: use(a.fill) }]))
+  }
+  return [['defs', {}, defs], ...out]
 }
 
-// natural fallbacks: the house gold sun, a sky-blue snowflake rolling into a deeper blue
-const FB = { c1: '#FFC53D', tint: '#FFF4C6', shadow: '#7A3600', c2: '#4EA8FF', c3: '#FF8B42', c4: '#1F6FD6' }
-const SX = 8.6, SY = 8.6
-const SUN = disc(SX, SY, 3.1)
-// rays all round except the one that would point at the snowflake
-const RAYS = [0, 90, 135, 180, 225, 270, 315].map(a => {
-  const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t)
-  return `M${r2(SX + c * 6.5)} ${r2(SY + s * 6.5)}L${r2(SX + c * 7.6)} ${r2(SY + s * 7.6)}`
-}).join('')
-const FX = 17.9, FY = 17.7, FR = 3.9
-const ARMS = [30, 90, 150].map(a => {
-  const t = a * Math.PI / 180, c = Math.cos(t) * FR, s = Math.sin(t) * FR
-  return `M${r2(FX - c)} ${r2(FY - s)}L${r2(FX + c)} ${r2(FY + s)}`
-}).join('')
-export default function render(icon) {
-  const name = (icon && icon.name) || 'sun-snow'
-  const nodes = build(skeleton(name, [
-    { d: SUN, plate: 'K', fill: true },
-    { d: RAYS, plate: 'S' },
-    { d: ARMS, plate: 'A' },
-  ]))
-  if (!nodes) return nodes
-  // the snowflake rolls into its own deeper blue, not into the rays' c3
-  for (const g of nodes[0][0] === 'defs' ? nodes[0][2] : []) {
-    if (g[2].some(st => /clay-c2/.test(st[1]['stop-color']))) for (const st of g[2]) if (/clay-c3/.test(st[1]['stop-color'])) st[1]['stop-color'] = `var(--with-clay-c4, ${FB.c4})`
-  }
-  return nodes.map(n => recolor(n, FB))
+export default function render() {
+  const sun = object('sun', [{ d: SUN, fill: true }, { d: rays([0, 90, 135, 180, 225, 270, 315]), plate: 'A' }], 0.74, 8.8, 8.5, 'wm-k', { c1: ['c1', '#FFC53D'], tint: ['tint', '#FFF4C6'], shadow: ['shadow', '#7A3600'], c2: ['c3', '#FF8A4C'], c3: ['c3', '#FF5C97'] })
+  const snow = object('snowflake', [{ d: 'M12 5V19M5.94 8.5L18.06 15.5M18.06 8.5L5.94 15.5' }], 0.72, 17.7, 16.8, 'wm-a', { c1: ['c2', '#4EA8FF'], tint: ['c2', '#8CC8FF'], shadow: ['shadow', '#0E2D70'] })
+  return scene('sun-snow', { x: 14.4, y: 22.4, rx: 7.4, hex: '#7A3600' }, [sun, snow])
 }

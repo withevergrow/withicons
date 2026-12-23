@@ -1,7 +1,6 @@
-// forge/hand/soft3d/cloud-rain-wind.mjs — wind-driven rain: a puffy sky-blue cloud with three blue raindrops slanting
-// away under it and two clean rounded wind curls sweeping across below, on a floor shadow. Replaces the green swooshes
-// that read as worms. Roles (cloud-rain-wind palettes): cloud c1, rain c2, wind c3. Motion: cloud wm-k (float),
-// rain + wind wm-a (pass).
+// forge/hand/soft3d/cloud-rain-wind.mjs — wind-driven rain: the family cloud in a greyer rain blue, three whole blue raindrops blown
+// aslant, and one bold pale wind curl sweeping under them, on a floor shadow. Roles (cloud-rain-wind palettes): cloud c1,
+// rain c2, wind c4. Motion: cloud wm-k (float), rain and wind wm-a (pass).
 const N = 'cloud-rain-wind'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
@@ -11,43 +10,23 @@ const stop = (o, c, a = 1) => ['stop', a === 1 ? { offset: o, 'stop-color': c } 
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
 const q = (x, y) => `${f(x)} ${f(y)}`
 const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
-// rounded rect, clockwise
-const rr = (x, y, w, h, r) => `M${q(x + r, y)}L${q(x + w - r, y)}A${r} ${r} 0 0 1 ${q(x + w, y + r)}L${q(x + w, y + h - r)}A${r} ${r} 0 0 1 ${q(x + w - r, y + h)}L${q(x + r, y + h)}A${r} ${r} 0 0 1 ${q(x, y + h - r)}L${q(x, y + r)}A${r} ${r} 0 0 1 ${q(x + r, y)}Z`
-// a polygon with its corners eased by quadratics (r = cut along each edge)
-const rpoly = (pts, r) => {
-  const n = pts.length, cut = (p, o, t) => { const l = Math.hypot(o[0] - p[0], o[1] - p[1]); const s = Math.min(t, l * 0.45) / l; return [p[0] + (o[0] - p[0]) * s, p[1] + (o[1] - p[1]) * s] }
-  return pts.map((p, i) => { const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], ri = Array.isArray(r) ? r[i] : r
-    return (i ? 'L' : 'M') + q(...cut(p, a, ri)) + 'Q' + q(...p) + ' ' + q(...cut(p, b, ri)) }).join('') + 'Z'
-}
-// move an absolute M L C Q A Z path; wall() stacks moved copies into the lower-right thickness
-const mv = (d, dx, dy) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+// move an absolute M L Q A Z path; wall() stacks close copies into the smooth lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLQA])([^MLQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
   .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx, dy, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-// studio light: 0 face (diagonal), 1 puffy round forms, 2 across a horizontal band
-const LIGHTS = () => [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.36), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.28, r: 0.78 }, [stop(0, SN, 0.55), stop(0.45, SN, 0), stop(1, SH, 0.3)]],
-  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.32), stop(0.35, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.32)]],
-]
-function kit(out) {
-  // an extruded block: shaded wall to the lower right, face, light, thin rim
-  const blk = (d, col, o = {}) => {
-    const { dx = 0.8, dy = 0.8, n = 3, g = 0, cls = 'wm-k', rim = 0.3, ws = 0.34 } = o
-    if (dx || dy) { const W = wall(d, dx, dy, n); out.push(P(W, { fill: col }, cls), P(W, { fill: SH, 'fill-opacity': ws }, cls)) }
-    out.push(P(d, { fill: col, ...(o.rule ? { 'fill-rule': o.rule } : {}) }, cls))
-    if (g >= 0) out.push(P(d, { fill: url(g), ...(o.rule ? { 'fill-rule': o.rule } : {}) }, cls))
-    if (rim) out.push(P(d, { fill: 'none', stroke: SH, 'stroke-opacity': rim, 'stroke-width': 0.4, 'stroke-linejoin': 'round' }, cls))
-  }
-  const line = (c, d, w, op, cls = 'wm-k') => out.push(P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls))
-  const light = (d, w = 0.55, op = 0.6, cls = 'wm-shine') => line(SN, d, w, op, cls)
-  const dark = (d, w = 0.55, op = 0.25, cls = 'wm-k') => line(SH, d, w, op, cls)
-  const tone = (d, c, op, cls = 'wm-k') => out.push(P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls))
-  const soft = (d, op = 0.22, cls = 'wm-k', dx = 0.3, dy = 0.4) => out.push(P(mv(d, dx, dy), { fill: SH, 'fill-opacity': op }, cls))
-  const ground = (x, y, rx, ry = 1.1) => [1, 0.8, 0.58].forEach((a, i) => out.push(P(ell(x, y, rx * a, ry * a), { fill: SH, 'fill-opacity': [0.06, 0.08, 0.11][i] }, 'wm-shadow')))
-  return { blk, line, light, dark, tone, soft, ground }
+const wall = (d, t, n) => Array.from({ length: n }, (_, i) => mv(d, t * (i + 1) / n, t * (i + 1) / n)).join('')
+const lin = (n, x1, y1, x2, y2, s) => ['linearGradient', { id: id(n), x1, y1, x2, y2 }, s]
+const rad = (n, cx, cy, r, s, u) => ['radialGradient', { id: id(n), ...(u ? { gradientUnits: 'userSpaceOnUse' } : {}), cx, cy, r }, s]
+// a complete solid: thickness to the lower right, a darker edge in its own colour, the face, then its light(s)
+const solid = (d, col, o = {}) => {
+  const { t = 0.7, n = 5, lights = [], cls = 'wm-k', sh = SH, ws = 0.32, rim = 0.4 } = o, W = t ? wall(d, t, n) : ''
+  return [...(t ? [P(W, { fill: col, stroke: col, 'stroke-width': rim, 'stroke-linejoin': 'round' }, cls), P(W, { fill: sh, stroke: sh, 'stroke-width': rim, 'stroke-linejoin': 'round', opacity: ws }, cls)] : []),
+    ...(rim ? [P(d, { fill: col, stroke: col, 'stroke-width': rim, 'stroke-linejoin': 'round' }, cls), P(d, { fill: 'none', stroke: sh, 'stroke-opacity': 0.3, 'stroke-width': rim, 'stroke-linejoin': 'round' }, cls)] : []),
+    P(d, { fill: col }, cls), ...lights.map(g => P(d, { fill: url(g) }, cls))]
 }
-// the defs node with only the gradients the drawing uses
-const finish = (out, extra = []) => { const s = JSON.stringify(out); return [['defs', {}, [...LIGHTS(), ...extra].filter(g => s.includes(`#${g[1].id})`))], ...out] }
+const shine = (d, w = 0.6, op = 0.7) => P(d, { fill: 'none', stroke: SN, 'stroke-width': w, 'stroke-opacity': op, 'stroke-linecap': 'round' }, 'wm-shine')
+const ground = (x, y, rx, ry = 0.6) => [1, 0.8, 0.58].map((a, i) => P(ell(x, y, rx * a, ry * a), { fill: SH, 'fill-opacity': [0.06, 0.08, 0.11][i] }, 'wm-shadow'))
+// studio light on a puffy form
+const PUFF = rad(0, 0.34, 0.28, 0.78, [stop(0, SN, 0.55), stop(0.45, SN, 0), stop(1, SH, 0.25)])
 // cloud outline: bumps (x, y, r) on a flat base, joined where neighbouring circles cross
 function cloudD(B) {
   const cross = (a, b) => {
@@ -60,39 +39,35 @@ function cloudD(B) {
   const pts = [[B[0][0], B[0][1] + B[0][2]], ...B.slice(1).map((b, i) => cross(B[i], b)), [B[n - 1][0], B[n - 1][1] + B[n - 1][2]]]
   let d = `M${q(...pts[0])}`
   for (let i = 0; i < n; i++) {
-    const c = B[i], a = pts[i], b = pts[i + 1]
-    let s = ang(c, b) - ang(c, a); while (s < 0) s += Math.PI * 2
-    d += `A${c[2]} ${c[2]} 0 ${s > Math.PI ? 1 : 0} 1 ${q(...b)}`
+    const c = B[i]
+    let s = ang(c, pts[i + 1]) - ang(c, pts[i]); while (s < 0) s += Math.PI * 2
+    d += `A${c[2]} ${c[2]} 0 ${s > Math.PI ? 1 : 0} 1 ${q(...pts[i + 1])}`
   }
   return d + 'Z'
 }
-const C1 = v('c1', '#5BB8E8'), C2 = v('c2', '#2F80E0'), C3 = v('c3', '#8FA6C4')
-const CLOUD = cloudD([[7.4, 8.6, 3], [12.6, 6.6, 4.3], [17.8, 9, 2.6]])
-// a raindrop turned by deg about its round end (negative: the tip trails to the upper left, blown by the wind)
-function drop(x, y, r, deg) {
-  const t = deg * Math.PI / 180, R = ([px, py]) => q(x + px * Math.cos(t) - py * Math.sin(t), y + px * Math.sin(t) + py * Math.cos(t))
-  return `M${R([0, -2.5 * r])}C${R([0.35 * r, -1.7 * r])} ${R([r, -r])} ${R([r, 0])}A${f(r)} ${f(r)} 0 0 1 ${R([-r, 0])}C${R([-r, -r])} ${R([-0.35 * r, -1.7 * r])} ${R([0, -2.5 * r])}Z`
-}
+// the two glints of the family: along the left bump and over the crown
+const arc = ([x, y, r], a, b, k = 0.8) => { const p = t => q(x + r * k * Math.cos(t * Math.PI / 180), y + r * k * Math.sin(t * Math.PI / 180)); return `M${p(a)}A${f(r * k)} ${f(r * k)} 0 0 1 ${p(b)}` }
+const cloud = (B, col, t = 0.7) => [...solid(cloudD(B), col, { t, lights: [0] }), shine(arc(B[0], 172, 252), 0.6, 0.65), shine(arc(B[1], 222, 278, 0.87), 0.6, 0.7)]
+// a whole raindrop: soft tip at the top, belly circle (x, y, r)
+const drop = (x, y, r) => `M${q(x - 0.16, y - r * 2.15)}Q${q(x, y - r * 2.4)} ${q(x + 0.16, y - r * 2.15)}Q${q(x + r * 0.98, y - r * 0.75)} ${q(x + r, y)}A${f(r)} ${f(r)} 0 0 1 ${q(x - r, y)}Q${q(x - r * 0.98, y - r * 0.75)} ${q(x - 0.16, y - r * 2.15)}Z`
+const DLIGHT = rad(3, 0.36, 0.5, 0.75, [stop(0, SN, 0.45), stop(0.45, SN, 0), stop(1, SH, 0.3)])
+const rain = (list, col, cls) => list.flatMap(([x, y, r]) => [...solid(drop(x, y, r), col, { t: 0.3, n: 2, lights: [3], cls, rim: 0.25 }), shine(arc([x, y, r], 172, 238, 0.56), 0.4, 0.9)])
+const CLOUDC = v('c1', '#74AED6'), RAINC = v('c2', '#2F80ED'), WINDC = v('c4', '#A9D3F2')
+const B = [[6.6, 8.6, 3.1], [12, 6.4, 4.5], [17.5, 9, 2.7]]
+// a raindrop leaning by a degrees (turned about its belly)
+const lean = (x, y, r, a) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180), t = (X, Y) => q(x + (X - x) * c - (Y - y) * s, y + (X - x) * s + (Y - y) * c)
+  return drop(x, y, r).replace(/([MLQA])([^MLQAZ]*)/g, (m, k, g) => { const n = g.trim().split(/[\s,]+/).map(Number)
+    return k + (k === 'A' ? n.slice(0, 5).join(' ') + ' ' + t(n[5], n[6]) : n.map((X, i) => i % 2 ? '' : t(X, n[i + 1])).filter(Boolean).join(' ')) }) }
+const WIND = 'M3 20.8L18.1 20.8A2.2 2.2 0 1 0 16 17.9'
+const AIR = lin(1, 0, 0, 0.3, 1, [stop(0, SN, 0.45), stop(0.6, SN, 0), stop(1, SH, 0.1)])
+const tube = (d, w, col) => { const W = wall(d, 0.4, 3), s = (p, c, k, o = 1) => P(p, { fill: 'none', stroke: c, 'stroke-width': k, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, 'wm-a')
+  return [s(W, col, w + 0.3), s(W, SH, w + 0.3, 0.3), s(d, col, w + 0.3), s(d, SH, w + 0.3, 0.3), s(d, col, w), s(d, url(1), w)] }
 export default function render() {
-  const out = []
-  const { blk, line, light, ground } = kit(out)
-  ground(12.4, 23, 8, 0.5)
-  blk(CLOUD, C1, { dx: 0.7, dy: 0.7, g: 1, rim: 0.25 })
-  light('M5.1 9.8Q4.8 7.3 6.9 6.1', 0.6, 0.65)
-  light('M9.8 4Q11.4 2.4 13.4 2.3', 0.6, 0.7)
-  // raindrops slanting with the wind
-  for (const [x, y] of [[8, 15.9], [11.9, 15.9], [15.8, 15.9]]) {
-    const D = drop(x, y, 1, -28)
-    out.push(P(mv(D, 0.25, 0.35), { fill: SH, 'fill-opacity': 0.18 }, 'wm-a'))
-    blk(D, C2, { dx: 0, dy: 0, g: 1, rim: 0.2, cls: 'wm-a' })
-  }
-  // two wind curls: thick rounded strokes with a lower-right shade and a lit top
-  const tube = d => {
-    line(SH, mv(d, 0.25, 0.35), 1.25, 0.22, 'wm-a')
-    line(C3, d, 1.15, 1, 'wm-a')
-    line(SN, mv(d, -0.1, -0.2), 0.35, 0.75, 'wm-a')
-  }
-  tube('M3.6 18.9L18.3 18.9A1.3 1.3 0 1 0 17 17.6')
-  tube('M6.8 21.6L14.6 21.6A1.15 1.15 0 1 0 13.45 20.45')
-  return finish(out)
+  return [['defs', {}, [PUFF, DLIGHT, AIR]],
+    ...ground(12, 23.1, 7.4, 0.45),
+    ...cloud(B, CLOUDC),
+    ...[[4.9, 16.8], [8.7, 16.8], [12.5, 16.8]].flatMap(([x, y]) => [...solid(lean(x, y, 1.2, -32), RAINC, { t: 0.3, n: 2, lights: [3], cls: 'wm-a', rim: 0.25 }), shine(arc([x, y, 1.2], 150, 215, 0.56), 0.36, 0.9)]),
+    ...tube(WIND, 1.35, WINDC),
+    shine('M3.2 20.5L11 20.5', 0.4, 0.85),
+  ]
 }
