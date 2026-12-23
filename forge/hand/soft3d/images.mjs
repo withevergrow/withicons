@@ -1,41 +1,63 @@
-// forge/hand/soft3d/images.mjs: two clay photo frames, as in line: an upright front frame (sky window, green mountain, sun)
-// with the offset back frame peeking out at the top right; thick rounded slabs with a darker underside.
+// forge/hand/soft3d/images.mjs: two pale photo frames in the image family's look: an upright back photo peeking out at the top
+// right and a front photo (sky window, sun, two green hills) tilted slightly, with real thickness. Replaces the muddy brown pair.
 const N = 'images'
+const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#B8763E'), c3: v('c3', '#4FB463'), tint: v('tint', '#A9D8F2'), accent: v('accent', '#F5A524'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
-const g = `url(#wg-soft3d-${N}-0)`
+const C = { c1: v('c1', '#E9EEF5'), c2: v('c2', '#5BB8E8'), c3: v('c3', '#4FB463'), c4: v('c4', '#FFC93C'), tint: v('tint', '#A9D8F2'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
+const g = i => `url(#wg-soft3d-${N}-${i})`
 const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}A${r} ${r} 0 0 1 ${x + w} ${y + r}V${y + h - r}A${r} ${r} 0 0 1 ${x + w - r} ${y + h}H${x + r}A${r} ${r} 0 0 1 ${x} ${y + h - r}V${y + r}A${r} ${r} 0 0 1 ${x + r} ${y}Z`
-const BACK = rr(6.5, 2.6, 15.5, 13.6, 2.6)
-const BACK_LOW = rr(6.5, 3.5, 15.5, 13.6, 2.6)
-const FRONT = rr(2, 6.8, 16, 13.4, 2.6)
-const FRONT_LOW = rr(2, 7.7, 16, 13.4, 2.6)
-const WIN = rr(3.9, 8.7, 12.2, 8.7, 1.3)
-const MOUNT = 'M3.9 16.1V15.2L7.3 11.8Q8.3 10.9 9.3 11.8L11.9 14.4L12.9 13.5Q13.7 12.9 14.5 13.5L16.1 15V16.1A1.3 1.3 0 0 1 14.8 17.4H5.2A1.3 1.3 0 0 1 3.9 16.1Z'
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const ln = (d, c, w, op, cls) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, 'stroke-opacity': op, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const E = (cx, cy, rx, ry = rx) => `M${f(cx - rx)} ${f(cy)}a${rx} ${ry} 0 1 0 ${f(2 * rx)} 0a${rx} ${ry} 0 1 0 ${f(-2 * rx)} 0z`
+// rotation about the front photo's centre, baked into the coordinates
+const A = -6 * Math.PI / 180, OX = 10, OY = 14.2
+const rot = (x, y) => [OX + (x - OX) * Math.cos(A) - (y - OY) * Math.sin(A), OY + (x - OX) * Math.sin(A) + (y - OY) * Math.cos(A)]
+const pt = (x, y, dy = 0) => { const [a, b] = rot(x, y); return `${f(a)} ${f(b + dy)}` }
+// a rounded rectangle, rotated (circular corner arcs stay valid under rotation)
+const RR = (x0, y0, x1, y1, r, dy = 0, turn = true) => {
+  const p = turn ? (x, y) => pt(x, y, dy) : (x, y) => `${f(x)} ${f(y + dy)}`
+  const a = `A${r} ${r} 0 0 1 `
+  return `M${p(x0 + r, y0)}L${p(x1 - r, y0)}${a}${p(x1, y0 + r)}L${p(x1, y1 - r)}${a}${p(x1 - r, y1)}L${p(x0 + r, y1)}${a}${p(x0, y1 - r)}L${p(x0, y0 + r)}${a}${p(x0 + r, y0)}Z`
+}
+const FRONT = dy => RR(1.8, 7.6, 18.2, 20.8, 2.2, dy)
+const WIN = RR(3.6, 9.4, 16.4, 18.8, 1.1)
+const HILLS = `M${pt(3.6, 17.4)}L${pt(7, 12.6)}Q${pt(7.55, 11.9)} ${pt(8.1, 12.6)}L${pt(11.4, 17.3)}L${pt(12.7, 15.5)}Q${pt(13.15, 14.9)} ${pt(13.6, 15.5)}L${pt(16.4, 18.8)}L${pt(4.7, 18.8)}Q${pt(3.6, 18.8)} ${pt(3.6, 17.7)}Z`
+const SUN = rot(13.4, 11.9)
+
 export default function render() {
+  const back = dy => RR(6.2, 2.6, 22, 15.6, 2.2, dy, false)
   return [
-    ['defs', {}, [['linearGradient', { id: `wg-soft3d-${N}-0`, x1: 0, y1: 0, x2: 1, y2: 1 }, [
-      stop(0, C.shine, 0.34), stop(0.42, C.shine, 0), stop(0.62, C.shadow, 0), stop(1, C.shadow, 0.22)]]]],
-    ['ellipse', { cx: 11.5, cy: 21.7, rx: 9.6, ry: 1.4, fill: C.shadow, 'fill-opacity': 0.08, class: 'wm-shadow' }],
-    ['ellipse', { cx: 11.5, cy: 21.7, rx: 6.8, ry: 0.95, fill: C.shadow, 'fill-opacity': 0.1, class: 'wm-shadow' }],
-    ['path', { d: BACK_LOW, fill: C.c1, class: 'wm-k' }],
-    ['path', { d: BACK_LOW, fill: C.shadow, 'fill-opacity': 0.4, class: 'wm-k' }],
-    ['path', { d: BACK, fill: C.c1, class: 'wm-k' }],
-    ['path', { d: BACK, fill: C.shadow, 'fill-opacity': 0.14, class: 'wm-k' }],
-    ['path', { d: BACK, fill: g, class: 'wm-k' }],
-    ['path', { d: 'M9.4 3.7H19', stroke: C.shine, 'stroke-width': 0.6, 'stroke-opacity': 0.45, 'stroke-linecap': 'round', fill: 'none', class: 'wm-shine' }],
-    ['path', { d: FRONT_LOW, fill: C.c1, class: 'wm-k' }],
-    ['path', { d: FRONT_LOW, fill: C.shadow, 'fill-opacity': 0.4, class: 'wm-k' }],
-    ['path', { d: FRONT, fill: C.c1, class: 'wm-k' }],
-    ['path', { d: FRONT, fill: g, class: 'wm-k' }],
-    ['path', { d: 'M4.6 7.9H15.4', stroke: C.shine, 'stroke-width': 0.6, 'stroke-opacity': 0.5, 'stroke-linecap': 'round', fill: 'none', class: 'wm-shine' }],
-    ['path', { d: WIN, fill: C.shadow, 'fill-opacity': 0.4, class: 'wm-k' }],
-    ['path', { d: rr(4.2, 9.1, 11.6, 8, 1.1), fill: C.tint, class: 'wm-k' }],
-    ['path', { d: rr(4.2, 9.1, 11.6, 8, 1.1), fill: g, class: 'wm-k' }],
-    ['circle', { cx: 13.3, cy: 11.4, r: 1.5, fill: C.accent, class: 'wm-a' }],
-    ['circle', { cx: 13.3, cy: 11.4, r: 1.5, fill: g, class: 'wm-a' }],
-    ['path', { d: MOUNT, fill: C.c3, class: 'wm-a' }],
-    ['path', { d: MOUNT, fill: g, class: 'wm-a' }],
-    ['path', { d: 'M5.6 9.6H9', stroke: C.shine, 'stroke-width': 0.6, 'stroke-opacity': 0.6, 'stroke-linecap': 'round', fill: 'none', class: 'wm-shine' }],
+    ['defs', {}, [
+      ['radialGradient', { id: `wg-soft3d-${N}-0`, cx: 0.3, cy: 0.2, r: 0.95 }, [stop(0, C.shine, 0.5), stop(0.4, C.shine, 0.05), stop(0.7, C.shadow, 0), stop(1, C.shadow, 0.28)]],
+      ['linearGradient', { id: `wg-soft3d-${N}-1`, x1: 0, y1: 0, x2: 0, y2: 1 }, [stop(0, C.shine, 0.45), stop(0.6, C.shine, 0), stop(1, C.shine, 0.18)]],
+    ]],
+    P(E(11.5, 22, 9.6, 1.1), { fill: C.shadow, 'fill-opacity': 0.07 }, 'wm-shadow'),
+    P(E(11.5, 22, 7, 0.8), { fill: C.shadow, 'fill-opacity': 0.1 }, 'wm-shadow'),
+    // back photo: frame, a pale sky window and a hint of hill
+    P(back(0.9), { fill: C.c1 }),
+    P(back(0.9), { fill: C.shadow, 'fill-opacity': 0.4 }),
+    P(back(0), { fill: C.c1 }),
+    P(back(0), { fill: C.shadow, 'fill-opacity': 0.1 }),
+    P(back(0), { fill: g(0) }),
+    P(back(0), { fill: 'none', stroke: C.shadow, 'stroke-opacity': 0.18, 'stroke-width': 0.4 }),
+    P('M9.1 4.1H19Q20.2 4.1 20.2 5.3V13.4H9.1Z', { fill: C.shadow, 'fill-opacity': 0.3 }),
+    P('M9.1 4.4H19Q20.2 4.4 20.2 5.6V13.4H9.1Z', { fill: C.tint }),
+    P('M9.1 4.4H19Q20.2 4.4 20.2 5.6V13.4H9.1Z', { fill: g(1) }),
+    ln('M8 3.6H19.6', C.shine, 0.6, 0.5, 'wm-shine'),
+    P(FRONT(1.3), { fill: C.shadow, 'fill-opacity': 0.18 }),
+    // front photo, tilted
+    P(FRONT(0.9), { fill: C.c1 }),
+    P(FRONT(0.9), { fill: C.shadow, 'fill-opacity': 0.4 }),
+    P(FRONT(0), { fill: C.c1 }),
+    P(FRONT(0), { fill: g(0) }),
+    P(FRONT(0), { fill: 'none', stroke: C.shadow, 'stroke-opacity': 0.18, 'stroke-width': 0.4 }),
+    P(RR(3.6, 9.1, 16.4, 18.8, 1.1), { fill: C.shadow, 'fill-opacity': 0.3 }),
+    P(WIN, { fill: C.c2 }, 'wm-a'),
+    P(WIN, { fill: g(1) }, 'wm-a'),
+    P(E(SUN[0], SUN[1], 1.5), { fill: C.c4 }, 'wm-a'),
+    P(E(SUN[0], SUN[1], 1.5), { fill: g(0) }, 'wm-a'),
+    P(HILLS, { fill: C.c3 }, 'wm-a'),
+    P(HILLS, { fill: g(0) }, 'wm-a'),
+    ln(`M${pt(3, 10.6)}Q${pt(3.2, 9.1)} ${pt(4.6, 8.9)}`, C.shine, 0.6, 0.55, 'wm-shine'),
   ]
 }

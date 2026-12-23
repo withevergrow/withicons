@@ -1,34 +1,52 @@
-// forge/hand/soft3d/heart-off.mjs — a whole puffy soft 3D heart with a small glossy off token (graphite on the red body) at its lower right.
-// The slash through the object (which chopped it) is replaced by a badge: the heart stays whole, lit by the style's own
-// solid builder, and the S plate is a short bar the builder paints as a 3D token disc with the bar embossed in white.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-const BASE = 'heart'
-const RAW = {"paths":[{"d":"M12 20.5 C12 20.5 3 15.2 3 8.9 C3 6.2 5.1 4 7.8 4 C9.6 4 11.1 5 12 6.5 C12.9 5 14.4 4 16.2 4 C18.9 4 21 6.2 21 8.9 C21 15.2 12 20.5 12 20.5 Z","plate":"K"}],"fills":["M12 20.5 C12 20.5 3 15.2 3 8.9 C3 6.2 5.1 4 7.8 4 C9.6 4 11.1 5 12 6.5 C12.9 5 14.4 4 16.2 4 C18.9 4 21 6.2 21 8.9 C21 15.2 12 20.5 12 20.5 Z"],"cutouts":[]}
-// the off badge: one short diagonal bar at the lower right (classified as a token, coloured red by the 'off' word)
-const BADGE = 'M17 16.5 L20.3 19.8'
-const RECOLOR = {}
-
-function prep(icon) {
-  const paths = [...RAW.paths, { d: BADGE, plate: 'S' }].map((p, i) => ({ id: 'h' + i, d: p.d, plate: p.plate, subs: parsePath(p.d) }))
-  const fills = RAW.fills.map(d => { const subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  const cutouts = RAW.cutouts.map(d => ({ d, subs: parsePath(d) }))
-  return { ...icon, __as: BASE, paths, fills, cutouts,
-    lines: paths.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: fills.length ? unionSets(fills.map(f => f.set)) : [] }
+// forge/hand/soft3d/heart-off.mjs — soft3d redraw: a whole puffy pink-red heart moved up left, with a small dark off token in the empty lower-right corner
+const N = 'heart-off'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx, ry = 1.25) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(ry * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// pillow light from the upper left (0), a soft diagonal tone (1), a round gloss for balls (2)
+const GR = () => ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+// a pillowy solid: wall below, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14, dx, dy) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
+  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
+// a puffy tube along a centre line: wall, body, light, a thin top-left gloss
+const tube = (d, c, w, cls = 'wm-k', cap = 'round') => [S(mv(d, 0.3, 0.55), c, w, 1, cls, cap), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls, cap), S(d, c, w, 1, cls, cap), S(d, u(1), w, 1, cls, cap),
+  S(mv(d, -w * 0.18, -w * 0.2), SN, w * 0.22, 0.5, 'wm-shine', cap)]
+// a ball with a specular arc
+const ball = (x, y, r, c, cls = 'wm-k') => [...solid(ell(x, y, r), c, cls, 0, 0.12), S(`M${f(x - r * 0.62)} ${f(y - r * 0.12)}A${f(r * 0.66)} ${f(r * 0.66)} 0 0 1 ${f(x - r * 0.12)} ${f(y - r * 0.62)}`, SN, f(Math.max(0.45, r * 0.2)), 0.85, 'wm-shine')]
+// the badge: a glossy token with a white halo, its own contact shadow; mark = 'bar' | 'x'
+const badge = (cx, cy, r, col, mark = 'bar') => {
+  const k = r * 0.48
+  const m = mark === 'x' ? [[cx - k, cy - k, cx + k, cy + k], [cx + k, cy - k, cx - k, cy + k]] : [[cx - r * 0.5, cy + r * 0.5, cx + r * 0.5, cy - r * 0.5]]
+  const md = m.map(([a, b, c, d]) => `M${f(a)} ${f(b)}L${f(c)} ${f(d)}`).join('')
+  return [
+    P(ell(cx + 0.35, cy + 0.75, r + 0.3), { fill: SH, 'fill-opacity': 0.14 }, 'wm-s'),
+    P(ell(cx, cy, r + 0.55), { fill: SN, 'fill-opacity': 0.94 }, 'wm-s'),
+    ...solid(ell(cx, cy, r), col, 'wm-s', 0, 0, 0.3, 0.45),
+    S(mv(md, 0.12, 0.2), SH, f(r * 0.38), 0.25, 'wm-s'),
+    S(md, SN, f(r * 0.36), 1, 'wm-s'),
+    S(`M${f(cx - r * 0.66)} ${f(cy - r * 0.2)}A${f(r * 0.7)} ${f(r * 0.7)} 0 0 1 ${f(cx - r * 0.2)} ${f(cy - r * 0.66)}`, SN, 0.4, 0.55, 'wm-shine'),
+  ]
 }
-export default function render(icon) {
-  const ic = prep(icon)
-  let nodes = null
-  for (const lite of [0, 1, 2, 3]) {
-    nodes = build(ic, lite, { mods: true })
-    if (nodes && nodes.length > 1 && JSON.stringify(nodes).length < 18500) break
-  }
-  if (!nodes || nodes.length < 2) return null
-  const re = /--with-soft3d-([a-z0-9]+), (#[0-9A-Fa-f]{6})/g
-  const fix = v => typeof v === 'string' ? v.replace(re, (m, r) => RECOLOR[r] ? `--with-soft3d-${r}, ${RECOLOR[r]}` : m) : v
-  const walk = n => [n[0], Object.fromEntries(Object.entries(n[1]).map(([k, v]) => [k, fix(v)])), ...(n[2] ? [n[2].map(walk)] : [])]
-  return nodes.map(walk)
+const RED = v('accent', '#E8392E')
+const C = v('c1', '#E8506E'), DARK = v('ink', '#2B2F3A')
+const HEART = 'M10 17.6C10 17.6 2 13 2 7.9C2 5.5 3.8 3.6 6.1 3.6C7.8 3.6 9.2 4.5 10 6C10.8 4.5 12.2 3.6 13.9 3.6C16.2 3.6 18 5.5 18 7.9C18 13 10 17.6 10 17.6Z'
+export default function render() {
+  return [GR(), ...ground(10.4, 20.2, 6.6, 1),
+    ...solid(HEART, C, 'wm-k', 0, 0.16, 0.45, 0.7),
+    S('M4 7.3C4.1 6.1 5 5.3 6.1 5.3', SN, 0.9, 0.85, 'wm-shine'),
+    P(ell(13.8, 6.2, 0.6, 0.45), { fill: SN, 'fill-opacity': 0.55 }, 'wm-shine'),
+    ...badge(19.1, 19, 2.75, DARK)]
 }

@@ -1,65 +1,72 @@
-// forge/hand/soft3d/rakhi.mjs — a rakhi: a round flower medallion (eight orange petals, a gold ring, a pink jewel) on a red thread with gold beads and a red tassel tuft at each end (roles: gold c1, thread c2, jewel c3, petals c4). Motion: jewel wm-s.
+// forge/hand/soft3d/rakhi.mjs — a rakhi: one big six-petal red flower with a gold heart and a pink jewel, on a thick red cord running across with a gold twist, ending on each side in a gold bead and a tassel of thick loose red threads. Replaces the earlier busy many-petal flower that shrank to a speck at 24px.
 const N = 'rakhi'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, c, w, o, cls, x = {}) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...x }, cls)
-const F = (d, c, o, cls, x = {}) => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}), ...x }, cls)
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const dot = (x, y, r) => ell(x, y, r, r)
-// move an absolute path (M L H V C S Q T A Z) by dx, dy
-function off(d, dx = 0, dy = 0) {
-  const out = []
-  for (const [, c, a] of d.matchAll(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g)) {
-    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
-    out.push(c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' '))
-  }
-  return out.join('')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, extra = {}, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
+const q = (x, y) => `${f(x)} ${f(y)}`
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+const rr = (x, y, w, h, r) => `M${q(x + r, y)}L${q(x + w - r, y)}A${f(r)} ${f(r)} 0 0 1 ${q(x + w, y + r)}L${q(x + w, y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${q(x + w - r, y + h)}L${q(x + r, y + h)}A${f(r)} ${f(r)} 0 0 1 ${q(x, y + h - r)}L${q(x, y + r)}A${f(r)} ${f(r)} 0 0 1 ${q(x + r, y)}Z`
+const poly = (...p) => 'M' + p.map(([x, y]) => q(x, y)).join('L') + 'Z'
+// move an absolute M L C Q H V A Z path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.45, dy = 0.55, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+// soft contact shadow on the ground
+const ground = (cx, cy, rx, ry = 1.2) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(ry * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// 0 face light from the upper left, 1 diagonal tone, 2 rounded across x, 3 rounded across y, 4 glossy glow
+const GR = (...use) => ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.32), stop(0.35, SN, 0), stop(0.6, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(3), x1: 0, y1: 0, x2: 0, y2: 1 }, [stop(0, SN, 0.4), stop(0.4, SN, 0), stop(0.6, SH, 0), stop(1, SH, 0.32)]],
+  ['radialGradient', { id: id(4), cx: 0.36, cy: 0.3, r: 0.75 }, [stop(0, SN, 0.85), stop(0.28, SN, 0.25), stop(0.55, SN, 0), stop(1, SH, 0.28)]],
+].filter(g => use.includes(+g[1].id.split('-').pop()))]
+// a solid: thickness wall (colour + shade), the face, its light, a thin rim
+const solid = (d, c, { cls = 'wm-k', g = 0, dx = 0.45, dy = 0.55, sh = 0.3, rim = 0.22, n = 3, base } = {}) => {
+  const o = []
+  if (dx || dy) { const W = wall(base || d, dx, dy, n); o.push(P(W, { fill: c }, cls), P(W, { fill: SH, 'fill-opacity': sh }, cls)) }
+  o.push(P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls))
+  if (rim) o.push(S(d, SH, 0.4, { 'stroke-opacity': rim }, cls))
+  return o
 }
-// a rounded rectangle
-const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z` }
-// the extruded wall: copies of the face stepping back to (vx, vy), one path
-const sweep = (d, vx, vy, k = 4) => Array.from({ length: k }, (_, i) => off(d, vx * (i + 1) / k, vy * (i + 1) / k)).join('')
-const WALL = (d, vx, vy, col, cls, dark = 0.3) => { const w = sweep(d, vx, vy); return [F(w, col, 1, cls), F(w, SH, dark, cls)] }
-// the lit face: colour, the shared light, a thin contact rim so it holds on white and on a dark page
-const FACE = (d, col, g, cls, rim = 0.4) => [F(d, col, 1, cls), F(d, url(g), 1, cls), ...(rim ? [S(d, SH, 0.5, rim, cls)] : [])]
-// a round tube: contact shade, body, dark lower core, lit ridge
-const TUBE = (d, col, w, cls, sh = 'wm-shadow') => [S(off(d, 0.3, 0.45), SH, w + 0.3, 0.2, sh), S(d, col, w, 1, cls), S(off(d, 0.22, 0.32), SH, w * 0.42, 0.2, cls), S(off(d, -0.2, -0.3), SN, w * 0.26, 0.6, 'wm-shine')]
-const GROUND = (cx, cy, rx, ry = 1) => [1, 0.78, 0.56].map((k, i) => F(ell(cx, cy, rx * k, ry * k), SH, [0.06, 0.08, 0.11][i], 'wm-shadow'))
-// 0 the object face light (corner to corner), 1 the soft dome
-const GRADS = () => ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
-  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
-]]
-// drop the shared gradients this drawing does not use
-const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
-const pol = (cx, cy, deg, r) => [f(cx + r * Math.cos(deg * Math.PI / 180)), f(cy + r * Math.sin(deg * Math.PI / 180))]
-const pt = p => `${p[0]} ${p[1]}`
-const GOLD = v('c1', '#F7B928'), RED = v('c2', '#D9303A'), GEM = v('c3', '#E91E63'), PETAL = v('c4', '#FF7A45')
-const CX = 12, CY = 11.2
-const p = (deg, r) => pt(pol(CX, CY, deg, r))
-const petal = a => `M${p(a - 20, 2.6)}C${p(a - 30, 5)} ${p(a - 14, 6.8)} ${p(a, 6.8)}C${p(a + 14, 6.8)} ${p(a + 30, 5)} ${p(a + 20, 2.6)}Z`
-const THREAD = 'M2.4 11.8C6.4 11.2 17.6 11.2 21.6 11.8'
-// short tassel tufts at both thread ends
-const TUFT = x => `M${f(x)} 11.9C${f(x - 1.3)} 13 ${f(x - 1.1)} 15 ${f(x)} 15.6C${f(x + 1.1)} 15 ${f(x + 1.3)} 13 ${f(x)} 11.9Z`
+// a thick rounded tube along a path: wall, body, light
+const tube = (d, c, w, { cls = 'wm-k', g = 2, dx = 0.3, dy = 0.4, sh = 0.3 } = {}) => [S(mv(d, dx, dy), c, w, {}, cls), S(mv(d, dx, dy), SH, w, { 'stroke-opacity': sh }, cls), S(d, c, w, {}, cls), S(d, u(g), w, {}, cls)]
+// Roles: petals + cord c2, gold c1, jewel c3. Motion: whole wm-k (sway), jewel wm-s (twinkle).
+const SH = v('shadow', '#806104'), SN = v('shine', '#FFFFFF')
+const C1 = v('c1', '#FFC107'), C2 = v('c2', '#D32F2F'), C3 = v('c3', '#E91E63')
+const scal = (cx, cy, r, n, b = 1.2, ph = -90) => {
+  const p = Array.from({ length: n }, (_, i) => { const a = (ph + i * 360 / n) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)] })
+  const rb = r * Math.sin(Math.PI / n) * b
+  return `M${q(...p[0])}` + p.map((_, i) => `A${f(rb)} ${f(rb)} 0 0 1 ${q(...p[(i + 1) % n])}`).join('') + 'Z'
+}
+const CX = 12, CY = 10.6
 export default function render() {
-  const n = [GRADS(), ...GROUND(12, 21.2, 6.4, 0.8)]
-  // the thread with its two hanging tails and gold tassel beads
-  n.push(...TUBE(THREAD, RED, 1.3, 'wm-k'))
-  for (const x of [2.2, 21.8]) n.push(...FACE(TUFT(x), RED, 0, 'wm-k', 0.4), S(`M${f(x)} 12.8V14.8`, SH, 0.4, 0.3, 'wm-k'))
-  for (const [x, y, r] of [[2.2, 11.8, 1.05], [21.8, 11.8, 1.05], [5.1, 11.45, 0.8], [18.9, 11.45, 0.8]]) n.push(...FACE(dot(x, y, r), GOLD, 1, 'wm-k', 0.4))
-  // eight petals round the medallion
-  const petals = [0, 45, 90, 135, 180, 225, 270, 315].map(a => petal(a - 90))
-  n.push(F(off(petals.join(''), 0.3, 0.5), SH, 0.25, 'wm-k'))
-  for (const d of petals) n.push(...FACE(d, PETAL, 0, 'wm-k', 0.35))
-  for (const a of [0, 45, 90, 135, 180, 225, 270, 315]) n.push(S(`M${p(a - 90, 3.6)}L${p(a - 90, 5.6)}`, SH, 0.45, 0.25, 'wm-k'))
-  // gold ring and the jewel
-  n.push(...WALL(dot(CX, CY, 3.3), 0.25, 0.45, GOLD, 'wm-k', 0.3), ...FACE(dot(CX, CY, 3.3), GOLD, 1, 'wm-k', 0.45))
-  n.push(...FACE(dot(CX, CY, 1.95), GEM, 1, 'wm-s', 0.45))
-  n.push(F(dot(CX - 0.6, CY - 0.65, 0.5), SN, 0.85, 'wm-shine'))
-  n.push(S(`M${p(200, 2.8)}A2.8 2.8 0 0 1 ${p(260, 2.8)}`, SN, 0.5, 0.7, 'wm-shine'))
-  return done(n)
+  const out = [GR(0, 2, 3), ...ground(12, 21, 7.5, 1)]
+  // the cord and its gold twist
+  const CORD = 'M2.2 12.2Q12 14 21.8 12.2'
+  out.push(...tube(CORD, C2, 1.5, { g: 3 }))
+  out.push(S(CORD, C1, 0.45, { 'stroke-dasharray': '0.8 1.1', 'stroke-opacity': 0.9 }))
+  // tassels at both ends
+  for (const x of [2.6, 21.4]) {
+    out.push(...tube(`M${q(x, 12.4)}L${q(x, 14.6)}`, C2, 0.7, { g: 2, dx: 0.15, dy: 0.2 }))
+    // a tassel of thick loose threads splaying from the bead
+    for (const [ex, ey] of [[-1.15, 19.3], [1.15, 19.3], [-0.4, 19.8], [0.4, 19.8]]) out.push(...tube(`M${q(x + ex * 0.25, 15.6)}Q${q(x + ex * 0.6, 17.2)} ${q(x + ex, ey)}`, C2, 0.75, { g: 2, dx: 0.15, dy: 0.2 }))
+    out.push(S(`M${q(x - 0.9, 16.3)}H${f(x + 0.9)}`, C1, 0.6))
+    out.push(...solid(ell(x, 14.9, 1.05), C1, { dx: 0.2, dy: 0.25, n: 1, rim: 0.3 }))
+  }
+  // six round petals, each its own soft solid (back ones first so every petal edge shows)
+  const PET = [0, 1, 2, 3, 4, 5].map(i => { const a = (-90 + i * 60) * Math.PI / 180; return [CX + 3.65 * Math.cos(a), CY + 3.65 * Math.sin(a)] })
+  for (const [x, y] of [PET[0], PET[5], PET[1], PET[4], PET[2], PET[3]]) {
+    out.push(...solid(ell(x, y, 2.45), C2, { dx: 0.3, dy: 0.38, n: 2, sh: 0.22, rim: 0.35 }))
+  }
+  out.push(...solid(ell(CX, CY, 3.05), C1, { dx: 0.3, dy: 0.4, n: 2, rim: 0.3 }))
+  out.push(S(ell(CX, CY, 2.4), SH, 0.3, { 'stroke-opacity': 0.25, 'stroke-dasharray': '0.4 0.75' }))
+  out.push(P(mv(ell(CX, CY, 1.65), 0.2, 0.25), { fill: SH, 'fill-opacity': 0.35 }, 'wm-s'))
+  out.push(P(ell(CX, CY, 1.65), { fill: C3 }, 'wm-s'), P(ell(CX, CY, 1.65), { fill: u(0) }, 'wm-s'))
+  out.push(P(ell(CX - 0.5, CY - 0.55, 0.45), { fill: SN, 'fill-opacity': 0.9 }, 'wm-s'))
+  out.push(S('M7.3 8.6Q7.7 7 9.1 6.4', SN, 0.6, { 'stroke-opacity': 0.7 }, 'wm-shine'))
+  return out
 }
