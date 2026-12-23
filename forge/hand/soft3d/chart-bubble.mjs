@@ -1,46 +1,50 @@
-// forge/hand/soft3d/chart-bubble.mjs: a rounded tube L axis with four glossy bubbles of different sizes (big blue, amber, coral, small teal), each with a specular glint.
+// forge/hand/soft3d/chart-bubble.mjs: a soft 3D bubble chart: slim rounded slate axes and three clearly different glossy bubbles (a big blue one, a mid amber one, a small teal one); replaces a heavy grey frame dwarfing small even bubbles. Roles (chart-bubble palettes): big c1, mid c3, small c4, axes c2.
 const N = 'chart-bubble'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
 const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
 const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
-const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
 const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-// a polygon with every corner rounded (radius r, quadratic corners)
-const rpoly = (pts, r) => {
-  const n = pts.length, o = []
-  for (let i = 0; i < n; i++) {
-    const [x, y] = pts[i], [px, py] = pts[(i + n - 1) % n], [nx, ny] = pts[(i + 1) % n]
-    const a = Math.hypot(px - x, py - y), b = Math.hypot(nx - x, ny - y), k = Array.isArray(r) ? r[i] : r
-    o.push([f(x + (px - x) * k / a), f(y + (py - y) * k / a), f(x), f(y), f(x + (nx - x) * k / b), f(y + (ny - y) * k / b)])
-  }
-  return 'M' + o.map(([ax, ay, cx, cy, bx, by]) => `${ax} ${ay}Q${cx} ${cy} ${bx} ${by}`).join('L') + 'Z'
+const fill = (d, c, cls = 'wm-k', o) => P(d, { fill: c, ...(o != null ? { 'fill-opacity': o } : {}) }, cls)
+const q = (x, y) => `${f(x)} ${f(y)}`
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+// rounded rect, r a number or per-corner [tl, tr, br, bl]
+function rr(x, y, w, h, r) {
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r]
+  const arc = (k, X, Y) => (k ? `A${f(k)} ${f(k)} 0 0 1 ${f(X)} ${f(Y)}` : '')
+  return `M${f(x + a)} ${f(y)}H${f(x + w - b)}${arc(b, x + w, y + b)}V${f(y + h - c)}${arc(c, x + w - c, y + h)}H${f(x + d)}${arc(d, x, y + h - d)}V${f(y + a)}${arc(a, x + a, y)}Z`
 }
-// move an absolute path; wall() stacks moved copies into the lower-right thickness
-const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+// move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
   .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx = 0.4, dy = 0.6, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const ground = (cx, cy, rx, ry = 1.25) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(ry * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-// 0 pillow light from the upper left, 1 diagonal tone, 2 glossy sphere
+const wall = (d, dx = 0.35, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.2 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// face light from the upper left (0), a diagonal tone (1), a glossy sphere (2)
 const GR = () => [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
   ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
-  ['radialGradient', { id: id(2), cx: 0.36, cy: 0.3, r: 0.8 }, [stop(0, SN, 0.7), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.38)]],
+  ['radialGradient', { id: id(2), cx: 0.36, cy: 0.32, r: 0.78 }, [stop(0, SN, 0.62), stop(0.3, SN, 0.12), stop(0.62, SH, 0), stop(1, SH, 0.38)]],
 ]
-// a pillowy solid: rounded wall below, the face, its light, a faint rim
-const solid = (d, c, cls = 'wm-k', g = 0, rim = 0.14, dx, dy) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls),
-  ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.35, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
-// a puffy tube along a centre line: wall, body, light
-const tube = (d, c, w, cls = 'wm-k') => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(1), w, 1, cls)]
-const AX = v('c4', '#8A97AB')
-const BUB = [[14.5, 9, 4.3, v('c3', '#4C8DF0')], [8.2, 14.8, 2.9, v('c1', '#F5A524')], [17.6, 16.4, 2.1, v('c2', '#EE5A3C')], [8.3, 6.6, 1.6, v('accent', '#36B5A6')]]
+// a solid: thickness wall (colour + shade), the face, its light, a faint ink rim
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.65, rim = 0.14) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls), ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.3, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
+// a thick rounded tube along a centre line: wall, body, light
+const tube = (d, c, w, cls = 'wm-k', g = 1, dx = 0.3, dy = 0.55) => [S(mv(d, dx, dy), c, w, 1, cls), S(mv(d, dx, dy), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(g), w, 1, cls)]
+// a glossy ball: contact wall, body, sphere light, a specular dot
+const ball = (x, y, r, c, cls = 'wm-k') => [fill(ell(x + r * 0.08, y + r * 0.14, r), c, cls), fill(ell(x + r * 0.08, y + r * 0.14, r), SH, cls, 0.32),
+  fill(ell(x, y, r), c, cls), fill(ell(x, y, r), u(2), cls), fill(ell(x - r * 0.36, y - r * 0.4, r * 0.3, r * 0.2), SN, 'wm-shine', 0.8)]
+// keep only the gradients the drawing uses
+const fin = out => { const s = JSON.stringify(out.slice(1)); out[0][2] = out[0][2].filter(g => s.includes(`#${g[1].id})`)); return out }
+const BIG = v('c1', '#3B82F6'), MID = v('c3', '#F59E0B'), SMALL = v('c4', '#22B8A0'), AX = v('c2', '#64748B')
 export default function render() {
-  return [['defs', {}, GR()], ...ground(12.4, 22, 9.6, 0.8),
-    ...tube('M3.6 3.6V17.9A2.5 2.5 0 0 0 6.1 20.4H20.4', AX, 2.2),
-    S('M3.2 4.6V15', SN, 0.5, 0.6, 'wm-shine'),
-    ...BUB.flatMap(([x, y, r, c]) => [...solid(ell(x, y, r), c, 'wm-k', 2, 0.1, 0.25, 0.4),
-      P(ell(f(x - r * 0.38), f(y - r * 0.42), f(r * 0.32), f(r * 0.2)), { fill: SN, 'fill-opacity': 0.75 }, 'wm-shine')])]
+  return fin([
+    ['defs', {}, GR()],
+    ...ground(12.4, 21.6, 9.4),
+    ...tube('M3.4 3.4V19.8H20.8', AX, 1.4),
+    ...ball(14.4, 8.6, 4.4, BIG),
+    ...ball(8.7, 14.6, 2.9, MID),
+    ...ball(17.4, 16.4, 1.85, SMALL),
+  ])
 }

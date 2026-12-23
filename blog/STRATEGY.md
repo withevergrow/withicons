@@ -175,3 +175,26 @@ Developer questions go in a new **Icons in code** section (hub `blog/icons-in-co
 
 Every post gets a designed featured image and 1 to 3 designed in-post images (`art()`), built from real with icons over
 Unsplash or Pexels photos or as pure artwork.
+
+## 8. Round 3 (2026-12-18): plain "X icons" searches
+
+Bing already places our icon pages at positions 5 to 8 for "laptop icon", "hand icon" and "user icon", and its AI answers
+cite them. The next step is the topic level: the searches people type when they want a *set* of icons or want to know
+what an icon means. Each post is the answer-first reference for one of those searches. It shows the real icons, explains
+which one to use and why, and sends readers to the matching category page or download as the "get them" step. That
+way the category pages stay the transactional pages and the posts do not compete with them.
+
+| Post | Category | Primary keyword | Get-them page |
+|---|---|---|---|
+| free-icon-pack | guides | free icon pack / download icon pack | the style ZIP downloads, `/icons.html` |
+| icon-meanings | basics | icon meanings / what does this icon mean | icon pages |
+| user-icons | basics | user icon / profile icon / avatar icon | `categories/users`, `categories/avatars` |
+| menu-icons | basics | hamburger menu icon / three dots icon | `categories/navigation` |
+| arrow-icons | basics | arrow icons / chevron vs arrow | `categories/arrows` |
+| business-icons | guides | business icons / icons for presentations | `categories/charts` + guides |
+| shopping-icons | basics | shopping cart icon / ecommerce icons | `categories/commerce` |
+| weather-icons | basics | weather icons / weather symbols | `categories/weather` |
+| medical-icons | guides | medical icons / healthcare icons | `categories/health` |
+| education-icons | guides | education icons / school icons | `categories/education` |
+
+Measure them as in section 6. Also watch Bing AI Performance for icon-meanings and user-icons, which are written to be quoted.

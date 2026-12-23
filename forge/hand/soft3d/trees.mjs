@@ -1,71 +1,47 @@
-// forge/hand/soft3d/trees.mjs — a small grove: a dark green two-tier pine in front of a round light green tree, each on a brown trunk, softly lit from the upper left. Roles: pine c1, round crown c2, trunks c3.
+// forge/hand/soft3d/trees.mjs — a small grove: the tiered pine of tree-pine in front of the billowing round tree of tree-deciduous, on brown trunks.
 const N = 'trees'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
 const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, c, w, o, cls, x = {}) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...x }, cls)
-const F = (d, c, o, cls, x = {}) => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}), ...x }, cls)
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const dot = (x, y, r) => ell(x, y, r, r)
-// move an absolute path (M L H V C S Q T A Z) by dx, dy
-function off(d, dx = 0, dy = 0) {
-  const out = []
-  for (const [, c, a] of d.matchAll(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g)) {
-    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
-    out.push(c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' '))
-  }
-  return out.join('')
-}
-// a polygon with its corners rounded by r (quadratic corners)
-function rpoly(pts, r) {
-  const n = pts.length, out = []
-  for (let i = 0; i < n; i++) {
-    const p = pts[(i + n - 1) % n], c = pts[i], q = pts[(i + 1) % n]
-    const rc = Array.isArray(r) ? r[i] : r
-    const a = Math.hypot(c[0] - p[0], c[1] - p[1]), b = Math.hypot(q[0] - c[0], q[1] - c[1])
-    const ra = Math.min(rc, a / 2), rb = Math.min(rc, b / 2)
-    const s = [c[0] + (p[0] - c[0]) * ra / a, c[1] + (p[1] - c[1]) * ra / a]
-    const e = [c[0] + (q[0] - c[0]) * rb / b, c[1] + (q[1] - c[1]) * rb / b]
-    out.push(`${i ? 'L' : 'M'}${f(s[0])} ${f(s[1])}Q${f(c[0])} ${f(c[1])} ${f(e[0])} ${f(e[1])}`)
-  }
-  return out.join('') + 'Z'
-}
-const rr = (x, y, w, h, r) => rpoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], r)
-// the extruded wall: copies of the face stepping back to (vx, vy), one path
-const sweep = (d, vx, vy, k = 4) => Array.from({ length: k }, (_, i) => off(d, vx * (i + 1) / k, vy * (i + 1) / k)).join('')
-const WALL = (d, vx, vy, col, cls, dark = 0.3) => { const w = sweep(d, vx, vy); return [F(w, col, 1, cls), F(w, SH, dark, cls)] }
-// the lit face: colour, the shared light, a thin contact rim so it holds on white and on a dark page
-const FACE = (d, col, g, cls, rim = 0.4) => [F(d, col, 1, cls), F(d, url(g), 1, cls), ...(rim ? [S(d, SH, 0.5, rim, cls)] : [])]
-// a round tube: contact shade, body, dark lower core, lit ridge
-const TUBE = (d, col, w, cls, sh = 'wm-shadow') => [S(off(d, 0.3, 0.45), SH, w + 0.3, 0.2, sh), S(d, col, w, 1, cls), S(off(d, 0.22, 0.32), SH, w * 0.42, 0.2, cls), S(off(d, -0.2, -0.3), SN, w * 0.26, 0.6, 'wm-shine')]
-const GROUND = (cx, cy, rx, ry = 1) => [1, 0.78, 0.56].map((k, i) => F(ell(cx, cy, rx * k, ry * k), SH, [0.06, 0.08, 0.11][i], 'wm-shadow'))
-// 0 the object face light (corner to corner), 1 the soft dome
-const GRADS = () => ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
-  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
-]]
-// drop the shared gradients this drawing does not use
-const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
-const PINE = v('c1', '#2F8F5B'), LEAF = v('c2', '#7CC24B'), BARK = v('c3', '#8A5838')
-const TOP = rpoly([[7.2, 2.4], [11.4, 9.6], [3, 9.6]], 1)
-const LOW = rpoly([[7.2, 5.8], [12.4, 16], [2, 16]], 1.2)
-const BALL = dot(16.4, 10.2, 5.3)
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const F = (d, fill, op = 1, cls = 'wm-k') => ['path', { d, fill, ...(op < 1 ? { 'fill-opacity': op } : {}), class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', cap = 'round') => ['path', { d, fill: 'none', stroke: c, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round', class: cls }]
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// a polygon with rounded corners (one radius, or one per corner)
+const rpoly = (pts, r) => pts.map((p, i) => { const a = pts.at(i - 1), b = pts[(i + 1) % pts.length], R = Array.isArray(r) ? r[i] : r
+  const la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]), ux = (a[0] - p[0]) / la, uy = (a[1] - p[1]) / la, wx = (b[0] - p[0]) / lb, wy = (b[1] - p[1]) / lb
+  const h = Math.acos(Math.max(-1, Math.min(1, ux * wx + uy * wy))) / 2, t = Math.min(R / Math.tan(h), la * 0.5, lb * 0.5), q = f(t * Math.tan(h)), cw = ux * wy - uy * wx < 0 ? 1 : 0
+  return `${i ? 'L' : 'M'}${f(p[0] + ux * t)} ${f(p[1] + uy * t)}A${q} ${q} 0 0 ${cw} ${f(p[0] + wx * t)} ${f(p[1] + wy * t)}` }).join('') + 'Z'
+// move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCHVA])([^MLCHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx, dy) => [1, 2, 3].map(i => mv(d, dx * i / 3, dy * i / 3)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
+// face light from the upper left (0), a diagonal tone (1)
+const GR = n => { const s = JSON.stringify(n); return [['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+].filter(g => s.includes(`#${g[1].id})`))], ...n] }
+// a solid: thickness wall (colour + shade), the face, its light
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.5, sh = 0.28) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, sh, cls), F(d, c, 1, cls), F(d, u(g), 1, cls)]
+const shine = (d, w = 0.6, op = 0.65) => S(d, SN, w, op, 'wm-shine')
+const PINE = v('c1', '#2F8F5B'), LEAF = v('c2', '#5DB548'), BARK = v('c3', '#8A5838')
+const T1 = rpoly([[7.4, 2.6], [11.2, 8.6], [3.6, 8.6]], 0.8), T2 = rpoly([[7.4, 5.4], [12.3, 13], [2.5, 13]], 0.9), T3 = rpoly([[7.4, 8.8], [13.3, 18.2], [1.5, 18.2]], 1)
+const CROWN = ell(13.6, 10.4, 3.5) + ell(19, 10.4, 3.5) + ell(16.3, 6.8, 4) + ell(16.3, 11.2, 3.5)
 export default function render() {
-  const n = [GRADS(), ...GROUND(12, 21.8, 9.6, 0.9)]
-  // round tree (behind)
-  n.push(...FACE(rr(15.5, 13.5, 1.9, 7.9, 0.9), BARK, 0, 'wm-k', 0.35))
-  n.push(F(off(BALL, 0.3, 0.45), SH, 0.2, 'wm-k'))
-  n.push(...FACE(BALL, LEAF, 1, 'wm-k', 0.35))
-  n.push(S('M12.6 8.6A4 4 0 0 1 15.4 6', SN, 0.7, 0.75, 'wm-shine'))
-  // pine (front)
-  n.push(...FACE(rr(6.25, 14.5, 1.9, 6.9, 0.9), BARK, 0, 'wm-a', 0.35))
-  n.push(F(off(LOW, 0.3, 0.45), SH, 0.22, 'wm-a'))
-  n.push(...FACE(LOW, PINE, 0, 'wm-a', 0.4))
-  n.push(F(off(TOP, 0.25, 0.45), SH, 0.25, 'wm-a'))
-  n.push(...FACE(TOP, PINE, 0, 'wm-a', 0.4))
-  n.push(S('M6.4 4.2L4.4 7.8', SN, 0.6, 0.6, 'wm-shine'), S('M6.2 8.2L3.6 13.6', SN, 0.6, 0.5, 'wm-shine'))
-  return done(n)
+  return GR([
+    ...ground(12, 21.9, 9.8),
+    ...solid('M15 13H17.6C17.6 16 17.9 18.8 18.8 20.8C19 21.4 18.7 21.8 18.2 21.8H14.4C13.9 21.8 13.6 21.4 13.8 20.8C14.7 18.8 15 16 15 13Z', BARK, 'wm-k', 1),
+    F('M15 13H17.6V16.4C16.6 16.3 15.7 16 14.9 15.5Z', SH, 0.25),
+    ...solid(CROWN, LEAF),
+    S('M15.6 13C16.6 13.4 17.8 13.2 18.7 12.4M18.6 8.8C19.4 8.6 20.2 8.9 20.8 9.5', SH, 0.55, 0.2),
+    shine('M13.6 6.2C14 4.9 15 4.1 16.3 3.9', 0.75, 0.75),
+    ...solid(rr(6.2, 16.8, 2.4, 5, 0.7), BARK, 'wm-k', 1),
+    ...solid(T3, PINE, 'wm-k', 1), F(mv(T2, 0.2, 0.6), SH, 0.2),
+    ...solid(T2, PINE, 'wm-k', 1), F(mv(T1, 0.2, 0.6), SH, 0.2),
+    ...solid(T1, PINE, 'wm-k', 1),
+    shine('M6.6 4.8L5.3 7', 0.6, 0.65), shine('M5.3 9.6L4.2 11.4', 0.6, 0.5), shine('M4.6 14.6L3.4 16.6', 0.6, 0.5),
+  ])
 }

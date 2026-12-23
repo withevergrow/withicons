@@ -1,39 +1,50 @@
-// forge/hand/soft3d/git-merge.mjs — two commits on a straight trunk and a branch that leaves the top
-// commit's side and sweeps down into a third commit placed low on the right, well clear of the curve; replaces the generated
-// drawing whose right node sat at mid height hugging the curve, so it read as a branch rather than a merge.
-// Built with the style's own solid + light engine so it stays in the family.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-const N1 = 'M9.25 5.5A2.75 2.75 0 1 1 3.75 5.5A2.75 2.75 0 1 1 9.25 5.5Z'
-const N2 = 'M9.25 18.5A2.75 2.75 0 1 1 3.75 18.5A2.75 2.75 0 1 1 9.25 18.5Z'
-const N3 = 'M20.5 14A2.75 2.75 0 1 1 15 14A2.75 2.75 0 1 1 20.5 14Z'
-const RAW = {
-  paths: [
-    { d: N1, plate: 'K' }, { d: N2, plate: 'K' }, { d: N3, plate: 'K' },
-    { d: 'M6.5 8V16', plate: 'K' },                                   // the trunk
-    { d: 'M8.45 7.45C10 11.75 11.75 14 15 14', plate: 'K' },   // the merging branch, off the top commit
-  ],
-  fills: [N1, N2, N3],
-  cutouts: [],
-}
-
-function prep(icon, raw) {
-  const paths = raw.paths.map((p, i) => ({ id: `p${i}`, d: p.d, plate: p.plate, subs: parsePath(p.d) }))
-  const fills = raw.fills.map(d => { const subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  const cutouts = raw.cutouts.map(d => ({ d, subs: parsePath(d) }))
-  return { ...icon, paths, fills, cutouts,
-    lines: paths.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: unionSets(fills.map(f => f.set)) }
-}
-
-export default function render(icon) {
-  const ic = prep(icon, RAW)
-  let nodes = null
-  for (const lite of [0, 1, 2, 3]) {
-    nodes = build(ic, lite)
-    if (nodes && JSON.stringify(nodes).length < 17000) break
-  }
-  return nodes
+// forge/hand/soft3d/git-merge.mjs: an amber trunk with two commits and a purple branch that sweeps from its head on the right back into the trunk.
+const N = 'git-merge'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const F = (d, c, op = 1, cls = 'wm-k') => P(d, { fill: c, ...(op < 1 ? { 'fill-opacity': op } : {}) }, cls)
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.65, n = 4) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx, ry = 1.15) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
+// studio light: 0 pillow light from the upper left, 1 a diagonal tone, 2 across a drum
+const LIGHTS = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.12), stop(0.22, SN, 0.42), stop(0.5, SN, 0), stop(1, SH, 0.36)]],
+]
+// the leading defs node, with only the gradients the drawing uses
+const fin = out => { const s = JSON.stringify(out); return [['defs', {}, LIGHTS().filter(g => s.includes(`#${g[1].id})`))], ...out] }
+// a pillowy solid: thickness, the face, its light, a faint rim
+const solid = (d, c, cls = 'wm-k', { g = 0, rim = 0.14, dx, dy } = {}) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, 0.3, cls), F(d, c, 1, cls), F(d, u(g), 1, cls),
+  ...(rim ? [S(d, INK, 0.35, rim, cls)] : [])]
+// a round tube along a centre line: thickness, body, a slim top-left gloss
+const tube = (d, c, w, cls = 'wm-k', gloss = d) => [S(mv(d, 0.3, 0.55), c, w, 1, cls), S(mv(d, 0.3, 0.55), SH, w, 0.3, cls), S(d, c, w, 1, cls),
+  ...(gloss ? [S(mv(gloss, -w * 0.16, -w * 0.18), SN, w * 0.2, 0.5, 'wm-shine')] : [])]
+// a glossy ball with a specular arc
+const ball = (x, y, r, c, cls = 'wm-k') => [...solid(ell(x, y, r), c, cls, { rim: 0.12, dx: r * 0.13, dy: r * 0.2 }),
+  S(`M${f(x - r * 0.62)} ${f(y - r * 0.12)}A${f(r * 0.66)} ${f(r * 0.66)} 0 0 1 ${f(x - r * 0.12)} ${f(y - r * 0.62)}`, SN, Math.max(0.45, r * 0.2), 0.85, 'wm-shine')]
+// one storage drum: side, lit top disc, a status light
+const drum = (x, y, rx, h, c, led, cls = 'wm-k') => { const ry = rx * 0.32, side = `M${f(x - rx)} ${f(y)}V${f(y + h)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx)} ${f(y + h)}V${f(y)}Z`, top = ell(x, y, rx, ry)
+  return [F(mv(side, 0, 0.7), c, 1, cls), F(mv(side, 0, 0.7), SH, 0.42, cls), F(side, c, 1, cls), F(side, u(2), 1, cls),
+    F(top, c, 1, cls), F(top, SN, 0.32, cls), F(top, u(1), 1, cls), S(`M${f(x - rx + 0.2)} ${f(y + 0.2)}A${f(rx)} ${f(ry)} 0 0 0 ${f(x + rx - 0.2)} ${f(y + 0.2)}`, SN, 0.35, 0.6, 'wm-shine'),
+    F(ell(x + rx * 0.52, y + ry + h * 0.47, 0.6), led, 1, cls)] }
+const A = v('c1', '#F5A524'), B = v('c2', '#8A66DE')
+export default function render() {
+  return fin([
+    ...ground(12, 21.9, 8.6),
+    ...tube('M17.6 12.4C11.4 12.4 7.4 10.6 6.4 5.2', B, 2.4),
+    ...tube('M6.4 5.2V18.2', A, 2.4),
+    ...ball(17.6, 12.4, 3, B), ...ball(6.4, 5.2, 3, A), ...ball(6.4, 18.2, 3, A),
+  ])
 }

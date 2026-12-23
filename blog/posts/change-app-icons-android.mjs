@@ -4,6 +4,7 @@ export default {
   slug: 'change-app-icons-android',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-change-app-icons-android',
   stickers: [['smartphone', 'dock'], ['palette', 'clay'], ['sparkles', 'soft3d']],
   title: 'How do I change app icons on Android in 2026?',
@@ -35,6 +36,8 @@ export default {
     { title: 'Android Developers: Support different pixel densities (48 dp = 192 px at xxxhdpi)', url: 'https://developer.android.com/training/multiscreen/screendensities' },
     { title: 'Android Developers: Google Play icon design specifications (512 x 512 PNG)', url: 'https://developer.android.com/distribute/google-play/resources/icon-design-specifications' },
     { title: '9to5Google: Pixel home screens are getting custom icons, but Google’s keeping them locked to AI (3 March 2026)', url: 'https://9to5google.com/2026/03/03/pixel-homescreens-are-getting-custom-icons-but-googles-keeping-them-locked-to-ai/' },
+    { title: 'Google Blog: November 2026 Pixel Drop (more custom icon styles; checked December 2026)', url: 'https://blog.google/products-and-platforms/devices/pixel/november-2026-pixel-drop/' },
+    { title: 'Android Authority: Pixel phones are getting 10 new custom icon styles (November 2026)', url: 'https://www.androidauthority.com/pixel-custom-icon-expansion-3733125/' },
     { title: 'Samsung Support: Change the theme and icons on your Galaxy phone (checked November 2026)', url: 'https://www.samsung.com/us/support/answer/ANS10001905/' },
     { title: 'Samsung Newsroom: Customizing your Galaxy smartphone with the Good Lock app (Theme Park)', url: 'https://news.samsung.com/in/customizing-your-samsung-galaxy-smartphone-is-fun-and-easy-with-the-good-lock-app' },
     { title: '9to5Google: Nova Launcher’s developer leaves, project shutting down (8 September 2025)', url: 'https://9to5google.com/2025/09/08/nova-launcher-shutting-down/' },
@@ -61,7 +64,7 @@ ${h2('How do I change icons on a Google Pixel?')}
 ${p('Pixel Phone Help describes two controls, both under the same menu:')}
 ${steps([
   ['Open the menu', 'On your Home screen, touch and hold an empty space, then tap Wallpaper &amp; style.'],
-  ['Choose a style', 'Tap Icons, then Style. Google lists Default, Minimal and Create your own. Create your own builds a full set from styles Google offers (AI-generated, added in the March 2026 Pixel Drop), downloads it in the background and notifies you when it is ready.'],
+  ['Choose a style', 'Tap Icons, then Style. Google lists Default, Minimal and Create your own. Create your own builds a full set from styles Google offers (AI-generated, added in the March 2026 Pixel Drop; the November 2026 Pixel Drop added more styles and a newer image model), downloads it in the background and notifies you when it is ready.'],
   ['Choose a shape', 'Tap Icons, then Shape, pick the shape you want and tap Apply. Google notes it also changes folders, but icons in the all-apps list are not restyled.'],
 ])}
 ${p('What changed: themed icons used to work only for apps that shipped a monochrome version, so a themed home screen always had a few stubborn full-colour icons. Android’s developer docs now say that starting with Android 16 QPR2 (the December 2025 update on Pixels), Android automatically themes app icons for apps that do not provide their own. If your icons suddenly all turned one colour, that is why. Pick the Default style to get the original colours back.')}
@@ -118,7 +121,7 @@ ${art('m-change-app-icons-android-before-after', 'Before and after: an auto-them
 ${h2('What changed since the old answers?')}
 ${ul([
   '<strong>Nova</strong> is no longer the default answer: its developer left in September 2025 and Instabridge bought it in January 2026, with ads coming to the free version.',
-  '<strong>Pixels</strong> theme every icon since Android 16 QPR2 (December 2025), offer icon shapes, and since March 2026 make AI icon styles. They still accept no third-party icon packs or per-app pictures.',
+  '<strong>Pixels</strong> theme every icon since Android 16 QPR2 (December 2025), offer icon shapes, and since March 2026 make AI icon styles, with more styles added in the November 2026 Pixel Drop. They still accept no third-party icon packs or per-app pictures.',
   '<strong>Samsung</strong> moved the per-app route into Good Lock’s Theme Park, so a Galaxy no longer needs a third-party launcher for custom icons.',
 ])}
 ${cta('Make your home screen yours', `${N_ICONS} free icons in ${N_STYLES} styles, as PNG at any size and colour. MIT licensed, no credit needed.`, ['smartphone', 'camera', 'music-note', 'mail', 'palette', 'sparkles'])}

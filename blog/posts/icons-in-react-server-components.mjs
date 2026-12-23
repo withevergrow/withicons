@@ -4,6 +4,7 @@ export default {
   slug: 'icons-in-react-server-components',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-icons-in-react-server-components',
   stickers: [['server', 'duo'], ['component', 'gloss'], ['gauge', 'sketch']],
   title: 'Do icons need “use client”? Icons in React Server Components',
@@ -30,7 +31,7 @@ export default {
     { q: 'Can I render an icon from a string in a Server Component?', a: 'Yes, and it is cheaper there than anywhere else: code that runs only on the server is not sent to the browser, so the lookup table costs nothing on the client. Still check the name against the icons you allow, and render nothing for unknown names.' },
   ],
   sources: [
-    { title: 'Next.js docs: Server and Client Components (context providers, third-party components, bundle size; checked November 2026)', url: 'https://nextjs.org/docs/app/getting-started/server-and-client-components' },
+    { title: 'Next.js docs: Server and Client Components (context providers, third-party components, bundle size; checked December 2026)', url: 'https://nextjs.org/docs/app/getting-started/server-and-client-components' },
     { title: 'React docs: “use client” (module graph, serialisable props)', url: 'https://react.dev/reference/rsc/use-client' },
     { title: 'Next.js docs: Optimizing package bundling (next analyze, 16.1+)', url: 'https://nextjs.org/docs/app/guides/package-bundling' },
     { title: 'Next.js docs: optimizePackageImports (experimental; packages optimised by default)', url: 'https://nextjs.org/docs/app/api-reference/config/next-config-js/optimizePackageImports' },
@@ -44,20 +45,20 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">No, icons do not need <code>"use client"</code>. An icon is just an SVG, and an icon component with no state, effects or React context renders fine in a Server Component, sending no icon JavaScript to the browser. The errors and the bloat come from four other things: libraries that add context or <code>"use client"</code>, passing an icon <em>component</em> to a Client Component, looking icons up by name with <code>import *</code>, and CSS that loads late.</span>`)}
-${p(`Most answers online were written for Next.js 13 in 2023, and many say “add <code>'use client'</code> to your root layout”, which turns your whole app into client code. Below is each symptom with the fix that works in Next.js 16 and React 19, checked against the React, Next.js and library docs and source in November 2026. New to importing SVGs in React at all? Start with ${L.post('svg-icons-in-react-and-nextjs', 'how to import SVG icons in React and Next.js')}.`)}
+${p(`Most answers online were written for Next.js 13 in 2023, and many say “add <code>'use client'</code> to your root layout”, which turns your whole app into client code. Below is each symptom with the fix that works in Next.js 16 and React 19, checked against the React, Next.js and library docs and source in December 2026. New to importing SVGs in React at all? Start with ${L.post('svg-icons-in-react-and-nextjs', 'how to import SVG icons in React and Next.js')}.`)}
 
 ${h2('Do icon components need "use client"?')}
 ${p('In the Next.js App Router, pages and layouts are <strong>Server Components</strong> by default: they run on the server, and the browser receives the finished HTML. A file that starts with <code>"use client"</code> becomes a <strong>Client Component</strong>, and that file plus everything it imports is sent to the browser as JavaScript. The React docs put it plainly: the directive marks “the module and its transitive dependencies as client code”.')}
 ${p('So an icon only needs to be client code if it uses client-only features. Drawing an SVG is not one. In a Server Component, an icon costs the browser some markup and zero JavaScript. The same icon imported inside a <code>"use client"</code> file is shipped as code, because everything that file imports is.')}
 ${art('m-icons-in-react-server-components-boundary', 'Where an icon sits decides whether its code reaches the browser.', { brief: 'A two-zone diagram. Left zone labelled "Server Components" (page, layout, nav) containing with icons line-style home, search and bell icons, with an arrow to the browser labelled "HTML only, 0 KB icon JS". Right zone labelled "use client" boundary (a search box component) containing one search icon, with an arrow labelled "shipped as JavaScript". A dashed line marks the boundary. Clean, blueprint-style lines, short labels, no logos and no byte counts beyond "0 KB".' })}
-${p('Here is how popular libraries behave, from their own source and docs as of November 2026:')}
+${p('Here is how popular libraries behave, from their own source and docs as of December 2026:')}
 ${table(['Library', 'Plain icon in a Server Component', 'What to know'], [
   ['with icons (<code>@withicons/react</code>)', yes('Yes'), 'Plain <code>forwardRef</code> components, no state, effects or context. Gradient styles call <code>useId</code>, which React supports on the server.'],
   ['lucide-react 1.x', meh('Renders, as client code'), 'Its <code>Icon</code> module starts with <code>"use client"</code> and reads a Lucide context, so icon code ships to the browser.'],
   ['react-icons 5.x', yes('Yes, icons'), '<code>IconContext</code> is React context: <code>IconContext.Provider</code> needs a Client Component.'],
   ['Phosphor', meh('Use the /ssr entry'), 'Import from <code>@phosphor-icons/react/ssr</code> in Server Components.'],
   ['Font Awesome (SVG core)', meh('Needs its CSS first'), 'Import its stylesheet in the root layout and turn off <code>autoAddCss</code>.'],
-], 'How icon libraries behave in React Server Components (checked November 2026)')}
+], 'How icon libraries behave in React Server Components (checked December 2026)')}
 ${p(`This is not a ranking. A library that ships as client code still works: Next.js renders it to HTML and then hydrates it. You just pay for its JavaScript. For a fuller comparison, see our ${L.post('best-react-icon-libraries', 'React icon library guide')}.`)}
 
 ${h2('Why do I get "createContext only works in Client Components"?')}

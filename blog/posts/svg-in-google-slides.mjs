@@ -4,6 +4,7 @@ export default {
   slug: 'svg-in-google-slides',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-svg-in-google-slides',
   stickers: [['presentation', 'gloss'], ['image', 'duo'], ['sparkles', 'sticker']],
   title: 'Can you put SVG icons in Google Slides? The 2026 answer',
@@ -15,7 +16,7 @@ export default {
   about: ['Google Slides', 'Scalable Vector Graphics', 'Portable Network Graphics', 'Windows Metafile', 'Icon'],
   related: ['icons-in-presentations', 'svg-vs-png-icons', 'powerpoint-icons-missing'],
   tldr: [
-    '<strong>No, Google Slides still does not accept SVG files</strong> (checked November 2026). Google’s own documentation lists PNG, JPEG and GIF, under 50 MB and 25 megapixels.',
+    '<strong>No, Google Slides still does not accept SVG files</strong> (checked December 2026). Google’s own documentation lists PNG, JPEG and GIF, under 50 MB and 25 megapixels.',
     '<strong>The best route today is a big transparent PNG</strong>, about twice the size the icon will show on screen, downloaded in the exact colour you want.',
     '<strong>Skip the old WMF trick.</strong> WMF has no smooth curves, so circles and rounded corners turn into short straight lines. It also needs a third-party converter.',
     '<strong>Need a shape you can recolour inside Slides?</strong> Insert the SVG in desktop PowerPoint, use Convert to Shape, save, then import the .pptx into Slides. Test one icon first.',
@@ -27,7 +28,7 @@ export default {
     { q: 'Can I change the colour of a PNG icon in Google Slides?', a: 'Only roughly. Format options › Recolor offers a few preset tints based on your theme, and you cannot type an exact colour. The clean way is to pick your exact colour on the icon page before you download or copy.' },
     { q: 'Does the convert-to-WMF trick still work?', a: 'It can still get a shape into Slides, but the result is often jagged. WMF has no record type for smooth Bézier curves, so converters cut every curve into short straight lines. It also depends on a third-party Drive app. A large PNG looks better with less work.' },
     { q: 'Can I import a PowerPoint file with SVG icons into Google Slides?', a: 'Yes. Slides imports .pptx files, but an SVG picture inside usually comes through as a flat picture. If you want shapes you can recolour, use Convert to Shape in desktop PowerPoint before saving. Check each icon after import.' },
-    { q: 'Will Google Slides ever support SVG?', a: 'Google has not announced it. People have asked on Google’s own help forum for years, and as of November 2026 Google’s documentation still lists only PNG, JPEG and GIF.' },
+    { q: 'Will Google Slides ever support SVG?', a: 'Google has not announced it. People have asked on Google’s own help forum for years, and as of December 2026 Google’s documentation still lists only PNG, JPEG and GIF.' },
   ],
   sources: [
     { title: 'Google Slides API: CreateImageRequest (“less than 50 MB… 25 megapixels… PNG, JPEG, or GIF”), checked Nov 2026', url: 'https://developers.google.com/workspace/slides/api/reference/rest/v1/presentations/request#CreateImageRequest' },
@@ -38,7 +39,7 @@ export default {
     { title: 'phdesign: Adding Font Awesome icons to Google Slides (May 2016, the original WMF trick)', url: 'https://phdesign.com.au/general/adding-font-awesome-icons-to-google-slides/' },
   ],
   body: () => `
-${p(`<span class="lede">No, you still cannot insert an SVG file into Google Slides. As of November 2026, Google’s own documentation says Slides images must be <strong>PNG, JPEG or GIF</strong>, under 50 MB and no larger than 25 megapixels. The way to get icons that look sharp is a large transparent PNG, about twice the size it will appear on screen, downloaded in the exact colour you want.</span>`)}
+${p(`<span class="lede">No, you still cannot insert an SVG file into Google Slides. As of December 2026, Google’s own documentation says Slides images must be <strong>PNG, JPEG or GIF</strong>, under 50 MB and no larger than 25 megapixels. The way to get icons that look sharp is a large transparent PNG, about twice the size it will appear on screen, downloaded in the exact colour you want.</span>`)}
 ${p(`That sounds like a step backwards if you are used to PowerPoint or Canva, where SVG works. But it is less of a problem than it looks. An SVG is a picture made of shapes, so it stays sharp at any size. A big enough PNG looks just as sharp on a projector, and with icons makes one for you in seconds, in any colour. This post covers the why and the trade-offs. For the plain click-by-click steps, our ${L.guide('google-slides', 'Google Slides guide')} takes two minutes.`)}
 
 ${h2('Can you insert an SVG into Google Slides?')}
@@ -50,7 +51,7 @@ ${table(['What you try', 'Works in Google Slides?', 'What you get'], [
   ['Copy image, then paste', yes('Yes, usually'), 'A PNG from the clipboard, ready to resize'],
   ['Import a .pptx with SVG icons', meh('Partly'), 'Usually flat pictures; converted shapes stay editable'],
   ['Convert to WMF, open in Drawings', meh('Partly'), 'A shape, often with jagged curves'],
-], 'What happens when you try to get an icon into Google Slides (checked November 2026).')}
+], 'What happens when you try to get an icon into Google Slides (checked December 2026).')}
 ${callout('note', `<p>Nothing changed on the Google side: Slides has never taken SVG uploads, and Google has not announced plans to. What changed is everything around it. The top answers online still teach a 2016 workaround (convert to WMF, open with a Drive add-on, copy the shape over). Today, icon sites can export a PNG at any size and colour, and browsers can copy a PNG straight to your clipboard. That makes the old detour unnecessary for icons.</p>`, 'What changed since the old answers')}
 
 ${h2('Why does the old WMF trick make jagged icons?')}

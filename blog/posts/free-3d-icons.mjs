@@ -6,6 +6,7 @@ export default {
   slug: 'free-3d-icons',
   category: 'comparisons',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-free-3d-icons',
   stickers: [['rocket', 'soft3d'], ['gift', 'clay'], ['gem', 'chrome']],
   title: 'Free 3D icons: where to get them, and which kind to choose',
@@ -47,7 +48,7 @@ export default {
   body: () => `
 ${p(`<span class="lede">You can get free 3D icons from three kinds of place: rendered PNG packs made in 3D software (like 3dicons), big marketplaces (IconScout, Icons8, Flaticon, Freepik) and vector icon sets drawn to look 3D (like the soft 3D and clay styles in with icons). Renders look the most real, marketplaces have the most choice, and vector styles are the lightest and easiest to recolour.</span>`)}
 ${p(`This guide explains the three kinds in plain words, compares the best free sources in one table, and shows where 3D icons work and where they do not. If you are still choosing between 3D and flat, read ${L.post('3d-icons-vs-flat-icons', '3D icons vs flat icons')} first.`)}
-${callout('note', `We make ${L.icons('with icons')}, one of the sources below. We say where others are better. Every competitor fact comes from the source’s own website or GitHub page, checked in November 2026.`, 'Who wrote this')}
+${callout('note', `We make ${L.icons('with icons')}, one of the sources below. We say where others are better. Every competitor fact comes from the source’s own website or GitHub page, checked in December 2026.`, 'Who wrote this')}
 
 ${h2('What are the three kinds of 3D icon?')}
 ${h3('1. Rendered PNG packs')}
@@ -69,7 +70,7 @@ ${table(['Source', 'Kind', 'Free licence', 'Credit?', 'Formats and sizes', 'Reco
   ['<strong>Flaticon</strong>', 'Marketplace (many artists)', 'Flaticon licence', no('Credit the author'), 'PNG free; SVG with Premium', meh('Premium SVG only')],
   ['<strong>Freepik</strong> (Magnific)', 'Marketplace', 'Freepik free licence', no('Yes'), 'Images and 3D models (glTF, OBJ, FBX)', meh('With the source')],
   ['<strong>with icons</strong>', 'Vector 3D-look styles', 'MIT', yes('No'), 'SVG and transparent PNG, any size', yes('Palettes and CSS variables')],
-], 'Free 3D icon sources compared (checked November 2026). Paid plans on IconScout, Icons8, Flaticon and Freepik remove the credit.')}
+], 'Free 3D icon sources compared (checked December 2026). Paid plans on IconScout, Icons8, Flaticon and Freepik remove the credit.')}
 ${p(`<strong>Best pick per job:</strong> for a realistic hero image at no cost and no credit, 3dicons. For emoji-style faces, food and objects, Fluent Emoji. For a rare subject, IconScout, and accept the credit (or pay). For a matching set you can recolour and use in code, slides and docs, a vector style like ${L.style('soft3d', 'soft 3D')} or ${L.style('clay', 'clay')}. If credit lines are new to you, our guide to ${L.post('free-icons-commercial-use', 'using free icons commercially')} explains them.`)}
 
 ${h2('3D icons PNG or SVG: which should you download?')}

@@ -4,6 +4,7 @@ export default {
   slug: 'svg-icons-in-css',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-svg-icons-in-css',
   stickers: [['code', 'blueprint'], ['image', 'duo'], ['sparkles', 'solid']],
   title: 'Can I use an SVG icon in CSS ::before, ::after or background?',
@@ -29,14 +30,14 @@ export default {
     { q: 'How do I make a CSS-only icon class?', a: 'Make an empty inline-block element 1em square, give its <code>::after</code> (or itself) <code>background-color: currentColor</code>, and set a mask to the encoded SVG. Libraries such as <code>@withicons/classes</code> ship one rule per icon, so <code>&lt;i class="with with-home"&gt;&lt;/i&gt;</code> is all you write.' },
   ],
   sources: [
-    { title: 'MDN: mask-image (Baseline Widely available since December 2023), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image' },
+    { title: 'MDN: mask-image (Baseline Widely available since December 2023), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image' },
     { title: 'web.dev: New to the web platform in November 2023 (Chrome 120 unprefixes mask properties)', url: 'https://web.dev/blog/web-platform-11-2023' },
-    { title: 'MDN: data: URLs (reserved characters must be percent-encoded), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data' },
-    { title: 'MDN: the content property (generated content and accessibility), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content' },
-    { title: 'MDN: SVG as an image, checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image' },
+    { title: 'MDN: data: URLs (reserved characters must be percent-encoded), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/URI/Reference/Schemes/data' },
+    { title: 'MDN: the content property (generated content and accessibility), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/content' },
+    { title: 'MDN: SVG as an image, checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image' },
     { title: 'Stack Overflow: Change SVG fill color in :before or :after CSS (question 21509982)', url: 'https://stackoverflow.com/questions/21509982/change-svg-fill-color-in-before-or-after-css' },
     { title: 'Stack Overflow: Inline SVG in CSS (question 10768451)', url: 'https://stackoverflow.com/questions/10768451/inline-svg-in-css' },
-    { title: 'with icons: @withicons/classes README, checked November 2026', url: 'https://www.npmjs.com/package/@withicons/classes' },
+    { title: 'with icons: @withicons/classes README, checked December 2026', url: 'https://www.npmjs.com/package/@withicons/classes' },
   ],
   body: () => `
 ${p(`<span class="lede">Yes, you can use an SVG icon in CSS <code>::before</code>, <code>::after</code> or <code>background-image</code>, either as a link to a file or written into the stylesheet as a data URI. To make it take your text colour, do not try to change its <code>fill</code>: use the SVG as a <em>mask</em> on an empty pseudo-element whose <code>background-color</code> is <code>currentColor</code>. For data URIs, URL-encode the SVG (write <code>#</code> as <code>%23</code>) instead of converting it to base64.</span>`)}
@@ -111,7 +112,7 @@ ${table(['Method', 'Takes the text colour', 'Sizes with CSS', 'Several colours',
   ['<code>background-image: url()</code>', no(), yes(), yes('As drawn in the file'), 'Full-colour decorations, multi-colour styles'],
   ['<code>content: url()</code>', no(), meh('Drawn at the file’s own size'), yes('As drawn in the file'), 'Quick, fixed decorations'],
   ['Inline SVG in the HTML', yes(), yes(), yes('With CSS variables'), 'Anything interactive or themable'],
-], 'SVG icons in CSS: the options compared (checked November 2026)')}
+], 'SVG icons in CSS: the options compared (checked December 2026)')}
 
 ${h2('How do with icons CSS classes work?')}
 ${p(`Our CSS classes are this whole post, packaged. You write an empty tag, and a tiny stylesheet does the rest:`)}
@@ -119,7 +120,7 @@ ${code(`<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@withicons/cla
 
 <i class="with with-home"></i>
 <button><i class="with with-download"></i> Download</button>`)}
-${p('Under the hood, the <code>.with</code> base rule makes the tag an inline block 1em square, nudged down with <code>vertical-align: -0.125em</code> so it sits nicely beside text. Its <code>::after</code> has <code>background-color: currentColor</code> and a mask read from a CSS variable. Each icon’s rule, such as <code>.with-home</code>, only sets that variable to an encoded SVG data URI. A <code>line</code> icon rule is typically about 464 bytes, or 292 bytes gzipped.')}
+${p('Under the hood, the <code>.with</code> base rule makes the tag an inline block 1em square, nudged down with <code>vertical-align: -0.125em</code> so it sits nicely beside text. Its <code>::after</code> has <code>background-color: currentColor</code> and a mask read from a CSS variable. Each icon’s rule, such as <code>.with-home</code>, only sets that variable to an encoded SVG data URI. A <code>line</code> icon rule is typically about 471 bytes, or 294 bytes gzipped.')}
 ${p(`Because it is a mask over <code>currentColor</code>, the icon takes your text colour and font size, like an icon font did, but without a font file: nothing turns into boxes when fonts are blocked. Our post on ${L.post('icon-fonts-vs-svg', 'icon fonts vs SVG')} explains why that matters. You can link one stylesheet per style, or add <code>with-loader.js</code>, which fetches only the icons the page uses.`)}
 ${styleRow('star', 'The star icon as CSS classes. Line, solid and duo are single masks; palette styles such as sticker and retro add their colours as a background under the mask.', { styles: ['line', 'solid', 'duo', 'sticker', 'retro', 'pixel'] })}
 ${p(`Multi-colour styles show the limits of pure CSS honestly. In ${L.style('sticker')} or ${L.style('retro')}, the palette is painted as the element’s <code>background-image</code> with its default colours baked in, and the outline is the <code>currentColor</code> mask on top. Your <code>--with-*</code> colour variables cannot reach into a data URI, so to re-theme those colours you switch to the small JavaScript runtime (<code>with-icons.js</code>), which draws real inline SVG instead.`)}

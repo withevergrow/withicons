@@ -4,6 +4,7 @@ export default {
   slug: 'animated-icons',
   category: 'basics',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-animated-icons',
   stickers: [['sparkles', 'glass'], ['bell-ring', 'gloss'], ['loader', 'duo']],
   title: 'Animated icons: when they help, when they hurt, and how to use them',
@@ -46,7 +47,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">Animated icons help when the motion tells people something: that a tap worked, that something changed, that the app is busy loading, or that one new thing deserves a look. They hurt when they loop forever, move just to look busy, or ignore people who have asked their device for less motion. Used once, briefly and with meaning, a moving icon makes an interface clearer.</span>`)}
-${p('Below: the kinds of animated icons, good and bad uses, the accessibility rules (checked with the W3C in October 2026), speed, and slides and email.')}
+${p('Below: the kinds of animated icons, good and bad uses, the accessibility rules (checked with the W3C in December 2026), speed, and slides and email.')}
 ${motionGrid(['loader', 'bell-ring', 'heart', 'check-circle', 'refresh', 'download'], 'duo', 'Six icons, each with its own motion: the loader steps round, the bell swings, the heart beats, the tick pulses softly, refresh turns once and rests, the arrow nudges down into its tray.', { trigger: 'loop' })}
 ${callout('note', `The demos on this page really move, with the same motion you get from the icon pages. The set above loops (it breaks our own “one or two loops” rule on purpose, so you can compare, which is why it has a Pause button), and the rest play when you hover, focus or tap them. If your device asks for less motion, they stay still. To change the speed or download a GIF, open an icon like ${L.icon('bell')} or ${L.icon('heart')} and choose the Motion tab.`)}
 
@@ -96,7 +97,7 @@ ${table(['WCAG rule', 'Level', 'What it means for icons'], [
   ['<strong>2.2.2 Pause, Stop, Hide</strong>', 'A', 'Anything that moves on its own, lasts more than five seconds and sits alongside other content needs a way to pause, stop or hide it. A loading spinner that is the only thing on screen is an accepted exception.'],
   ['<strong>2.3.1 Three Flashes or Below Threshold</strong>', 'A', 'Nothing should flash more than three times per second (unless the flash is below safe thresholds).'],
   ['<strong>2.3.3 Animation from Interactions</strong>', 'AAA', 'Motion triggered by an interaction, like a hover or a tap, can be turned off, unless the motion is essential.'],
-], 'The WCAG 2.2 success criteria that apply to animated icons (checked October 2026)')}
+], 'The WCAG 2.2 success criteria that apply to animated icons (checked December 2026)')}
 ${p('The W3C explains why this matters: for people with vestibular (inner ear) disorders, motion on screen can trigger nausea, migraines and dizziness. In practice, the simplest fix is to switch animations off when reduce motion is on. If you or your developer write CSS, it is one short rule:')}
 ${code(`@media (prefers-reduced-motion: reduce) {
   .icon-anim { animation: none; transition: none; }

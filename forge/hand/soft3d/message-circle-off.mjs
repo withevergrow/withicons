@@ -1,34 +1,46 @@
-// forge/hand/soft3d/message-circle-off.mjs — a whole puffy soft 3D round speech bubble with a small glossy red off token at its lower right.
-// The slash through the object (which chopped it) is replaced by a badge: the message-circle stays whole, lit by the style's own
-// solid builder, and the S plate is a short bar the builder paints as a 3D token disc with the bar embossed in white.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-const BASE = 'message-circle'
-const RAW = {"paths":[{"d":"M8 19.29 A9 9 0 1 0 4.71 16 L2.5 21.5 Z","plate":"K"}],"fills":["M8 19.29 A9 9 0 1 0 4.71 16 L2.5 21.5 Z"],"cutouts":[]}
-// the off badge: one short diagonal bar at the lower right (classified as a token, coloured red by the 'off' word)
-const BADGE = 'M17 16.5 L20.3 19.8'
-const RECOLOR = {}
-
-function prep(icon) {
-  const paths = [...RAW.paths, { d: BADGE, plate: 'S' }].map((p, i) => ({ id: 'h' + i, d: p.d, plate: p.plate, subs: parsePath(p.d) }))
-  const fills = RAW.fills.map(d => { const subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  const cutouts = RAW.cutouts.map(d => ({ d, subs: parsePath(d) }))
-  return { ...icon, __as: BASE, paths, fills, cutouts,
-    lines: paths.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: fills.length ? unionSets(fills.map(f => f.set)) : [] }
+// forge/hand/soft3d/message-circle-off.mjs: a glossy round soft 3D speech bubble with a clean curved tail, whole and uncut, with the small red off button of the off family in front.
+const N = 'message-circle-off'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, 'fill-opacity': op }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+// pillow light from the upper left (0) and a soft diagonal tone (1)
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const GR = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => tone(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
+// a soft solid: its rounded wall to the lower right, the face, the light
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.65, n = 3) => {
+  const w = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+  return [P(w, { fill: c }, cls), tone(w, SH, 0.34, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
 }
-export default function render(icon) {
-  const ic = prep(icon)
-  let nodes = null
-  for (const lite of [0, 1, 2, 3]) {
-    nodes = build(ic, lite, { mods: true })
-    if (nodes && nodes.length > 1 && JSON.stringify(nodes).length < 18500) break
-  }
-  if (!nodes || nodes.length < 2) return null
-  const re = /--with-soft3d-([a-z0-9]+), (#[0-9A-Fa-f]{6})/g
-  const fix = v => typeof v === 'string' ? v.replace(re, (m, r) => RECOLOR[r] ? `--with-soft3d-${r}, ${RECOLOR[r]}` : m) : v
-  const walk = n => [n[0], Object.fromEntries(Object.entries(n[1]).map(([k, v]) => [k, fix(v)])), ...(n[2] ? [n[2].map(walk)] : [])]
-  return nodes.map(walk)
-}
+// a raised white glyph: soft drop, pale side, white face. s = stroke, f = filled
+const glyph = (list, cls, c) => [
+  ...list.map(([k, d, w]) => k === 's' ? S(mv(d, 0.3, 0.6), SH, w, 0.36, cls) : tone(mv(d, 0.3, 0.6), SH, 0.36, cls)),
+  ...list.flatMap(([k, d, w]) => { const e = mv(d, 0.1, 0.28); return k === 's' ? [S(e, SN, w, 1, cls), S(e, c, w, 0.38, cls)] : [P(e, { fill: SN }, cls), tone(e, c, 0.38, cls)] }),
+  ...list.map(([k, d, w]) => k === 's' ? S(d, SN, w, 1, cls) : P(d, { fill: SN }, cls)),
+]
+// the badge: a small raised disc standing ON TOP of the object, pale rim, white glyph
+const badge = (cx, cy, r, c, list, cls = 'wm-s') => [
+  tone(ell(cx + 0.4, cy + 0.75, r + 0.4), SH, 0.24, cls),
+  P(ell(cx, cy, r + 0.55), { fill: SN }, cls),
+  ...solid(ell(cx, cy, r), c, cls, 0, 0.2, 0.45),
+  ...list.map(([d, w]) => S(mv(d, 0.12, 0.32), SH, w, 0.32, cls)), ...list.map(([d, w]) => S(d, SN, w, 1, cls)),
+  S(`M${f(cx - r + 0.75)} ${f(cy - 0.6)}A${f(r - 0.7)} ${f(r - 0.7)} 0 0 1 ${f(cx - 0.6)} ${f(cy - r + 0.75)}`, SN, 0.5, 0.6, cls),
+]
+const C = v('c1', '#8B5CF0'), RED = v('accent', '#E8392E')
+const D = 'M9.24 18.97A8.7 8.7 0 1 0 4.32 13.87C4.75 15.6 4.4 17.3 3.35 18.95C2.75 19.9 3.2 20.6 4.3 20.45C6.2 20.25 7.8 19.8 9.24 18.97Z'
+const bubble = [...ground(12.4, 21.4, 7.8), ...solid(D, C, 'wm-k', 0, 0.45, 1),
+  S('M19.6 13.8A7.6 7.6 0 0 1 14.6 18.3', SN, 0.7, 0.2), S('M5.6 9.6A7 7 0 0 1 10.6 4.4', SN, 0.95, 0.75, 'wm-shine')]
+export default () => [GR, ...bubble, ...badge(18.4, 17.2, 3.5, RED, [['M16.65 18.95L20.15 15.45', 1.35]])]

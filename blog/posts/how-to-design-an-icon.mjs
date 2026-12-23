@@ -4,6 +4,7 @@ export default {
   slug: 'how-to-design-an-icon',
   category: 'basics',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-how-to-design-an-icon',
   stickers: [['pencil-ruler', 'blueprint'], ['layout-grid', 'duo'], ['pen-tool', 'gloss']],
   title: 'How to design an icon on a 24 px grid: keylines, strokes and Figma',
@@ -30,7 +31,8 @@ export default {
     { q: 'How do I set up icons in Figma now?', a: 'Make one component per icon on the 24 grid, then use an instance swap property wherever an icon sits inside another component, like a button, with preferred instances to keep the list short. Number variables can hold sizes and stroke weights, and colour variables can hold the stroke colour.' },
   ],
   sources: [
-    { title: 'Figma Learn: Create a reusable icon grid (checked November 2026)', url: 'https://help.figma.com/hc/en-us/articles/18770195788951-Create-a-reusable-icon-grid' },
+    { title: 'Figma Learn: Create a reusable icon grid (checked December 2026)', url: 'https://help.figma.com/hc/en-us/articles/18770195788951-Create-a-reusable-icon-grid' },
+    { title: 'Figma Learn: Create layout guides (the layout grid was renamed in May 2025, checked December 2026)', url: 'https://help.figma.com/hc/en-us/articles/360040450513-Create-layout-guides' },
     { title: 'Figma Learn: Explore component properties (checked November 2026)', url: 'https://help.figma.com/hc/en-us/articles/5579474826519-Explore-component-properties' },
     { title: 'Figma Learn: Apply variables to designs (checked November 2026)', url: 'https://help.figma.com/hc/en-us/articles/15343107263511-Apply-variables-to-designs' },
     { title: 'Figma Learn: Export formats and settings (checked November 2026)', url: 'https://help.figma.com/hc/en-us/articles/13402894554519-Export-formats-and-settings' },
@@ -72,7 +74,7 @@ ${h2('What corner radius should icons use?')}
 ${p('Match it across the set. Our rule: rectangles and containers get a radius of 2, small parts get 1 to 1.5. Mixing sharp and round corners is the fastest way to make a set look assembled from different places. Our post on making icons look ' + L.post('consistent-icons', 'consistent') + ' goes deeper.')}
 
 ${h2('How do I snap an icon to the pixel grid?')}
-${p('Put every end point and corner on a whole or half pixel (12, 12.5, 13). Figma’s icon grid tutorial sets the layout grid to 1 px and the small nudge to 0.5 for the same reason. Edges on pixel boundaries look crisp; edges at 12.37 look soft.')}
+${p('Put every end point and corner on a whole or half pixel (12, 12.5, 13). Figma’s icon grid tutorial sets the layout guide (Figma’s name since May 2025 for what used to be the layout grid) to 1 px and the small nudge to 0.5 for the same reason. Edges on pixel boundaries look crisp; edges at 12.37 look soft.')}
 ${doDont('<p>Snap points to 0.5, check the icon at its real size (16 and 24 px) on light and dark backgrounds, and compare it beside four or five finished icons.</p>', '<p>Judge an icon only at 800% zoom. Almost everything looks fine huge; small sizes are where blur and crowding show up.</p>')}
 
 ${h2('How do I make a whole set look like one family?')}
@@ -89,7 +91,7 @@ ${p(`Group icons into categories (we use ${N_CATEGORIES}, such as navigation, fi
 
 ${h2('How do I set up icon components in Figma today?')}
 ${steps([
-  ['Build the grid once', 'A 24 x 24 frame with a 1 px layout grid, the padding and the four keylines, saved as a component. Figma’s own tutorial walks through it.'],
+  ['Build the grid once', 'A 24 x 24 frame with a 1 px layout guide (called a layout grid before May 2025), the padding and the four keylines, saved as a component. Figma’s own tutorial walks through it.'],
   ['One component per icon', 'Each icon is a 24 x 24 component named like the code (<code>arrow-right</code>), with its strokes kept as centred, live strokes and its vector layer set to scale with the frame.'],
   ['Swap icons, don’t detach', 'In a button or menu item, make the icon an instance swap property and add preferred instances, so people pick from a short, relevant list. A boolean property can show or hide the icon.'],
   ['Put sizes and colours in variables', 'Figma’s number variables can be bound to width and height, corner radius and stroke weight; colour variables to strokes and fills. A 16, 20 and 24 px size scale and an icon colour then live in one place.'],

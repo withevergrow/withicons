@@ -4,12 +4,13 @@ export default {
   slug: 'svg-icons-in-react-and-nextjs',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-svg-icons-in-react-and-nextjs',
   stickers: [['code', 'duo'], ['component', 'gloss'], ['image', 'sticker']],
   title: 'How do I import SVG icons in React and Next.js? (2026 answer)',
   cardTitle: 'SVG icons in React and Next.js',
   h1: 'How to import SVG icons in <em>React and Next.js</em> today',
-  dek: 'The top answers still use Create React App’s ReactComponent import and webpack configs that Next.js 16 refuses to build. Here are the four ways that work in November 2026, and when to use each.',
+  dek: 'The top answers still use Create React App’s ReactComponent import and webpack configs that Next.js 16 refuses to build. Here are the four ways that work in December 2026, and when to use each.',
   description: 'Import SVG icons in React and Next.js in 2026: vite-plugin-svgr with ?react, SVGR under Turbopack in Next 16, plain img tags, and when an icon package is simpler.',
   keywords: ['import svg in react', 'svg icons react', 'next.js svg import', 'svgr turbopack', 'vite-plugin-svgr ?react', 'ReactComponent is not exported', 'next 16 svg', 'svg as react component'],
   about: ['React (software)', 'Next.js', 'Scalable Vector Graphics', 'Vite', 'SVGR', 'Turbopack'],
@@ -29,7 +30,7 @@ export default {
     { q: 'Should I use SVGR or an icon library?', a: 'Use SVGR for a handful of SVGs that are unique to your product, such as your logo or a custom illustration. For the everyday interface icons (search, settings, trash, arrows), an icon component package saves the loader setup, keeps every icon on the same grid and stroke, and gives you size, colour and title props.' },
   ],
   sources: [
-    { title: 'Next.js docs: turbopack config, webpack loaders and the @svgr/webpack example (checked November 2026)', url: 'https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack' },
+    { title: 'Next.js docs: turbopack config, webpack loaders and the @svgr/webpack example (checked December 2026)', url: 'https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack' },
     { title: 'Next.js docs: upgrading to version 16 (custom webpack config fails next build)', url: 'https://nextjs.org/docs/app/guides/upgrading/version-16' },
     { title: 'Next.js blog: Next.js 16 (21 October 2025)', url: 'https://nextjs.org/blog/next-16' },
     { title: 'Next.js docs: Image component (SVG and dangerouslyAllowSVG)', url: 'https://nextjs.org/docs/app/api-reference/components/image' },
@@ -41,7 +42,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">In React today there are four good ways to show an SVG icon. For your own one-off SVG files, use SVGR: in Vite that is <code>vite-plugin-svgr</code> with a <code>?react</code> import, and in Next.js 16 it is <code>@svgr/webpack</code> under the top-level <code>turbopack.rules</code> setting. For pictures you never restyle, a plain <code>&lt;img src&gt;</code> is simplest. For a full set of interface icons, an icon component package needs no setup at all.</span>`)}
-${p(`The reason this question keeps coming back is that the famous answers are from another era. They import <code>{ ReactComponent }</code>, a Create React App trick, or paste a <code>webpack()</code> rule that Next.js 16 now rejects. Below is what works in November 2026, checked against the official docs. If you are choosing a library rather than wiring up files, our ${L.post('best-react-icon-libraries', 'comparison of React icon libraries')} covers that, so we will not repeat it here.`)}
+${p(`The reason this question keeps coming back is that the famous answers are from another era. They import <code>{ ReactComponent }</code>, a Create React App trick, or paste a <code>webpack()</code> rule that Next.js 16 now rejects. Below is what works in December 2026, checked against the official docs. If you are choosing a library rather than wiring up files, our ${L.post('best-react-icon-libraries', 'comparison of React icon libraries')} covers that, so we will not repeat it here.`)}
 
 ${callout('note', `<ul><li><strong>14 February 2025:</strong> the React team deprecated Create React App for new apps. Answers that edit <code>react-scripts</code> or eject no longer apply.</li><li><strong>20 September 2023:</strong> vite-plugin-svgr 4.0 switched to a default export behind a query (<code>logo.svg?react</code>). The 2022 answers with <code>{ ReactComponent }</code> stopped working.</li><li><strong>Next.js 15.3:</strong> <code>experimental.turbo</code> became the top-level <code>turbopack</code> option.</li><li><strong>21 October 2025, Next.js 16:</strong> Turbopack became the default for <code>next dev</code> and <code>next build</code>, and a custom <code>webpack</code> config now makes the build fail on purpose.</li></ul>`, 'What changed since the old answers')}
 
@@ -53,7 +54,7 @@ ${table(['', 'SVGR import', 'Pasted JSX', '&lt;img src&gt;', 'Icon package'], [
   ['Adds JavaScript per icon', meh('Yes, a small component'), meh('Yes'), yes('No'), meh('Only the icons you import')],
   ['Works in Server Components', yes(), yes(), yes(), meh('Depends on the package')],
   ['Best for', 'Your logo, a few custom SVGs', 'One or two icons', 'Illustrations, fixed colours', 'Every interface icon'],
-], 'Four ways to put an SVG icon in a React app (checked November 2026)')}
+], 'Four ways to put an SVG icon in a React app (checked December 2026)')}
 ${art('m-svg-icons-in-react-and-nextjs-four-ways', 'Which way to load an SVG in React: a quick decision map.', { brief: 'A simple decision flowchart on a soft blueprint-grid background. Start box: "I have an SVG icon". Question 1: "Part of a full icon set?" yes leads to a card "Icon component package" with the with icons line-style search, settings and bell icons. No leads to Question 2: "Must it change colour with CSS?" yes leads to "SVGR (?react in Vite, turbopack.rules in Next 16)", no leads to "<img src> or next/image". Small side note card: "Many icons, no JS? Sprite + <use>". Use rounded boxes, short labels, no third-party logos.' })}
 
 ${h2('Why doesn’t import { ReactComponent } from "./logo.svg" work anymore?')}

@@ -1,53 +1,46 @@
-// forge/hand/soft3d/chef-hat.mjs — a crisp white chef's toque: three soft puffs (the top one behind) above a pleated
-// crown, on a solid cool-grey band with a thin red piping, all with real depth to the lower right. The generated hat
-// was a silver blob with a muddy grey band; here the crown is bright white shaped only by light and the puffs' creases,
-// and the band is a distinct firm base, so the scalloped silhouette reads at 16px.
-// Same studio recipe as the generated soft3d objects: contact shadow, walls in shade, face light, lit rim upper left.
+// forge/hand/soft3d/chef-hat.mjs — a chef's toque as three clearly separate round puffs (the top one behind) over a pleated
+// crown, each white puff with its own soft grey shadow side and a crisp contact rim, on a firm slate band with red piping.
+// Replaces a pale low-contrast blob: the grey shading and rims give the scallops a silhouette on white, the band anchors it.
 // Roles (as the chef-hat palettes): crown c1, band c2, piping c3. Motion: crown wm-k (the toque rises), band wm-a.
 const N = 'chef-hat'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#F5F7FA'), c2: v('c2', '#B9C3D0'), c3: v('c3', '#E5483F'), shine: v('shine', '#FFFFFF'), shadow: v('shadow', '#1D2130') }
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+const WHITE = v('c1', '#F7F8FA'), BANDC = v('c2', '#6F7F98'), PIPE = v('c3', '#E5483F')
 const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
 const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
+const S = (d, c, w, o, cls) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const F = (d, c, o, cls) => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}) }, cls)
 const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const mv = (d, dx, dy) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx, dy, n = 4) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-
-// crown: a pleated body under three puffs (all counter-clockwise so they union)
-const NECK = 'M7 10.5L7 17L17 17L17 10.5Z'
-const TOP = ell(12, 7.2, 4.3, 4.1)
-const LEFT = ell(7.6, 10.6, 3.6, 3.5)
-const RIGHT = ell(16.4, 10.6, 3.6, 3.5)
-const CROWN = NECK + TOP + LEFT + RIGHT
-const BAND = 'M6.4 17.7A1.4 1.4 0 0 1 7.8 16.3L16.2 16.3A1.4 1.4 0 0 1 17.6 17.7L17.6 19.2A1.4 1.4 0 0 1 16.2 20.6L7.8 20.6A1.4 1.4 0 0 1 6.4 19.2Z'
+const dot = (x, y, r) => ell(x, y, r, r)
+const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z`
+// a raised round puff: shaded wall down-right, white face with a grey shadow side, contact rim
+const puff = (x, y, r) => {
+  const W = [1, 2, 3].map(i => dot(x + 0.22 * i, y + 0.2 * i, r)).join('')
+  return [F(W, WHITE, 1, 'wm-k'), F(W, SH, 0.3, 'wm-k'), F(dot(x, y, r), WHITE, 1, 'wm-k'), F(dot(x, y, r), url(1), 1, 'wm-k'), S(dot(x, y, r), SH, 0.5, 0.45, 'wm-k')]
+}
 
 export default function render() {
   const n = [['defs', {}, [
-    ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, C.shine, 0.34), stop(0.42, C.shine, 0), stop(0.62, C.shadow, 0), stop(1, C.shadow, 0.2)]],
-    ['radialGradient', { id: id(1), cx: 0.36, cy: 0.3, r: 0.78 }, [stop(0, C.shine, 0.7), stop(0.5, C.shine, 0), stop(0.8, C.shadow, 0.05), stop(1, C.shadow, 0.22)]],
+    ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.4), stop(0.42, SN, 0), stop(0.62, SH, 0.02), stop(1, SH, 0.28)]],
+    // the puff: lit upper left, a real grey shadow side to the lower right
+    ['radialGradient', { id: id(1), cx: 0.34, cy: 0.28, r: 0.85 }, [stop(0, SN, 0.9), stop(0.42, SN, 0), stop(0.72, SH, 0.12), stop(1, SH, 0.36)]],
   ]]]
-  // contact shadow
-  n.push(P(ell(12.6, 21.2, 8.6, 1.4), { fill: C.shadow, 'fill-opacity': 0.06 }, 'wm-shadow'))
-  n.push(P(ell(12.6, 21.2, 6.9, 1.1), { fill: C.shadow, 'fill-opacity': 0.08 }, 'wm-shadow'))
-  n.push(P(ell(12.6, 21.2, 5, 0.8), { fill: C.shadow, 'fill-opacity': 0.11 }, 'wm-shadow'))
-  // crown wall
-  const W = wall(CROWN, 0.8, 0.65)
-  n.push(P(W, { fill: C.c1 }, 'wm-k'), P(W, { fill: C.shadow, 'fill-opacity': 0.24 }, 'wm-k'))
-  // pleated body, the back puff, then the two front puffs (each its own soft round light, so the creases show)
-  n.push(P(NECK, { fill: C.c1 }, 'wm-k'), P(NECK, { fill: url(0) }, 'wm-k'))
-  for (const d of [TOP, LEFT, RIGHT]) n.push(P(d, { fill: C.c1 }, 'wm-k'), P(d, { fill: url(1) }, 'wm-k'))
-  // creases where the puffs meet, the pleats down the body
-  n.push(P('M10 13.9C9.85 14.8 9.85 15.6 10 16.3M14 13.9C14.15 14.8 14.15 15.6 14 16.3', { fill: 'none', stroke: C.shadow, 'stroke-width': 0.9, 'stroke-opacity': 0.1, 'stroke-linecap': 'round' }, 'wm-k'))
-  // speculars on the puffs
-  n.push(P('M9.6 5.6C10.3 4.4 11.5 3.8 12.7 3.8M5 9.6C5.4 8.4 6.3 7.6 7.4 7.4', { fill: 'none', stroke: C.shine, 'stroke-width': 0.7, 'stroke-opacity': 0.9, 'stroke-linecap': 'round' }, 'wm-shine'))
+  for (const [k, o] of [[1, 0.06], [0.78, 0.08], [0.56, 0.11]]) n.push(F(ell(12.4, 21.6, 8.6 * k, 1.3 * k), SH, o, 'wm-shadow'))
+  // pleated crown body: wall, face (shade to the right), rim, pleats
+  const NECK = 'M6.9 11H17.1L16.6 16.8H7.4Z'
+  const NW = [1, 2, 3].map(i => `M${f(6.9 + 0.22 * i)} ${f(11 + 0.2 * i)}H${f(17.1 + 0.22 * i)}L${f(16.6 + 0.22 * i)} ${f(16.8 + 0.2 * i)}H${f(7.4 + 0.22 * i)}Z`).join('')
+  n.push(F(NW, WHITE, 1, 'wm-k'), F(NW, SH, 0.3, 'wm-k'), F(NECK, WHITE, 1, 'wm-k'), F(NECK, url(0), 1, 'wm-k'), S(NECK, SH, 0.5, 0.45, 'wm-k'))
+  n.push(S('M9.8 13.2V16.3M12 13.2V16.3M14.2 13.2V16.3', SH, 0.55, 0.28, 'wm-k'))
+  // the back puff, then the two front puffs, each its own round light so the scallops stay separate
+  n.push(...puff(12, 7.3, 4), ...puff(7.3, 10.2, 3.3), ...puff(16.7, 10.2, 3.3))
+  n.push(S('M9.4 5.6C10 4.6 11 4 12.1 3.95M4.9 9.2C5.3 8.2 6.1 7.5 7.1 7.35M14.6 8.6C15 7.9 15.6 7.5 16.4 7.4', SN, 0.7, 0.95, 'wm-shine'))
   // the band: wall, face, piping, lit top edge
-  const BW = wall(BAND, 0.8, 0.65)
-  n.push(P(BW, { fill: C.c2 }, 'wm-a'), P(BW, { fill: C.shadow, 'fill-opacity': 0.32 }, 'wm-a'))
-  n.push(P(BAND, { fill: C.c2 }, 'wm-a'), P(BAND, { fill: url(0) }, 'wm-a'))
-  n.push(P('M6.4 18.45L17.6 18.45', { fill: 'none', stroke: C.c3, 'stroke-width': 0.85 }, 'wm-a'))
-  n.push(P('M7.6 16.85L16.4 16.85', { fill: 'none', stroke: C.shine, 'stroke-width': 0.5, 'stroke-opacity': 0.6, 'stroke-linecap': 'round' }, 'wm-shine'))
+  const B = rr(6, 16.3, 12.4, 4, 1.4)
+  const BW = [1, 2, 3, 4].map(i => rr(6 + 0.12 * i, 16.3 + 0.22 * i, 12.4, 4, 1.4)).join('')
+  n.push(F(BW, BANDC, 1, 'wm-a'), F(BW, SH, 0.35, 'wm-a'), F(B, BANDC, 1, 'wm-a'), F(B, url(0), 1, 'wm-a'), S(B, SH, 0.5, 0.4, 'wm-a'))
+  n.push(P('M6.1 18.35H18.3', { fill: 'none', stroke: PIPE, 'stroke-width': 0.9 }, 'wm-a'))
+  n.push(S('M7.3 16.95H17.1', SN, 0.5, 0.6, 'wm-shine'))
   return n
 }

@@ -1,21 +1,36 @@
-// forge/hand/soft3d/hand-helping.mjs: a soft3d helping hand: an open hand held palm-up from a sleeve cuff, three separated fingers reaching right and the thumb raised, offering a glossy red heart that floats above the palm; replaces the flat teal wedge. Roles: skin c1, creases c4, cuff c2, heart accent.
+// forge/hand/soft3d/hand-helping.mjs: the open skin-tone hand, palm up, reaching up out of a blue sleeve cuff to offer help.
 import { parsePath, setD } from '../../kernel/geom.mjs'
-import { unionSets, differenceSets, setOf, roundStrokeSet } from '../../kernel/bool.mjs'
+import { unionSets, intersectSets, setOf } from '../../kernel/bool.mjs'
+const N = 'hand-helping'
 const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const url = n => `url(#${id(n)})`
 const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
 const F = (d, c, o = 1, cls = 'wm-k') => P(d, o < 1 ? { fill: c, 'fill-opacity': o } : { fill: c }, cls)
-const S = (d, c, w, o = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const S = (d, c, w, o = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const rr = (x, y, w, h, r) => { r = Math.min(r, w / 2, h / 2); return `M${f(x + r)} ${f(y)}H${f(x + w - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w)} ${f(y + r)}V${f(y + h - r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + w - r)} ${f(y + h)}H${f(x + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x)} ${f(y + h - r)}V${f(y + r)}A${f(r)} ${f(r)} 0 0 1 ${f(x + r)} ${f(y)}Z` }
-// region sets: union of closed paths / round tubes along a centreline
-const toSet = s => typeof s === 'string' ? setOf(parsePath(s).map(p => p.pts)) : s
-const U = (...ss) => setD(unionSets(ss.map(toSet)), 0.05)
-const MINUS = (a, ...b) => setD(differenceSets(unionSets([toSet(a)]), unionSets(b.map(toSet))), 0.05)
-const tubeSet = (d, w) => roundStrokeSet(parsePath(d)[0].pts, w)
+const toSet = s => typeof s === 'string' ? setOf(parsePath(s, 0.08).map(p => p.pts)) : s
+const U = (...ss) => setD(unionSets(ss.map(toSet)), 0.012)
+const INT = (a, b) => setD(intersectSets(toSet(a), toSet(b)), 0.012)
+// a tapered limb: round joints [x, y, r] joined by their common tangents
+const limb = (...js) => {
+  const hull = ([ax, ay, ar], [bx, by, br]) => {
+    const L = Math.hypot(bx - ax, by - ay), t = Math.atan2(by - ay, bx - ax), k = Math.acos((ar - br) / L), pts = [], n = 40
+    for (let i = 0; i <= n; i++) { const a = t + k + (2 * Math.PI - 2 * k) * i / n; pts.push([ax + ar * Math.cos(a), ay + ar * Math.sin(a)]) }
+    for (let i = 0; i <= n; i++) { const a = t - k + 2 * k * i / n; pts.push([bx + br * Math.cos(a), by + br * Math.sin(a)]) }
+    return setOf([pts])
+  }
+  return unionSets(js.slice(1).map((j, i) => hull(js[i], j)))
+}
+// a polygon with every corner rounded (radius r, or one per corner)
+const rpoly = (pts, r) => 'M' + pts.map(([x, y], i) => {
+  const n = pts.length, [px, py] = pts[(i + n - 1) % n], [nx, ny] = pts[(i + 1) % n], a = Math.hypot(px - x, py - y), b = Math.hypot(nx - x, ny - y), k = Array.isArray(r) ? r[i] : r
+  return `${f(x + (px - x) * k / a)} ${f(y + (py - y) * k / a)}Q${f(x)} ${f(y)} ${f(x + (nx - x) * k / b)} ${f(y + (ny - y) * k / b)}`
+}).join('L') + 'Z'
 // move absolute path data
 const mv = (d, dx, dy) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g, (m, c, a) => {
   const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
@@ -23,38 +38,35 @@ const mv = (d, dx, dy) => d.replace(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g, (m, c, a)
 })
 // 0 the soft dome light (upper left), 1 the diagonal face light
 const GRADS = () => ['defs', {}, [
-  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.95 }, [stop(0, SN, 0.58), stop(0.4, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.28)]],
   ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.36), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
 ]]
+// keep only the gradients the drawing uses
 const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
 const ground = (cx, cy, rx, ry = 1) => [[1, 0.06], [0.78, 0.08], [0.56, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, ry * k), SH, o, 'wm-shadow'))
-// a soft solid: its thickness (a shaded copy dropped to the lower right), the face, the light, a thin contact rim
-const solid = (d, c, { dx = 0.3, dy = 0.6, g = 0, cls = 'wm-k', rim = 0.28, dark = 0.34 } = {}) => [
+// a soft solid: its thickness (a shaded copy dropped below), the face, the light, a thin contact rim
+const solid = (d, c, { dx = 0, dy = 0.75, g = 0, cls = 'wm-k', rim = 0.28, dark = 0.34 } = {}) => [
   ...(dx || dy ? [F(mv(d, dx, dy), c, 1, cls), F(mv(d, dx, dy), SH, dark, cls)] : []),
   F(d, c, 1, cls), F(d, url(g), 1, cls),
   ...(rim ? [S(d, SH, 0.4, rim, cls)] : []),
 ]
-// a round tube: contact shade, body, dark lower core, lit ridge
-const tube = (d, c, w, cls = 'wm-k', shine = 0.6) => [S(mv(d, 0.25, 0.4), SH, w + 0.2, 0.2, cls), S(d, c, w, 1, cls), S(mv(d, 0.18, 0.28), SH, w * 0.42, 0.22, cls), S(mv(d, -0.16, -0.26), SN, w * 0.26, shine, 'wm-shine')]
-const N = 'hand-helping'
-const SKIN = v('c1', '#F2C29B'), DEEP = v('c4', '#C97B5A'), CUFF = v('c2', '#E39C77'), HEART = v('accent', '#EE5A6C')
+// an open palm-up hand reaching right out of a sleeve cuff, turned by deg about (12, 16) and moved by (dx, dy)
+const PALM = (deg, dx, dy, skin, deep, cuff) => {
+  const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), T = (x, y, ...r) => [12 + (x - 12) * c - (y - 16) * s + dx, 16 + (x - 12) * s + (y - 16) * c + dy, ...r]
+  const t = d => d.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => T(+x, +y).map(f).join(' '))
+  const FI = [[[11.4, 15.2, 1.7], [16.6, 14.3, 1.35], [20.9, 13.1, 1.1]], [[11.6, 16.9, 1.6], [17, 16.3, 1.35], [21.4, 15.4, 1.1]], [[11.4, 18.2, 1.6], [16.4, 18.2, 1.3], [20.3, 17.6, 1.05]]]
+  const HAND = U(limb(T(6.4, 16.3, 2.9), T(11, 16.7, 3.1)), ...FI.map(l => limb(...l.map(j => T(...j)))))
+  const TH = U(limb(T(7.4, 15.4, 1.9), T(10.6, 13.3, 1.5), T(14.3, 12.6, 1.15)))
+  return [
+    ...solid(HAND, skin, { dy: 0.7 }),
+    S(t('M14 15.9C16.6 15.7 18.8 15 20.8 14.4M14 17.6C16.4 17.5 18.6 17.1 20.6 16.5'), deep, 0.5, 0.8),
+    F(INT(mv(TH, 0.2, 0.9), HAND), SH, 0.16),
+    ...solid(TH, skin, { dy: 0.4 }),
+    S(t('M9.4 12.9C10.8 12.3 12.4 12 14 11.9'), SN, 0.55, 0.65, 'wm-shine'), S(t('M16.4 13.6C17.8 13.3 19.2 12.9 20.5 12.5'), SN, 0.5, 0.6, 'wm-shine'),
+    ...solid(rpoly([T(1.9, 12.2), T(5.9, 12.2), T(5.9, 20.4), T(1.9, 20.4)], 1.3), cuff, { g: 1 }),
+    S(t('M3 13.8L3 18.6'), SN, 0.55, 0.55, 'wm-shine'),
+  ]
+}
 export default function render() {
-  const n = [GRADS(), ...ground(12, 21.9, 9.6, 0.8)]
-  // heart above the palm
-  const H = 'M13.6 10.2C11.2 8.6 9.4 7.2 9.4 5.2C9.4 3.8 10.4 2.8 11.6 2.8C12.5 2.8 13.2 3.3 13.6 4C14 3.3 14.7 2.8 15.6 2.8C16.8 2.8 17.8 3.8 17.8 5.2C17.8 7.2 16 8.6 13.6 10.2Z'
-  n.push(...solid(H, HEART, { dx: 0.25, dy: 0.5, cls: 'wm-a' }))
-  n.push(S('M10.6 4.6Q10.9 3.8 11.7 3.7', SN, 0.6, 0.8, 'wm-shine'))
-  // the hand: palm, three fingers, raised thumb
-  const HAND = U(rr(4.2, 13, 9.6, 6.8, 2.8),
-    tubeSet('M12 14.2L20.6 13.8', 2.2), tubeSet('M12 16.4L21.2 16.3', 2.2), tubeSet('M11.6 18.5L19.8 18.6', 2),
-    tubeSet('M7.4 14.6C8.6 13.6 9.4 12.4 9.6 10.8', 2.4))
-  n.push(...solid(HAND, SKIN, { dy: 0.65 }))
-  // finger gaps and palm crease
-  n.push(S('M14.2 15.3L21.4 15.15M13.8 17.45L20.6 17.45', DEEP, 0.5, 0.85))
-  n.push(S('M8.8 13.6C9.8 14.6 11 15 12.4 15', DEEP, 0.4, 0.5))
-  n.push(S('M13 13.4L19.6 13.1M8.9 11.2L8.4 12.8', SN, 0.5, 0.7, 'wm-shine'))
-  // cuff
-  n.push(...solid(rr(1.6, 12.4, 3.8, 8.2, 1.3), CUFF, { g: 1 }))
-  n.push(S('M3.5 13.6V19.4', SN, 0.5, 0.4, 'wm-shine'))
-  return done(n)
+  return done([GRADS(), ...ground(12, 22, 8, 0.9), ...PALM(-20, 0, -3.4, v('c1', '#F2C29B'), v('c4', '#C98563'), v('accent', '#3D7EE0'))])
 }

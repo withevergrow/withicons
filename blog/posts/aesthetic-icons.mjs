@@ -7,6 +7,7 @@ export default {
   slug: 'aesthetic-icons',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-aesthetic-icons',
   stickers: [['heart', 'coquette'], ['cloud', 'pastel'], ['cat', 'kawaii']],
   title: 'Aesthetic icons: free pastel, coquette and kawaii icon sets',
@@ -29,7 +30,7 @@ export default {
     { q: 'How do I change app icons on my iPhone?', a: 'Open the Shortcuts app, make a new shortcut with the Open App action and choose the app. Then open the shortcut’s Details, tap Add to Home Screen, tap the icon and pick your image with Choose Photo or Choose File, and tap Add. You can remove the original icon from the Home Screen; the app stays in the App Library.' },
     { q: 'Does a custom Shortcuts icon open the Shortcuts app first?', a: 'Not since iOS 14.3, according to reports when that update shipped: the icon opens the app directly, but a small Shortcuts banner appears at the top of the screen. Older iOS versions opened the Shortcuts app first. Behaviour can change between iOS versions, so test one icon before redoing your whole screen.' },
     { q: 'What size should a Notion page icon be?', a: 'Notion’s help centre says uploaded page and callout icons should ideally be 280 x 280 pixels. A square transparent PNG at 256 or 512 px works well. Notion cannot recolour images, so download the colour you want.' },
-    { q: 'Can I change app icons on Android?', a: 'It depends on your phone. Google’s Pixel help pages cover icon size and layout, but not custom images for apps. The usual route is a launcher app from Google Play that supports custom icons; set it as your default home app in Settings, then touch and hold an app to edit its icon.' },
+    { q: 'Can I change app icons on Android?', a: 'It depends on your phone. Pixels can restyle all icons (style, shape and themed colours) but not set your own picture per app, and Samsung’s Good Lock Theme Park can. The usual route for your own PNGs is a launcher app from Google Play that supports custom icons; set it as your default home app in Settings, then touch and hold an app to edit its icon.' },
     { q: 'Are coquette and kawaii icons free for commercial use?', a: 'Yes, with icons is MIT licensed, so you can use the icons in client work, shop listings, printables and apps with no credit. Anyone can use the same icons, so recolour them with a palette if you want yours to feel unique.' },
   ],
   sources: [
@@ -122,7 +123,7 @@ ${callout('note', 'Since iOS 14.3, reviewers reported that a custom icon opens t
 ${figure('phone0', 'A themed home screen only takes a few icons in one style. Start with the apps you open most.')}
 
 ${h2('How do I change app icons on Android?')}
-${p('Android varies by phone maker. Google’s Pixel help pages cover icon size and Home screen layout, but not choosing your own picture for an app. The usual route is a launcher, an app that replaces your home screen:')}
+${p('Android varies by phone maker. Pixels can restyle every icon at once (style, shape, themed colours, and AI-made icon styles), and Samsung’s Good Lock Theme Park can set a picture per app, but a Pixel has no way to choose your own picture for one app. The usual route for that is a launcher, an app that replaces your home screen. Our '+L.post('change-app-icons-android', 'Android guide')+' has the full steps:')}
 ${steps([
   ['Install a launcher', 'Pick a launcher from Google Play that supports custom icons. Read its reviews before you install it.'],
   ['Make it your home app', 'Open Settings, then Apps, then Default apps, and choose the launcher as your home app. Menu names differ a little between phones.'],

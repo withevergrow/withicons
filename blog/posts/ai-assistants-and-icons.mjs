@@ -4,6 +4,7 @@ export default {
   slug: 'ai-assistants-and-icons',
   category: 'ai',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-ai-assistants-and-icons',
   stickers: [['bot', 'duo'], ['sparkles', 'gloss'], ['search', 'sketch']],
   title: 'How to get great icons from ChatGPT, Claude and other AI assistants',
@@ -54,15 +55,15 @@ ${quote('An assistant that searches first never has to guess.')}
 
 ${h2('What is MCP, in one sentence?')}
 ${p('<strong>MCP (Model Context Protocol) is an open standard that lets AI apps plug into outside tools and data, a bit like a USB-C port for AI.</strong> Anthropic released it as open source in November 2024, and today many AI apps and coding tools support it.')}
-${p('For icons, this means your assistant can call a search tool and get back real names, real code and real links, instead of writing from memory. The with icons MCP server offers these tools:')}
+${p('For icons, this means your assistant can call a search tool and get back real names, real code and real links, instead of writing from memory. The with icons MCP server has 11 tools. These five do most of the work:')}
 ${table(['Tool', 'What it does', 'Example'], [
   ['<code>search_icons</code>', 'Finds icons by meaning, typo-tolerant', '“throw away” finds trash'],
   ['<code>get_icon</code>', 'Returns one icon as paste-ready code in any style', 'trash, solid style, as SVG or React'],
   ['<code>resolve_icon</code>', 'Checks a guessed name', '“bin” resolves to trash'],
   ['<code>list_styles</code>', 'Lists every style and when to use each', 'line for buttons, gloss or glass for hero sections'],
   ['<code>list_categories</code>', 'Lists categories and the icons in each', 'every icon in “weather”'],
-], 'The with icons MCP tools')}
-${stats([[`${N_ICONS}`, 'real icon names'], [`${N_STYLES}`, 'styles per icon'], ['5', 'MCP tools'], ['$0', 'no account or API key']])}
+], 'The main with icons MCP tools')}
+${stats([[`${N_ICONS}`, 'real icon names'], [`${N_STYLES}`, 'styles per icon'], ['11', 'MCP tools'], ['$0', 'no account or API key']])}
 
 ${h2('What is llms.txt?')}
 ${p('llms.txt is a plain text file that a website puts at a fixed address so AI models can read a clean summary of it, without menus, ads and page code getting in the way. It was proposed by Jeremy Howard in September 2024.')}

@@ -4,6 +4,7 @@ export default {
   slug: 'with-icons-vs-flaticon',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-flaticon',
   stickers: [['image', 'solid'], ['tag', 'duo'], ['gift', 'gloss']],
   title: 'with icons vs Flaticon: free icons with or without the credit line',
@@ -52,7 +53,7 @@ ${table(['', 'with icons', 'Flaticon (free plan)'], [
   ['Who draws them', 'One team, one design system', 'Thousands of contributing artists'],
   ['Copy straight into slides', yes('Copy image button'), meh('Download, then insert')],
   ['Coloured illustrations and stickers', meh('Icons only, but in colourful styles like sticker, kawaii and retro'), yes('Yes, a huge range')],
-], 'with icons and Flaticon, side by side (checked October 2026)')}
+], 'with icons and Flaticon, side by side (checked December 2026)')}
 
 ${h2('What is Flaticon?')}
 ${p('Flaticon is an icon <strong>marketplace</strong>: a giant online shop window where many different artists publish icons, and you browse, search and download. It is run by Freepik Company, the Spanish company behind the Freepik stock site (which rebranded as Magnific in April 2026). Flaticon’s pricing page lists more than 18 million icons and stickers.')}
@@ -93,7 +94,7 @@ ${ul([
   'Unlimited downloads and collections, the online editor without limits, and no ads.',
 ])}
 ${p('If you design for a living and need lots of varied illustrations, that is fair value. If you mainly need everyday icons like home, mail, calendar, chart and rocket, you can get those free with no credit from a set like with icons.')}
-${callout('note', 'Prices change, and they vary by country. We checked Flaticon’s pricing page in October 2026. Look there for today’s price in your currency.')}
+${callout('note', 'Prices change, and they vary by country. We checked Flaticon’s pricing page in December 2026. Look there for today’s price in your currency.')}
 
 ${h2('What can’t you do with Flaticon icons?')}
 ${p('Even with Premium, Flaticon’s licence keeps a few limits. You can use icons in commercial projects and you can edit them, but you may not resell, sublicense or redistribute the icon files themselves (for example, packaging them up as your own icon pack). Flaticon’s help pages also say you cannot register an image that includes its resources, which matters if you were thinking of building a logo from an icon. Always read the current terms for your use.')}

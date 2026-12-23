@@ -798,53 +798,53 @@ ${LOADER_BAND()}<section class="section lv-how">
     let ok = true
     try { await import('@resvg/resvg-js') } catch { ok = false; console.warn('  site-dynamic: @resvg/resvg-js not available, OG images skipped') }
     if (ok) {
-      const FONT_DIRS = ['C:/Windows/Fonts', '/usr/share/fonts', '/usr/share/fonts/truetype/dejavu', '/System/Library/Fonts', '/Library/Fonts']
-      const want = ['seguibl.ttf', 'segoeuib.ttf', 'segoeui.ttf', 'consola.ttf', 'consolab.ttf', 'DejaVuSans.ttf', 'DejaVuSans-Bold.ttf', 'DejaVuSansMono.ttf']
-      const fontFiles = FONT_DIRS.flatMap(d => want.map(f => path.join(d, f))).filter(f => fs.existsSync(f))
-      const font = fontFiles.length >= 2 ? { fontFiles, loadSystemFonts: false, defaultFontFamily: 'Segoe UI' } : { loadSystemFonts: true, defaultFontFamily: 'DejaVu Sans' }
-      const SANS = "'Segoe UI', 'DejaVu Sans', Arial, sans-serif", MONO = "Consolas, 'DejaVu Sans Mono', monospace"
-      const PAPER = '#FBF8F3', INK = '#111318', MUTED = '#5F6573', SUN = '#FFD23F', GOLD = '#B8965A'
+      const { makeKit, wordmarkFrom, font, fontKey, INK, MUTED, MONO, LINE } = await import('./og-kit.mjs')
+      const { layout, PANEL } = await import('./og-cards.mjs')
+      const kit = await makeKit(), { svgOpen, column, foot } = layout(kit, wordmarkFrom(SITE))
       const flat = (s, c) => { // resolve var(--x, fallback) recursively, then currentColor
         let out = s, prev
         do { prev = out; out = out.replace(/var\(\s*--[\w-]+\s*,\s*([^()]*?)\s*\)/g, '$1') } while (out !== prev)
         return out.replace(/currentColor/g, c)
       }
       const nested = (inner, s, x, y, size, c = INK) => `<svg x="${x}" y="${y}" width="${size}" height="${size}" viewBox="0 0 24 24" overflow="visible"><g${attrs(Object.fromEntries(Object.entries(STYLE[s].root || {}).map(([k, v]) => [k, typeof v === 'string' ? flat(v, c) : v])))}>${flat(inner, c)}</g></svg>`
-      const xe = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
-      const foot = `<text x="64" y="596" font-family="${MONO}" font-size="20" letter-spacing="1" fill="${MUTED}">withicons.com · live icons · free · MIT · powered by <tspan fill="${GOLD}" font-weight="700">Evergrow</tspan></text>`
-      const head = `<rect width="1200" height="630" fill="${PAPER}"/><text x="64" y="84" font-family="${SANS}" font-weight="900" font-size="34" fill="${INK}"><tspan fill="#2F5BFF" font-style="italic">with</tspan>icons</text>`
+      // six tiles (3 x 2) in the artwork panel; every caption is measured and clipped to its tile
+      const GAP = 16, TW = (PANEL.w - 2 * GAP) / 3, TH = (PANEL.h - GAP) / 2, IC = TW * 0.68
+      // "65% · 104 · fahrenheit" -> as many whole parts as fit; an empty value ("") says nothing
+      const fitParts = (say, max, o) => { const p = say.split(' · ').filter(x => x !== '""' && x !== '“”'); while (p.length > 1 && kit.measure(p.join(' · '), o) > max) p.pop(); return p.join(' · ') }
+      // "Set day of the month, day of the week, and …" -> as many whole settings as fit the text column
+      const setLine = i => {
+        const names = Object.values(i.params).slice(0, 3).map(p => short(p.label).toLowerCase().split(/\s*[,(]/)[0].trim())
+        for (let n = names.length; n > 1; n--) if (kit.measure(`Set ${list(names.slice(0, n))}`, { size: 26, weight: 500 }) <= 500) return `Set ${list(names.slice(0, n))}`
+        return `Set ${names[0]}`
+      }
+      const tiles = items => items.slice(0, 6).map(([inner, s, say], k) => {
+        const x = PANEL.x + (k % 3) * (TW + GAP), y = PANEL.y + Math.floor(k / 3) * (TH + GAP), cx = x + TW / 2
+        const cap = { size: 16, weight: 700 }, lab = { size: 12, family: MONO, weight: 700, ls: 1.5 }
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${TW.toFixed(1)}" height="${TH.toFixed(1)}" rx="30" fill="#FFFFFF" stroke="${LINE}" stroke-width="1.5"/>` +
+          nested(inner, s, +(cx - IC / 2).toFixed(1), +(y + (say ? 28 : 44)).toFixed(1), +IC.toFixed(1)) +
+          (say ? kit.text(kit.clip(fitParts(say, TW - 24, cap), TW - 24, cap), { ...cap, x: cx, y: y + TH - 54, fill: INK, anchor: 'middle' }) : '') +
+          kit.text(kit.clip(STYLE[s].title.toUpperCase(), TW - 24, lab), { ...lab, x: cx, y: y + TH - 26, fill: MUTED, anchor: 'middle' })
+      }).join('')
       const TILE_STYLES = ['line', 'luxe', 'glass', 'bauhaus', 'skeuo', 'sticker'].filter(s => STYLE[s])
-      const cards = [['index', () => {
-        const pick = HERO.map(h => [h.n, h.s]).concat([['cart-count', 'retro'], ['tag-label', 'gloss'], ['digital-clock', 'pixel'], ['mail-count', 'duo'], ['file-type', 'luxe'], ['dice', 'solid']].filter(([n, s]) => BY[n] && STYLE[s]))
-        const grid = pick.slice(0, 12).map(([n, s], k) => { const x = 700 + (k % 4) * 114, y = 76 + Math.floor(k / 4) * 150; const h = HERO.find(z => z.n === n && z.s === s); return `<rect x="${x}" y="${y}" width="100" height="136" rx="26" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="2"/>${nested(h ? heroInner(h) : defaultInner(n, s), s, x + 14, y + 18, 72)}<text x="${x + 50}" y="${y + 120}" text-anchor="middle" font-family="${MONO}" font-size="12" letter-spacing="1.5" fill="${MUTED}">${s.toUpperCase()}</text>` }).join('')
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${head}
-<text x="62" y="250" font-family="${SANS}" font-weight="900" font-size="78" letter-spacing="-2" fill="${INK}">Icons that show</text>
-<text x="62" y="338" font-family="${SANS}" font-weight="900" font-size="78" letter-spacing="-2" fill="${INK}">your numbers.</text>
-<rect x="62" y="360" width="470" height="14" rx="7" fill="${SUN}"/>
-<text x="64" y="430" font-family="${SANS}" font-size="28" fill="${MUTED}">${N} live icons · ${NS} styles · set the date, time,</text>
-<text x="64" y="468" font-family="${SANS}" font-size="28" fill="${MUTED}">count, level or text, then download</text>
-${grid}${foot}</svg>`
-      }]]
+      const cards = [['index', () => svgOpen() + column({ label: 'LIVE ICONS', title: 'Icons that show your numbers', max: 76, underline: true, sub: `${N} live icons · ${NS} styles`, chips: ['DATES', 'TIMES', 'COUNTS', 'TEXT'] }) +
+        tiles(HERO.map(h => [heroInner(h), h.s]).concat([['cart-count', 'retro'], ['tag-label', 'gloss'], ['digital-clock', 'pixel']].filter(([n, s]) => BY[n] && STYLE[s]).map(([n, s]) => [defaultInner(n, s), s]))) + foot() + '</svg>']]
       for (const i of ICONS) cards.push([i.name, () => {
-        const T = i.title, fs1 = Math.min(92, Math.floor(1072 / (T.length * 0.56)))
-        const tiles = TILE_STYLES.map((s, k) => { const x = 64 + k * 180, y = 300; const ex = k % Math.max(1, i.examples.length); return `<rect x="${x}" y="${y}" width="164" height="230" rx="34" fill="#FFFFFF" stroke="#E6DFD3" stroke-width="2"/>${nested(exInner(i.name, s, ex), s, x + 22, y + 22, 120)}<text x="${x + 82}" y="${y + 172}" text-anchor="middle" font-family="${SANS}" font-weight="700" font-size="17" fill="${INK}">${xe(sayParams(i, i.examples[ex] || {}).slice(0, 18))}</text><text x="${x + 82}" y="${y + 204}" text-anchor="middle" font-family="${MONO}" font-size="13" letter-spacing="2" fill="${MUTED}">${s.toUpperCase()}</text>` }).join('')
-        return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">${head}
-<text x="1136" y="84" text-anchor="end" font-family="${MONO}" font-size="20" letter-spacing="3" fill="${MUTED}">LIVE ICON · ${xe(G[groupOf[i.name]].title.toUpperCase())} · EDITABLE</text>
-<text x="62" y="210" font-family="${SANS}" font-weight="900" font-size="${fs1}" letter-spacing="-3" fill="${INK}">${xe(T)}</text>
-<text x="66" y="262" font-family="${SANS}" font-size="28" fill="${MUTED}">Set ${xe(list(Object.values(i.params).slice(0, 3).map(p => short(p.label).toLowerCase())))} · ${NS} styles</text>
-${tiles}${foot}</svg>`
+        const items = TILE_STYLES.slice(0, 6).map((s, k) => { const ex = k % Math.max(1, i.examples.length); return [exInner(i.name, s, ex), s, sayParams(i, i.examples[ex] || {})] })
+        return svgOpen() + column({ label: `LIVE ICON · ${G[groupOf[i.name]].title.toUpperCase()}`, title: i.title, sub: setLine(i), chips: [`${NS} STYLES`, 'EDITABLE', 'FREE'] }) +
+          tiles(items) + foot() + '</svg>'
       }])
       const CACHE_DIR = path.join(ROOT, 'node_modules', '.cache', 'withicons-live')
       fs.mkdirSync(CACHE_DIR, { recursive: true })
       const CF = path.join(CACHE_DIR, 'og.json'), cache = readJSON(CF) || {}
       const ogDir = path.join(liveDir, 'og')
       fs.mkdirSync(ogDir, { recursive: true })
-      const keep = new Set(), jobs = []
+      const keep = new Set(), jobs = [], clash = []
       for (const [key, make] of cards) {
-        const svg = make(), h = crypto.createHash('sha1').update('v1/' + svg + JSON.stringify(font.fontFiles || 'sys')).digest('hex'), f = path.join(ogDir, `${key}.png`)
+        const svg = make(), h = crypto.createHash('sha1').update('v2/' + svg + fontKey).digest('hex'), f = path.join(ogDir, `${key}.png`)
         keep.add(`${key}.png`)
-        if (cache[key] !== h || !fs.existsSync(f)) { jobs.push({ svg, file: f }); cache[key] = h }
+        if (cache[key] !== h || !fs.existsSync(f)) { jobs.push({ svg, file: f }); cache[key] = h; clash.push(...kit.overlaps(svg).map(x => `${key}: ${x}`)) }
       }
+      if (clash.length) throw new Error(`site-dynamic: overlaps on ${clash.length} Open Graph cards\n  ${clash.slice(0, 40).join('\n  ')}`)
       if (jobs.length) {
         const threads = Math.max(1, Math.min(6, (os.cpus()?.length || 2) - 1, Math.ceil(jobs.length / 6)))
         await Promise.all(Array.from({ length: threads }, (_, t) => jobs.filter((_, x) => x % threads === t)).map(sl => new Promise((res, rej) => {

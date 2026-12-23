@@ -26,11 +26,11 @@ export const demosHome = (text = 'the live demos') => `<a href="../demos/index.h
 /** PascalCase component name, as the React package exports it */
 export const pascal = n => n.split('-').map(s => s[0].toUpperCase() + s.slice(1)).join('')
 
-// the festive calendar for the 2026-27 season (checked October 2026)
+// the festive calendar: each festival's date in 2027 (checked December 2026)
 export const DATES = {
-  halloween: { day: 'Saturday 31 October 2026', short: '31 Oct 2026' },
-  diwali: { day: 'Sunday 8 November 2026', short: '8 Nov 2026' },
-  christmas: { day: 'Friday 25 December 2026', short: '25 Dec 2026' },
+  halloween: { day: 'Sunday 31 October 2027', short: '31 Oct 2027' },
+  diwali: { day: 'Friday 29 October 2027', short: '29 Oct 2027' },
+  christmas: { day: 'Saturday 25 December 2027', short: '25 Dec 2027' },
   lunar: { day: 'Saturday 6 February 2027', short: '6 Feb 2027' },
   valentine: { day: 'Sunday 14 February 2027', short: '14 Feb 2027' },
 }

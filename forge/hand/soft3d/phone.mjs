@@ -1,0 +1,32 @@
+// forge/hand/soft3d/phone.mjs: one smooth glossy handset with rounded ear and mouth ends, clean and uncut.
+const N = 'phone'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, 'fill-opacity': op }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+// pillow light from the upper left (0) and a soft diagonal tone (1)
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const GR = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => tone(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
+// a soft solid: its rounded wall to the lower right, the face, the light
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.65, n = 3) => {
+  const w = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+  return [P(w, { fill: c }, cls), tone(w, SH, 0.34, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
+}
+const C = v('c1', '#F0604A')
+// one smooth handset: thickness, face, ear and mouth pads, a long soft shine
+const phone = [...ground(11.2, 21.5, 8.36), ...solid('M7.35 16.25C4.04 12.93 2.02 9.18 2.23 5.64C2.38 3.77 3.39 2.76 4.97 2.47L6.34 2.25C7.72 2.04 8.87 2.9 9.01 4.35L9.3 6.65C9.45 7.95 8.87 8.53 8.58 9.39C8.22 10.62 9.09 11.92 10.38 13.22C11.68 14.51 12.98 15.38 14.21 15.02C15.07 14.73 15.65 14.15 16.95 14.3L19.25 14.59C20.7 14.73 21.56 15.88 21.35 17.26L21.13 18.63C20.84 20.21 19.83 21.22 17.96 21.37C14.42 21.58 10.67 19.56 7.35 16.25Z', C, 'wm-k', 0, 0.45, 0.95),
+  S('M4.11 4.2C3.03 6.73 3.96 9.83 5.98 12.71', SN, 0.97, 0.7, 'wm-shine')]
+export default () => [GR, ...phone]

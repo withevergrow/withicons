@@ -4,6 +4,7 @@ export default {
   slug: 'icons-in-presentations',
   category: 'guides',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-icons-in-presentations',
   stickers: [['chart-bar', 'gloss'], ['lightbulb', 'duo'], ['target', 'sketch']],
   title: 'How to use icons in PowerPoint, Google Slides and Keynote',
@@ -54,7 +55,7 @@ ${table(['', 'Best file', 'Can you recolour it in the app?', 'Notes'], [
   ['Google Slides', meh('PNG, 512 px'), meh('Tints only (Recolor)'), 'SVG files are not accepted'],
   ['Keynote 13.1 and newer', yes('SVG'), meh('Partly, after Break Apart'), 'Older versions: 1024 px PNG'],
   ['Canva', yes('SVG'), yes('Yes, from the toolbar'), 'PNG works too, but cannot be recoloured'],
-], 'The best icon file for each presentation app (checked October 2026)')}
+], 'The best icon file for each presentation app (checked December 2026)')}
 ${callout('tip', 'Whatever app you use, choosing the colour <em>before</em> you download is the cleanest trick. On with icons you can set any colour, including your brand hex code, and every PNG and SVG comes out in that colour.')}
 
 ${h2('How do you add icons to PowerPoint?')}

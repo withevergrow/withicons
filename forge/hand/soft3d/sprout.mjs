@@ -1,43 +1,46 @@
-// forge/hand/soft3d/sprout.mjs — two clear symmetric leaves on a short stem over a flat soil bar, front-on like the line design,
-// replacing the generated overlapping tilted leaves on a soil patch.
+// forge/hand/soft3d/sprout.mjs — a seedling: two plump green leaves with pale midribs on a short stem, rising from a mound of brown soil.
 const N = 'sprout'
+const f = n => { const r = Math.round(n * 100) / 100; return Object.is(r, -0) ? 0 : r }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const LEAF = v('c1', '#34A853'), VEIN = v('c2', '#9BE08A'), SOIL = v('c3', '#8A5838')
 const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`
-const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, extra, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
-
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const F = (d, fill, op = 1, cls = 'wm-k') => ['path', { d, fill, ...(op < 1 ? { 'fill-opacity': op } : {}), class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', cap = 'round') => ['path', { d, fill: 'none', stroke: c, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round', class: cls }]
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// map every point of an M/L/C path; tf() turns by deg, scales, then moves
+const each = (d, g) => d.replace(/([MLC])([^MLCZ]*)/g, (m, c, s) => { const a = s.trim().split(/[\s,]+/).map(Number), o = []
+  for (let i = 0; i < a.length; i += 2) o.push(...g(a[i], a[i + 1]).map(f))
+  return c + o.join(' ') })
+const tf = (d, deg, x = 0, y = 0, s = 1) => { const t = deg * Math.PI / 180, c = Math.cos(t) * s, k = Math.sin(t) * s; return each(d, (a, b) => [x + a * c - b * k, y + a * k + b * c]) }
+// mirror about the vertical axis x = 12
+const mir = d => each(d, (a, b) => [24 - a, b])
+// move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCHVA])([^MLCHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx, dy) => [1, 2, 3].map(i => mv(d, dx * i / 3, dy * i / 3)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => F(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
+// face light from the upper left (0), a diagonal tone (1)
+const GR = n => { const s = JSON.stringify(n); return [['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+].filter(g => s.includes(`#${g[1].id})`))], ...n] }
+// a solid: thickness wall (colour + shade), the face, its light
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.5, sh = 0.28) => [F(wall(d, dx, dy), c, 1, cls), F(wall(d, dx, dy), SH, sh, cls), F(d, c, 1, cls), F(d, u(g), 1, cls)]
+// a rounded tube along a centre line: shaded underside, body, lit upper edge
+const tube = (d, c, w, cls = 'wm-k', sh = 0.32) => [S(mv(d, w * 0.14, w * 0.2), c, w, 1, cls), S(mv(d, w * 0.14, w * 0.2), SH, w, sh, cls), S(d, c, w, 1, cls), S(mv(d, -w * 0.12, -w * 0.17), SN, w * 0.3, 0.42, cls)]
+const shine = (d, w = 0.6, op = 0.65) => S(d, SN, w, op, 'wm-shine')
+const C1 = v('c1', '#5DBB4E'), C2 = v('c2', '#3B8C3A'), SOIL = v('c3', '#8A5838'), RIB = v('c4', '#CDEFB0')
+const LEAF = 'M12 13.8C6.4 14.4 2.5 11.2 1.8 5.4C1.7 4.6 2.2 4.1 3 4.1C8.6 4.4 12 8 12 13.8Z'
 export default function render() {
-  const defs = ['defs', {}, [
-    ['radialGradient', { id: id(0), cx: 0.3, cy: 0.22, r: 0.95 }, [stop(0, SN, 0.55), stop(0.4, SN, 0.05), stop(0.72, SH, 0), stop(1, SH, 0.28)]],
-    ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 0, y2: 1 }, [stop(0, SN, 0.4), stop(0.45, SN, 0), stop(1, SH, 0.3)]],
-  ]]
-  const g0 = `url(#${id(0)})`, g1 = `url(#${id(1)})`
-  const left = 'M12 13.2 C7.2 13.8 2.6 11 2.8 5 C8.2 4.6 11.8 7.6 12 13.2 Z'
-  const right = 'M12 13.2 C16.8 13.8 21.4 11 21.2 5 C15.8 4.6 12.2 7.6 12 13.2 Z'
-  const soil = 'M6.5 19.6 H17.5 A1 1 0 0 1 18.5 20.6 V20.9 A1 1 0 0 1 17.5 21.9 H6.5 A1 1 0 0 1 5.5 20.9 V20.6 A1 1 0 0 1 6.5 19.6 Z'
-  return [
-    defs,
-    P('M5 22.1 A7 1.2 0 1 0 19 22.1 A7 1.2 0 1 0 5 22.1 Z', { fill: SH, 'fill-opacity': 0.07 }, 'wm-shadow'),
-    P('M6.8 22.1 A5.2 0.9 0 1 0 17.2 22.1 A5.2 0.9 0 1 0 6.8 22.1 Z', { fill: SH, 'fill-opacity': 0.1 }, 'wm-shadow'),
-    // stem
-    S('M12 19.8 V11.5', LEAF, 2, {}, 'wm-k'),
-    S('M12 19.8 V11.5', SH, 2, { 'stroke-opacity': 0.22 }, 'wm-k'),
-    S('M11.4 19 V12.6', SN, 0.5, { 'stroke-opacity': 0.6 }, 'wm-shine'),
-    // leaves
-    P(left, { fill: LEAF }, 'wm-a'),
-    P(left, { fill: g0 }, 'wm-a'),
-    P(right, { fill: LEAF }, 'wm-a'),
-    P(right, { fill: g0 }, 'wm-a'),
-    S('M11 11.6 C8.8 10.4 6.6 8.6 5.4 6.4', VEIN, 0.8, { 'stroke-opacity': 0.9 }, 'wm-a'),
-    S('M13 11.6 C15.2 10.4 17.4 8.6 18.6 6.4', VEIN, 0.8, { 'stroke-opacity': 0.9 }, 'wm-a'),
-    S('M4.2 6.4 C5.6 5.6 7.6 5.7 9.2 6.6', SN, 0.5, { 'stroke-opacity': 0.7 }, 'wm-shine'),
-    S('M19.8 6.4 C18.4 5.6 16.4 5.7 14.8 6.6', SN, 0.5, { 'stroke-opacity': 0.35 }, 'wm-shine'),
-    // soil bar
-    P(soil, { fill: SOIL }, 'wm-k'),
-    P(soil, { fill: g1 }, 'wm-k'),
-    S('M6.8 20.1 H17.2', SN, 0.4, { 'stroke-opacity': 0.55 }, 'wm-shine'),
-  ]
+  return GR([
+    ...ground(12, 21.9, 8.4),
+    ...tube('M12 13C12.3 15.4 12.2 17.4 11.8 19.6', C2, 1.7),
+    ...solid(LEAF, C1), ...solid(mir(LEAF), C1),
+    F('M12 13.8C6.4 14.4 2.5 11.2 1.8 5.4C1.75 5 1.85 4.7 2.05 4.45C5.2 7.4 8.4 10.4 12 13.8Z', C2, 0.35), F('M12 13.8C17.6 14.4 21.5 11.2 22.2 5.4C22.25 5 22.15 4.7 21.95 4.45C18.8 7.4 15.6 10.4 12 13.8Z', C2, 0.35),
+    S('M11.4 13.2C8.8 10.8 6.6 8.6 4.6 6.7M12.6 13.2C15.2 10.8 17.4 8.6 19.4 6.7', RIB, 0.7, 0.95),
+    shine('M5 5.4C6.8 5.9 8.3 6.8 9.4 8.1', 0.7, 0.65),
+    ...solid('M3.9 20.6C5.2 18.4 8.2 17.4 12 17.4C15.8 17.4 18.8 18.4 20.1 20.6C20.5 21.4 20.1 21.9 19.3 21.9H4.7C3.9 21.9 3.5 21.4 3.9 20.6Z', SOIL, 'wm-a', 0, 0.2, 0.3),
+    F(ell(8.6, 20.2, 0.55, 0.4) + ell(14.8, 19.6, 0.6, 0.4) + ell(12, 20.8, 0.45, 0.32), SH, 0.28, 'wm-a'),
+  ])
 }

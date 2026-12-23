@@ -4,6 +4,7 @@ export default {
   slug: 'where-to-get-free-svg-icons',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-where-to-get-free-svg-icons',
   stickers: [['download', 'gloss'], ['file-code', 'duo'], ['search', 'sticker']],
   title: 'Where to get free SVG icons in 2026: 11 sites, compared',
@@ -15,7 +16,7 @@ export default {
   about: ['Scalable Vector Graphics', 'Icon library', 'Software license', 'SVG Repo', 'Iconify'],
   related: ['svg-vs-png-icons', 'free-icons-no-attribution', 'best-free-icon-libraries'],
   tldr: [
-    '<strong>Biggest free pile:</strong> SVG Repo (500,000+ SVGs) and Iconify (over 300,000 icons from 260 open sets). Both are free, but licences change from icon to icon.',
+    '<strong>Biggest free pile:</strong> SVG Repo (500,000+ SVGs) and Iconify (over 300,000 icons from more than 200 open sets). Both are free, but licences change from icon to icon.',
     '<strong>Free SVG with no credit and one matching look:</strong> open-source sets such as Lucide, Tabler, Phosphor, Material Symbols and with icons.',
     '<strong>Marketplaces</strong> (Flaticon, Icons8, The Noun Project) have millions of icons, but free use needs a credit or link, and Flaticon’s free downloads are PNG only.',
     '<strong>Always check the licence on the icon’s own page</strong>, not just the site’s footer. On aggregators, one search can mix CC0, MIT, CC BY and even non-commercial icons.',
@@ -24,7 +25,7 @@ export default {
   faq: [
     { q: 'What is the best site for free SVG icons?', a: 'It depends on the job. For one rare icon, SVG Repo or Iconify have the biggest free choice. For a whole matching set with no credit, pick an open-source set such as Lucide, Tabler, Phosphor, Material Symbols or with icons. For illustrated or very specific icons, marketplaces like The Noun Project and Flaticon are huge, but their free plans ask for a credit.' },
     { q: 'Is SVG Repo free for commercial use?', a: 'Mostly, but check each icon. SVG Repo’s default licence allows commercial projects with no attribution, but its licensing page says an icon’s own page can state a different licence, and the site lists CC BY (credit needed), GPL and even CC BY-NC (no commercial use) among them. Read the licence line on the icon page before you download.' },
-    { q: 'What is a good SVG Repo alternative?', a: 'Iconify (and its fast explorer Icônes) is the closest match: a huge, free catalogue where each icon set shows its licence clearly. If you would rather have one licence and one look, use an open-source set like Tabler (over 6,200 MIT icons), Lucide or with icons.' },
+    { q: 'What is a good SVG Repo alternative?', a: 'Iconify (and its fast explorer Icônes) is the closest match: a huge, free catalogue where each icon set shows its licence clearly. If you would rather have one licence and one look, use an open-source set like Tabler (over 7,000 MIT icons), Lucide or with icons.' },
     { q: 'Can I get free SVG icons from Flaticon?', a: 'Flaticon’s pricing page lists free downloads as PNG. SVG, EPS and PSD come with Premium, which also removes the credit line. The Noun Project, by contrast, offers free PNG and SVG downloads with a CC BY 3.0 credit.' },
     { q: 'Do free SVG icons need attribution?', a: 'Only some. MIT, ISC, Apache 2.0 and CC0 icons need no visible credit. CC BY icons and the free plans of Flaticon, Icons8, The Noun Project and Streamline do. Our guide to free icons with no attribution has a full table.' },
     { q: 'How do I know if an SVG icon file is good quality?', a: 'Open it in a text editor. A good icon has a viewBox (so it scales), uses currentColor or a few plain colours (so you can recolour it), contains only shapes and paths, and has no embedded PNG or JPEG inside. It should also look crisp at 16 and 24 pixels.' },
@@ -33,7 +34,7 @@ export default {
     { title: 'SVG Repo home page (500.000+ open-licensed SVGs, always free)', url: 'https://www.svgrepo.com/' },
     { title: 'SVG Repo licensing (default licence, per-icon licences)', url: 'https://www.svgrepo.com/page/licensing/' },
     { title: 'Iconify (over 300,000 open source icons; icon licences)', url: 'https://iconify.design/' },
-    { title: 'Iconify icon sets browser (260 sets, licence per set)', url: 'https://icon-sets.iconify.design/' },
+    { title: 'Iconify icon sets browser (200+ sets, licence per set)', url: 'https://icon-sets.iconify.design/' },
     { title: 'Icônes README (icon explorer powered by Iconify)', url: 'https://github.com/antfu-collective/icones' },
     { title: 'Flaticon pricing (free PNG, Premium formats, attribution)', url: 'https://www.flaticon.com/pricing' },
     { title: 'Flaticon help: Attribution, how, when and where?', url: 'https://support.flaticon.com/s/article/Attribution-How-when-and-where-FI?language=en_US' },
@@ -56,22 +57,22 @@ export default {
   body: () => `
 ${p(`<span class="lede">The best places to get free SVG icons are SVG Repo and Iconify when you need one rare icon from a huge pile, open-source sets like Lucide, Tabler, Phosphor, Material Symbols and ${L.icons('with icons')} when you want a whole matching set with no credit, and marketplaces like The Noun Project and Flaticon when you need something illustrated and do not mind a credit line. The catch is never the price. It is the licence, the credit and, on big aggregators, the mix of quality.</span>`)}
 ${p(`An SVG is a picture made of shapes instead of pixels, so it stays sharp at any size and is easy to recolour. Still deciding between formats? Our ${L.post('svg-vs-png-icons', 'SVG vs PNG guide')} explains the difference in five minutes.`)}
-${callout('note', `We make ${L.icons('with icons')}, one of the eleven sites below. We say where others are better, and every competitor fact comes from the site’s own pages, checked in November 2026 (links at the bottom).`, 'Who wrote this')}
+${callout('note', `We make ${L.icons('with icons')}, one of the eleven sites below. We say where others are better, and every competitor fact comes from the site’s own pages, checked in December 2026 (links at the bottom).`, 'Who wrote this')}
 
 ${h2('Which sites have free SVG icons? The quick table')}
 ${table(['Site', 'What you get', 'Free SVG?', 'Credit needed?', 'The catch'], [
   ['SVG Repo', '500,000+ SVGs from many sources', yes('Yes'), meh('Depends on the icon'), 'Licence and quality vary icon by icon'],
-  ['Iconify / Icônes', 'Over 300,000 icons from 260 open sets', yes('Yes'), meh('Depends on the set'), 'Built for developers; check each set’s licence'],
+  ['Iconify / Icônes', 'Over 300,000 icons from more than 200 open sets', yes('Yes'), meh('Depends on the set'), 'Built for developers; check each set’s licence'],
   ['Flaticon', '18 million+ icons and stickers', no('PNG only (SVG in Premium)'), no('Yes, on the free plan'), 'Credit every author, or pay'],
   ['Icons8', 'Over a million icons in many styles', meh('A few free categories'), no('Yes, a link'), 'Free PNG is small (up to 100px)'],
   ['The Noun Project', '10 million icons from many artists', yes('Yes'), no('Yes, CC BY 3.0'), 'Credit the creator, or pay for Noun Pro'],
   ['Font Awesome', 'Over 2,000 free icons', yes('Yes'), meh('Built into the files'), 'Many styles and icons are Pro only'],
   ['Material Symbols', 'Over 2,500 icons, Google’s set', yes('Yes'), yes('No'), 'Looks like Android, by design'],
   ['Lucide', 'Over 2,000 outline icons', yes('Yes'), yes('No'), 'One outline style'],
-  ['Tabler Icons', 'Over 6,200 icons, outline and filled', yes('Yes'), yes('No'), 'Two styles only'],
+  ['Tabler Icons', 'Over 7,000 icons, outline and filled', yes('Yes'), yes('No'), 'Two styles only'],
   ['Phosphor', 'About 1,500 icons in 6 weights', yes('Yes'), yes('No'), 'Smaller catalogue than Tabler'],
   ['with icons', `${N_ICONS} icons × ${N_STYLES} styles = ${N_SVGS} SVGs`, yes('Yes, plus PNG'), yes('No'), 'Far fewer icons than a marketplace'],
-], 'Eleven places to get free SVG icons (checked November 2026). “Credit needed” is for the free plan.')}
+], 'Eleven places to get free SVG icons (checked December 2026). “Credit needed” is for the free plan.')}
 
 ${h2('What are the three kinds of free SVG icon sites?')}
 ${p('Almost every site falls into one of three groups, and the group tells you most of what to expect.')}
@@ -89,7 +90,7 @@ ${p('SVG Repo is an open catalogue: bots collect open-licensed SVGs from known s
 ${p('<strong>The catch:</strong> the licensing page says an icon’s own page can state a different licence, and it lists Public Domain, MIT, GPL, Apache, MPL, OFL, CC BY, CC BY-SA, CC BY-NC (no commercial use) and a “Logo” licence for brand marks. Quality varies too. Great for one icon; tricky for a whole set.')}
 
 ${h3('2. Iconify and Icônes: the developer’s aggregator')}
-${p(`Iconify gathers over 300,000 open source icons into one framework. Its icon-set browser listed 260 sets when we checked, and it shows each set’s licence right next to its name (Material Symbols Apache 2.0, Tabler MIT, Solar CC BY 4.0 and so on). Icônes, by Anthony Fu, is a fast explorer built on Iconify for searching and copying SVGs. It is the best SVG Repo alternative if you want huge choice with clearer licences. Our ${L.alt('iconify', 'Iconify alternative page')} compares it with with icons.`)}
+${p(`Iconify gathers over 300,000 open source icons into one framework. Its icon-set browser lists more than 200 sets, and it shows each set’s licence right next to its name (Material Symbols Apache 2.0, Tabler MIT, Solar CC BY 4.0 and so on). Icônes, by Anthony Fu, is a fast explorer built on Iconify for searching and copying SVGs. It is the best SVG Repo alternative if you want huge choice with clearer licences. Our ${L.alt('iconify', 'Iconify alternative page')} compares it with with icons.`)}
 
 ${h3('3. Flaticon: millions of icons, PNG for free')}
 ${p(`Flaticon lists more than 18 million icons and stickers. Free users must credit the author and link to Flaticon, and free downloads are PNG; SVG comes with Premium, which also removes the credit. Our ${L.post('with-icons-vs-flaticon', 'with icons vs Flaticon')} post explains the credit rule in detail.`)}
@@ -107,10 +108,10 @@ ${h3('7. Material Symbols: Google’s set')}
 ${p(`Over 2,500 icons in Outlined, Rounded and Sharp, as SVG, PNG or a variable font, under Apache 2.0. Google would love a credit in your app’s About screen, but it is not required. Ideal for Android apps. Compare it on our ${L.alt('material-symbols', 'Material Symbols alternative page')}.`)}
 
 ${h3('8. Lucide: clean outline icons')}
-${p(`Lucide’s site listed 2,029 icons when we checked, in one tidy outline style, under ISC (MIT for icons that came from Feather). It is the default set in shadcn/ui, a React favourite. Our ${L.alt('lucide', 'Lucide alternative page')} goes deeper.`)}
+${p(`Lucide’s site lists over 2,000 icons, in one tidy outline style, under ISC (MIT for icons that came from Feather). It is the default set in shadcn/ui, a React favourite. Our ${L.alt('lucide', 'Lucide alternative page')} goes deeper.`)}
 
 ${h3('9. Tabler Icons: the biggest free MIT set')}
-${p(`Tabler’s README counts 6,257 free MIT icons: 5,203 outline and 1,054 filled, as SVG, PNG, PDF, EPS, a font and components for most frameworks. Read ${L.post('with-icons-vs-tabler-icons', 'with icons vs Tabler Icons')}.`)}
+${p(`Tabler’s README counts over 7,000 free MIT icons, including more than 1,300 filled ones, as SVG, PNG, PDF, EPS, a font and components for most frameworks. Read ${L.post('with-icons-vs-tabler-icons', 'with icons vs Tabler Icons')}.`)}
 
 ${h3('10. Phosphor: one icon, six weights')}
 ${p(`About 1,500 icons, each in Thin, Light, Regular, Bold, Fill and Duotone, under MIT. See our ${L.alt('phosphor', 'Phosphor alternative page')}.`)}

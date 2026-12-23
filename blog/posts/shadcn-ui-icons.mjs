@@ -4,6 +4,7 @@ export default {
   slug: 'shadcn-ui-icons',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-shadcn-ui-icons',
   stickers: [['swap', 'duo'], ['sliders', 'line'], ['blocks', 'gloss']],
   title: 'shadcn icons: how to change the icon library in shadcn/ui',
@@ -34,8 +35,8 @@ export default {
     { title: 'shadcn/ui manual installation (components.json with iconLibrary)', url: 'https://ui.shadcn.com/docs/installation/manual' },
     { title: 'shadcn/ui components.json docs', url: 'https://ui.shadcn.com/docs/components-json' },
     { title: 'shadcn/ui components.json schema (iconLibrary)', url: 'https://ui.shadcn.com/schema.json' },
-    { title: 'shadcn CLI 4.23.0 source (presets and their icon libraries)', url: 'https://unpkg.com/shadcn@4.23.0/dist/index.js' },
-    { title: '@shadcn/registry 0.2.1 icon library map (packages per iconLibrary value)', url: 'https://unpkg.com/@shadcn/registry@0.2.1/dist/chunk-HLMZ34OQ.js' },
+    { title: 'shadcn CLI 4.24.1 source (presets and their icon libraries)', url: 'https://unpkg.com/shadcn@4.24.1/dist/index.js' },
+    { title: '@shadcn/registry 0.3.1 icon library map (packages per iconLibrary value)', url: 'https://unpkg.com/@shadcn/registry@0.3.1/dist/chunk-HLMZ34OQ.js' },
     { title: 'shadcn/ui Button source (icon sizing with size-4)', url: 'https://github.com/shadcn-ui/ui/blob/main/apps/v4/registry/new-york-v4/ui/button.tsx' },
     { title: 'shadcn/ui Dropdown Menu registry item (lucide-react icons)', url: 'https://ui.shadcn.com/r/styles/new-york-v4/dropdown-menu.json' },
     { title: 'Lucide React: getting started (size 24, strokeWidth 2)', url: 'https://lucide.dev/guide/react/getting-started' },
@@ -53,7 +54,7 @@ export default {
   body: () => `
 ${p(`<span class="lede">shadcn/ui uses Lucide icons by default. The <code>iconLibrary</code> field in <code>components.json</code> tells the shadcn CLI which icon set to write into components when you add them, and today it supports Lucide, Tabler, Hugeicons, Phosphor and Remix Icon. To change components you already have, run <code>npx shadcn@latest migrate icons</code>, or swap the imports by hand for any other library, ${L.icons('with icons')} included.</span>`)}
 ${p('shadcn/ui is a popular way to build React interfaces. Instead of installing a component package, you copy each component’s code into your own project and change it as you like. That matters for icons: because the code is yours, you can swap every icon. You just need to know where they come from.')}
-${callout('note', `We make with icons, which is not on the iconLibrary list. We cover every option fairly and say when switching is not worth it. shadcn behaviour and competitor facts were checked in November 2026 against the shadcn docs, its CLI source and each library’s README (links at the bottom).`, 'Who wrote this')}
+${callout('note', `We make with icons, which is not on the iconLibrary list. We cover every option fairly and say when switching is not worth it. shadcn behaviour and competitor facts were checked in December 2026 against the shadcn docs, its CLI source and each library’s README (links at the bottom).`, 'Who wrote this')}
 
 ${h2('Why does shadcn/ui use Lucide icons?')}
 ${p('When you start a project with <code>npx shadcn@latest init</code> and the defaults, the CLI uses its Nova preset, which pairs Lucide with the Geist font. It writes <code>"iconLibrary": "lucide"</code> into <code>components.json</code> and installs <code>lucide-react</code>. Some newer presets choose differently: Maia and Mira use Hugeicons, Lyra uses Phosphor.')}
@@ -70,11 +71,11 @@ ${code(`{
 ${p('It does one job. In the current shadcn styles, each component names its icons once per supported library: the Dialog’s close button lists <code>XIcon</code> for Lucide, <code>IconX</code> for Tabler, <code>Cancel01Icon</code> for Hugeicons and <code>RiCloseLine</code> for Remix Icon. When you run <code>npx shadcn@latest add dialog</code>, the CLI reads <code>iconLibrary</code>, keeps the matching name, writes the import and installs the package. (Older styles such as new-york import <code>lucide-react</code> directly.) It does not touch files you already have, and your app never reads <code>components.json</code> at runtime.')}
 ${table(['Value', 'Package it installs', 'Free icons', 'Licence'], [
   ['<code>lucide</code> (default)', '<code>lucide-react</code>', 'Over 2,000, one outline style', yes('ISC')],
-  ['<code>tabler</code>', '<code>@tabler/icons-react</code>', 'Over 6,200, outline + filled', yes('MIT')],
+  ['<code>tabler</code>', '<code>@tabler/icons-react</code>', 'Over 7,000, outline + filled', yes('MIT')],
   ['<code>hugeicons</code>', '<code>@hugeicons/react</code> + <code>@hugeicons/core-free-icons</code>', '6,000+, one rounded style', yes('MIT (free set)')],
   ['<code>phosphor</code>', '<code>@phosphor-icons/react</code>', 'About 1,500, in 6 weights', yes('MIT')],
   ['<code>remixicon</code>', '<code>@remixicon/react</code>', '3,200+, outline + filled', meh('Remix Icon License: no credit needed, but no reselling icons or using them as logos')],
-], 'The iconLibrary values the shadcn CLI understands (checked November 2026). The migrate command also accepts radix (Radix Icons) as a legacy source.')}
+], 'The iconLibrary values the shadcn CLI understands (checked December 2026). The migrate command also accepts radix (Radix Icons) as a legacy source.')}
 ${p(`The JSON schema accepts any text, but the CLI only knows these five. Writing <code>"withicons"</code> or <code>"heroicons"</code> there will not make <code>add</code> install those icons. For a wider look at the options, see our guide to ${L.post('best-react-icon-libraries', 'the best React icon libraries')}.`)}
 
 ${h2('How do you change the icon library in shadcn/ui?')}
@@ -124,7 +125,7 @@ ${h2('Should you switch from Lucide at all?')}
 ${p('Honestly, most projects should not. Lucide is well drawn, the CLI fully supports it and every shadcn example uses it. A switch costs time, a review of every screen and a few small visual bugs. Do it only for a reason you can name.')}
 ${verdict({
   title: 'Keep Lucide, or switch?',
-  a: ['a switch', ['You keep needing icons Lucide does not have (Tabler has over 6,200).', 'You want weights or a duotone look (Phosphor) or a softer, rounded line (Hugeicons).', `You want solid, tinted and illustrated versions of the same icons (with icons, ${N_STYLES} styles).`, 'You are early in the project, with few screens to check.']],
+  a: ['a switch', ['You keep needing icons Lucide does not have (Tabler has over 7,000).', 'You want weights or a duotone look (Phosphor) or a softer, rounded line (Hugeicons).', `You want solid, tinted and illustrated versions of the same icons (with icons, ${N_STYLES} styles).`, 'You are early in the project, with few screens to check.']],
   b: ['Lucide', ['You like the look and Lucide has the icons you need.', 'You want every shadcn add to just work, with no extra steps.', 'Your app is mostly forms, tables and settings screens.', 'The project is large and a switch would mean weeks of review.']],
 })}
 ${p(`A middle path also works: keep Lucide in the built-in components, and use another set only where it adds something, such as feature sections, empty states or the marketing site. Keep each set to its own area, and set the stroke width to match where they meet. Our guide to ${L.post('consistent-icons', 'keeping icons consistent')} has more tips.`)}

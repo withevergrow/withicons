@@ -4,6 +4,7 @@ export default {
   slug: 'icon-button-size-and-labels',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-icon-button-size-and-labels',
   stickers: [['settings', 'solid'], ['menu', 'duo'], ['ruler', 'blueprint']],
   title: 'How big should an icon button be, and how do I label it?',
@@ -30,12 +31,12 @@ export default {
     { q: 'Why is event.target my SVG and not the button?', a: 'Because the click landed on the icon inside the button, and the event bubbled up to your listener. <code>event.target</code> is where the click happened; <code>event.currentTarget</code> is the element your listener is on. Use <code>currentTarget</code>, or <code>event.target.closest(\'button\')</code> when one listener handles many buttons.' },
   ],
   sources: [
-    { title: 'W3C: Understanding WCAG 2.2 SC 2.5.8 Target Size (Minimum), Level AA, checked November 2026', url: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html' },
+    { title: 'W3C: Understanding WCAG 2.2 SC 2.5.8 Target Size (Minimum), Level AA, checked December 2026', url: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html' },
     { title: 'W3C: Understanding WCAG 2.2 SC 2.5.5 Target Size (Enhanced), Level AAA, checked November 2026', url: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-enhanced.html' },
     { title: 'W3C: Web Content Accessibility Guidelines (WCAG) 2.2, Recommendation of October 2023', url: 'https://www.w3.org/TR/WCAG22/' },
-    { title: 'Apple Human Interface Guidelines: Accessibility (default and minimum control sizes), checked November 2026', url: 'https://developer.apple.com/design/human-interface-guidelines/accessibility' },
-    { title: 'Android Developers: Make apps more accessible (48dp touch targets), checked November 2026', url: 'https://developer.android.com/guide/topics/ui/accessibility/apps' },
-    { title: 'Android Accessibility Help: Touch target size (48dp, about 9 mm), checked November 2026', url: 'https://support.google.com/accessibility/android/answer/7101858' },
+    { title: 'Apple Human Interface Guidelines: Accessibility (default and minimum control sizes), checked December 2026', url: 'https://developer.apple.com/design/human-interface-guidelines/accessibility' },
+    { title: 'Android Developers: Make apps more accessible (48dp touch targets), checked December 2026', url: 'https://developer.android.com/guide/topics/ui/accessibility/apps' },
+    { title: 'Android Accessibility Help: Touch target size (48dp, about 9 mm), checked December 2026', url: 'https://support.google.com/accessibility/android/answer/7101858' },
     { title: 'MDN: aria-label (prefer visible text and aria-labelledby), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Reference/Attributes/aria-label' },
     { title: 'MDN: the title attribute (accessibility concerns), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/title' },
     { title: 'W3C: Understanding SC 2.5.3 Label in Name, checked November 2026', url: 'https://www.w3.org/WAI/WCAG22/Understanding/label-in-name.html' },
@@ -45,7 +46,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">An icon button should be at least 24 by 24 CSS pixels to meet WCAG 2.2 level AA, and 44 by 44 or more on touch screens, which matches Apple’s default control size (44 points) and sits close to Android’s 48 dp. The icon inside can stay 16 to 24 px: padding makes the button bigger, not the drawing. Then give the button a name with <code>aria-label</code> or visually hidden text, and hide the SVG from screen readers with <code>aria-hidden="true"</code>.</span>`)}
-${p(`Many older answers say “44 px is the WCAG rule”. That number is real, but it is the strictest tier (AAA). In October 2023, WCAG 2.2 added a new level AA rule at 24 px with a spacing exception, and AA is the level most accessibility policies and audits aim for. Below are the real numbers, checked on the W3C, Apple and Android sites in November 2026, then the labelling markup and the <code>event.target</code> bug that trips up almost everyone who puts an SVG inside a button. For the gentler, non-code version, read our ${L.post('accessible-icons', 'guide to accessible icons')}.`)}
+${p(`Many older answers say “44 px is the WCAG rule”. That number is real, but it is the strictest tier (AAA). In October 2023, WCAG 2.2 added a new level AA rule at 24 px with a spacing exception, and AA is the level most accessibility policies and audits aim for. Below are the real numbers, checked on the W3C, Apple and Android sites in December 2026, then the labelling markup and the <code>event.target</code> bug that trips up almost everyone who puts an SVG inside a button. For the gentler, non-code version, read our ${L.post('accessible-icons', 'guide to accessible icons')}.`)}
 
 ${h2('How big should an icon button be?')}
 ${table(['Guideline', 'Size', 'Where it applies', 'What kind of rule'], [
@@ -54,7 +55,7 @@ ${table(['Guideline', 'Size', 'Where it applies', 'What kind of rule'], [
   ['Apple HIG, iOS and iPadOS', '<strong>44 x 44 pt</strong> default, 28 x 28 pt minimum', 'iPhone and iPad apps', 'Design guidance'],
   ['Apple HIG, macOS', '28 x 28 pt default, 20 x 20 pt minimum', 'Mac apps (mouse and trackpad)', 'Design guidance'],
   ['Android and Material', '<strong>48 x 48 dp</strong> or larger (about 9 mm)', 'Android apps', 'Design guidance'],
-], 'Touch and click target sizes, checked November 2026')}
+], 'Touch and click target sizes, checked December 2026')}
 ${p('Points (pt) on Apple devices and density-independent pixels (dp) on Android are both “virtual” units that stay about the same physical size on any screen, much like CSS pixels on the web. So 44 CSS px, 44 pt and 48 dp are all roughly a fingertip.')}
 ${p('Our rule of thumb for the web: <strong>44 px for anything people tap on a phone, never below 24 px anywhere</strong>, and if a dense desktop toolbar needs small buttons, space them out (see the exception below). Apple also gives a hint about spacing: about 12 points of padding around controls with a visible shape, and about 24 points around ones without.')}
 

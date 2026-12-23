@@ -4,6 +4,7 @@ export default {
   slug: 'animate-svg-icons',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-animate-svg-icons',
   stickers: [['bell-ring', 'duo'], ['play', 'solid'], ['sparkles', 'kawaii']],
   title: 'Is SMIL deprecated? How to animate SVG icons in 2026',
@@ -22,7 +23,7 @@ export default {
     'Whatever you use, honour <code>prefers-reduced-motion</code>, and give anything that loops longer than five seconds a way to pause (WCAG 2.2.2).',
   ],
   faq: [
-    { q: 'Is SMIL deprecated in Chrome?', a: 'No. In April 2015 the Chrome team posted an “intent to deprecate” SMIL on the blink-dev list. After pushback, it said in August 2016 that it had decided to “suspend our intent to deprecate”. SMIL still works in Chrome, Edge, Firefox and Safari; caniuse puts support at about 97% of users worldwide in November 2026.' },
+    { q: 'Is SMIL deprecated in Chrome?', a: 'No. In April 2015 the Chrome team posted an “intent to deprecate” SMIL on the blink-dev list. After pushback, it said in August 2016 that it had decided to “suspend our intent to deprecate”. SMIL still works in Chrome, Edge, Firefox and Safari; caniuse puts support at about 97% of users worldwide in December 2026.' },
     { q: 'Should I use SMIL or CSS to animate SVG?', a: 'CSS for icons inside your page: it is easy to trigger on hover or state, and you can switch it off for reduced motion with one media query. SMIL for a standalone animated SVG file, or when you need to animate an SVG attribute that CSS cannot reach in every browser.' },
     { q: 'Do SVG animations play inside an img tag?', a: 'Animations written inside the file, as SMIL or as CSS in a <code>&lt;style&gt;</code> element, play in an <code>&lt;img&gt;</code>. JavaScript does not run there, so the Web Animations API and Lottie players cannot drive an SVG used as an image.' },
     { q: 'How do I make an SVG line draw itself?', a: 'Add <code>pathLength="1"</code> to the path so its length counts as 1, set <code>stroke-dasharray: 1</code> and <code>stroke-dashoffset: 1</code>, then animate the offset to 0. The dash slides along and the line appears from start to end. It only works on strokes, so it suits outline icons.' },
@@ -33,20 +34,20 @@ export default {
     { title: 'Chromium blink-dev: Intent to deprecate: SMIL (Philip Rogers, 29 April 2015)', url: 'https://groups.google.com/a/chromium.org/g/blink-dev/c/5o0yiO440LM' },
     { title: 'W3C www-svg list: Chrome suspends its intent to deprecate SMIL (forwarded 17 August 2016)', url: 'https://lists.w3.org/Archives/Public/www-svg/2016Aug/0037.html' },
     { title: 'Meta Stack Overflow: SVG SMIL animations are back and well (2023)', url: 'https://meta.stackoverflow.com/questions/423998/svg-smil-animations-are-back-and-well-and-it-should-be-informed-in-older-posts' },
-    { title: 'caniuse: SVG SMIL animation (about 97% global support), checked November 2026', url: 'https://caniuse.com/svg-smil' },
-    { title: 'MDN: SVG animation with SMIL, checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_animation_with_SMIL' },
-    { title: 'MDN: transform-box (Baseline since January 2020), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-box' },
-    { title: 'MDN: the pathLength attribute, checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pathLength' },
-    { title: 'MDN: Element.animate() (Baseline since March 2020), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Element/animate' },
-    { title: 'MDN: prefers-reduced-motion (Baseline since January 2020), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion' },
-    { title: 'MDN: SVG as an image (scripts disabled), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image' },
-    { title: 'W3C: Understanding WCAG 2.2 SC 2.2.2 Pause, Stop, Hide (Level A), checked November 2026', url: 'https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html' },
-    { title: 'dotLottie: the .lottie format, checked November 2026', url: 'https://dotlottie.io/' },
-    { title: 'with icons: @withicons/motion README, checked November 2026', url: 'https://www.npmjs.com/package/@withicons/motion' },
+    { title: 'caniuse: SVG SMIL animation (about 97% global support), checked December 2026', url: 'https://caniuse.com/svg-smil' },
+    { title: 'MDN: SVG animation with SMIL, checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_animation_with_SMIL' },
+    { title: 'MDN: transform-box (Baseline since January 2020), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/transform-box' },
+    { title: 'MDN: the pathLength attribute, checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/pathLength' },
+    { title: 'MDN: Element.animate() (Baseline since March 2020), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/API/Element/animate' },
+    { title: 'MDN: prefers-reduced-motion (Baseline since January 2020), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/prefers-reduced-motion' },
+    { title: 'MDN: SVG as an image (scripts disabled), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image' },
+    { title: 'W3C: Understanding WCAG 2.2 SC 2.2.2 Pause, Stop, Hide (Level A), checked December 2026', url: 'https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide.html' },
+    { title: 'dotLottie: the .lottie format, checked December 2026', url: 'https://dotlottie.io/' },
+    { title: 'with icons: @withicons/motion README, checked December 2026', url: 'https://www.npmjs.com/package/@withicons/motion' },
   ],
   body: () => `
 ${p(`<span class="lede">No, SMIL is not deprecated. Chrome announced a plan to deprecate it in April 2015, then suspended that plan in August 2016, and SMIL animation works in every major browser today. For most icons, though, CSS is still the best tool: transitions for hover and state changes, keyframes for loops, and <code>stroke-dashoffset</code> for lines that draw themselves. Use SMIL for self-contained animated files, the Web Animations API when JavaScript needs control, and Lottie only for rich, designer-made motion.</span>`)}
-${p(`Many top answers were written in 2015 and 2016, while the deprecation plan was live, and in 2023 someone asked on Meta Stack Overflow for them to carry a warning. Below is the 2026 picture, checked on MDN, caniuse and the Chromium and W3C lists in November 2026. For <em>when</em> animated icons help, rather than how to build them, read ${L.post('animated-icons', 'animated icons: when they help and when they hurt')}.`)}
+${p(`Many top answers were written in 2015 and 2016, while the deprecation plan was live, and in 2023 someone asked on Meta Stack Overflow for them to carry a warning. Below is the 2026 picture, checked on MDN, caniuse and the Chromium and W3C lists in December 2026. For <em>when</em> animated icons help, rather than how to build them, read ${L.post('animated-icons', 'animated icons: when they help and when they hurt')}.`)}
 
 ${h2('Is SMIL deprecated?')}
 ${p('SMIL is the animation language built into SVG: elements like <code>&lt;animate&gt;</code>, <code>&lt;animateTransform&gt;</code>, <code>&lt;animateMotion&gt;</code> and <code>&lt;set&gt;</code> that you write inside the drawing itself. Here is what actually happened to it:')}
@@ -65,7 +66,7 @@ ${table(['Method', 'Best for', 'Plays in an &lt;img&gt;', 'Needs JavaScript', 'R
   ['Web Animations API', 'Motion that code starts, pauses, reverses or chains', no(), yes(), meh('check it in your code')],
   ['Lottie / dotLottie', 'Rich motion designed in After Effects', no('needs a player'), yes(), meh('depends on the player')],
   ['GIF or MP4', 'Slides, chat, email, video editors', yes('GIF'), no(), no('always plays')],
-], 'Ways to animate an icon, checked November 2026')}
+], 'Ways to animate an icon, checked December 2026')}
 ${p(`Most product teams land on CSS for interface icons and a GIF or video for slides and social posts. That is also how our own tools are built, which we come back to at the end. For a tour of ready-made animated sets, see ${L.post('best-animated-icon-libraries', 'the best animated icon libraries')}.`)}
 
 ${h2('How do I animate an SVG icon with CSS?')}

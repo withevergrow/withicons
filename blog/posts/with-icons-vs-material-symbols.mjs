@@ -6,6 +6,7 @@ export default {
   slug: 'with-icons-vs-material-symbols',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-material-symbols',
   stickers: [['smartphone', 'solid'], ['sliders', 'duo'], ['palette', 'gloss']],
   title: 'with icons vs Material Symbols: which free icon set fits you?',
@@ -54,7 +55,7 @@ ${table(['', 'with icons', 'Material Symbols'], [
   ['Main format', 'SVG files, components and CSS classes', 'A variable icon font, plus SVG and PNG downloads'],
   ['Slides and docs', yes('Copy image, PNG and SVG downloads in any colour'), yes('SVG and PNG downloads')],
   ['Help for AI assistants', yes('llms.txt, agent skill, MCP server'), yes('Google’s Design MCP uses Material Symbols by default')],
-], 'with icons and Material Symbols, side by side (checked October 2026)')}
+], 'with icons and Material Symbols, side by side (checked December 2026)')}
 
 ${h2('What do Material Symbols look like next to with icons?')}
 ${p('Twelve everyday icons: ours on top, Google’s real Material Symbols (from its official GitHub repository) underneath, each with its name.')}

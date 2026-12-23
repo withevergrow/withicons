@@ -3,24 +3,25 @@ import { p, h2, figure, iconGrid, styleRow, sizeRamp, table, yes, no, meh, verdi
 const N_CREATIVE = N_STYLES - 3 // line, solid and duo are the interface styles
 const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen', 'twenty']
 const word = n => WORDS[n] ?? String(n)
-const TABLER_X = Math.floor(6200 / N_ICONS) // Tabler's "over 6,200" vs our count
+const TABLER_X = Math.floor(7000 / N_ICONS) // Tabler's "over 7,000" vs our count
 
 export default {
   slug: 'with-icons-vs-tabler-icons',
   category: 'comparisons',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-with-icons-vs-tabler-icons',
   stickers: [['layout-grid', 'solid'], ['target', 'duo'], ['chart-bar', 'gloss']],
-  title: `with icons vs Tabler Icons: ${N_ICONS} curated icons or 6,000+?`,
+  title: `with icons vs Tabler Icons: ${N_ICONS} curated icons or 7,000+?`,
   cardTitle: 'with icons vs Tabler Icons',
   h1: 'with icons vs Tabler Icons: a <em>huge</em> toolbox or a tidy one?',
   dek: `Tabler Icons is the biggest free MIT outline set around. with icons is a smaller, carefully matched family of ${N_ICONS} icons in ${N_STYLES} styles. Which one helps you more depends on a single question.`,
-  description: `with icons vs Tabler Icons in plain English: 6,200+ outline and filled icons vs ${N_ICONS} icons in ${N_STYLES} styles, real icons side by side, pros and cons, and which to pick.`,
+  description: `with icons vs Tabler Icons in plain English: 7,000+ outline and filled icons vs ${N_ICONS} icons in ${N_STYLES} styles, real icons side by side, pros and cons, and which to pick.`,
   keywords: ['with icons vs Tabler Icons', 'Tabler Icons alternative', 'free MIT icons', 'Tabler Icons license', 'Tabler Icons pros and cons', 'outline icon set'],
   about: ['Tabler Icons', 'with icons', 'Icon library', 'MIT License'],
   related: ['with-icons-vs-lucide', 'consistent-icons', 'best-free-icon-libraries'],
   tldr: [
-    '<strong>Pick Tabler Icons</strong> if you need breadth: over 6,200 free icons (outline plus filled versions), with ready packages for most frameworks.',
+    '<strong>Pick Tabler Icons</strong> if you need breadth: over 7,000 free icons (outline plus filled versions), with ready packages for most frameworks.',
     `<strong>Pick with icons</strong> if you want a smaller set that is quick to search and comes in ${N_STYLES} matching styles, from simple line to frosted glass, pixel art and hand-drawn sketch.`,
     'Both are free and MIT licensed, so you can use them commercially without showing a credit.',
     `Tabler offers 2 looks (outline and filled) with a 2px line. with icons offers ${N_STYLES} styles from one drawing, with a slightly lighter 1.75px line.`,
@@ -28,35 +29,36 @@ export default {
   ],
   faq: [
     { q: 'Is Tabler Icons free for commercial use?', a: 'Yes. Tabler Icons is released under the MIT licence, so you can use the icons in commercial websites, apps and products without credit. Tabler also sells optional paid bundles, but the icons themselves are free.' },
-    { q: 'How many icons does Tabler Icons have?', a: 'Tabler’s README says over 6,200. That count includes outline and filled versions: in version 3.48.0 there are 5,166 outline icons, and 1,054 of them also have a filled twin.' },
+    { q: 'How many icons does Tabler Icons have?', a: 'Tabler’s README says over 7,000. That count includes outline and filled versions: in version 3.61.0 there are 5,719 outline icons, and 1,376 of them also have a filled twin.' },
     { q: 'What is the best Tabler Icons alternative?', a: `It depends on what you want more of. If you want more looks, with icons gives you ${N_ICONS} everyday icons in ${N_STYLES} matching styles, also under MIT with no credit needed. If you want a similar outline set with lots of icons, Lucide (over 2,000 icons, ISC licence) is a popular choice.` },
     { q: 'Can I use Tabler Icons and with icons together?', a: 'You can, because both are MIT and use a 24 × 24 grid. The line weights differ slightly (2px vs 1.75px), so keep each set to its own area, or set the with icons stroke to 2 in the components to get closer.' },
     { q: 'Does with icons have a filled style like Tabler’s filled icons?', a: `Yes. Every with icons icon has a Solid style, and also Duo (outline over a soft tint) plus ${N_CREATIVE} creative styles such as glass, retro and pixel. Tabler has filled versions for about one in five of its icons.` },
-    { q: `Why choose a ${N_ICONS}-icon set over a 6,000-icon set?`, a: `Tabler has more than ${word(TABLER_X)} times as many icons, but most products use a few dozen, and a smaller set is faster to search and more consistent. If you regularly need rare icons, the bigger set is the better tool.` },
+    { q: `Why choose a ${N_ICONS}-icon set over a 7,000-icon set?`, a: `Tabler has more than ${word(TABLER_X)} times as many icons, but most products use a few dozen, and a smaller set is faster to search and more consistent. If you regularly need rare icons, the bigger set is the better tool.` },
   ],
   sources: [
     { title: 'Tabler Icons README on GitHub (count, grid, stroke, packages)', url: 'https://github.com/tabler/tabler-icons' },
     { title: 'Tabler Icons website (bundles, Figma plugin)', url: 'https://tabler.io/icons' },
     { title: 'Tabler Icons licence (MIT)', url: 'https://github.com/tabler/tabler-icons/blob/main/LICENSE' },
-    { title: '@tabler/icons 3.48.0 icons.json (outline and filled counts, used for the side-by-side icons)', url: 'https://unpkg.com/@tabler/icons@3.48.0/icons.json' },
+    { title: '@tabler/icons 3.61.0 on npm (outline and filled counts, checked December 2026)', url: 'https://www.npmjs.com/package/@tabler/icons' },
+    { title: '@tabler/icons 3.48.0 icons.json (used for the side-by-side icons)', url: 'https://unpkg.com/@tabler/icons@3.48.0/icons.json' },
     { title: 'Lucide README (icon count, ISC licence)', url: 'https://github.com/lucide-icons/lucide' },
     { title: 'with icons license (MIT)', url: 'https://withicons.com/license.html' },
   ],
   body: () => `
-${p(`<span class="lede">Tabler Icons or ${L.icons('with icons')}: which should you use? Choose Tabler Icons if you need breadth: over 6,200 free MIT icons, with packages for most frameworks. Choose with icons if you want ${N_ICONS} everyday icons in ${N_STYLES} matching styles that work in your app, your website and your slides. Both are free and neither needs a credit.</span>`)}
+${p(`<span class="lede">Tabler Icons or ${L.icons('with icons')}: which should you use? Choose Tabler Icons if you need breadth: over 7,000 free MIT icons, with packages for most frameworks. Choose with icons if you want ${N_ICONS} everyday icons in ${N_STYLES} matching styles that work in your app, your website and your slides. Both are free and neither needs a credit.</span>`)}
 ${p(`Think of two hardware shops. One is a giant warehouse with every screw ever made. The other is a smaller shop where the owner has picked the ${N_ICONS} things people actually buy, and stocks each one in ${N_STYLES} finishes. Tabler is the warehouse, with icons is the smaller shop, and the right one depends on whether you need <em>more icons</em> or <em>more looks</em>.`)}
 
 ${h2('How do Tabler Icons and with icons compare?')}
 ${table(['', 'with icons', 'Tabler Icons'], [
   ['Price', yes('Free'), yes('Free icons, optional paid bundles')],
   ['Licence', yes('MIT, no credit needed'), yes('MIT, no credit needed')],
-  ['Icons', `${N_ICONS} icons × ${N_STYLES} styles = ${N_SVGS} SVGs`, 'Over 6,200 (5,166 outline, 1,054 filled twins)'],
+  ['Icons', `${N_ICONS} icons × ${N_STYLES} styles = ${N_SVGS} SVGs`, 'Over 7,000 (5,719 outline, 1,376 filled twins)'],
   ['Styles', yes(`${N_STYLES}: line, solid and duo for interfaces, plus ${N_CREATIVE} creative styles like glass, pixel, retro and luxe`), meh('2: outline and filled (for some icons)')],
   ['Grid and line', '24 × 24 grid, 1.75px line', '24 × 24 grid, 2px line'],
   ['Developer packages', yes('React, Vue, Svelte, Angular, Solid, web component'), yes('React, Vue, Svelte, Angular, Preact, Solid, Astro and more')],
   ['Slides and docs', yes('Copy image, PNG and SVG in any colour'), yes('PNG and PDF packages, Figma plugin')],
   ['Help for AI assistants', yes('llms.txt, agent skill, MCP server'), yes('Docs llms.txt and an agent skill')],
-], 'with icons and Tabler Icons, side by side (checked October 2026)')}
+], 'with icons and Tabler Icons, side by side (checked December 2026)')}
 
 ${h2('What do Tabler Icons and with icons look like side by side?')}
 ${p('Here are the real icons, so you can judge with your own eyes. Each pair shows our icon on top and Tabler’s below, taken from Tabler’s official package (version 3.48.0). We matched our everyday line style with Tabler’s outline style.')}
@@ -64,10 +66,10 @@ ${faceOff('tabler', { caption: 'with icons line vs Tabler outline, for 12 everyd
 
 ${h2('What is Tabler Icons?')}
 ${p('Tabler Icons comes from the team behind Tabler, a free, open-source admin dashboard kit, and it has become one of the most popular free icon sets on the web. Every icon is drawn on a 24 × 24 grid with a 2px line, which gives the set its clean, slightly bold outline look.')}
-${p('Its superpower is size. The project’s README counts over 6,200 icons. That number includes filled versions: the latest package has 5,166 outline icons, and 1,054 of those also come in a filled version. Either way, it is a lot, and new icons arrive regularly.')}
+${p('Its superpower is size. The project’s README counts over 7,000 icons. That number includes filled versions: the latest package (3.61.0) has 5,719 outline icons, and 1,376 of those also come in a filled version. Either way, it is a lot, and new icons arrive regularly.')}
 ${p('The icons are free under MIT. Tabler also sells optional one-off bundles on its website (listed at $9 for the icons in extra formats and $69 for a larger package), which is how the project funds itself. You never need to buy them to use the icons.')}
 
-${h2(`Why would anyone pick ${N_ICONS} icons over 6,000?`)}
+${h2(`Why would anyone pick ${N_ICONS} icons over 7,000?`)}
 ${p('It sounds backwards, so let us explain. Designers who build apps for a living notice the same thing again and again: a typical website or app uses a few dozen icons, and they are nearly always the same ones. Home, search, user, bell, settings, calendar, cart, arrows, checkmarks.')}
 ${p('A giant set has those too, of course. But it also gives you twelve kinds of arrow and nine kinds of chart for every search, and you spend time choosing between near-identical options. A curated set gives you one good answer per idea, which keeps a product consistent almost by accident.')}
 ${iconGrid(['menu', 'filter', 'plus', 'check', 'arrow-right', 'chevron-down', 'edit', 'share', 'upload', 'link', 'lock', 'info-circle'], 'line', 'Twelve more workhorse icons in the with icons line style. Together with the twelve in the face-off above, they cover most everyday screens.')}
@@ -102,7 +104,7 @@ ${p('Both are excellent free sets with the same MIT licence, so the choice comes
 ${prosCons('Tabler Icons', {
   lib: 'tabler',
   pros: [
-    ['A huge library', 'Over 6,200 icons, including niche ones like specific devices, sports, medical tools and maths symbols. If an icon exists, Tabler probably has it.'],
+    ['A huge library', 'Over 7,000 icons, including niche ones like specific devices, sports, medical tools and maths symbols. If an icon exists, Tabler probably has it.'],
     ['Packages you can install today', 'React, Vue, Svelte, Angular, Preact, Solid and Astro, plus a web font, an SVG sprite, and PNG and PDF versions.'],
     ['Very consistent', 'Every icon sits on the same 24 × 24 grid with the same 2px line, so thousands of icons still look like one family.'],
     ['Free, with no credit needed', 'MIT licence. The paid bundles are optional extras, not a locked “Pro” set of icons.'],
@@ -134,7 +136,7 @@ ${doDont('<p>Pick the set that matches your main need: breadth (Tabler) or looks
 
 ${verdict({
   a: ['with icons', ['You want a curated set that is quick to search.', `You want ${N_STYLES} matching styles for app, website and slides.`, 'You make slides and docs and want Copy image in any colour.', 'You want an MCP server so AI assistants pick real icon names.']],
-  b: ['Tabler Icons', ['You need over 6,000 icons, including rare ones.', 'You need Preact or Astro packages, or a web font.', 'You prefer a sturdy 2px outline with filled variants.']],
+  b: ['Tabler Icons', ['You need over 7,000 icons, including rare ones.', 'You need Preact or Astro packages, or a web font.', 'You prefer a sturdy 2px outline with filled variants.']],
 })}
 
 ${h2('So, Tabler Icons or with icons?')}

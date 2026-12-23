@@ -4,6 +4,7 @@ export default {
   slug: 'optimize-svg-icons-svgo',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-optimize-svg-icons-svgo',
   stickers: [['package', 'duo'], ['gauge', 'blueprint'], ['check-circle', 'solid']],
   title: 'How do I optimise SVG icons with SVGO without breaking them?',
@@ -32,15 +33,15 @@ export default {
   sources: [
     { title: 'SVGO v4.0.0 release notes (21 June 2025)', url: 'https://github.com/svg/svgo/releases/tag/v4.0.0' },
     { title: 'SVGO v4.1.0 release notes (24 August 2026)', url: 'https://github.com/svg/svgo/releases/tag/v4.1.0' },
-    { title: 'SVGO docs: migration from v3 to v4, checked November 2026', url: 'https://svgo.dev/docs/migrations/migration-from-v3-to-v4/' },
-    { title: 'SVGO docs: preset-default plugin list, checked November 2026', url: 'https://svgo.dev/docs/preset-default/' },
+    { title: 'SVGO docs: migration from v3 to v4, checked December 2026', url: 'https://svgo.dev/docs/migrations/migration-from-v3-to-v4/' },
+    { title: 'SVGO docs: preset-default plugin list, checked December 2026', url: 'https://svgo.dev/docs/preset-default/' },
     { title: 'SVGO docs: removeViewBox (“prevents SVGs from scaling”)', url: 'https://svgo.dev/docs/plugins/removeViewBox/' },
     { title: 'SVGO docs: cleanupIds (problems when inlining multiple SVGs)', url: 'https://svgo.dev/docs/plugins/cleanupIds/' },
     { title: 'SVGO docs: prefixIds', url: 'https://svgo.dev/docs/plugins/prefixIds/' },
     { title: 'SVGO README: configuration and preset overrides', url: 'https://github.com/svg/svgo#configuration' },
     { title: 'SVGO issue 1126: removeViewBox discussion (2019)', url: 'https://github.com/svg/svgo/issues/1126' },
     { title: 'SVGOMG by Jake Archibald (SVGO 4, default settings in src/config.json), checked November 2026', url: 'https://github.com/jakearchibald/svgomg' },
-    { title: 'npm: svgo versions and release dates, checked November 2026', url: 'https://www.npmjs.com/package/svgo' },
+    { title: 'npm: svgo versions and release dates, checked December 2026', url: 'https://www.npmjs.com/package/svgo' },
   ],
   body: () => `
 ${p(`<span class="lede">To optimise SVG icons without breaking them, run SVGO 4 with its default preset: since version 4.0.0 (21 June 2025) it keeps the <code>viewBox</code> and <code>&lt;title&gt;</code> that older versions stripped. Then add three small tweaks for icons (keep <code>role</code>, prefix ids, and stop path merging if you animate parts), keep number precision at 2 or 3, and never run the default preset over a sprite file, which in our test deleted every icon in it.</span>`)}

@@ -4,6 +4,7 @@ export default {
   slug: 'app-icon-vs-ui-icon',
   category: 'basics',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-app-icon-vs-ui-icon',
   stickers: [['smartphone', 'glass'], ['app-window', 'duo'], ['sparkles', 'sticker']],
   title: 'App icon vs UI icon: what’s the difference?',
@@ -30,7 +31,7 @@ export default {
     { q: 'Can I use free icons inside my app?', a: 'Yes, as long as the licence allows it. with icons uses the MIT licence, so you can use its icons inside commercial apps for free without attribution. Just keep your app icon itself unique, rather than built from a shared library icon.' },
   ],
   sources: [
-    { title: 'Apple Human Interface Guidelines: App icons (specifications, checked October 2026)', url: 'https://developer.apple.com/design/human-interface-guidelines/app-icons' },
+    { title: 'Apple Human Interface Guidelines: App icons (specifications, checked December 2026)', url: 'https://developer.apple.com/design/human-interface-guidelines/app-icons' },
     { title: 'Android Developers: Google Play icon design specifications', url: 'https://developer.android.com/distribute/google-play/resources/icon-design-specifications' },
     { title: 'Android Developers: Adaptive icons', url: 'https://developer.android.com/develop/ui/views/launch/icon_design_adaptive' },
     { title: 'MDN Web Docs: Favicon (glossary)', url: 'https://developer.mozilla.org/en-US/docs/Glossary/Favicon' },
@@ -107,7 +108,7 @@ ${table(['', 'App icon', 'UI icon', 'Favicon'], [
   ['Colour', 'Full colour, brand colours', 'Usually one colour that follows the text', 'Brand colours'],
   ['Who makes it', 'Your designer or agency', 'Usually an icon library', 'Your designer, from the logo'],
   ['Take it from an icon library?', no('No, make it unique'), yes('Yes, that is what they are for'), meh('Only for a quick placeholder')],
-], 'App icons, UI icons and favicons compared (platform sizes checked October 2026)')}
+], 'App icons, UI icons and favicons compared (platform sizes checked December 2026)')}
 
 ${h2('What are the most common mistakes?')}
 ${ul([

@@ -1,51 +1,58 @@
-// forge/hand/soft3d/bath.mjs — a side-on clawfoot bathtub: round-bellied white bowl, rim lip, two claw feet and a hooked faucet with a red tap knob at the left end.
-// Redrawn front-on instead of the generated tilted solid; same studio recipe as the other soft3d objects (lit upper left, depth to the lower right, soft contact shadow).
+// forge/hand/soft3d/bath.mjs: a chunky soft 3D bathtub: a thick white rolled rim around a flat sheet of blue water, a deep white tub body, a gold tap arching over the left end and two stubby gold feet; replaces a thin rim with a tiny faucet and merging feet. Roles (bath palettes): tub c1, water c2, tap + feet c3. Motion: the water wm-a.
 const N = 'bath'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, extra, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const mv = (d, dx, dy) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
-const wall = (d, dx, dy, n = 4) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
-const DEFS = ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
-  ['radialGradient', { id: id(1), cx: 0.36, cy: 0.3, r: 0.78 }, [stop(0, SN, 0.7), stop(0.5, SN, 0), stop(0.8, SH, 0.05), stop(1, SH, 0.22)]],
-]]
-// a solid piece: its wall (depth to the lower right) in shade, then the lit face
-const solid = (d, fill, cls, g = 0, dx = 0.7, dy = 0.6) => {
-  const W = wall(d, dx, dy)
-  return [P(W, { fill }, cls), P(W, { fill: SH, 'fill-opacity': 0.26 }, cls), P(d, { fill }, cls), P(d, { fill: url(g) }, cls)]
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), INK = v('ink', '#2B2F3A')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const fill = (d, c, cls = 'wm-k', o) => P(d, { fill: c, ...(o != null ? { 'fill-opacity': o } : {}) }, cls)
+const q = (x, y) => `${f(x)} ${f(y)}`
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+// rounded rect, r a number or per-corner [tl, tr, br, bl]
+function rr(x, y, w, h, r) {
+  const [a, b, c, d] = Array.isArray(r) ? r : [r, r, r, r]
+  const arc = (k, X, Y) => (k ? `A${f(k)} ${f(k)} 0 0 1 ${f(X)} ${f(Y)}` : '')
+  return `M${f(x + a)} ${f(y)}H${f(x + w - b)}${arc(b, x + w, y + b)}V${f(y + h - c)}${arc(c, x + w - c, y + h)}H${f(x + d)}${arc(d, x, y + h - d)}V${f(y + a)}${arc(a, x + a, y)}Z`
 }
-const shadow = (cx, cy, rx, ry) => [[1, 0.06], [0.8, 0.08], [0.58, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
-const rr = (x, y, w, h, r) => `M${f(x + r)} ${f(y)}L${f(x + w - r)} ${f(y)}A${r} ${r} 0 0 1 ${f(x + w)} ${f(y + r)}L${f(x + w)} ${f(y + h - r)}A${r} ${r} 0 0 1 ${f(x + w - r)} ${f(y + h)}L${f(x + r)} ${f(y + h)}A${r} ${r} 0 0 1 ${f(x)} ${f(y + h - r)}L${f(x)} ${f(y + r)}A${r} ${r} 0 0 1 ${f(x + r)} ${f(y)}Z`
-const C1 = v('c1', '#F4F6FA'), C2 = v('c2', '#6FAEDB'), C3 = v('c3', '#E8584A'), C4 = v('c4', '#566176')
-const BOWL = 'M3.8 11.4L20.2 11.4L20.2 13.6A5.8 5.8 0 0 1 14.4 19.4L9.6 19.4A5.8 5.8 0 0 1 3.8 13.6Z'
-const RIM = rr(2.6, 9.9, 18.8, 2.4, 1.2)
-const ARCH = 'M5.8 10.2L5.8 6.8A2.4 2.4 0 0 1 10.6 6.8L10.6 8.3'
-
+// move an absolute path; wall() stacks moved copies into the solid's lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQSHVA])([^MLCQSHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.35, dy = 0.65, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.2 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// face light from the upper left (0), a diagonal tone (1), a glossy sphere (2)
+const GR = () => [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.26, r: 0.9 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.06), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+  ['radialGradient', { id: id(2), cx: 0.36, cy: 0.32, r: 0.78 }, [stop(0, SN, 0.62), stop(0.3, SN, 0.12), stop(0.62, SH, 0), stop(1, SH, 0.38)]],
+]
+// a solid: thickness wall (colour + shade), the face, its light, a faint ink rim
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.65, rim = 0.14) => [P(wall(d, dx, dy), { fill: c }, cls), P(wall(d, dx, dy), { fill: SH, 'fill-opacity': 0.3 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls), ...(rim ? [P(d, { fill: 'none', stroke: INK, 'stroke-width': 0.3, 'stroke-opacity': rim, 'stroke-linejoin': 'round' }, cls)] : [])]
+// a thick rounded tube along a centre line: wall, body, light
+const tube = (d, c, w, cls = 'wm-k', g = 1, dx = 0.3, dy = 0.55) => [S(mv(d, dx, dy), c, w, 1, cls), S(mv(d, dx, dy), SH, w, 0.3, cls), S(d, c, w, 1, cls), S(d, u(g), w, 1, cls)]
+// a glossy ball: contact wall, body, sphere light, a specular dot
+const ball = (x, y, r, c, cls = 'wm-k') => [fill(ell(x + r * 0.08, y + r * 0.14, r), c, cls), fill(ell(x + r * 0.08, y + r * 0.14, r), SH, cls, 0.32),
+  fill(ell(x, y, r), c, cls), fill(ell(x, y, r), u(2), cls), fill(ell(x - r * 0.36, y - r * 0.4, r * 0.3, r * 0.2), SN, 'wm-shine', 0.8)]
+// keep only the gradients the drawing uses
+const fin = out => { const s = JSON.stringify(out.slice(1)); out[0][2] = out[0][2].filter(g => s.includes(`#${g[1].id})`)); return out }
+const TUB = v('c1', '#F4F2EE'), WATER = v('c2', '#5EB6E8'), GOLD = v('c3', '#D9A93E')
 export default function render() {
-  const n = [DEFS]
-  n.push(...shadow(12, 21.5, 9, 0.8))
-  // two claw feet
-  for (const x of [5.2, 15.6]) n.push(...solid(rr(x, 17.2, 3.2, 3.8, 1.4), C4, 'wm-k', 0, 0.5, 0.4))
-  // the bowl: round-bellied, lit upper left, with an edge so the white reads
-  n.push(...solid(BOWL, C2, 'wm-k', 1, 0.7, 0.55))
-  n.push(P(BOWL, { fill: 'none', stroke: SH, 'stroke-width': 0.8, 'stroke-opacity': 0.5, 'stroke-linejoin': 'round' }, 'wm-k'))
-  n.push(S('M5.2 13.4C5.5 15.5 7 17.2 8.8 17.9', SN, 0.7, { 'stroke-opacity': 0.8 }, 'wm-shine'))
-  // the rim lip on top
-  n.push(...solid(RIM, C1, 'wm-k', 0, 0.7, 0.55))
-  n.push(P(RIM, { fill: 'none', stroke: SH, 'stroke-width': 0.8, 'stroke-opacity': 0.5, 'stroke-linejoin': 'round' }, 'wm-k'))
-  n.push(S('M4 10.7L19 10.7', SN, 0.5, { 'stroke-opacity': 0.9 }, 'wm-shine'))
-  // the hooked faucet at the left end: collar, arched pipe, nozzle, red tap knob
-  n.push(S(ARCH, SH, 2.8, { 'stroke-opacity': 0.55 }, 'wm-a'), S(ARCH, C4, 2.2, {}, 'wm-a'))
-  n.push(P(rr(4.3, 9.1, 3.0, 1.5, 0.7), { fill: C4 }, 'wm-a'), P(rr(4.3, 9.1, 3.0, 1.5, 0.7), { fill: url(0) }, 'wm-a'))
-  n.push(P(rr(9.5, 7.9, 2.2, 1.3, 0.55), { fill: C4 }, 'wm-a'), P(rr(9.5, 7.9, 2.2, 1.3, 0.55), { fill: SH, 'fill-opacity': 0.2 }, 'wm-a'))
-  n.push(S('M6.5 6.6C6.7 5.7 7.4 5.2 8.2 5.1', SN, 0.5, { 'stroke-opacity': 0.85 }, 'wm-shine'))
-  n.push(S('M8.2 4.6L8.2 3.4', C4, 1.2, {}, 'wm-a'), P(ell(8.2, 2.9, 1.25, 1.1), { fill: C3 }, 'wm-a'), P(ell(7.8, 2.5, 0.4, 0.35), { fill: SN, 'fill-opacity': 0.8 }, 'wm-shine'))
-  return n
+  const bodyD = 'M2.8 11.4H21.2V13C21.2 16.4 18.8 18.8 15.4 18.8H8.6C5.2 18.8 2.8 16.4 2.8 13Z'
+  const rim = rr(1.6, 9.1, 20.8, 4, 2), water = rr(3.1, 9.8, 17.8, 2.5, 1.25)
+  return fin([
+    ['defs', {}, GR()],
+    ...ground(12, 21.6, 9.4),
+    ...solid(rr(5.4, 16.6, 2.8, 4.2, [0.6, 0.6, 1.4, 1.4]), GOLD, 'wm-k', 0, 0.25, 0.4),
+    ...solid(rr(15.8, 16.6, 2.8, 4.2, [0.6, 0.6, 1.4, 1.4]), GOLD, 'wm-k', 0, 0.25, 0.4),
+    ...solid(bodyD, TUB, 'wm-k', 0, 0.3, 0.7, 0.2),
+    S('M4.6 13.4C4.8 15.4 6.2 16.8 8.2 17.1', SN, 0.6, 0.7, 'wm-shine'),
+    ...tube('M4.6 10V5.6C4.6 4.2 5.4 3.4 6.8 3.4C8.2 3.4 9 4.2 9 5.6V6.4', GOLD, 1.6),
+    ...solid(rim, TUB, 'wm-k', 0, 0.25, 0.5, 0.22),
+    fill(water, WATER, 'wm-a'), fill(water, SH, 'wm-a', 0.22), fill(rr(3.1, 10.3, 17.8, 2, 1), WATER, 'wm-a'), fill(rr(3.1, 10.3, 17.8, 2, 1), u(1), 'wm-a'),
+    S('M6.2 11H12', SN, 0.4, 0.65, 'wm-shine'),
+    ...solid(rr(3.4, 9.3, 2.6, 0.9, 0.45), GOLD, 'wm-k', 0, 0.1, 0.25, 0),
+    S('M5.2 3.9C5.6 3.6 6.1 3.6 6.6 3.7', SN, 0.4, 0.7, 'wm-shine'),
+  ])
 }

@@ -4,6 +4,7 @@ export default {
   slug: 'icon-inside-input-field',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-icon-inside-input-field',
   stickers: [['search', 'duo'], ['eye', 'solid'], ['lock', 'blueprint']],
   title: 'How do I put an icon inside an input field? The 2026 answer',
@@ -31,14 +32,14 @@ export default {
   ],
   sources: [
     { title: 'Stack Overflow: Put icon inside input element in a form (question 917610, accepted answer from 2009)', url: 'https://stackoverflow.com/questions/917610/put-icon-inside-input-element-in-a-form' },
-    { title: 'MDN: &lt;input type="search"&gt; (labels, the browser clear button), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search' },
-    { title: 'MDN: the &lt;search&gt; element (Baseline since October 2023), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search' },
-    { title: 'MDN: :focus-within (Baseline since January 2020), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within' },
-    { title: 'MDN: padding-inline-start (Baseline since January 2020), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/padding-inline-start' },
-    { title: 'MDN: inset-inline-start (Baseline since April 2021), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset-inline-start' },
+    { title: 'MDN: &lt;input type="search"&gt; (labels, the browser clear button), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/input/search' },
+    { title: 'MDN: the &lt;search&gt; element (Baseline since October 2023), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/search' },
+    { title: 'MDN: :focus-within (Baseline since January 2020), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/:focus-within' },
+    { title: 'MDN: padding-inline-start (Baseline since January 2020), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/padding-inline-start' },
+    { title: 'MDN: inset-inline-start (Baseline since April 2021), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/inset-inline-start' },
     { title: 'GOV.UK Design System: Password input (show button, autocomplete, spellcheck), checked November 2026', url: 'https://design-system.service.gov.uk/components/password-input/' },
     { title: 'Eric Lawrence: Revealing Passwords (the Edge reveal button and ::-ms-reveal), July 2020', url: 'https://textslashplain.com/2020/07/29/revealing-passwords/' },
-    { title: 'with icons: @withicons/motion README (swap icons that follow aria-pressed), checked November 2026', url: 'https://www.npmjs.com/package/@withicons/motion' },
+    { title: 'with icons: @withicons/motion README (swap icons that follow aria-pressed), checked December 2026', url: 'https://www.npmjs.com/package/@withicons/motion' },
   ],
   body: () => `
 ${p(`<span class="lede">To put an icon inside an input field, wrap the input in a box with <code>position: relative</code>, place an inline SVG icon on top of it with <code>position: absolute</code>, and give the input enough padding on that side so the text starts after the icon. Add <code>pointer-events: none</code> so clicks on the icon reach the field. If the icon does something, like showing a password or clearing a search, make it a real button instead.</span>`)}

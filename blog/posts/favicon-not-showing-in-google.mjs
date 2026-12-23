@@ -4,6 +4,7 @@ export default {
   slug: 'favicon-not-showing-in-google',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-favicon-not-showing-in-google',
   stickers: [['globe', 'gloss'], ['search', 'duo'], ['badge-check', 'sticker']],
   title: 'Why isn’t my favicon showing in Google? Fixes that work in 2026',
@@ -30,19 +31,19 @@ export default {
     { q: 'How do I make a favicon without design software?', a: 'Open any icon on withicons.com, pick a style and colour, then download a PNG at the size your site builder asks for, or the Favicon pack, which has favicon.ico, a 180 px Apple touch icon, Android icons and the tags to paste. It is free and MIT licensed.' },
   ],
   sources: [
-    { title: 'Google Search Central: Define a favicon to show in search results (checked November 2026)', url: 'https://developers.google.com/search/docs/appearance/favicon-in-search' },
-    { title: 'Squarespace Help: Add a favicon or browser icon (checked November 2026)', url: 'https://support.squarespace.com/hc/en-us/articles/206542527-Add-a-favicon-or-browser-icon' },
-    { title: 'Wix Help: Wix Editor, changing your favicon (checked November 2026)', url: 'https://support.wix.com/en/article/wix-editor-changing-your-favicon' },
+    { title: 'Google Search Central: Define a favicon to show in search results (checked December 2026)', url: 'https://developers.google.com/search/docs/appearance/favicon-in-search' },
+    { title: 'Squarespace Help: Add a favicon or browser icon (checked December 2026)', url: 'https://support.squarespace.com/hc/en-us/articles/206542527-Add-a-favicon-or-browser-icon' },
+    { title: 'Wix Help: Wix Editor, changing your favicon (checked December 2026)', url: 'https://support.wix.com/en/article/wix-editor-changing-your-favicon' },
     { title: 'Wix Help: Adding a favicon image to your site’s pages in search results', url: 'https://support.wix.com/en/article/adding-a-favicon-image-to-your-sites-pages-in-search-results' },
     { title: 'WordPress.org Documentation: Creating a favicon (Site Icon, WordPress 6.5+)', url: 'https://wordpress.org/documentation/article/create-a-favicon/' },
     { title: 'WordPress.com Support: Site icons', url: 'https://wordpress.com/support/site-icons/' },
-    { title: 'Shopify Help Center: Adding a favicon (checked November 2026)', url: 'https://help.shopify.com/en/manual/online-store/images/add-favicon' },
+    { title: 'Shopify Help Center: Adding a favicon (checked December 2026)', url: 'https://help.shopify.com/en/manual/online-store/images/add-favicon' },
     { title: 'Shopify Dawn theme, layout/theme.liquid (favicon link at 32 x 32)', url: 'https://github.com/Shopify/dawn/blob/main/layout/theme.liquid' },
   ],
   body: () => `
 ${p(`<span class="lede">Your favicon usually does not show in Google for one of five reasons: it is not linked from your <strong>home page</strong>, Google is <strong>blocked from fetching</strong> it, it is <strong>not square</strong>, it is in a format Google does not use (such as <strong>SVG</strong>), or Google simply <strong>has not recrawled</strong> your site yet, which can take days to weeks. Fix the first four, then ask Google to recrawl your home page in Search Console.</span>`)}
 ${p(`This guide walks through what Google checks today, how to make a favicon in a few minutes with no code, and the exact settings in Squarespace, Wix, WordPress and Shopify. If you build sites by hand and want every file and tag explained, our sister post ${L.post('favicon-sizes-and-files', 'Which favicon files do I need in 2026?')} covers the technical side.`)}
-${callout('note', '<p>Forum fixes from a few years ago tell you to save an 8-bit BMP in Paint, or to make the icon an exact multiple of 48 px. Google’s favicon guidelines no longer mention multiples of 48: today they ask for a square of at least 8 x 8 px and recommend larger than 48 x 48 px. Squarespace and Wix help pages still quote the old rule (checked November 2026), which is harmless but confusing. Meanwhile browsers learned to use SVG favicons, but Google’s list of supported formats still does not include SVG.</p>', 'What changed since the old answers')}
+${callout('note', '<p>Forum fixes from a few years ago tell you to save an 8-bit BMP in Paint, or to make the icon an exact multiple of 48 px. Google’s favicon guidelines no longer mention multiples of 48: today they ask for a square of at least 8 x 8 px and recommend larger than 48 x 48 px. Squarespace and Wix help pages still quote the old rule (checked December 2026), which is harmless but confusing. Meanwhile browsers learned to use SVG favicons, but Google’s list of supported formats still does not include SVG.</p>', 'What changed since the old answers')}
 
 ${h2('Why does my favicon show in the browser tab but not in Google?')}
 ${p('Because they are two different readers. Your browser looks at the page you are on, uses whatever icon it links to (SVG included), and keeps it in a cache for a long time. That is why you often see your new favicon in the tab straight away.')}
@@ -56,7 +57,7 @@ ${table(['Google’s rule', 'What it means for you', 'Common mistake'], [
   ['Supported format', 'ICO, PNG, GIF, JPEG, BMP, PPM or TIFF', 'Only an SVG favicon'],
   ['Stable URL', 'The file address does not keep changing', 'A new file name on every redesign'],
   ['Represents your brand', 'A logo mark or a clear symbol', 'Anything Google deems inappropriate gets a default icon'],
-], 'Google’s favicon rules for search results, from Google Search Central (checked November 2026).')}
+], 'Google’s favicon rules for search results, from Google Search Central (checked December 2026).')}
 ${callout('warn', '<p>Even when every rule is met, Google says a favicon is not guaranteed to appear. In practice most sites that follow the rules do get one after a recrawl, but no setting can force it.</p>', 'Google’s own caveat')}
 ${art('m-favicon-not-showing-in-google-checklist', 'Five questions, in order: most missing favicons fail one of them.', { brief: 'A friendly vertical flowchart with five yes/no checks, each with a with icons line-style icon: home ("Is it on your home page?"), lock ("Can Google fetch it?"), crop ("Is it square and bigger than 48 px?"), file-image ("PNG or ICO, not only SVG?"), clock ("Waited for a recrawl?"). Each "No" arrow points to a short fix label; the final "Yes" ends at a mock search result row with a round favicon next to a site name (generic site, no real brands).' })}
 
@@ -88,7 +89,7 @@ ${table(['Platform', 'Where', 'Upload this', 'Notes'], [
   ['Wix', 'Dashboard > Settings > Website settings > Favicon', 'PNG, 192 x 192 px', 'Needs a Premium plan, a connected domain and a published site'],
   ['WordPress', 'Settings > General > Site Icon', 'PNG, 512 x 512 px', 'At least 512 px; WordPress makes the smaller sizes'],
   ['Shopify', 'Online Store > Edit theme > Theme settings > Logo or Favicon', 'PNG, 192 x 192 px or larger', 'Basic plan or higher; themes output a 32 px icon'],
-], 'Where each site builder keeps its favicon setting, from their help centres (checked November 2026).')}
+], 'Where each site builder keeps its favicon setting, from their help centres (checked December 2026).')}
 ${h3('Squarespace')}
 ${p('Open the Favicon panel (Settings > Website > Favicon), drag in your image and press Save. Squarespace recommends a PNG between 100 x 100 and 300 x 300 px, up to 100 KB, and does not take ICO files. You can add a separate dark mode version once the main one is set. A 192 px PNG fits Squarespace’s range and Google’s advice. If your browser still shows the old icon, Squarespace notes browsers cache favicons stubbornly: try a private window.')}
 ${h3('Wix')}
@@ -96,7 +97,7 @@ ${p(`In your site’s dashboard go to Settings > Website settings and, under Fav
 ${h3('WordPress')}
 ${p(`Since WordPress 6.5 the Site Icon lives in <strong>Settings > General</strong>: click Choose a Site Icon, upload a square PNG of at least 512 x 512 px, crop if asked, and save. Classic themes also have it in Appearance > Customize > Site Identity; block themes in the Site Editor. WordPress then creates the smaller sizes and the tags for you, so do not paste extra favicon code from a plugin or a tutorial on top: two sets of tags is a common cause of confusion. See our ${L.guide('wordpress', 'WordPress guide')} for icons inside your posts.`)}
 ${h3('Shopify')}
-${p('From your Shopify admin go to Online Store, click Edit theme, click the gear for Theme settings, then Logo or Favicon (it depends on your theme). Under Favicon image, select or upload your file, click Done, then Save. You need the Basic plan or higher. Shopify’s help says 16 or 32 px is ideal, and its own themes Dawn and Horizon output the favicon at 32 x 32 px. That passes Google’s 8 px minimum, so it can show, but it is below the size Google recommends. Upload a crisp square of 192 px or more anyway, so Shopify has a sharp image to shrink.')}
+${p('From your Shopify admin go to Online Store, click Edit theme, click the gear for Theme settings, then Logo or Favicon (it depends on your theme). Under Favicon image, select or upload your file, click Done, then Save. You need the Basic plan or higher. Shopify’s help recommends a 32 x 32 px image, and its own themes Dawn and Horizon output the favicon at 32 x 32 px. That passes Google’s 8 px minimum, so it can show, but it is below the size Google recommends. Upload a crisp square of 192 px or more anyway, so Shopify has a sharp image to shrink.')}
 
 ${h2('My favicon is set up right and still missing. What else can I check?')}
 ${ul([

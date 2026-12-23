@@ -9,6 +9,7 @@ export default {
   slug: 'free-diwali-icons',
   category: 'guides',
   date: '2026-10-12',
+  updated: '2026-12-23',
   hero: 'h-free-diwali-icons',
   stickers: [['diya', 'utsav'], ['rangoli-pattern', 'rangoli'], ['sky-lantern', 'utsav']],
   title: 'Free Diwali icons: diyas, rangoli, sweets and fireworks as SVG',
@@ -23,10 +24,10 @@ export default {
     `<strong>with icons has ${N} Indian festival icons</strong>, including a diya, a rangoli pattern, a kalash, a toran, marigolds, sky lanterns, sparklers and boxes of mithai, all free under the MIT licence.`,
     `<strong>Two styles are made for Diwali:</strong> Utsav (marigold and saffron with a plum outline and gold dot-work) and Rangoli (clean objects in a warm glow with one festival motif each). Both work on all ${N_ICONS} icons.`,
     'Use them for Diwali greetings, WhatsApp and Instagram posts, festive sale banners, sweet-shop menus, invitations and app themes.',
-    `Diwali 2026 (Lakshmi Puja) is on ${DATES.diwali.day}, with Dhanteras on Friday 6 November and Bhai Dooj on Tuesday 10 November.`,
+    `The next Diwali (Lakshmi Puja) is on ${DATES.diwali.day}, with Dhanteras on Wednesday 27 October and Bhai Dooj on Sunday 31 October. Some regions, such as Tamil Nadu, mark it a day earlier.`,
   ],
   faq: [
-    { q: 'When is Diwali in 2026?', a: 'Diwali, the main day with Lakshmi Puja, is on Sunday 8 November 2026. The five days run from Dhanteras on Friday 6 November to Bhai Dooj on Tuesday 10 November. Puja times vary by city, so check a local panchang.' },
+    { q: 'When is Diwali in 2027?', a: 'Diwali, the main day with Lakshmi Puja, is on Friday 29 October 2027 in most of India (some regions, such as Tamil Nadu, mark it on Thursday 28 October). The five days run from Dhanteras on Wednesday 27 October to Bhai Dooj on Sunday 31 October. Puja times vary by city, so check a local panchang. Diwali 2026 was on Sunday 8 November.' },
     { q: 'Are these Diwali icons free for business use?', a: `Yes. ${LICENCE} Shops, sweet makers, restaurants and apps can use them in offers and greetings.` },
     { q: 'What is the difference between the Utsav and Rangoli styles?', a: 'Utsav looks hand-crafted: warm marigold and saffron shapes, a plum outline, a fine gold inner line and rangoli dot-work. Rangoli is cleaner and more modern: each object keeps its own colours in a warm glow and gets one small festival motif such as petals, a lotus, a toran or a diya flame.' },
     { q: 'Can I use the same icons for Holi or Durga Puja?', a: 'Yes. The Indian festivals set also has a dhak, a pandal, alpana, a pichkari, gulal and a water balloon. The Rangoli style has palettes for Durga Puja and Holi, so one set can carry you through the festival year.' },
@@ -36,11 +37,12 @@ export default {
     { title: 'with icons: Indian festivals category', url: 'https://withicons.com/categories/indian-festivals.html' },
     { title: 'with icons: Utsav style', url: 'https://withicons.com/styles/utsav.html' },
     { title: 'with icons: Rangoli style', url: 'https://withicons.com/styles/rangoli.html' },
-    { title: 'SmartPuja: Diwali 2026 date and Lakshmi Puja muhurat (8 November 2026)', url: 'https://www.smartpuja.com/blog/diwali-2026-date' },
+    { title: 'Prokerala: Diwali 2027 date (29 October 2027) and the five days', url: 'https://www.prokerala.com/festivals/diwali.html' },
+    { title: 'timeanddate: Diwali/Deepavali dates by country', url: 'https://www.timeanddate.com/holidays/common/diwali' },
   ],
   body: () => `
 ${p(`<span class="lede">You can download free Diwali icons from ${L.icons('with icons')}: a diya, a rangoli pattern, a kalash, a toran, marigolds, sky lanterns, sparklers and sweets, part of ${N} Indian festival icons. Two festive styles, Utsav and Rangoli, can dress all ${N_ICONS} icons for the season. Everything comes as SVG or PNG under the MIT licence, so it is free for greetings, shops and apps with no credit needed.</span>`)}
-${p(`Diwali 2026 falls on ${DATES.diwali.day}, with Dhanteras two days earlier. This guide shows the icons, explains the two styles, and walks through using them in a greeting, a menu or a website.`)}
+${p(`The next Diwali falls on ${DATES.diwali.day}, with Dhanteras two days earlier. This guide shows the icons, explains the two styles, and walks through using them in a greeting, a menu or a website.`)}
 ${iconGrid(DIWALI, 'utsav', 'Diwali icons in the Utsav style: lamps, rangoli, the puja essentials, sweets and fireworks.')}
 ${stats([[N, 'Indian festival icons'], ['2', 'festive styles for Diwali'], [N_ICONS, 'icons in each style'], ['MIT', 'free licence, no credit']])}
 

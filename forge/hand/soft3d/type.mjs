@@ -1,39 +1,31 @@
-// forge/hand/soft3d/type.mjs — the type glyph as one flat front-facing soft slab: a square T with short straight
-// serifs at the bar ends and a foot, cut as one filled outline (no K stroke, so it
-// is not fattened), with the foot serif raised as its own block (wm-a, so the motion's foot serif still lands a beat later). The generated T was three round-capped bars whose
-// flared ends and walls read skewed; here stem and bar are flat and square like the other styles.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-function skeleton(icon, paths, fills, cutouts) {
-  const ps = paths.map((p, i) => ({ id: 'p' + i, d: p.d, plate: p.plate || 'K', subs: parsePath(p.d) }))
-  const fs = fills.map(d => { const subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  return {
-    name: icon.name, category: icon.category, paths: ps, fills: fs,
-    cutouts: cutouts.map(d => ({ d, subs: parsePath(d) })),
-    lines: ps.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: fs.length ? unionSets(fs.map(f => f.set)) : [],
-  }
-}
-function fit(sk) {
-  let last = null
-  for (const lite of [0, 1, 2, 3]) {
-    try { const n = build(sk, lite); if (n && n.length > 1) { last = n; if (JSON.stringify(n).length < 18500) return n } } catch { /* next */ }
-  }
-  return last
-}
-
-// fallback colours by role (type: the foot in the body's blue)
-const HEX = { c2: '#3D7EE0' }
-const recolour = n => Array.isArray(n) ? n.map(recolour) : n && typeof n === 'object'
-  ? Object.fromEntries(Object.entries(n).map(([k, v]) => [k, typeof v === 'string'
-    ? v.replace(/var\(--with-soft3d-(\w+), #[0-9A-Fa-f]{3,8}\)/g, (m, r) => HEX[r] ? `var(--with-soft3d-${r}, ${HEX[r]})` : m) : recolour(v)]))
-  : n
-
-const T = 'M5 3.5H19A1 1 0 0 1 20 4.5V7.5A1 1 0 0 1 19 8.5H18A1 1 0 0 1 17 7.5V6.5H13.5V18H15.5A1 1 0 0 1 16.5 19V20A1 1 0 0 1 15.5 21H8.5A1 1 0 0 1 7.5 20V19A1 1 0 0 1 8.5 18H10.5V6.5H7V7.5A1 1 0 0 1 6 8.5H5A1 1 0 0 1 4 7.5V4.5A1 1 0 0 1 5 3.5Z'
-export default function render(icon) {
-  return recolour(fit(skeleton({ name: 'type', category: 'text', ...icon }, [
-    { d: 'M8.75 19.5H15.25', plate: 'A' },
-  ], [T], [])))
+// forge/hand/soft3d/type.mjs: a slab-serif capital T in one even extruded weight; the foot serif is its own motion part.
+const N = 'type'
+const f = n => +(+n).toFixed(2)
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k', cap = 'round') => P(d, { fill: 'none', stroke, 'stroke-width': f(w), ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': cap, 'stroke-linejoin': 'round' }, cls)
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
+// move an absolute path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx = 0.4, dy = 0.75, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, f(rx * k), f(1.15 * k)), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// one glyph made of several motion parts: walls, then lit bevels, then faces, so the parts join without seams. parts: [d, w, cls]
+const glyphs = (parts, c, dx = 0.4, dy = 0.8) => [
+  ...parts.flatMap(([d, w, cls]) => [S(wall(d, dx, dy), c, w, 1, cls), S(wall(d, dx, dy), SH, w, 0.36, cls)]),
+  ...parts.flatMap(([d, w, cls]) => [S(d, c, w, 1, cls), S(d, SN, w, 0.5, cls)]),
+  ...parts.flatMap(([d, w, cls]) => [S(mv(d, 0.13, 0.17), c, w - 0.46, 1, cls), S(mv(d, 0.13, 0.17), u(1), w - 0.46, 1, cls)])]
+const GR = () => ['defs', {}, [
+  ['linearGradient', { id: id(1), gradientUnits: 'userSpaceOnUse', x1: 4, y1: 2, x2: 20, y2: 22 }, [stop(0, SN, 0.3), stop(0.42, SN, 0.03), stop(0.62, SH, 0), stop(1, SH, 0.1)]],
+]]
+export default function render() {
+  return [GR(),
+    ...ground(12.2, 22, 7),
+    ...glyphs([['M4.6 7.2V4.7H19.4V7.2M12 4.7V19.2', 3.2, 'wm-k'], ['M8.7 19.2H15.3', 3.2, 'wm-a']], v('c1', '#4F7FE8')),
+    S('M5 3.9H17', SN, 0.6, 0.65, 'wm-shine'),
+    S('M11.3 7V16.6', SN, 0.6, 0.65, 'wm-shine'),
+  ]
 }

@@ -1,72 +1,71 @@
-// forge/hand/soft3d/lasso.mjs — a selection lasso drawn as a real rope: a twisted tan loop with a knot, its tail curling down to a frayed end, and a small pointer at the lower right. Roles: rope c1, twist c2, pointer accent. Motion: rope wm-k, pointer wm-a.
+// forge/hand/soft3d/lasso.mjs — a thick twisted rope lasso: a wide tilted loop running through a knotted honda, and a clear tail curling down to a frayed end, with a ground shadow (replaces the thin faint loop with a tiny cursor).
+// Roles: rope c1, knot c2, rope twists shadow, frayed end c3. Motion: whole icon wm-k (tilt, wiggle, sway).
 const N = 'lasso'
 const f = n => +(+n).toFixed(2)
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
 const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, c, w, o, cls, x = {}) => P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(o < 1 ? { 'stroke-opacity': o } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...x }, cls)
-const F = (d, c, o, cls, x = {}) => P(d, { fill: c, ...(o < 1 ? { 'fill-opacity': o } : {}), ...x }, cls)
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const dot = (x, y, r) => ell(x, y, r, r)
-// move an absolute path (M L H V C S Q T A Z) by dx, dy
-function off(d, dx = 0, dy = 0) {
-  const out = []
-  for (const [, c, a] of d.matchAll(/([MLHVCSQTAZ])([^MLHVCSQTAZ]*)/g)) {
-    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
-    out.push(c + n.map((x, i) => f(c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' '))
-  }
-  return out.join('')
+const stop = (o, c, a) => ['stop', a == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': a }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const q = (x, y) => `${f(x)} ${f(y)}`
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+// an ellipse turned by deg (baked as an arc rotation, no transform)
+const rell = (x, y, rx, ry, deg) => { const t = deg * Math.PI / 180, c = Math.cos(t) * rx, s = Math.sin(t) * rx
+  return `M${q(x - c, y - s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x + c, y + s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x - c, y - s)}Z` }
+// rounded rect (one radius or [tl, tr, br, bl]), clockwise
+const rr = (x, y, w, h, r) => { const [a, b, c, e] = Array.isArray(r) ? r : [r, r, r, r]
+  let d = `M${q(x + a, y)}L${q(x + w - b, y)}`
+  if (b) d += `A${f(b)} ${f(b)} 0 0 1 ${q(x + w, y + b)}`
+  d += `L${q(x + w, y + h - c)}`
+  if (c) d += `A${f(c)} ${f(c)} 0 0 1 ${q(x + w - c, y + h)}`
+  d += `L${q(x + e, y + h)}`
+  if (e) d += `A${f(e)} ${f(e)} 0 0 1 ${q(x, y + h - e)}`
+  d += `L${q(x, y + a)}`
+  if (a) d += `A${f(a)} ${f(a)} 0 0 1 ${q(x + a, y)}`
+  return d + 'Z' }
+const poly = (...p) => 'M' + p.map(([x, y]) => q(x, y)).join('L') + 'Z'
+// move an absolute M L C Q A path; wall() stacks moved copies into the lower-right thickness
+const mv = (d, dx, dy) => d.replace(/([MLCQA])([^MLCQAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const wall = (d, dx, dy, n = 3) => Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
+// face light from the upper left (0), a rounded body (1), a cylinder across its width (2)
+const GR = (...more) => ['defs', {}, [
+  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.4), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.26)]],
+  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.28, r: 0.8 }, [stop(0, SN, 0.6), stop(0.45, SN, 0), stop(1, SH, 0.32)]],
+  ['linearGradient', { id: id(2), x1: 0, y1: 0, x2: 1, y2: 0 }, [stop(0, SN, 0.36), stop(0.32, SN, 0.05), stop(0.62, SH, 0), stop(1, SH, 0.34)]],
+  ...more]]
+const ground = (out, cx, cy, rx, ry = 1.2) => [[1, 0.06], [0.8, 0.08], [0.58, 0.11]].forEach(([k, o]) => out.push(P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow')))
+const line = (out, d, c, w, op = 1, cls = 'wm-k', extra = {}) => out.push(P(d, { fill: 'none', stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls))
+// an extruded block: shaded wall to the lower right, face, light, thin rim
+const blk = (out, d, col, { dx = 0.6, dy = 0.7, g = 0, rim = 0.25, ws = 0.34, cls = 'wm-k', n = 2 } = {}) => {
+  if (dx || dy) { const W = wall(d, dx, dy, n); out.push(P(W, { fill: col }, cls), P(W, { fill: SH, 'fill-opacity': ws }, cls)) }
+  out.push(P(d, { fill: col }, cls), P(d, { fill: url(g) }, cls))
+  if (rim) out.push(P(d, { fill: 'none', stroke: SH, 'stroke-opacity': rim, 'stroke-width': 0.4 }, cls))
 }
-// a polygon with its corners rounded by r (quadratic corners)
-function rpoly(pts, r) {
-  const n = pts.length, out = []
-  for (let i = 0; i < n; i++) {
-    const p = pts[(i + n - 1) % n], c = pts[i], q = pts[(i + 1) % n]
-    const rc = Array.isArray(r) ? r[i] : r
-    const a = Math.hypot(c[0] - p[0], c[1] - p[1]), b = Math.hypot(q[0] - c[0], q[1] - c[1])
-    const ra = Math.min(rc, a / 2), rb = Math.min(rc, b / 2)
-    const s = [c[0] + (p[0] - c[0]) * ra / a, c[1] + (p[1] - c[1]) * ra / a]
-    const e = [c[0] + (q[0] - c[0]) * rb / b, c[1] + (q[1] - c[1]) * rb / b]
-    out.push(`${i ? 'L' : 'M'}${f(s[0])} ${f(s[1])}Q${f(c[0])} ${f(c[1])} ${f(e[0])} ${f(e[1])}`)
-  }
-  return out.join('') + 'Z'
+// a round tube along a path: shaded underside, body, light across the path, a lit ridge up-left
+const tube = (out, d, col, w, { dx = 0.3, dy = 0.4, cls = 'wm-k', ridge = 0.6 } = {}) => {
+  line(out, mv(d, dx, dy), col, w, 1, cls); line(out, mv(d, dx, dy), SH, w, 0.4, cls)
+  line(out, d, col, w, 1, cls); line(out, d, url(0), w, 1, cls)
+  if (ridge) line(out, mv(d, -w * 0.18, -w * 0.22), SN, w * 0.28, ridge, cls)
 }
-const rr = (x, y, w, h, r) => rpoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], r)
-// the extruded wall: copies of the face stepping back to (vx, vy), one path
-const sweep = (d, vx, vy, k = 4) => Array.from({ length: k }, (_, i) => off(d, vx * (i + 1) / k, vy * (i + 1) / k)).join('')
-const WALL = (d, vx, vy, col, cls, dark = 0.3) => { const w = sweep(d, vx, vy); return [F(w, col, 1, cls), F(w, SH, dark, cls)] }
-// the lit face: colour, the shared light, a thin contact rim so it holds on white and on a dark page
-const FACE = (d, col, g, cls, rim = 0.4) => [F(d, col, 1, cls), F(d, url(g), 1, cls), ...(rim ? [S(d, SH, 0.5, rim, cls)] : [])]
-// a round tube: contact shade, body, dark lower core, lit ridge
-const TUBE = (d, col, w, cls, sh = 'wm-shadow') => [S(off(d, 0.3, 0.45), SH, w + 0.3, 0.2, sh), S(d, col, w, 1, cls), S(off(d, 0.22, 0.32), SH, w * 0.42, 0.2, cls), S(off(d, -0.2, -0.3), SN, w * 0.26, 0.6, 'wm-shine')]
-const GROUND = (cx, cy, rx, ry = 1) => [1, 0.78, 0.56].map((k, i) => F(ell(cx, cy, rx * k, ry * k), SH, [0.06, 0.08, 0.11][i], 'wm-shadow'))
-// 0 the object face light (corner to corner), 1 the soft dome
-const GRADS = () => ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
-  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
-]]
-// drop the shared gradients this drawing does not use
-const done = n => { const s = JSON.stringify(n.slice(1)); n[0][2] = n[0][2].filter(g => s.includes(`#${g[1].id})`)); return n }
-const ROPE = v('c1', '#C8A165'), TWIST = v('c2', '#8B5E34'), PTR = v('accent', '#3A6FF2')
-const LOOP = 'M3.6 7.2A8.4 4.6 0 1 1 20.4 7.2A8.4 4.6 0 1 1 3.6 7.2Z'
-const TAIL = 'M6.4 11.2C5 13.6 8.6 15 7.4 17.8C6.8 19.3 5.2 19.9 3.8 19.2'
-const ARROW = 'M14.2 13.8L14.2 19.4L15.6 18.2L16.6 20.3L17.7 19.8L16.7 17.7L18.6 17.5Z'
+const C1 = v('c1', '#C8A165'), C2 = v('c2', '#8B5E34'), C3 = v('c3', '#E9D3A8')
 export default function render() {
-  const n = [GRADS(), ...GROUND(11.5, 21.9, 8, 0.8)]
-  for (const d of [LOOP, TAIL]) {
-    n.push(...TUBE(d, ROPE, 2.2, 'wm-k'))
-    n.push(S(d, TWIST, 2.2, 0.45, 'wm-k', { 'stroke-dasharray': '0.55 1.05', 'stroke-linecap': 'butt' }))
+  const out = []
+  ground(out, 11.5, 21.6, 6.2, 1)
+  const LOOP = ell(13.4, 8.2, 7.4, 4.9)
+  const TAIL = 'M7.9 11.9C6 13.6 5.6 15.6 7 17.2C8 18.4 7.7 19.5 6.5 20.3'
+  for (const d of [TAIL, LOOP]) {
+    tube(out, d, C1, 2.3, { ridge: 0.65 })
+    // the rope's twist: short diagonal bands along its length
+    line(out, d, SH, 2.3, 0.15, 'wm-k', { 'stroke-dasharray': '0.4 0.9', 'stroke-linecap': 'butt' })
   }
-  // knot
-  n.push(...FACE(dot(6.4, 10.9, 1.5), TWIST, 1, 'wm-k', 0.3))
-  // frayed tail end
-  n.push(S('M3.8 19.2L2.6 19.4M3.8 19.2L3 20.3', TWIST, 0.6, 0.9, 'wm-k'))
-  // pointer
-  n.push(F(off(ARROW, 0.3, 0.4), SH, 0.25, 'wm-a'))
-  n.push(S(ARROW, PTR, 0.8, 1, 'wm-a', { fill: PTR }))
-  n.push(F(ARROW, url(0), 1, 'wm-a'))
-  n.push(S('M15 15.4V17.4', SN, 0.5, 0.8, 'wm-shine'))
-  return done(n)
+  // frayed end of the tail
+  line(out, 'M6.5 20.3L5.4 20.9M6.5 20.3L5.9 21.3M6.5 20.3L6.9 21.3', C3, 0.6, 1)
+  // the honda knot where the loop runs through
+  const K = rell(8, 11.8, 1.75, 1.35, -35)
+  out.push(P(mv(K, 0.25, 0.35), { fill: SH, 'fill-opacity': 0.3 }))
+  blk(out, K, C2, { dx: 0.3, dy: 0.35, g: 1, rim: 0.35 })
+  line(out, 'M7 11.3Q8 12.3 8.9 13', SH, 0.45, 0.35)
+  line(out, 'M7.2 10.9Q7.7 10.5 8.4 10.6', SN, 0.45, 0.6, 'wm-shine')
+  return [GR(), ...out]
 }

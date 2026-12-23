@@ -4,6 +4,7 @@ export default {
   slug: 'change-folder-icon-mac-windows',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-change-folder-icon-mac-windows',
   stickers: [['folder', 'clay'], ['folder-open', 'pastel'], ['folders', 'dock']],
   title: 'How do I change a folder icon on Mac or Windows 11?',
@@ -26,7 +27,7 @@ export default {
     { q: 'How do I change the colour of all folders on a Mac?', a: 'Open System Settings, then Appearance, and choose a Folder color. Apple notes the option appears when the icon and widget style is Default, Dark or Clear; with Tinted, it becomes Icon, widget, & folder color and sets all three together.' },
     { q: 'Why is Paste greyed out in Get Info?', a: 'Apple’s guide says you probably clicked the large preview icon instead of the small icon at the very top of the Info window, below the title bar. Click the small one, then choose Edit, Paste. Also make sure an image, not a file name, is on the clipboard.' },
     { q: 'Can I use a PNG as a folder icon in Windows 11?', a: 'Not directly. The Change Icon dialog looks for icon files (.ico, or icons stored inside .exe and .dll files). Convert the PNG to a real multi-size ICO first, or download an ICO directly. Renaming a .png to .ico only changes the name, not the file inside, so Windows cannot read it.' },
-    { q: 'Why did my custom folder icon disappear in Windows?', a: 'Usually because the .ico file moved, was renamed or was deleted: Windows stores only its location. Put it back, or point the folder to its new place. If the file is where it should be, try Unblock in the .ico file’s Properties and rebuild the icon cache. In June 2026 some users also reported custom icons vanishing after a Windows update; Microsoft has not confirmed it.' },
+    { q: 'Why did my custom folder icon disappear in Windows?', a: 'Usually because the .ico file moved, was renamed or was deleted: Windows stores only its location. Put it back, or point the folder to its new place. If the file is where it should be, try Unblock in the .ico file’s Properties and rebuild the icon cache. Since the June 2026 Windows security updates, Microsoft says Windows ignores a folder’s desktop.ini when it cannot confirm where the file came from (for example a Mark-of-the-Web tag), which makes custom icons disappear.' },
     { q: 'How do I change a desktop shortcut icon in Windows 11?', a: 'Right-click the shortcut, choose Properties, then on the Shortcut tab click Change Icon and Browse to your .ico. For This PC, Network and Recycle Bin, open Settings, Personalization, Themes, Desktop icon settings.' },
   ],
   sources: [
@@ -36,6 +37,7 @@ export default {
     { title: 'Microsoft Learn: How to customize folders with Desktop.ini (IconFile, .ico preferred)', url: 'https://learn.microsoft.com/en-us/windows/win32/shell/how-to-customize-folders-with-desktop-ini' },
     { title: 'Microsoft Q&A: How to change folder icon on Windows 10 and 11 (May 2025)', url: 'https://learn.microsoft.com/en-us/answers/questions/3867406/how-to-change-folder-icon-on-windows-10-and-11-art' },
     { title: 'Microsoft Q&A: After latest Windows 11 update I can no longer set custom icons (June 2026)', url: 'https://learn.microsoft.com/en-us/answers/questions/5923058/after-latest-ms-windows-11-update-i-can-no-longer' },
+    { title: 'Microsoft Support: Custom folder icons or localized folder names might not appear after installing the June 2026 Windows security update (checked December 2026)', url: 'https://support.microsoft.com/en-us/topic/custom-folder-icons-or-localized-folder-names-might-not-appear-after-installing-the-june-2026-windows-security-update-f105e47a-3bfb-4e64-b757-767cfcdce07a' },
     { title: 'Microsoft Support: Customize the desktop icons in Windows', url: 'https://support.microsoft.com/en-us/windows/experience/personalization/customize-the-desktop-icons-in-windows' },
   ],
   body: () => `
@@ -100,7 +102,7 @@ ${ul([
   '<strong>Check the file is still there</strong>, at the same path, with the same name.',
   '<strong>Unblock it.</strong> Right-click the .ico, choose Properties, and if you see Unblock at the bottom of the General tab, tick it and click Apply. A Microsoft Q&amp;A moderator suggested this in June 2026.',
   '<strong>Rebuild the icon cache.</strong> Windows keeps old icons in a cache; the same Q&amp;A thread lists the steps to rebuild it.',
-  '<strong>Recent update?</strong> In June 2026 users reported custom icons vanishing after a Windows update, and one fixed it by uninstalling that update. Microsoft has not confirmed it as a known issue.',
+  '<strong>Recent update?</strong> Microsoft documented this in June 2026: after security updates released on or after 9 June 2026, Windows ignores a desktop.ini file whose source it cannot confirm as trusted (such as files with a Mark-of-the-Web tag or on untrusted network paths), so the custom icon disappears. One fix Microsoft gives is to run Unblock-File in PowerShell on the folder’s desktop.ini, but only for content you trust.',
 ])}
 
 ${h2('How do I get an ICO or PNG folder icon from with icons?')}

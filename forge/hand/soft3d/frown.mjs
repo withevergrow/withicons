@@ -1,51 +1,69 @@
-// forge/hand/soft3d/frown.mjs — a sad soft 3D face: the same round slab as the generated faces, with two glossy dark eyes
-// and a thick dark downturned mouth, so the frown reads at 16px (the generated one had a pale grey mouth that faded into
-// the teal and mismatched eye colours).
-// Roles (as forge/palettes/frown.json): face c1, eyes and mouth ink, shadow/shine.
-// Motion: face wm-k, eyes and mouth wm-a (the A part nods about 12 13), contact shadow wm-shadow, highlights wm-shine.
+// forge/hand/soft3d/frown.mjs — a sad glossy 3D emoticon from the shared face family: the round yellow ball with glossy oval eyes and a thick downturned mouth.
+// Roles (forge/palettes/frown.json): face c1, features ink, shading shadow, gloss shine.
+// Motion: face wm-k, eyes and mouth wm-a (nod about 12 13), ground shadow wm-shadow, gloss wm-shine.
 const N = 'frown'
-const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const C = { c1: v('c1', '#25A99B'), ink: v('ink', '#232733'), shadow: v('shadow', '#1D2130'), shine: v('shine', '#FFFFFF') }
+const C1 = `var(--with-soft3d-c1, #FFC933)`, INK = `var(--with-soft3d-ink, #2B1D05)`
+const SH = `var(--with-soft3d-shadow, #735A17)`, SN = `var(--with-soft3d-shine, #FFFFFF)`
 const f = n => +(+n).toFixed(2)
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a = 1) => ['stop', a === 1 ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': a }]
+const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', op == null ? { offset: o, 'stop-color': c } : { offset: o, 'stop-color': c, 'stop-opacity': op }]
 const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}a${f(rx)} ${f(ry)} 0 1 0 ${f(2 * rx)} 0a${f(rx)} ${f(ry)} 0 1 0 ${f(-2 * rx)} 0Z`
-const circ = (x, y, r) => ell(x, y, r, r)
-const arc = (cx, cy, r, a0, a1) => { const p = a => [f(cx + r * Math.cos(a * Math.PI / 180)), f(cy + r * Math.sin(a * Math.PI / 180))]; const [x0, y0] = p(a0), [x1, y1] = p(a1); return `M${x0} ${y0}A${r} ${r} 0 ${Math.abs(a1 - a0) > 180 ? 1 : 0} ${a1 > a0 ? 1 : 0} ${x1} ${y1}` }
-
-// the face: a soft round slab like the generated front-mode faces (face disc, a lower wall, a curvature gradient, a lit
-// rim on the upper left and a soft dark rim on the lower right, a contact shadow)
-const X = 12, Y = 10.76, R = 9.07
-function face(n) {
-  n.push(P(ell(12.35, 20.77, 9.07, 1.63), { fill: C.shadow, 'fill-opacity': 0.06 }, 'wm-shadow'))
-  n.push(P(ell(12.35, 20.77, 7.25, 1.31), { fill: C.shadow, 'fill-opacity': 0.08 }, 'wm-shadow'))
-  n.push(P(ell(12.35, 20.77, 5.26, 0.95), { fill: C.shadow, 'fill-opacity': 0.11 }, 'wm-shadow'))
-  const wall = circ(X, Y + 0.84, R)
-  n.push(P(wall, { fill: C.c1 }), P(wall, { fill: C.shadow, 'fill-opacity': 0.32 }))
-  const disc = circ(X, Y, R)
-  n.push(P(disc, { fill: C.c1 }), P(disc, { fill: url(0) }))
-  const rim = { fill: 'none', 'stroke-width': 0.56, 'stroke-linecap': 'round' }
-  n.push(P(arc(X, Y, R - 0.3, 160, 290), { ...rim, stroke: C.shine, 'stroke-opacity': 0.57 }, 'wm-shine'))
-  n.push(P(arc(X, Y, R - 0.3, 130, 160) + arc(X, Y, R - 0.3, 290, 315), { ...rim, stroke: C.shine, 'stroke-opacity': 0.25 }, 'wm-shine'))
-  n.push(P(arc(X, Y, R - 0.3, -20, 115), { ...rim, stroke: C.shadow, 'stroke-opacity': 0.38 }))
+const S = (d, stroke, w, extra, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', ...extra }, cls)
+const q = (x, y) => `${f(x)} ${f(y)}`
+const ell = (x, y, rx, ry = rx) => `M${q(x - rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x + rx, y)}A${f(rx)} ${f(ry)} 0 1 0 ${q(x - rx, y)}Z`
+// an ellipse turned by deg (baked as an arc x-axis rotation, no transform)
+const rell = (x, y, rx, ry, deg) => { const t = deg * Math.PI / 180, c = Math.cos(t) * rx, s = Math.sin(t) * rx
+  return `M${q(x - c, y - s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x + c, y + s)}A${f(rx)} ${f(ry)} ${f(deg)} 1 0 ${q(x - c, y - s)}Z` }
+// move an absolute M L H V Q C A Z path
+const mv = (d, dx, dy) => d.replace(/([MLHVQCA])([^MLHVQCAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+// ---- the shared emoticon ball (same in every face icon): size, light, shadow, gloss ----
+const BX = 12, BY = 11.3, BR = 9.2
+const GR = () => [
+  // face light from the upper left, soft shade to the lower right
+  ['radialGradient', { id: id(0), cx: 0.34, cy: 0.27, r: 0.85 }, [stop(0, SN, 0.6), stop(0.28, SN, 0.14), stop(0.52, SN, 0), stop(0.74, SH, 0.04), stop(1, SH, 0.5)]],
+  // ground shadow
+  ['radialGradient', { id: id(1), cx: 0.5, cy: 0.5, r: 0.5 }, [stop(0, SH, 0.42), stop(0.6, SH, 0.16), stop(1, SH, 0)]],
+  // gloss on the dark features
+  ['radialGradient', { id: id(2), cx: 0.3, cy: 0.2, r: 0.8 }, [stop(0, SN, 0.42), stop(0.42, SN, 0.06), stop(1, SN, 0)]],
+  // specular highlight
+  ['radialGradient', { id: id(3), cx: 0.5, cy: 0.5, r: 0.5 }, [stop(0, SN, 0.95), stop(0.55, SN, 0.4), stop(1, SN, 0)]],
+  // extra depth to the lower right
+  ['linearGradient', { id: id(4), x1: 0.2, y1: 0.1, x2: 0.85, y2: 1 }, [stop(0, SH, 0), stop(0.55, SH, 0), stop(1, SH, 0.3)]],
+]
+function ball(c1) {
+  const disc = ell(BX, BY, BR)
+  const r = BR - 0.75, pt = a => q(BX + r * Math.cos(a * Math.PI / 180), BY + r * Math.sin(a * Math.PI / 180))
+  return [
+    P(ell(12.3, 21.45, 7.6, 1.35), { fill: u(1) }, 'wm-shadow'),
+    P(disc, { fill: c1 }), P(disc, { fill: u(4) }), P(disc, { fill: u(0) }),
+    S(disc, SH, 0.4, { 'stroke-opacity': 0.22 }),
+    // bounce light along the lower-right rim, and the gloss upper left
+    S(`M${pt(20)}A${f(r)} ${f(r)} 0 0 1 ${pt(105)}`, SN, 0.55, { 'stroke-opacity': 0.32 }, 'wm-shine'),
+    P(rell(7.7, 5.7, 2.7, 1.35, -38), { fill: u(3) }, 'wm-shine'),
+  ]
 }
-const faceGrad = () => ['radialGradient', { id: id(0), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, C.shine, 0.58), stop(0.38, C.shine, 0.06), stop(0.7, C.shadow, 0), stop(1, C.shadow, 0.26)]]
+// a raised dark feature: a lit lip under it, the ink, its gloss (sw: rounded edge for filled shapes)
+function blob(d, cls, sw = 0) {
+  const e = sw ? { stroke: INK, 'stroke-width': sw, 'stroke-linejoin': 'round' } : {}
+  const l = sw ? { stroke: SN, 'stroke-opacity': 0.42, 'stroke-width': sw, 'stroke-linejoin': 'round' } : {}
+  return [P(mv(d, 0.1, 0.34), { fill: SN, 'fill-opacity': 0.42, ...l }, cls), P(d, { fill: INK, ...e }, cls), P(d, { fill: u(2) }, cls)]
+}
+function line(d, w, cls) {
+  return [S(mv(d, 0.1, 0.34), SN, w, { 'stroke-opacity': 0.42 }, cls), S(d, INK, w, {}, cls), S(d, u(2), w, {}, cls)]
+}
+// a glossy oval eye with a catchlight
+function eye(x, y, cls, rx = 1.25, ry = 1.7) {
+  return [...blob(ell(x, y, rx, ry), cls), P(ell(x - rx * 0.36, y - ry * 0.42, 0.44), { fill: SN, 'fill-opacity': 0.92 }, cls), P(ell(x + rx * 0.3, y + ry * 0.5, 0.18), { fill: SN, 'fill-opacity': 0.45 }, cls)]
+}
+const EL = 8.9, ER = 15.1, EY = 9.4
+// mouths
+const SMILE = 'M7.3 13.3Q12 16.9 16.7 13.3Q12 20.1 7.3 13.3Z'
 
 export default function render() {
-  const n = [['defs', {}, [faceGrad()]]]
-  face(n)
-  // eyes: glossy dark ovals with a catch-light
-  for (const ex of [8.9, 15.1]) {
-    n.push(P(ell(ex + 0.12, 8.95 + 0.22, 1.2, 1.5), { fill: C.shadow, 'fill-opacity': 0.26 }))
-    n.push(P(ell(ex, 8.95, 1.2, 1.5), { fill: C.ink }, 'wm-a'))
-    n.push(P(circ(ex - 0.42, 8.35, 0.38), { fill: C.shine, 'fill-opacity': 0.9 }, 'wm-a'))
-  }
-  // mouth: a thick downturned arc, raised and dark
-  const m = 'M8.3 15.9C9.3 14.3 10.5 13.6 12 13.6C13.5 13.6 14.7 14.3 15.7 15.9'
-  const st = { fill: 'none', 'stroke-width': 1.55, 'stroke-linecap': 'round' }
-  n.push(P('M8.42 16.12C9.42 14.52 10.62 13.82 12.12 13.82C13.62 13.82 14.82 14.52 15.82 16.12', { ...st, stroke: C.shadow, 'stroke-opacity': 0.26 }))
-  n.push(P(m, { ...st, stroke: C.ink }, 'wm-a'))
-  n.push(P('M9.6 14.6C10.3 14.05 11.1 13.8 12 13.8', { fill: 'none', stroke: C.shine, 'stroke-opacity': 0.35, 'stroke-width': 0.35, 'stroke-linecap': 'round' }, 'wm-a'))
-  return n
+  const out = [['defs', {}, GR()], ...ball(C1)]
+  out.push(...eye(EL, EY, 'wm-a'), ...eye(ER, EY, 'wm-a'))
+  out.push(...blob('M8.2 17.5Q12 12.4 15.8 17.5Q12 14.6 8.2 17.5Z', 'wm-a', 1.1))
+  return out
 }

@@ -4,6 +4,7 @@ export default {
   slug: 'change-svg-icon-color-css',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-change-svg-icon-color-css',
   stickers: [['palette', 'duo'], ['paint-bucket', 'solid'], ['code', 'blueprint']],
   title: 'How do I change an SVG icon’s colour with CSS? The 2026 answer',
@@ -30,12 +31,12 @@ export default {
     { q: 'How do I change the colours of a multi-colour SVG icon?', a: 'Give each colour in the SVG a CSS variable with a fallback, such as <code>fill="var(--icon-accent, #f59e0b)"</code>, and set the variable in your CSS. It works for inline SVG, components and sprites. It does not work for <code>&lt;img&gt;</code> files, which cannot see your CSS.' },
   ],
   sources: [
-    { title: 'MDN: mask-image (Baseline Widely available since December 2023), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image' },
+    { title: 'MDN: mask-image (Baseline Widely available since December 2023), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-image' },
     { title: 'web.dev: New to the web platform in November 2023 (Chrome 120 unprefixes mask properties)', url: 'https://web.dev/blog/web-platform-11-2023' },
-    { title: 'MDN: mask-mode (image masks use alpha by default), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-mode' },
-    { title: 'MDN: the SVG fill attribute (“the CSS property takes priority”), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/fill' },
-    { title: 'MDN: the currentColor keyword, checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value' },
-    { title: 'MDN: SVG as an image (restrictions in img and background-image), checked November 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image' },
+    { title: 'MDN: mask-mode (image masks use alpha by default), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/mask-mode' },
+    { title: 'MDN: the SVG fill attribute (“the CSS property takes priority”), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Reference/Attribute/fill' },
+    { title: 'MDN: the currentColor keyword, checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Values/color_value' },
+    { title: 'MDN: SVG as an image (restrictions in img and background-image), checked December 2026', url: 'https://developer.mozilla.org/en-US/docs/Web/SVG/Guides/SVG_as_an_image' },
     { title: 'Stack Overflow: How can I change the color of an SVG element? (question 22252472)', url: 'https://stackoverflow.com/questions/22252472/how-can-i-change-the-color-of-an-svg-element' },
     { title: 'with icons: @withicons/core README (palette variables), checked November 2026', url: 'https://www.npmjs.com/package/@withicons/core' },
   ],
@@ -126,7 +127,7 @@ ${table(['Method', 'Recolour with CSS', 'Hover and dark mode', 'Several colours'
   ['CSS <code>background-image</code>', no(), no(), meh('Only the colours in the file'), 'Decoration in fixed colours'],
   ['CSS <code>filter</code> chain', meh('Close, not exact'), meh('A second chain per state'), no(), 'Last resort when you cannot change the markup'],
   ['<code>&lt;object&gt;</code> or jQuery swaps (2012-2014 answers)', meh('With scripts'), meh(), meh(), 'Nothing new: use inline SVG instead'],
-], 'Ways to colour an SVG icon with CSS, checked November 2026')}
+], 'Ways to colour an SVG icon with CSS, checked December 2026')}
 ${ul([
   '<strong>Building an app or site with a framework?</strong> Use an icon component. It is inline SVG with <code>currentColor</code> already done.',
   '<strong>Plain HTML, and you want the icon to follow the text?</strong> Paste inline SVG, or use a sprite if the same icons repeat.',

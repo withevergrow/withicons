@@ -4,6 +4,7 @@ export default {
   slug: 'custom-app-icons-iphone',
   category: 'guides',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-custom-app-icons-iphone',
   stickers: [['smartphone', 'liquid'], ['heart', 'coquette'], ['camera', 'soft3d']],
   title: 'How do I make custom app icons on iPhone in iOS 26 and iOS 27?',

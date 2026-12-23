@@ -95,7 +95,10 @@ const ORDER = ['best-free-icon-libraries', 'with-icons-vs-font-awesome', 'with-i
   'free-icon-in-logo', 'sell-products-with-free-icons', 'icon-button-size-and-labels', 'svg-sprites', 'svg-icons-in-css', 'icon-inside-input-field',
   'canva-transparent-png', 'instagram-highlight-covers', 'custom-emoji-and-stickers', 'icons-in-excel-and-google-sheets', 'change-folder-icon-mac-windows',
   'icon-resolution-for-print', 'emoji-vs-icons', 'how-to-design-an-icon', 'animate-svg-icons', 'optimize-svg-icons-svgo', 'migrate-icon-font-to-svg',
-  'visual-schedule-icons']
+  'visual-schedule-icons',
+  // 2026-12-18 round 3: "X icons" searches (blog/STRATEGY.md section 8)
+  'free-icon-pack', 'icon-meanings', 'user-icons', 'menu-icons', 'arrow-icons', 'business-icons', 'shopping-icons',
+  'weather-icons', 'medical-icons', 'education-icons']
 const FEATURED = 'best-free-icon-libraries' // the index hero story, whatever the dates
 const rank = s => (ORDER.indexOf(s) + 1 || 999)
 posts.sort((a, b) => b.date.localeCompare(a.date) || rank(a.slug) - rank(b.slug) || a.slug.localeCompare(b.slug))
@@ -323,7 +326,7 @@ ${header()}
         <section class="j-faq" aria-labelledby="faq"><h2 id="faq">Frequently asked questions</h2>
           ${p.faq.map(({ q, a }) => `<details class="pg-qa"><summary>${esc(q)}</summary><div>${a.startsWith('<') ? a : `<p>${a}</p>`}</div></details>`).join('\n          ')}
         </section>
-        ${p.sources?.length ? `<section class="sources" aria-labelledby="sources"><h2 id="sources">Sources and notes</h2><ol>${p.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol><p>Facts about other icon sets were checked against their official sites in ${fmtDate(p.updated || p.date).replace(/ \d+,/, '')}. Libraries change, so check the links above for the latest numbers.</p></section>` : ''}
+        ${p.sources?.length ? `<section class="sources" aria-labelledby="sources"><h2 id="sources">Sources and notes</h2><ol>${p.sources.map(s => `<li><a href="${esc(s.url)}" rel="noopener">${esc(s.title)}</a></li>`).join('')}</ol><p>This post was last updated in ${fmtDate(p.updated || p.date).replace(/ \d+,/, '')}. Libraries change, so check the links above for the latest numbers.</p></section>` : ''}
         <div class="a-end"><span>Published ${fmtDate(p.date)}${p.updated && p.updated !== p.date ? ` · Updated ${fmtDate(p.updated)}` : ''}</span>${share}</div>
       </div>
     </div>
@@ -345,7 +348,7 @@ function index() {
   const first = bySlug.get(FEATURED) || posts[0], rest = posts.filter(p => p !== first)
   const orbit = [['heart', 'gloss', 6, 2], ['rocket', 'duo', 40, 0], ['star', 'sketch', 70, 22], ['palette', 'solid', 14, 40], ['lightbulb', 'engrave', 52, 46], ['compass', 'blueprint', 30, 70], ['sparkles', 'line', 74, 66]]
   const ld = [{ '@context': 'https://schema.org', '@type': 'Blog', '@id': `${BASE}/#blog`, name: 'with icons Journal', url: `${BASE}/`, inLanguage: 'en', description: 'Plain-English guides and honest comparisons about icons: picking an icon set, using icons in slides and websites, licenses, accessibility and more.', publisher: ORG,
-    blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${BASE}/${p.slug}.html`, datePublished: p.date, image: ogImage(p.hero) })) }]
+    blogPost: posts.map(p => ({ '@type': 'BlogPosting', headline: p.title, url: `${BASE}/${p.slug}.html`, datePublished: p.date, dateModified: p.updated || p.date, image: ogImage(p.hero) })) }]
   return `${head({ title: 'The with icons Journal: icon guides and honest comparisons', description: 'Friendly, plain-English guides about icons: how to pick an icon set, use icons in slides and websites, licenses, accessibility, and how with icons compares.', canonical: `${BASE}/`, image: ogImage(first.hero), imageAlt: IMAGES[first.hero].alt, type: 'website', ld })}
 <body class="pg j-blog">
 ${header()}

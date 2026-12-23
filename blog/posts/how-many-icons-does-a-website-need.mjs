@@ -4,6 +4,7 @@ export default {
   slug: 'how-many-icons-does-a-website-need',
   category: 'guides',
   date: '2026-10-03',
+  updated: '2026-12-23',
   hero: 'h-how-many-icons-does-a-website-need',
   stickers: [['layout-grid', 'duo'], ['list-checks', 'gloss'], ['puzzle-piece', 'sticker']],
   title: 'How many icons does a website need? A practical answer',
@@ -31,6 +32,7 @@ export default {
   ],
   sources: [
     { title: 'Nielsen Norman Group: Icon Usability (Aurora Harley)', url: 'https://www.nngroup.com/articles/icon-usability/' },
+    { title: 'Nielsen Norman Group: The Hamburger-Menu Icon Today: Is it Recognizable? (2025)', url: 'https://www.nngroup.com/articles/hamburger-menu-icon-recognizability/' },
     { title: 'Material Design 3: Navigation bar guidelines (3 to 5 destinations)', url: 'https://m3.material.io/components/navigation-bar/guidelines' },
     { title: 'W3C: Understanding SC 1.1.1 Non-text Content', url: 'https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html' },
   ],
@@ -92,7 +94,7 @@ ${ul([
 ])}
 
 ${h2('When should icons have text labels?')}
-${p('Almost always. In its well-known article on icon usability, Nielsen Norman Group found that only a few icons are close to universally recognised: <strong>home</strong>, <strong>print</strong> and the <strong>magnifying glass</strong> for search. Most others mean different things on different sites. Even the three-line “hamburger” menu icon is still not understood by everyone.')}
+${p('Almost always. In its well-known article on icon usability, Nielsen Norman Group found that only a few icons are close to universally recognised: <strong>home</strong>, <strong>print</strong> and the <strong>magnifying glass</strong> for search. Most others mean different things on different sites. The three-line “hamburger” menu icon is the exception that has grown up: a 2025 Nielsen Norman Group follow-up found most people now read it as the main menu, though it still advises adding the word “Menu” for less experienced users.')}
 ${table(['Icon', 'Safe without a label?', 'Why'], [
   [`${L.icon('search')}`, yes('Usually'), 'The magnifying glass is one of the few near-universal icons'],
   [`${L.icon('home')}`, yes('Usually'), 'Widely recognised as “go to the start”'],

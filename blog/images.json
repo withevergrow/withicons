@@ -1518,5 +1518,165 @@
   "alt": "A laminated First and Then board on a wooden table, with a kawaii pencil card labelled Writing under First, an arrow, a kawaii playground card labelled Playtime under Then, hook-and-loop dots showing, and a finished envelope with a check mark beside the board",
   "license": "with icons artwork (MIT)",
   "designed": true
+ },
+ "h-weather-icons": {
+  "alt": "Artwork of a soft blue sky with a large 3D sun and cloud, and a frosted forecast widget showing a partly cloudy icon at 19 degrees and an hourly strip from sunny spells to showers to a clear night",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-user-icons": {
+  "alt": "Artwork of an app window with an account button in its header and an open account menu showing a chosen avatar, initials and a neutral user placeholder, with user, add-user and team icon tiles floating beside it",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-shopping-icons": {
+  "alt": "Artwork of three large cards showing a shopping cart with a count badge of 3, a shopping bag and a shopping basket, with a sale tag, a heart and a delivery truck floating around them",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-free-icon-pack": {
+  "alt": "Artwork of an open cardboard box with with icons tiles in several styles popping out of it, an SVG tag and a PNG tag hanging from its side and an MIT badge on the front",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-arrow-icons": {
+  "alt": "Artwork: big tiles of an arrow, a chevron and a triangle with hand-written labels, surrounded by a dropdown field with a down chevron, a pagination bar, an external link chip and undo and redo buttons",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-menu-icons": {
+  "alt": "Artwork: a hamburger menu tile turning into a close X tile, beside an app card with a labelled Menu button and list rows with vertical three-dot menus, one open showing Edit, Share and Delete",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-business-icons": {
+  "alt": "Artwork of a results slide in a white window with three stat cards for revenue, clients and target over a rising bar chart, a big green 3D growth arrow at its corner, and 3D target, handshake and briefcase icons floating on a blue background",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-education-icons": {
+  "alt": "Artwork of a green chalkboard titled Today with five sticker-style subject cards for reading, maths, science, art and music, an apple on its wooden ledge, and cute graduation cap, backpack and pencil icons floating beside it",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-business-icons-stat-cards": {
+  "alt": "A slide with four white stat cards in a row, each with a violet icon in a soft circle, a big number and a short label: +40% revenue, 12 new clients, 96% on target and Q3 launch",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-education-icons-worksheet": {
+  "alt": "A printed science worksheet with a microscope icon in the header, the title Science: Plants, Name and Date lines, three questions each marked with a small pencil, book or lightbulb icon and answer lines, and a cute star sticker in the corner",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-medical-icons": {
+  "alt": "Artwork of a calm teal background with floating 3D stethoscope, pill, tooth, syringe and heart pulse icons around a green plus tile, and a white clinic app card confirming an appointment on Tuesday at 10:30",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "h-icon-meanings": {
+  "alt": "Artwork of an open dictionary whose entries are with icons: menu, more, settings, search and alerts on the left page, share (highlighted), save, hidden, power and delete on the right, with a large question mark icon, a heart and a star floating beside it",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-business-icons-mixed-vs-matched": {
+  "alt": "The same slide with four icons for growth, team, ideas and partners, shown twice: on the left, marked with a cross, the icons mix sketch, solid, cute and 3D styles at different sizes and colours; on the right, marked with a tick, all four are blue line icons at one size in a neat grid",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-business-icons-style-per-context": {
+  "alt": "Three mockups of the same growth icon: a thin blue line icon next to text on a report page, small solid icons in the rows of a dashboard, and one big Soft 3D icon on a dark pitch deck cover titled Growth plan",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-education-icons-course-page": {
+  "alt": "An online course page called How plants grow: a list with one icon per content type, reading marked done, video lesson 8 min open, quiz with 5 questions, assignment due Friday and certificate at the end, next to a video player and a progress bar at 20 percent",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-education-icons-style-by-age": {
+  "alt": "Two worksheets on what plants need: for young children, four big cute kawaii pictures of the sun, water, air and a shoe with words and tick boxes; for older students, small line icons of the sun, water and air beside three written questions with answer lines",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-free-icon-pack-matching-vs-mixed": {
+  "alt": "The same travel app screen shown twice. On the left every icon is in one thin outline style, marked with a tick and the words One style. On the right each icon comes from a different style, from pixel to glossy, marked with a cross and the words Mixed styles",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-free-icon-pack-zip-contents": {
+  "alt": "An unzipped with-icons-line folder with four things inside: an svg folder opened to show home.svg, heart.svg, star.svg, camera.svg and trash.svg, an index.html offline viewer marked open this first, LICENSE.txt with the MIT licence and README.txt",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-icon-meanings-look-alikes": {
+  "alt": "Two groups of look-alike icons. Three icons, three jobs: a heart means like, a star means rate, a bookmark ribbon means save for later. Two icons, one job: the box with an arrow up on Apple devices and the three joined dots on Android and the web both mean share",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-icon-meanings-phone-labelled": {
+  "alt": "A photo app screen on a phone with each icon joined to its meaning: back arrow, go back; three dots, more actions; magnifying glass, search; sliders, adjust the view; heart, like; ribbon, save for later; padlock, private; chevron, show more; house, start page; plus, add; person, your account",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-shopping-icons-count-badge": {
+  "alt": "Two rows of shopping cart icons with count badges. Do, marked with a tick: a badge on the top-right corner, white on dark red, 99+ for a big count and no badge on an empty cart. Avoid, marked with a cross: a badge covering the cart, pale text on a pale badge, 1284 squeezed into a small dot and a badge that says 0.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-shopping-icons-shop-page": {
+  "alt": "An online shop page. The header has a search box and labelled account, wishlist and cart icons, with a badge of 3 on the cart. Below, a product card for a blue mug has a wishlist heart, a star rating, a price, a free delivery line with a truck and an Add to cart button with a cart icon.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-user-icons-app-screen": {
+  "alt": "An app screen called Team with callouts naming each person icon: users for the team link and address-book for the contacts link in the sidebar, user-circle for the account menu in the top corner, user-plus on the Add person button, and user for one person in the list",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-user-icons-fallback-chain": {
+  "alt": "Three cards in a row showing what to put in an avatar circle. Is there a photo? Show the photo, drawn here as an avatar with braids. If not, is there a name? Show the initials AK on violet. If not, show the neutral user-circle icon.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-arrow-icons-right-arrow-for-the-job": {
+  "alt": "The same hotel booking screen drawn twice. With a tick: a left arrow for back, a right chevron for the next photo, a down chevron on the guests dropdown and an arrow leaving a box on the hotel website link. With a cross: an undo arrow, a double chevron, a right arrow and a down arrow in the same places, labelled Undo, Skip to end, Go there and Scrolls.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-arrow-icons-rtl-mirroring": {
+  "alt": "The same chat screen in a left-to-right and a right-to-left layout. The back arrow, the row chevron, reply and send are mirrored in the right-to-left version, marked Flips. Play, the clock and download move to the other side but keep their shape, marked Stays.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-menu-icons-label-and-target": {
+  "alt": "Two versions of a menu button. With a tick: a button with the hamburger icon and the word Menu, 48 pixels tall, so a tap anywhere on it works. With a cross: a bare 16 pixel hamburger icon with no word, much smaller than the fingertip on top of it, so a tap beside it does nothing.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-menu-icons-what-each-opens": {
+  "alt": "Three menu icons side by side with what each one opens. Hamburger: a navigation drawer with Home, Shop, Orders and Account. Three vertical dots: Edit, Duplicate and Delete for one invoice. Grid: a switcher with four apps, Mail, Calendar, Files and Photos.",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-medical-icons-calm-or-alarm": {
+  "alt": "Four health messages in two columns. Fits: a check-up reminder in calm teal with a calendar, and an emergency notice in red with a warning sign and the words call 112 or 911 now. Does not fit: the same reminder in alarming red, and the emergency notice as a quiet grey note with no number",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-medical-icons-leaflet": {
+  "alt": "The same appointment leaflet before and after. Before: one dense paragraph in formal clinic language. After: four steps with an icon and a plain label each: come at 10:20, bring your medicines, bring photo ID, and call us if you can’t come",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-weather-icons-day-night": {
+  "alt": "Two rows of weather icons. Day, 2 pm: a sun for sunny, a sun behind a cloud for partly cloudy, a sun, cloud and rain for showers. Night, 11 pm: the same three with a moon in place of the sun, labelled clear, partly cloudy and showers",
+  "license": "with icons artwork (MIT)",
+  "designed": true
+ },
+ "m-weather-icons-five-day": {
+  "alt": "A five-day forecast card. Monday sunny, 21 and 11 degrees, 5% chance of rain. Tuesday partly cloudy, 19 and 10, 10%. Wednesday showers, 16 and 9, 40%. Thursday rain, 13 and 8, 90%. Friday thunder, 15 and 9, 70%",
+  "license": "with icons artwork (MIT)",
+  "designed": true
  }
 }

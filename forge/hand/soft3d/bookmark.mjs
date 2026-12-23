@@ -1,58 +1,29 @@
-// forge/hand/soft3d/bookmark.mjs — a tall red ribbon bookmark lying face-on with the deep V-notch cut into its bottom edge,
-// as in the line drawing: straight sides, rounded top corners, a shaded thickness below and a lit rim on the upper left.
-// The generated soft 3D bookmark read as a rounded tile because the notch collapsed. Same slab recipe as the style's
-// face-on glyphs (check, copy): contact shadow, wall, face with the soft dome light, rim light.
-// Roles: ribbon c1, shine/shadow. Motion: body wm-k, shadow wm-shadow, speculars wm-shine.
+// forge/hand/soft3d/bookmark.mjs: a glossy red puffy bookmark ribbon, lit from the upper left (same base as its whole family).
 const N = 'bookmark'
-const f = n => +(+n).toFixed(2)
+const f = n => { const r = Math.round(n * 100) / 100; return String(Object.is(r, -0) ? 0 : r) }
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF')
-const id = n => `wg-soft3d-${N}-${n}`, url = n => `url(#${id(n)})`
-const stop = (o, c, a) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': a }]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const ell = (x, y, rx, ry) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-// a shape is a list of [cmd, ...numbers] in absolute coordinates (M L Q A Z); D writes it, moved by dx, dy
-const D = (sh, dx = 0, dy = 0) => sh.map(([c, ...n]) => c === 'Z' ? 'Z' : c + n.map((x, i) => f(c === 'A' ? (i === 5 ? x + dx : i === 6 ? x + dy : x) : x + (i % 2 ? dy : dx))).join(' ')).join('')
-// a polygon with rounded corners (r: one radius or one per corner), always wound clockwise on screen
-function rpoly(pts, r) {
-  let s = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; s += p[0] * q[1] - q[0] * p[1] })
-  const rs = pts.map((_, i) => Array.isArray(r) ? r[i] : r)
-  if (s < 0) { pts = pts.slice().reverse(); rs.reverse() }
-  const n = pts.length, out = []
-  pts.forEach((p, i) => {
-    const a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], la = Math.hypot(a[0] - p[0], a[1] - p[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1])
-    const ta = Math.min(rs[i], la / 2) / la, tb = Math.min(rs[i], lb / 2) / lb
-    out.push([i ? 'L' : 'M', p[0] + (a[0] - p[0]) * ta, p[1] + (a[1] - p[1]) * ta], ['Q', p[0], p[1], p[0] + (b[0] - p[0]) * tb, p[1] + (b[1] - p[1]) * tb])
-  })
-  return [...out, ['Z']]
-}
-const rr = (x, y, w, h, r) => rpoly([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], r)
-const circ = (cx, cy, r, hole) => [['M', cx - r, cy], ['A', r, r, 0, 1, hole ? 0 : 1, cx + r, cy], ['A', r, r, 0, 1, hole ? 0 : 1, cx - r, cy], ['Z']]
-// the extruded wall: copies of the face stepping back to (vx, vy); one path so the copies merge
-const sweep = (sh, vx, vy, n = 4) => Array.from({ length: n }, (_, i) => D(sh, vx * (i + 1) / n, vy * (i + 1) / n)).join('')
-// the shared gradients: 0 the object face light (corner to corner), 1 the flat slab face (soft dome)
-const GRADS = ['defs', {}, [
-  ['linearGradient', { id: id(0), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.2)]],
-  ['radialGradient', { id: id(1), cx: 0.34, cy: 0.26, r: 0.92 }, [stop(0, SN, 0.58), stop(0.38, SN, 0.06), stop(0.7, SH, 0), stop(1, SH, 0.26)]],
+const id = n => `wg-soft3d-${N}-${n}`, u = n => `url(#${id(n)})`
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, c, w, op = 1, cls = 'wm-k', fill = 'none') => P(d, { fill, stroke: c, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op, ...(fill === 'none' ? {} : { 'fill-opacity': op }) } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 1 ${f(x - rx)} ${f(y)}Z`
+const C1 = v('c1', '#E8434A'), SH = v('shadow', '#5E0F1C'), SN = v('shine', '#FFFFFF')
+// 0 pillow light from the upper left, 1 bevel: lit upper-left edge, shaded lower-right edge
+const DEFS = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.24, r: 0.95 }, [stop(0, SN, 0.48), stop(0.4, SN, 0.08), stop(0.66, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.75), stop(0.45, SN, 0.1), stop(0.6, SH, 0.05), stop(1, SH, 0.3)]],
 ]]
-// wall of a part (its colour darkened) and the lit face
-const WALL = (sh, vx, vy, n, col, cls, dark = 0.32) => { const d = sweep(sh, vx, vy, n); return [P(d, { fill: col }, cls), P(d, { fill: SH, 'fill-opacity': dark }, cls)] }
-const FACE = (d, col, g, cls) => [P(d, { fill: col, 'fill-rule': 'evenodd' }, cls), P(d, { fill: url(g), 'fill-rule': 'evenodd' }, cls)]
-const LINE = (d, c, w, o, cls) => P(d, { stroke: c, 'stroke-width': w, 'stroke-opacity': o, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
-
-const RIB = rpoly([[6, 3], [18, 3], [18, 20.5], [12, 15.4], [6, 20.5]], [2.2, 2.2, 0.7, 0.6, 0.7])
-const C1 = v('c1', '#EE5A3C')
-
+const ground = (cx, cy, rx, ry = 1.1) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => P(ell(cx, cy, rx * k, ry * k), { fill: SH, 'fill-opacity': o }, 'wm-shadow'))
+// a glossy solid: thickness to the lower right, face, pillow light, bevel
+const solid = (d, side, c = C1, cls = 'wm-k') => [P(side, { fill: c }, cls), P(side, { fill: SH, 'fill-opacity': 0.42 }, cls),
+  P(d, { fill: c }, cls), P(d, { fill: u(0) }, cls), S(d, u(1), 0.45, 1, cls)]
+const BASE = 'M4.8 4.8A2.6 2.6 0 0 1 7.4 2.2L16.2 2.2A2.6 2.6 0 0 1 18.8 4.8L18.8 19.5A1 1 0 0 1 17.23 20.33L12.31 16.95A0.9 0.9 0 0 0 11.29 16.95L6.37 20.33A1 1 0 0 1 4.8 19.5Z'
+const SIDE = 'M4.75 4.9A2.66 2.66 0 0 1 7.41 2.24L16.43 2.24A2.66 2.66 0 0 1 19.09 4.9L19.09 19.95A1.02 1.02 0 0 1 17.48 20.8L12.44 17.34A0.92 0.92 0 0 0 11.4 17.34L6.36 20.8A1.02 1.02 0 0 1 4.75 19.95ZM4.87 5.16A2.66 2.66 0 0 1 7.53 2.5L16.55 2.5A2.66 2.66 0 0 1 19.21 5.16L19.21 20.21A1.02 1.02 0 0 1 17.6 21.06L12.56 17.6A0.92 0.92 0 0 0 11.52 17.6L6.48 21.06A1.02 1.02 0 0 1 4.87 20.21ZM4.99 5.42A2.66 2.66 0 0 1 7.65 2.76L16.67 2.76A2.66 2.66 0 0 1 19.33 5.42L19.33 20.47A1.02 1.02 0 0 1 17.72 21.32L12.68 17.86A0.92 0.92 0 0 0 11.64 17.86L6.6 21.32A1.02 1.02 0 0 1 4.99 20.47Z'
 export default function render() {
-  const n = [GRADS]
-  n.push(P(ell(12.2, 22.1, 6.8, 1.15), { fill: SH, 'fill-opacity': 0.06 }, 'wm-shadow'))
-  n.push(P(ell(12.2, 22.1, 5.4, 0.92), { fill: SH, 'fill-opacity': 0.08 }, 'wm-shadow'))
-  n.push(P(ell(12.2, 22.1, 3.9, 0.66), { fill: SH, 'fill-opacity': 0.11 }, 'wm-shadow'))
-  n.push(...WALL(RIB, 0, 1, 5, C1, 'wm-k'))
-  n.push(...FACE(D(RIB), C1, 1, 'wm-k'))
-  // lit rim on the top and left edges, a soft dark rim down the right edge
-  n.push(LINE('M6.65 19.2V5.3Q6.65 3.65 8.3 3.65H15.7', SN, 0.62, 0.62, 'wm-shine'))
-  n.push(LINE('M17.35 5.3V19.2', SH, 0.62, 0.22, 'wm-k'))
-  n.push(LINE('M8.6 6.2V12.4', SN, 0.9, 0.3, 'wm-shine'))
-  return n
+  return [DEFS, ...ground(12.1, 22, 6.4), ...solid(BASE, SIDE),
+    S('M6.35 7V5.4A1.6 1.6 0 0 1 7.95 3.8H9.2', SN, 0.85, 0.75, 'wm-shine'),
+  ]
 }

@@ -4,6 +4,7 @@ export default {
   slug: 'free-icons-commercial-use',
   category: 'guides',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-free-icons-commercial-use',
   stickers: [['shield-check', 'gloss'], ['file-check', 'duo'], ['badge-check', 'engrave']],
   title: 'Can I use free icons commercially? Icon licenses in plain English',
@@ -27,7 +28,7 @@ export default {
     { q: 'Is Font Awesome free for commercial use?', a: 'Yes, Font Awesome Free can be used in commercial projects. Its icons are CC BY 4.0, and Font Awesome says the credit comments already inside its files count as attribution, so normal use needs nothing extra.' },
     { q: 'How do I credit Flaticon icons?', a: 'On the free plan, Flaticon’s terms require crediting Flaticon and the icon’s author. Each icon page shows the credit text to copy. A Premium subscription removes the requirement for icons downloaded while subscribed.' },
     { q: 'Can I sell T-shirts or mugs with free icons on them?', a: 'It depends on the license. MIT, ISC, Apache 2.0 and CC0 allow it. Flaticon’s free licence does not allow products for resale where the icon is the main element; that needs a separate merchandising licence. Remember that brand logos can never be used this way without the brand owner’s permission.' },
-    { q: 'Is this legal advice?', a: 'No. It is a friendly summary written by an icon library, checked against the official license texts in October 2026. For anything high-stakes, read the license itself or ask a lawyer.' },
+    { q: 'Is this legal advice?', a: 'No. It is a friendly summary written by an icon library, checked against the official license texts in December 2026. For anything high-stakes, read the license itself or ask a lawyer.' },
   ],
   sources: [
     { title: 'The MIT License (Open Source Initiative)', url: 'https://opensource.org/license/mit' },
@@ -46,7 +47,7 @@ export default {
   ],
   body: () => `
 ${p(`<span class="lede">Yes, you can usually use free icons commercially. Nearly every popular free icon license allows business use: websites, apps, client work, ads and slides for paying customers. The catch is <em>what each license asks in return</em>. Some ask for nothing, some for a visible credit, some for a link. And none of them give you the right to use another company’s logo as you please.</span>`)}
-${p(`This guide walks through the licenses you will actually meet, in everyday words. We make ${L.icons('with icons')}, an MIT-licensed set, so we have read these texts more times than we would like to admit. We checked every license against its official text in October 2026 and linked them all at the bottom.`)}
+${p(`This guide walks through the licenses you will actually meet, in everyday words. We make ${L.icons('with icons')}, an MIT-licensed set, so we have read these texts more times than we would like to admit. We checked every license against its official text in December 2026 and linked them all at the bottom.`)}
 ${callout('note', 'We are an icon library, not lawyers, and this is not legal advice. It is a friendly map of the territory. For anything high-stakes, read the license itself or ask a professional.', 'A quick, friendly disclaimer')}
 
 ${h2('What does “commercial use” actually mean?')}
@@ -64,7 +65,7 @@ ${table(['License', 'Commercial use?', 'Visible credit needed?', 'Who uses it'],
   ['Flaticon (free)', meh('Yes, with limits'), no('Yes, Flaticon and the author'), 'Flaticon'],
   ['Freepik (free)', meh('Yes, with limits'), no('Yes, a credit line and link'), 'Freepik'],
   ['Icons8 (free)', meh('Yes, with a link'), no('Yes, a link to icons8.com'), 'Icons8'],
-], 'Common icon licenses at a glance (checked October 2026). Paid marketplace plans remove the credit.')}
+], 'Common icon licenses at a glance (checked December 2026). Paid marketplace plans remove the credit.')}
 
 ${h2('What is the MIT license?')}
 ${p(`MIT is one of the shortest and most relaxed licenses there is. It lets you use, copy, change, merge, publish, share, sublicense and sell the work, for free. The one condition: the copyright notice and the license text must be included in “all copies or substantial portions” of the software.`)}

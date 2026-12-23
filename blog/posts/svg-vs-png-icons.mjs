@@ -4,6 +4,7 @@ export default {
   slug: 'svg-vs-png-icons',
   category: 'basics',
   date: '2026-10-02',
+  updated: '2026-12-23',
   hero: 'h-svg-vs-png-icons',
   stickers: [['image', 'duo'], ['file-image', 'gloss'], ['download', 'solid']],
   title: 'SVG vs PNG icons: which should you use?',
@@ -16,7 +17,7 @@ export default {
   related: ['icon-sizes-guide', 'icons-in-presentations', 'how-to-add-icons-to-a-website'],
   tldr: [
     '<strong>Use SVG whenever your app accepts it</strong>: websites, PowerPoint, Word, Canva, Figma and newer Keynote. It stays sharp at every size and you can change its colour.',
-    '<strong>Use PNG where SVG is not supported</strong>: Google Slides, Google Docs, Notion and email. Download it at least twice the size you will show it.',
+    '<strong>Use PNG where SVG is not supported</strong>: Google Slides, Google Docs and email. Notion accepts SVG uploads too, but a PNG keeps things simple there. Download it at least twice the size you will show it.',
     'An SVG is a recipe of shapes, so the computer redraws it perfectly at any size. A PNG is a fixed grid of pixels, so it goes blurry when you stretch it.',
     'For a single small icon, the file size difference is tiny. At big sizes, SVG wins easily: our home icon is about 0.4 KB as SVG and about 11.5 KB as a 512 px PNG.',
     'Icon fonts are an older trick. Today SVG is the better choice for most projects.',
@@ -75,7 +76,7 @@ ${p(`A PNG’s colour is painted into its pixels. Some apps offer a “recolour�
 ${iconGrid(['palette', 'paintbrush', 'droplet', 'image', 'file-image', 'download'], 'duo', 'Pick a style and colour on the icon page, then download. One click, no editing afterwards.')}
 
 ${h2('Where can you use SVG, and where do you need PNG?')}
-${p('Here is the decision table. It reflects what each app accepted when we checked in October 2026.')}
+${p('Here is the decision table. It reflects what each app accepted when we checked in October 2026, with Google Slides, Notion and Microsoft 365 rechecked in December 2026.')}
 ${table(['Where the icon goes', 'SVG', 'PNG', 'Our pick'], [
   ['Websites and web apps', yes('Yes'), yes('Yes'), '<strong>SVG</strong>'],
   ['PowerPoint (Microsoft 365, 2019+)', yes('Yes, recolourable'), yes('Yes'), `<strong>SVG</strong> (${L.guide('powerpoint', 'guide')})`],
@@ -85,7 +86,7 @@ ${table(['Where the icon goes', 'SVG', 'PNG', 'Our pick'], [
   ['Figma', yes('Paste or drop it'), yes('Yes'), `<strong>SVG</strong> (${L.guide('figma', 'guide')})`],
   ['Google Slides', no('Not accepted'), yes('Yes'), `<strong>PNG 256 px</strong> (${L.guide('google-slides', 'guide')})`],
   ['Google Docs', no('Not accepted'), yes('Yes'), `<strong>PNG 256 px</strong> (${L.guide('word-google-docs', 'guide')})`],
-  ['Notion', meh('Varies'), yes('Yes'), `<strong>PNG</strong> (${L.guide('notion', 'guide')})`],
+  ['Notion', meh('Accepted as an upload'), yes('Yes'), `<strong>PNG</strong> (${L.guide('notion', 'guide')})`],
   ['Email and email signatures', no('Patchy support'), yes('Yes'), `<strong>PNG 64 px</strong> (${L.guide('email-signatures', 'guide')})`],
 ], 'SVG or PNG? A quick answer for the apps people use most')}
 ${callout('note', 'Email is the trickiest case. Many email apps show SVG images, but Gmail, the biggest one, only partly supports them (its web version turns them into PNGs, and its phone apps only show them for some accounts). For email and signatures, a small PNG is the safe bet: download 64 px and show it at about 16 to 20 px.')}

@@ -1,66 +1,47 @@
-// forge/hand/soft3d/phone-off.mjs: the whole soft 3D handset, uncut, with a small glossy "off" button at the lower left instead of a dark slash chopping it.
-// The base object is built by the style's own solid builder (so it matches phone in soft3d), slightly smaller to make
-// room; the "off" badge is a glossy accent token with a white bar and a soft contact shadow, the same badge as bell-off.
-import { parsePath } from '../../kernel/geom.mjs'
-import { setOf, unionSets } from '../../kernel/bool.mjs'
-import { build } from '../../styles/_soft3d-core.mjs'
-
-const N = 'phone-off', AS = 'phone'
+// forge/hand/soft3d/phone-off.mjs: the smooth family handset, whole and uncut, with the red off badge raised at its upper right.
+const N = 'phone-off'
 const f = n => +(+n).toFixed(2)
-// scale an absolute skeleton path (M L H V C A Z) by k about (ox, oy)
-const sc = (d, k, ox, oy) => d.replace(/([MLHVCA])([^MLHVCAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
-  .map((x, i) => c === 'H' ? ox + (x - ox) * k : c === 'V' ? oy + (x - oy) * k : c === 'A' ? (i % 7 < 2 ? x * k : i % 7 === 5 ? ox + (x - ox) * k : i % 7 === 6 ? oy + (x - oy) * k : x) : i % 2 ? oy + (x - oy) * k : ox + (x - ox) * k).map(f).join(' '))
-const K = 0.9, O = [12,3]
-const PATHS = [["M3 5 A2 2 0 0 1 5 3 H8 A1.5 1.5 0 0 1 9.5 4.5 V6 C9.5 7.25 8.5 7.25 8.5 8.5 A7 7 0 0 0 15.5 15.5 C16.75 15.5 16.75 14.5 18 14.5 H19.5 A1.5 1.5 0 0 1 21 16 V19 A2 2 0 0 1 19 21 A16 16 0 0 1 3 5 Z","K"]]
-const FILLS = ["M3 5 A2 2 0 0 1 5 3 H8 A1.5 1.5 0 0 1 9.5 4.5 V6 C9.5 7.25 8.5 7.25 8.5 8.5 A7 7 0 0 0 15.5 15.5 C16.75 15.5 16.75 14.5 18 14.5 H19.5 A1.5 1.5 0 0 1 21 16 V19 A2 2 0 0 1 19 21 A16 16 0 0 1 3 5 Z"]
-const CUTS = []
-
-function skeleton() {
-  const ps = PATHS.map(([d, plate], i) => { const dd = sc(d, K, ...O); return { id: 'p' + i, d: dd, plate, subs: parsePath(dd) } })
-  const fs = FILLS.map(d0 => { const d = sc(d0, K, ...O), subs = parsePath(d); return { d, subs, set: setOf(subs.map(s => s.pts)) } })
-  return {
-    name: N, __as: AS, category: 'x', paths: ps, fills: fs,
-    cutouts: CUTS.map(d0 => { const d = sc(d0, K, ...O); return { d, subs: parsePath(d) } }),
-    lines: ps.flatMap(p => p.subs.map(s => ({ pts: s.pts, closed: s.closed, plate: p.plate, pathId: p.id }))),
-    fillSet: fs.length ? unionSets(fs.map(x => x.set)) : [],
-  }
-}
-function fit(sk) {
-  let last = null
-  for (const lite of [0, 1, 2, 3]) {
-    try { const n = build(sk, lite, { mods: true }); if (n && n.length > 1) { last = n; if (JSON.stringify(n).length < 15000) return n } } catch { /* next */ }
-  }
-  return last
-}
-// fallback colours by role (the base's palette, re-tuned for the "off" state)
-const HEX = {}
-const recolour = n => Array.isArray(n) ? n.map(recolour) : n && typeof n === 'object'
-  ? Object.fromEntries(Object.entries(n).map(([k, v]) => [k, typeof v === 'string'
-    ? v.replace(/var\(--with-soft3d-(\w+), #[0-9A-Fa-f]{3,8}\)/g, (m, r) => HEX[r] ? `var(--with-soft3d-${r}, ${HEX[r]})` : m) : recolour(v)]))
-  : n
-
-// the "off" badge
 const v = (r, h) => `var(--with-soft3d-${r}, ${h})`
-const SH = v('shadow', '#1D2130'), SN = v('shine', '#FFFFFF'), RED = v('accent', '#E8392E')
-const gid = 90, gu = `url(#wg-soft3d-${N}-${gid})`
-const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
-const GRAD = ['radialGradient', { id: `wg-soft3d-${N}-${gid}`, cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]]
-const P = (d, a, cls) => ['path', { d, ...a, class: cls }]
-const S = (d, stroke, w, op, cls) => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round' }, cls)
+const SH = v('shadow', '#1D2130')
+const SN = v('shine', '#FFFFFF')
+const id = n => `wg-soft3d-${N}-${n}`
+const u = n => `url(#${id(n)})`
+const P = (d, a, cls = 'wm-k') => ['path', { d, ...a, class: cls }]
+const S = (d, stroke, w, op = 1, cls = 'wm-k') => P(d, { fill: 'none', stroke, 'stroke-width': w, ...(op < 1 ? { 'stroke-opacity': op } : {}), 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, cls)
+const tone = (d, c, op, cls = 'wm-k') => P(d, { fill: c, 'fill-opacity': op }, cls)
 const ell = (x, y, rx, ry = rx) => `M${f(x - rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x + rx)} ${f(y)}A${f(rx)} ${f(ry)} 0 1 0 ${f(x - rx)} ${f(y)}Z`
-const badge = (cx, cy, r = 3.3) => [
-  P(ell(cx + 0.45, cy + 0.85, r + 0.3), { fill: SH, 'fill-opacity': 0.14 }, 'wm-s'),
-  P(ell(cx + 0.25, cy + 0.5, r + 0.1), { fill: SH, 'fill-opacity': 0.16 }, 'wm-s'),
-  P(ell(cx, cy, r + 0.55), { fill: SN, 'fill-opacity': 0.92 }, 'wm-s'),
-  P(ell(cx + 0.2, cy + 0.4, r), { fill: RED }, 'wm-s'), P(ell(cx + 0.2, cy + 0.4, r), { fill: SH, 'fill-opacity': 0.3 }, 'wm-s'),
-  P(ell(cx, cy, r), { fill: RED }, 'wm-s'), P(ell(cx, cy, r), { fill: gu }, 'wm-s'),
-  S(`M${f(cx - r * 0.5)} ${f(cy + r * 0.5)}L${f(cx + r * 0.5)} ${f(cy - r * 0.5)}`, SH, 1.35, 0.25, 'wm-s'),
-  S(`M${f(cx - r * 0.52)} ${f(cy + r * 0.42)}L${f(cx + r * 0.48)} ${f(cy - r * 0.58)}`, SN, 1.3, 1, 'wm-s'),
-  S(`M${f(cx - r * 0.62)} ${f(cy - r * 0.2)}A${f(r * 0.68)} ${f(r * 0.68)} 0 0 1 ${f(cx - r * 0.15)} ${f(cy - r * 0.66)}`, SN, 0.45, 0.55, 'wm-shine'),
-]
-
-export default function render() {
-  const nodes = recolour(fit(skeleton()) || [])
-  const out = nodes[0] && nodes[0][0] === 'defs' ? [['defs', nodes[0][1] || {}, [...(nodes[0][2] || []), GRAD]], ...nodes.slice(1)] : [['defs', {}, [GRAD]], ...nodes]
-  return [...out, ...badge(6.2,17.6)]
+// move an absolute path
+const mv = (d, dx, dy) => d.replace(/([MLCQHVA])([^MLCQHVAZ]*)/g, (m, c, s) => c + s.trim().split(/[\s,]+/).filter(Boolean).map(Number)
+  .map((x, i) => c === 'H' ? x + dx : c === 'V' ? x + dy : c === 'A' ? (i % 7 === 5 ? x + dx : i % 7 === 6 ? x + dy : x) : x + (i % 2 ? dy : dx)).map(f).join(' '))
+// pillow light from the upper left (0) and a soft diagonal tone (1)
+const stop = (o, c, op) => ['stop', { offset: o, 'stop-color': c, 'stop-opacity': op }]
+const GR = ['defs', {}, [
+  ['radialGradient', { id: id(0), cx: 0.32, cy: 0.25, r: 0.95 }, [stop(0, SN, 0.55), stop(0.38, SN, 0.07), stop(0.68, SH, 0), stop(1, SH, 0.3)]],
+  ['linearGradient', { id: id(1), x1: 0, y1: 0, x2: 1, y2: 1 }, [stop(0, SN, 0.34), stop(0.42, SN, 0), stop(0.62, SH, 0), stop(1, SH, 0.24)]],
+]]
+const ground = (cx, cy, rx) => [[1, 0.06], [0.8, 0.08], [0.6, 0.11]].map(([k, o]) => tone(ell(cx, cy, rx * k, 1.25 * k), SH, o, 'wm-shadow'))
+// a soft solid: its rounded wall to the lower right, the face, the light
+const solid = (d, c, cls = 'wm-k', g = 0, dx = 0.35, dy = 0.65, n = 3) => {
+  const w = Array.from({ length: n }, (_, i) => mv(d, dx * (i + 1) / n, dy * (i + 1) / n)).join('')
+  return [P(w, { fill: c }, cls), tone(w, SH, 0.34, cls), P(d, { fill: c }, cls), P(d, { fill: u(g) }, cls)]
 }
+// a raised white glyph: soft drop, pale side, white face. s = stroke, f = filled
+const glyph = (list, cls, c) => [
+  ...list.map(([k, d, w]) => k === 's' ? S(mv(d, 0.3, 0.6), SH, w, 0.36, cls) : tone(mv(d, 0.3, 0.6), SH, 0.36, cls)),
+  ...list.flatMap(([k, d, w]) => { const e = mv(d, 0.1, 0.28); return k === 's' ? [S(e, SN, w, 1, cls), S(e, c, w, 0.38, cls)] : [P(e, { fill: SN }, cls), tone(e, c, 0.38, cls)] }),
+  ...list.map(([k, d, w]) => k === 's' ? S(d, SN, w, 1, cls) : P(d, { fill: SN }, cls)),
+]
+// the badge: a small raised disc standing ON TOP of the object, pale rim, white glyph
+const badge = (cx, cy, r, c, list, cls = 'wm-s') => [
+  tone(ell(cx + 0.4, cy + 0.75, r + 0.4), SH, 0.24, cls),
+  P(ell(cx, cy, r + 0.55), { fill: SN }, cls),
+  ...solid(ell(cx, cy, r), c, cls, 0, 0.2, 0.45),
+  ...list.map(([d, w]) => S(mv(d, 0.12, 0.32), SH, w, 0.32, cls)), ...list.map(([d, w]) => S(d, SN, w, 1, cls)),
+  S(`M${f(cx - r + 0.75)} ${f(cy - 0.6)}A${f(r - 0.7)} ${f(r - 0.7)} 0 0 1 ${f(cx - 0.6)} ${f(cy - r + 0.75)}`, SN, 0.5, 0.6, cls),
+]
+const C = v('c1', '#F0604A')
+// one smooth handset: thickness, face, ear and mouth pads, a long soft shine
+const phone = [...ground(10.6, 21.5, 7.87), ...solid('M6.95 16.45C3.82 13.33 1.92 9.8 2.13 6.48C2.26 4.71 3.21 3.76 4.71 3.49L5.99 3.29C7.28 3.08 8.37 3.9 8.51 5.25L8.78 7.43C8.91 8.65 8.37 9.19 8.1 10.01C7.76 11.16 8.57 12.38 9.8 13.6C11.02 14.83 12.24 15.64 13.39 15.3C14.21 15.03 14.75 14.49 15.97 14.62L18.15 14.89C19.5 15.03 20.32 16.12 20.11 17.41L19.91 18.69C19.64 20.19 18.69 21.14 16.92 21.27C13.6 21.48 10.07 19.58 6.95 16.45Z', C, 'wm-k', 0, 0.45, 0.95),
+  S('M3.89 5.12C2.87 7.49 3.75 10.41 5.66 13.13', SN, 0.91, 0.7, 'wm-shine')]
+const BG = v('accent', '#E8392E')
+export default () => [GR, ...phone, ...badge(17.6, 6.2, 4.35, BG, [['M15.6 8.2L19.6 4.2', 1.6]])]

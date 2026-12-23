@@ -4,6 +4,7 @@ export default {
   slug: 'svg-icons-in-email',
   category: 'code',
   date: '2026-11-06',
+  updated: '2026-12-23',
   hero: 'h-svg-icons-in-email',
   stickers: [['mail', 'duo'], ['send', 'solid'], ['image', 'sticker']],
   title: 'Can you use SVG icons in email? Gmail, Outlook and Apple Mail in 2026',
@@ -22,7 +23,7 @@ export default {
     'Give every icon <code>alt</code> text: classic Outlook blocks pictures by default, and then readers see only the words.',
   ],
   faq: [
-    { q: 'Does Gmail support SVG images in 2026?', a: 'Partly. caniemail’s test of 16 September 2026 shows Gmail on the web, iPhone and Android now displays SVG images linked from an &lt;img&gt; tag, but it rasterises them, turning each one into a PNG. Earlier tests (2020 to 2024) showed no support on Gmail’s web app. SVG code written straight into the email is still removed.' },
+    { q: 'Does Gmail support SVG images in 2026?', a: 'Partly. caniemail’s test of 16 September 2026 shows Gmail on the web, iPhone and Android now displays SVG images linked from an &lt;img&gt; tag, but it rasterises them, turning each one into a PNG (caniemail marks Gmail as partial support, and an older note says it may depend on the account type, so test with yours). Earlier tests (2020 to 2024) showed no support on Gmail’s web app. SVG code written straight into the email is still removed.' },
     { q: 'Does Outlook support SVG in email?', a: 'It depends on the version. caniemail lists no SVG support in Outlook for Windows 2007, 2010, 2013 and 2016, but support in Outlook 2019, Outlook.com, Outlook for Mac (recent versions) and the Outlook phone apps. Since many workplaces still run older desktop Outlook, PNG is the safer pick.' },
     { q: 'What size should icons be in an email?', a: 'Show them at about 16 to 24 px next to text, and 24 to 32 px for social icons. Save the PNG at two or three times that size (for example 48 or 64 px for a 20 px icon), then set width="20" height="20" on the &lt;img&gt; tag so it shows small but stays sharp on high-resolution screens.' },
     { q: 'Why are my email icons not showing?', a: 'The most common reasons: the reader’s app blocks images until they click “download pictures” (classic Outlook does this by default), the image is an SVG in a client that does not support it, the image is a base64 data URI (Gmail does not show those), or the file is not publicly hosted. Use hosted PNGs with alt text.' },
