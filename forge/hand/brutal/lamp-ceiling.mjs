@@ -1,11 +1,10 @@
-// forge/hand/brutal/lamp-ceiling.mjs — a pendant lamp hanging from its rose, bulb lit, rays below
-import { art, ci, rr, P, T, F } from '../../styles/_brutal-hand-5.mjs'
+// forge/hand/brutal/lamp-ceiling.mjs — a red pendant lamp, its bulb lit
+import { brutal, a, p, t, l, ci, rr } from '../../styles/_brutal-hand-1.mjs'
 
-export default () => art(1.4, [
-  T('K', 'M12 2.4 V8', 2.1, { w: 1.15 }),
-  P('K', rr(7.8, 1.6, 8.4, 2.6, 1.1)),
-  P('O', ci(12, 15, 2.7), { w: 1.25 }),
-  P('Y', 'M3.2 14.4 C3.2 9.6 7 6.6 12 6.6 C17 6.6 20.8 9.6 20.8 14.4 Q20.8 15 20 15 H4 Q3.2 15 3.2 14.4 Z'),
-  F('W', [['M6.2 12.2 C6.8 10.6 8 9.6 9.6 9.1', 1.15]]),
-  P('Y', [['M12 20.2 V21.2', 2.1], ['M6.8 18.6 L6 20.2', 2.1], ['M17.2 18.6 L18 20.2', 2.1]], { w: 1.15 }),
-], 'YKO')
+
+export default () => brutal('RYK', [
+  t('M12 3V8', 'K', 1.2, 1.15), p(rr(8, 1.8, 8, 2.6, 1), 'K', 1.35),
+  a(p(ci(12, 15.1, 3.4), 'Y', 1.35), t('M12 20.9V22.3M6.4 18.6L5.2 20.4M17.6 18.6L18.8 20.4', 'Y', 1.3, 1.1)),
+  p('M9.4 7H14.6Q15.4 7 15.8 7.8C18.6 9 20.8 11.4 21 14.4Q21 15.2 20.2 15.2H3.8Q3 15.2 3 14.4C3.2 11.4 5.4 9 8.2 7.8Q8.6 7 9.4 7Z', 'R'),
+  l('M5.9 12.4C6.5 11 7.5 10.2 8.8 9.6', 1.25, 'W'),
+])

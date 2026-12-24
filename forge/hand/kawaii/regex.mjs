@@ -1,26 +1,10 @@
-// forge/hand/kawaii/regex.mjs: the .* of a regular expression set together on a lavender sticker plate: a fat ink dot
-// beside a chunky six-armed asterisk, with a small twinkle; replaces the sparse floating asterisk and speck.
-import { sparkleD } from '../../styles/_kawaii-face.mjs'
-const PLATE = 'var(--with-kawaii-fill-6, #A98BFF)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const SPARKLE = 'var(--with-kawaii-sparkle, #FFB627)'
-const BOX = 'M6 4.5H18A3.5 3.5 0 0 1 21.5 8V16A3.5 3.5 0 0 1 18 19.5H6A3.5 3.5 0 0 1 2.5 16V8A3.5 3.5 0 0 1 6 4.5Z'
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
-// asterisk centre and arm length
-const AX = 14.25, AY = 11.25, L = 3.6
-const r2 = n => Math.round(n * 100) / 100
-const STAR = [90, 30, 150].map(a => {
-  const t = a * Math.PI / 180, dx = r2(L * Math.cos(t)), dy = r2(L * Math.sin(t))
-  return `M${r2(AX - dx)} ${r2(AY - dy)}L${r2(AX + dx)} ${r2(AY + dy)}`
-}).join('')
-
+// forge/hand/kawaii/regex.mjs: the .* of a regular expression: a pink dot and a chubby lemon asterisk on a lavender plate.
 export default function render() {
   return [
-    ['path', { d: BOX, fill: PLATE, 'fill-opacity': 0.5, stroke: 'none' }],
-    ['path', { d: 'M5 7.6Q5.2 6.9 6 6.85', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BOX, 'stroke-width': 1.7, class: 'wm-k' }],
-    ['path', { d: STAR, 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: disc(7.75, 14.25, 1.55), fill: 'currentColor', stroke: 'none', class: 'wm-a' }],
-    ['path', { d: sparkleD(20.6, 3.2, 1.5), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }],
+    ['path', { d: 'M8.9 15.2c0-2.23-3.4-2.23-3.4 0 0 2.23 3.4 2.23 3.4 0zM15.55 9.41v-2.11c-.01-.78-.96-1.2-1.6-.94-.24 .09-.41 .3-.54 .5-.06 .11-.15 .23-.15 .36v2.19l-1.74-1.01c-.15-.09-.34-.11-.51-.11-1.18-.05-1.69 1.51-.65 2.11l1.74 1-1.74 1c-1 .58-.57 2.07 .55 2.12 .19 0 .43-.02 .61-.12l1.75-1.01v2.23c0 .16 .15 .34 .23 .45 .64 .84 2.05 .42 2.05-.67v-2.01l1.78 1.03c.22 .13 .49 .11 .73 .07 .98-.17 1.3-1.55 .4-2.07l-1.76-1.02 1.92-1.13c.1-.06 .24-.27 .28-.35 .36-.74-.26-1.7-1.08-1.65-.14 .01-.29 0-.41 .07l-1.86 1.07zM5.88 20.2c-1.56-.15-2.76-.9-3.39-2.37-.14-.31-.27-.72-.27-1.07v-9.28c-.02-1.56 1.16-3.07 2.65-3.5 .24-.07 .52-.16 .77-.16h12.48c2.02-.02 3.68 1.81 3.68 3.78v8.92c0 2.01-1.84 3.68-3.8 3.68h-12.12z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, stroke: 'none' }],
+    ['path', { d: 'M6 3.8H18A3.8 3.8 0 0 1 21.8 7.6V16.4A3.8 3.8 0 0 1 18 20.2H6A3.8 3.8 0 0 1 2.2 16.4V7.6A3.8 3.8 0 0 1 6 3.8Z', 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: 'M4.7 7.2Q4.8 6.2 5.9 6.1', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
+    ['path', { d: 'M15.55 13.39v2.01c0 1.11-1.49 1.56-2.11 .62-.06-.1-.17-.27-.17-.4v-2.23l-1.75 1.01c-.19 .1-.41 .14-.62 .13-1.14-.04-1.53-1.55-.54-2.13l1.74-1-1.74-1c-.99-.58-.6-2.09 .54-2.13 .21-.01 .43 .03 .62 .13l1.73 1.01v-2.08c0-.22 .12-.44 .25-.61 .65-.87 2.05-.4 2.05 .68v2.01l1.78-1.03c.15-.09 .32-.1 .49-.11 1.15-.04 1.65 1.53 .64 2.11l-1.76 1.02 1.76 1.02c.93 .54 .6 2-.49 2.1-.21 .02-.45 .01-.64-.1l-1.78-1.03z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: 'M5.5 15.2a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0Z', fill: 'var(--with-kawaii-fill-1, #FF6FA5)', 'fill-opacity': 0.8, 'stroke-width': 1.2, class: 'wm-a' }],
   ]
 }

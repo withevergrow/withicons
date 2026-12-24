@@ -74,9 +74,9 @@ export function draw(parts, { w = 1.45, c: order = '', s: badge = [], off = 1 } 
   }
   flat(parts, [0, off], PAPER, HALO, 'wm-shadow')
   flat(badge, [0, 0.75], PAPER, HALO, 'wm-shadow')
-  flat(parts, [off / 2, off], INK, 0, 'wm-shadow')
+  flat(parts, [off / 3, off / 1.5, off], INK, 0, 'wm-shadow')
   paintAll(parts)
-  flat(badge, [0.38, 0.75], INK, 0, 'wm-s')
+  flat(badge, [0.25, 0.5, 0.75], INK, 0, 'wm-s')
   paintAll(badge, 'wm-s')
   return out
 }

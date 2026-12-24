@@ -1,19 +1,19 @@
-// forge/hand/kawaii/user-round.mjs: a friendly person bust: round smiling head over soft lilac shoulders.
-const C6 = 'var(--with-kawaii-fill-6, #A98BFF)'
-const C2 = 'var(--with-kawaii-fill-2, #FFC49B)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
-
+// forge/hand/kawaii/user-round.mjs: the kawaii person family: a big smiling head with swept hair on soft shoulders (centre parting, domed bust)
+// Painted back to front; overlaps are already cut away, so the translucent pastels never show a line through.
+const NODES = [
+  ['path', {d: 'M4.2 21.7c-.14-.02-.31-.03-.45-.07-.41-.14-.58-.6-.55-1l.07-.96 .2-.98c.05-.24 .18-.64 .29-.86l.43-.88 .53-.8 .64-.74 .72-.66 .8-.58c.66-.48 1.47-.77 2.23-1.02 .46 .22 .92 .44 1.43 .57 1.19 .31 2.53 .21 3.67-.25 .23-.09 .46-.22 .68-.32 .43 .15 .87 .29 1.28 .49 1.95 .94 3.53 2.58 4.24 4.65 .22 .65 .55 2.22 .32 2.86-.13 .34-.48 .55-.85 .55h-15.68z', fill: 'var(--with-kawaii-fill-4, #45D99A)', 'fill-opacity': 0.55, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M4.9 19.1Q5.1 17.3 6.5 16.5', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine'}],
+  ['path', {d: 'M14.93 13.16c.47 .16 .94 .33 1.4 .56 1.87 .93 3.39 2.56 4.06 4.55 .24 .71 .61 2.32 .28 3.01-.15 .31-.56 .42-.87 .42h-15.6c-.32 0-.75-.13-.89-.45-.3-.71 .06-2.28 .3-3 .68-1.98 2.2-3.6 4.06-4.53 .46-.23 .93-.4 1.4-.56', 'stroke-width': 1.6, class: 'wm-k'}],
+  ['path', {d: 'M7.43 4.27c-.17 .25-.36 .5-.52 .76-.35 .56-.54 1.19-.7 1.83 .67-2.8 2.67-4.52 5.55-4.75-1.16 .09-2.24 .41-3.18 1.11-.14 .1-.33 .2-.45 .33l-.7 .72zM17.78 6.8c-.55-2.17-1.99-3.85-4.18-4.48-.44-.13-.9-.16-1.36-.21 .48 .05 .97 .09 1.43 .23 1.76 .52 3.13 1.84 3.83 3.51 .13 .33 .21 .67 .29 1.01v-.06zM15.32 7.32c-.86-.44-1.7-.93-2.4-1.61-.34-.35-.63-.74-.92-1.13-.85 1.17-1.96 2.18-3.32 2.74l-2.08 .85c-.17 .06-.33 .16-.49 .24 .11 .93 .35 1.81 .83 2.63 1.79 3.02 5.92 3.76 8.68 1.62 1.39-1.08 2.07-2.53 2.27-4.25-.16-.08-.32-.18-.49-.24l-2.08-.85z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M6.11 8.41C6 6.78 6.57 5.17 7.69 3.98C8.8 2.78 10.36 2.1 12 2.1C13.64 2.1 15.2 2.78 16.31 3.98C17.43 5.17 18 6.78 17.89 8.41C16.84 7.76 13.77 7.29 12 4.58C10.23 7.29 7.16 7.76 6.11 8.41Z', fill: 'var(--with-kawaii-fill-6, #4A4560)', 'fill-opacity': 0.72, stroke: 'none'}],
+  ['path', {d: 'M6.1 8C6.1 4.74 8.74 2.1 12 2.1C15.26 2.1 17.9 4.74 17.9 8C17.9 11.26 15.26 13.9 12 13.9C8.74 13.9 6.1 11.26 6.1 8Z', 'stroke-width': 1.6, class: 'wm-k'}],
+  ['path', {d: 'M17.89 8.41C16.84 7.76 13.77 7.29 12 4.58C10.23 7.29 7.16 7.76 6.11 8.41', 'stroke-width': 1.152, class: 'wm-k'}],
+  ['path', {d: 'M8.46 5.4Q9.29 4.11 11.06 3.75', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.885, 'stroke-opacity': 0.9, class: 'wm-shine'}],
+  ['path', {d: 'M8.02 11.19C8.02 10.9 8.39 10.67 8.84 10.67C9.3 10.67 9.67 10.9 9.67 11.19C9.67 11.47 9.3 11.7 8.84 11.7C8.39 11.7 8.02 11.47 8.02 11.19ZM14.33 11.19C14.33 10.9 14.7 10.67 15.16 10.67C15.61 10.67 15.98 10.9 15.98 11.19C15.98 11.47 15.61 11.7 15.16 11.7C14.7 11.7 14.33 11.47 14.33 11.19Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.5, stroke: 'none'}],
+  ['path', {d: 'M11.26 10.59Q12 11.45 12.74 10.59', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.649}],
+  ['path', {d: 'M8.93 9.71C8.93 9.22 9.33 8.83 9.82 8.83C10.31 8.83 10.7 9.22 10.7 9.71C10.7 10.2 10.31 10.6 9.82 10.6C9.33 10.6 8.93 10.2 8.93 9.71ZM13.3 9.71C13.3 9.22 13.69 8.83 14.18 8.83C14.67 8.83 15.07 9.22 15.07 9.71C15.07 10.2 14.67 10.6 14.18 10.6C13.69 10.6 13.3 10.2 13.3 9.71Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none'}],
+  ['path', {d: 'M9.24 9.4C9.24 9.23 9.38 9.09 9.55 9.09C9.72 9.09 9.86 9.23 9.86 9.4C9.86 9.57 9.72 9.71 9.55 9.71C9.38 9.71 9.24 9.57 9.24 9.4ZM13.61 9.4C13.61 9.23 13.75 9.09 13.92 9.09C14.09 9.09 14.23 9.23 14.23 9.4C14.23 9.57 14.09 9.71 13.92 9.71C13.75 9.71 13.61 9.57 13.61 9.4Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine'}],
+]
 export default function render() {
-  return [
-    ['path', { d: 'M3.4 21.4C3.5 17.2 7 14.8 12 14.8C17 14.8 20.5 17.2 20.6 21.4Z', fill: C6, 'fill-opacity': 0.58, stroke: 'none' }],
-    ['path', { d: 'M6.6 8.2A5.4 5.4 0 1 1 17.4 8.2A5.4 5.4 0 1 1 6.6 8.2Z', fill: C2, 'fill-opacity': 0.72, stroke: 'none' }],
-    ['path', { d: 'M8.6 7.4Q9.2 5.6 10.9 4.9M6 19.2Q6.8 17.8 8.2 17.2', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: 'M3.4 21.4C3.5 17.2 7 14.8 12 14.8C17 14.8 20.5 17.2 20.6 21.4ZM6.6 8.2A5.4 5.4 0 1 1 17.4 8.2A5.4 5.4 0 1 1 6.6 8.2Z', 'stroke-width': 1.65, class: 'wm-k' }],
-    ['path', { d: 'M7.3 9.85A.95 .58 0 1 1 9.2 9.85A.95 .58 0 1 1 7.3 9.85ZM14.8 9.85A.95 .58 0 1 1 16.7 9.85A.95 .58 0 1 1 14.8 9.85Z', fill: BLUSH, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M8.8 8.8A.9 .9 0 1 1 10.6 8.8A.9 .9 0 1 1 8.8 8.8ZM13.4 8.8A.9 .9 0 1 1 15.2 8.8A.9 .9 0 1 1 13.4 8.8Z', fill: FACE, stroke: 'none' }],
-    ['path', { d: 'M11.38 9.65Q12 10.5 12.62 9.65', stroke: FACE, 'stroke-width': 0.62 }],
-    ['path', { d: 'M9.14 8.51A.31 .31 0 1 1 9.76 8.51A.31 .31 0 1 1 9.14 8.51ZM13.74 8.51A.31 .31 0 1 1 14.36 8.51A.31 .31 0 1 1 13.74 8.51Z', fill: SHINE, stroke: 'none', class: 'wm-shine' }],
-  ]
+  return NODES.map(([tag, attrs]) => [tag, { ...attrs }])
 }

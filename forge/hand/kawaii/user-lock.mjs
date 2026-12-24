@@ -1,23 +1,22 @@
-// forge/hand/kawaii/user-lock.mjs: a smiling person with a gold padlock in front of the shoulder.
-const C5 = 'var(--with-kawaii-fill-5, #5AB4FF)'
-const C2 = 'var(--with-kawaii-fill-2, #FFC49B)'
-const C3 = 'var(--with-kawaii-fill-3, #FFD23A)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
-
+// forge/hand/kawaii/user-lock.mjs: the kawaii person family: a big smiling head with swept hair on soft shoulders, gold padlock
+// Painted back to front; overlaps are already cut away, so the translucent pastels never show a line through.
+const NODES = [
+  ['path', {d: 'M2.2 20c.02 .18 .02 .35 .08 .52 .17 .42 .59 .77 1.06 .77h10.3c-.13-.29-.24-.56-.24-.89v-3.48c0-.83 .69-1.52 1.52-1.52h1.56c-.45-1.62-1.24-2.64-2.88-3.2-.18-.06-.93-.26-1.11-.22-.16 .03-.52 .35-.69 .44-.71 .36-1.53 .57-2.32 .58-.84 .01-1.73-.2-2.48-.58-.17-.09-.54-.41-.69-.44-.23-.05-1.18 .23-1.42 .33-1.67 .7-2.69 2.27-2.69 4.09v3.6z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.55, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M3.9 18.7Q4.1 16.9 5.5 16.1', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine'}],
+  ['path', {d: 'M13.62 21.3h-10.22c-.65 0-1.2-.55-1.2-1.2v-3.69c0-1.63 .87-3.2 2.33-3.95 .55-.27 1.14-.39 1.73-.48M12.54 11.98c.48 .08 .95 .16 1.41 .34 1.05 .43 1.92 1.31 2.32 2.37 .09 .23 .14 .47 .21 .7', 'stroke-width': 1.5, class: 'wm-k'}],
+  ['path', {d: 'M13.23 7.26l-.82-.69c-.51-.44-.86-1.08-1.14-1.68-.26 .33-.51 .66-.84 .93-.76 .62-1.76 1.04-2.7 1.31l-3.52 1.03c.15 1.32 .66 2.52 1.64 3.44 2.41 2.26 6.35 1.69 8.03-1.16 .42-.7 .62-1.47 .71-2.28l-1.36-.9z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M4.21 8.16C4.11 6.72 4.61 5.31 5.6 4.25C6.58 3.2 7.96 2.6 9.4 2.6C10.84 2.6 12.22 3.2 13.2 4.25C14.19 5.31 14.69 6.72 14.59 8.16C13.56 7.49 12 6.66 11.27 4.89C9.92 6.97 6.8 7.28 4.21 8.16Z', fill: 'var(--with-kawaii-fill-2, #B86A35)', 'fill-opacity': 0.68, stroke: 'none'}],
+  ['path', {d: 'M4.2 7.8C4.2 4.93 6.53 2.6 9.4 2.6C12.27 2.6 14.6 4.93 14.6 7.8C14.6 10.67 12.27 13 9.4 13C6.53 13 4.2 10.67 4.2 7.8Z', 'stroke-width': 1.5, class: 'wm-k'}],
+  ['path', {d: 'M14.59 8.16C13.56 7.49 12 6.66 11.27 4.89C9.92 6.97 6.8 7.28 4.21 8.16', 'stroke-width': 1.08, class: 'wm-k'}],
+  ['path', {d: 'M6.28 5.51Q7.01 4.37 8.57 4.06', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.78, 'stroke-opacity': 0.9, class: 'wm-shine'}],
+  ['path', {d: 'M5.89 10.61C5.89 10.36 6.22 10.16 6.62 10.16C7.02 10.16 7.35 10.36 7.35 10.61C7.35 10.86 7.02 11.06 6.62 11.06C6.22 11.06 5.89 10.86 5.89 10.61ZM11.45 10.61C11.45 10.36 11.78 10.16 12.18 10.16C12.58 10.16 12.91 10.36 12.91 10.61C12.91 10.86 12.58 11.06 12.18 11.06C11.78 11.06 11.45 10.86 11.45 10.61Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.5, stroke: 'none'}],
+  ['path', {d: 'M8.75 10.07Q9.4 10.84 10.05 10.07', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.5720000000000001}],
+  ['path', {d: 'M6.7 9.31C6.7 8.88 7.05 8.53 7.48 8.53C7.91 8.53 8.26 8.88 8.26 9.31C8.26 9.74 7.91 10.09 7.48 10.09C7.05 10.09 6.7 9.74 6.7 9.31ZM10.54 9.31C10.54 8.88 10.89 8.53 11.32 8.53C11.75 8.53 12.1 8.88 12.1 9.31C12.1 9.74 11.75 10.09 11.32 10.09C10.89 10.09 10.54 9.74 10.54 9.31Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none'}],
+  ['path', {d: 'M6.97 9.04C6.97 8.88 7.09 8.76 7.24 8.76C7.39 8.76 7.52 8.88 7.52 9.04C7.52 9.19 7.39 9.31 7.24 9.31C7.09 9.31 6.97 9.19 6.97 9.04ZM10.82 9.04C10.82 8.88 10.94 8.76 11.09 8.76C11.24 8.76 11.36 8.88 11.36 9.04C11.36 9.19 11.24 9.31 11.09 9.31C10.94 9.31 10.82 9.19 10.82 9.04Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine'}],
+  ['path', {d: 'M15.3 15.34v-1.48c0-.38 .08-.79 .25-1.13 .1-.2 .19-.39 .34-.57 .42-.5 1.03-.77 1.68-.85 1.59-.18 2.93 .9 2.93 2.55v1.48', 'stroke-width': 1.5, class: 'wm-s'}],
+  ['path', {d: 'M13.4 17C13.4 16.04 14.04 15.4 15 15.4L20.8 15.4C21.76 15.4 22.4 16.04 22.4 17L22.4 20.4C22.4 21.36 21.76 22 20.8 22L15 22C14.04 22 13.4 21.36 13.4 20.4Z', fill: 'var(--with-kawaii-fill-3, #FFB92E)', 'fill-opacity': 0.8, 'stroke-width': 1.35, class: 'wm-s'}],
+  ['path', {d: 'M17.9 18V19.4', 'stroke-width': 1.5, class: 'wm-s'}],
+]
 export default function render() {
-  return [
-    ['path', { d: 'M13.4 20.5c.02 .24 .05 .46 .11 .7h-11.51c.02-.3 .01-.63 .07-.93l.2-.97c.32-1.58 1.86-3.31 3.36-3.89l.89-.34 1.09-.28 1.18-.15 1.14-.04 1.12 .06 1.16 .18 1.07 .3 .9 .38c-.39 .21-.76 .55-.76 1.04v3.94z', fill: C5, 'fill-opacity': 0.55, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: 'M4.7 8A5.1 5.1 0 1 1 14.9 8A5.1 5.1 0 1 1 4.7 8Z', fill: C2, 'fill-opacity': 0.72, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: 'M13.4 16.9Q13.4 15.4 14.9 15.4L20.7 15.4Q22.2 15.4 22.2 16.9L22.2 20.5Q22.2 22 20.7 22L14.9 22Q13.4 22 13.4 20.5Z', fill: C3, 'fill-opacity': 0.72, stroke: 'none', class: 'wm-s' }],
-    ['path', { d: 'M6.6 7.2Q7.2 5.5 8.7 4.9', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: 'M13.5 21.2h-11.5l.08-.99c.02-.18 .08-.37 .11-.55 .35-1.67 1.4-3.12 2.89-3.95 .16-.08 .32-.2 .48-.27l.95-.37 1.04-.26 1.18-.17 1.2-.04 1.19 .07 1.1 .17 1.03 .28 .93 .39M4.7 8A5.1 5.1 0 1 1 14.9 8A5.1 5.1 0 1 1 4.7 8Z', 'stroke-width': 1.5, class: 'wm-a' }],
-    ['path', { d: 'M15.2 15.4v-1.56c0-3.36 5.2-3.36 5.2 0v1.56M13.4 16.9Q13.4 15.4 14.9 15.4L20.7 15.4Q22.2 15.4 22.2 16.9L22.2 20.5Q22.2 22 20.7 22L14.9 22Q13.4 22 13.4 20.5Z', 'stroke-width': 1.4, class: 'wm-s' }],
-    ['path', { d: 'M17.8 17.9V19.4', 'stroke-width': 1.3, class: 'wm-s' }],
-    ['path', { d: 'M5.43 9.6A.9 .55 0 1 1 7.23 9.6A.9 .55 0 1 1 5.43 9.6ZM12.37 9.6A.9 .55 0 1 1 14.17 9.6A.9 .55 0 1 1 12.37 9.6Z', fill: BLUSH, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M6.85 8.6A.86 .86 0 1 1 8.57 8.6A.86 .86 0 1 1 6.85 8.6ZM11.03 8.6A.86 .86 0 1 1 12.75 8.6A.86 .86 0 1 1 11.03 8.6Z', fill: FACE, stroke: 'none' }],
-    ['path', { d: 'M9.21 9.41Q9.8 10.22 10.39 9.41', stroke: FACE, 'stroke-width': 0.59 }],
-    ['path', { d: 'M7.18 8.32A.29 .29 0 1 1 7.76 8.32A.29 .29 0 1 1 7.18 8.32ZM11.36 8.32A.29 .29 0 1 1 11.94 8.32A.29 .29 0 1 1 11.36 8.32Z', fill: SHINE, stroke: 'none', class: 'wm-shine' }],
-  ]
+  return NODES.map(([tag, attrs]) => [tag, { ...attrs }])
 }

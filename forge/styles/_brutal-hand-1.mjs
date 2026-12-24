@@ -94,7 +94,7 @@ export function brutal(order, parts, { w = 1.5, off = 1, shift = -0.45 } = {}) {
     const pts = new Map(all.map(q => [q, parsePath(q.d).map(u => u.pts)]))
     const sil = all.filter(q => !all.some(h => h !== q && h.k === 'p' && W(h) >= W(q) && pts.get(h).length === 1 && pts.get(q).every(r => r.every(v => pointInRing(v, pts.get(h)[0])))))
     for (const q of sil) for (const g of [d => at(d), low]) back.push(['path', { d: g(q.d), fill: q.k === 't' ? 'none' : PAPER, ...st(PAPER, W(q) + 1), class: 'wm-shadow' }])
-    for (const q of sil) out.push(['path', { d: at(q.d, o / 2) + low(q.d), fill: q.k === 't' ? 'none' : INK, ...st(INK, W(q)), class: q.cls || sh }])
+    for (const q of sil) out.push(['path', { d: at(q.d, o / 3) + at(q.d, o / 1.5) + low(q.d), fill: q.k === 't' ? 'none' : INK, ...st(INK, W(q)), class: q.cls || sh }])
     for (const q of list) {
       const tag = q.cls || cls, put = o => out.push(['path', tag ? { ...o, class: tag } : o])
       const d = at(q.d)

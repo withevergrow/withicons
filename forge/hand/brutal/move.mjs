@@ -1,8 +1,9 @@
-// forge/hand/brutal/move.mjs: a cross with four solid arrowheads, one continuous shape
-import { brutal, p, t, c, rot, sc, map, po, rr } from '../../styles/_brutal-hand-1.mjs'
+// forge/hand/brutal/move.mjs — a four-way arrow cut as one clean solid shape over a yellow pad.
+import { P, C, R, spin, draw } from '../../styles/_brutal-hand-3.mjs'
 
-const heads = [0, 90, 180, 270].map(d => rot(po('12 2.4 16 7 8 7', 0.8), d))
-
-export default function render() {
-  return brutal('B', [...heads.map(d => p(d, 'B', 1.5)), p(rr(7.6, 7.6, 8.8, 8.8, 0), 'I', 0.6), t('M12 5V19M5 12H19', 'B', 2.5), ...heads.map(d => c(sc(d, 0.95), 'B'))])
-}
+const arm = P('M9.9 9.9V6.7H8.1Q7.4 6.4 7.9 5.8L11.4 2.1Q12 1.6 12.6 2.1L16.1 5.8Q16.6 6.4 15.9 6.7H14.1V9.9')
+export default () => draw('BY', [
+  { s: R(6.9, 6.9, 10.2, 10.2, 1.4), c: 'Y' },
+  { s: [{ p: spin(arm, 4).flatMap(o => o.p), z: true }], c: 'B' },
+  { s: C(12, 12, 1.9), c: 'Y', o: 1.1 },
+], { w: 1.4 })

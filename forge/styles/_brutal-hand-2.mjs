@@ -98,7 +98,7 @@ export function draw(parts, { w = 1.4, off = 1, order = '', x = 0, y = 0 } = {})
       const subs = line ? [] : parsePath(p.d), hole = subs.length > 1
       const key = [cls, f(pen(p) + grow), line, hole ? p.d : line ? 0 : area(subs[0].pts) > 0].join('|')
       if (!bins.has(key)) bins.set(key, { cls, sw: pen(p) + grow, line, hole, d: '' })
-      for (const o of offs) bins.get(key).d += (paint === INK && !hole ? at(p.d, o / 2) : '') + at(p.d, o) // the half step rounds the shadow into one clean edge
+      for (const o of offs) bins.get(key).d += (paint === INK && !hole ? at(p.d, o / 3) + at(p.d, o / 1.5) : '') + at(p.d, o) // the steps between round the shadow into one clean edge
     }
     for (const b of bins.values()) add(b.d, { fill: b.line ? 'none' : paint, ...(b.hole && offs.length < 2 ? { 'fill-rule': 'evenodd' } : {}), stroke: paint, 'stroke-width': f(b.sw), ...round }, b.cls)
   }

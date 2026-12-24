@@ -1,16 +1,21 @@
-// forge/hand/kawaii/user-clock.mjs: a smiling person in a sky top with a lemon clock badge.
+// forge/hand/kawaii/user-clock.mjs: the kawaii person family: a big smiling head with swept hair on soft shoulders, clock badge
+// Painted back to front; overlaps are already cut away, so the translucent pastels never show a line through.
+const NODES = [
+  ['path', {d: 'M2.2 20c.07 .79 .45 1.3 1.3 1.3h11.8c.15 0 .29-.04 .43-.06-.42-.27-.83-.57-1.16-.96-1.46-1.7-1.46-4.26 0-5.96 .28-.34 .63-.59 .98-.85-.18-.18-.35-.37-.54-.53-.54-.43-1.18-.7-1.85-.86-.14-.03-.54-.13-.67-.1-.14 .03-.59 .38-.76 .47-.7 .37-1.49 .51-2.27 .53-.85 .03-1.7-.18-2.46-.56-.18-.1-.51-.39-.69-.44-.22-.06-1.19 .23-1.42 .33-1.72 .72-2.69 2.31-2.69 4.17v3.52z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.55, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M3.9 18.7Q4.1 16.9 5.5 16.1', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine'}],
+  ['path', {d: 'M15.73 21.25c-.15 .01-.29 .05-.43 .05h-11.85c-.54 0-1.05-.32-1.17-.86-.03-.09-.07-.19-.07-.29v-3.59c-.01-1.91 .98-3.67 2.85-4.32 .39-.13 .8-.19 1.2-.26M12.54 11.98c.28 .06 .58 .09 .86 .16 .55 .14 1.11 .4 1.55 .75 .2 .17 .39 .37 .58 .55', 'stroke-width': 1.5, class: 'wm-k'}],
+  ['path', {d: 'M13.23 7.26l-.82-.69c-.51-.44-.86-1.08-1.14-1.68-.26 .33-.51 .66-.84 .93-.76 .62-1.76 1.04-2.7 1.31l-3.52 1.03c.15 1.32 .66 2.52 1.64 3.44 2.41 2.26 6.35 1.69 8.03-1.16 .42-.7 .62-1.47 .71-2.28l-1.36-.9z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M4.21 8.16C4.11 6.72 4.61 5.31 5.6 4.25C6.58 3.2 7.96 2.6 9.4 2.6C10.84 2.6 12.22 3.2 13.2 4.25C14.19 5.31 14.69 6.72 14.59 8.16C13.56 7.49 12 6.66 11.27 4.89C9.92 6.97 6.8 7.28 4.21 8.16Z', fill: 'var(--with-kawaii-fill-2, #B86A35)', 'fill-opacity': 0.68, stroke: 'none'}],
+  ['path', {d: 'M4.2 7.8C4.2 4.93 6.53 2.6 9.4 2.6C12.27 2.6 14.6 4.93 14.6 7.8C14.6 10.67 12.27 13 9.4 13C6.53 13 4.2 10.67 4.2 7.8Z', 'stroke-width': 1.5, class: 'wm-k'}],
+  ['path', {d: 'M14.59 8.16C13.56 7.49 12 6.66 11.27 4.89C9.92 6.97 6.8 7.28 4.21 8.16', 'stroke-width': 1.08, class: 'wm-k'}],
+  ['path', {d: 'M6.28 5.51Q7.01 4.37 8.57 4.06', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.78, 'stroke-opacity': 0.9, class: 'wm-shine'}],
+  ['path', {d: 'M5.89 10.61C5.89 10.36 6.22 10.16 6.62 10.16C7.02 10.16 7.35 10.36 7.35 10.61C7.35 10.86 7.02 11.06 6.62 11.06C6.22 11.06 5.89 10.86 5.89 10.61ZM11.45 10.61C11.45 10.36 11.78 10.16 12.18 10.16C12.58 10.16 12.91 10.36 12.91 10.61C12.91 10.86 12.58 11.06 12.18 11.06C11.78 11.06 11.45 10.86 11.45 10.61Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.5, stroke: 'none'}],
+  ['path', {d: 'M8.75 10.07Q9.4 10.84 10.05 10.07', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.5720000000000001}],
+  ['path', {d: 'M6.7 9.31C6.7 8.88 7.05 8.53 7.48 8.53C7.91 8.53 8.26 8.88 8.26 9.31C8.26 9.74 7.91 10.09 7.48 10.09C7.05 10.09 6.7 9.74 6.7 9.31ZM10.54 9.31C10.54 8.88 10.89 8.53 11.32 8.53C11.75 8.53 12.1 8.88 12.1 9.31C12.1 9.74 11.75 10.09 11.32 10.09C10.89 10.09 10.54 9.74 10.54 9.31Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none'}],
+  ['path', {d: 'M6.97 9.04C6.97 8.88 7.09 8.76 7.24 8.76C7.39 8.76 7.52 8.88 7.52 9.04C7.52 9.19 7.39 9.31 7.24 9.31C7.09 9.31 6.97 9.19 6.97 9.04ZM10.82 9.04C10.82 8.88 10.94 8.76 11.09 8.76C11.24 8.76 11.36 8.88 11.36 9.04C11.36 9.19 11.24 9.31 11.09 9.31C10.94 9.31 10.82 9.19 10.82 9.04Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine'}],
+  ['path', {d: 'M13.45 17.3C13.45 14.79 15.49 12.75 18 12.75C20.51 12.75 22.55 14.79 22.55 17.3C22.55 19.81 20.51 21.85 18 21.85C15.49 21.85 13.45 19.81 13.45 17.3Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, 'stroke-width': 1.35, class: 'wm-s'}],
+  ['path', {d: 'M18 14.8V17.4L19.8 18.5', 'stroke-width': 1.35, class: 'wm-s'}],
+]
 export default function render() {
-  return [
-    ['path', { d: 'M7.16 13.66l1.08-.19 1.16-.07 1.16 .07 1.08 .19 .99 .33c.35 .12 .67 .34 .98 .52-.18 .37-.39 .72-.5 1.11-.64 2.16 .25 4.12 2.02 5.38h-11.53c-1.27 0-1.04-1.61-.88-2.44 .29-1.57 .97-2.97 2.29-3.91 .35-.25 .75-.52 1.16-.66l.99-.33z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M4.5 7.8a4.9 4.9 0 1 0 9.8 0a4.9 4.9 0 1 0 -9.8 0Z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
-    ['path', { d: 'M12.9 17a4.7 4.7 0 1 0 9.4 0a4.7 4.7 0 1 0 -9.4 0Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, stroke: 'none', class: 'wm-s' }],
-    ['path', { d: 'M15.04 21L3.6 21C3 21 2.6 20.6 2.6 20C2.6 15.6 5.4 13.4 9.4 13.4C11.02 13.4 12.45 13.76 13.57 14.49M4.5 7.8a4.9 4.9 0 1 0 9.8 0a4.9 4.9 0 1 0 -9.8 0Z', 'stroke-width': 1.55, class: 'wm-k' }],
-    ['path', { d: 'M12.9 17a4.7 4.7 0 1 0 9.4 0a4.7 4.7 0 1 0 -9.4 0Z', 'stroke-width': 1.3, class: 'wm-s' }],
-    ['path', { d: 'M17.6 14.6V17.2L19.4 18.3', 'stroke-width': 1.25, class: 'wm-s' }],
-    ['path', { d: 'M4.8 18Q5.2 16.2 6.6 15.6', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: 'M5.38 8.77a.83 .51 0 1 0 1.67 0a.83 .51 0 1 0 -1.67 0ZM11.75 8.77a.83 .51 0 1 0 1.67 0a.83 .51 0 1 0 -1.67 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M6.67 8a.73 .73 0 1 0 1.46 0a.73 .73 0 1 0 -1.46 0ZM10.67 8a.73 .73 0 1 0 1.46 0a.73 .73 0 1 0 -1.46 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
-    ['path', { d: 'M8.89 8.56Q9.4 9.19 9.91 8.56', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.47 }],
-    ['path', { d: 'M6.93 7.75a.25 .25 0 1 0 .5 0a.25 .25 0 1 0 -.5 0ZM10.93 7.75a.25 .25 0 1 0 .5 0a.25 .25 0 1 0 -.5 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine' }],
-  ]
+  return NODES.map(([tag, attrs]) => [tag, { ...attrs }])
 }
