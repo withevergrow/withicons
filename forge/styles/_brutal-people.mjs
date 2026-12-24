@@ -22,8 +22,8 @@ const hugs = (icon, pts) => {
   return pts.length > 2 && near / pts.length > 0.8
 }
 
-const W_RIM = 1.9    // silhouette ink
-const W_IN = 1.15    // part borders + features
+const W_RIM = 1.5    // silhouette ink
+const W_IN = 1.05    // part borders + features
 const LOUD = ['#FF6BA8', '#4D7CFE', '#3DDC97', '#FF8A3D', '#FFD23F', '#9B6BFF', '#FF4D4D', '#22C3B5']
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16))
 function hue(h) {

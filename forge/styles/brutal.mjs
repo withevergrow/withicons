@@ -37,11 +37,12 @@ const paint = k => k === 'ink' ? INK : `var(--with-brutal-${k}, ${PALETTE[k]})`
 // a light paper keyline behind object + shadow (the sticker edge): invisible on light pages, it keeps the
 // dark ink outline readable on dark ones
 const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
+// far cells carry the field's margin, which differs between parts: distances are rebuilt from the outline first
 function halo(sil, off) {
   if (!sil) return null
   const s = Math.round(off / F.H)
   const H = F.union(F.copy(sil), F.shift(sil, s, s))
-  return F.offset(H, -0.7)
+  return F.offset(F.redistance(H, F.trace(H, 0.03, 0.1), 1.2), -0.5)
 }
 
 // people avatars (forge/styles/_people.mjs): flat skin c1, hair c2, loud clothing c4 (_brutal-people.mjs)
@@ -66,30 +67,50 @@ function drawPerson(icon) {
   return nodes
 }
 
+// flat colours by letter (_brutal-tune.mjs). Letters take the roles c1 c2 c3 accent c4 in the order the icon's data map
+// names them, so c1 is always the main body and a palette recolours the drawing part by part; white is the shine role
+export const HEX = {
+  Y: '#FFD23F', P: '#FF6BA8', B: '#4D7CFE', G: '#3DDC97', O: '#FF8A3D', R: '#FF4D4D', V: '#9B6BFF', T: '#5CC8FF',
+  N: '#C98A52', K: '#C4CAD6', W: '#FFFDF5', C: '#FFE9B8', F: '#FFC79E',
+}
+const ROLES = ['c1', 'c2', 'c3', 'accent', 'c4', 'tint']
+const MODS = [[/^(check|plus|play|charging|up|incoming|input|download)$/, 'G'], [/^(x|minus|off|crash|missed|closed|ban)$/, 'R'], [/^(alert|warning|zap|pen)$/, 'O'], [/^(star|lock|key|sparkles|clock)$/, 'Y'], [/^(dot|heart)$/, 'R'], [/^cog$/, 'K']]
+function roles(T, name) {
+  const map = new Map(), order = [...String(T.c || 'YPB').replace('/', '')]
+  for (const l of order) if (!map.has(l)) map.set(l, l === 'W' && map.size ? 'shine' : ROLES[Math.min([...map.values()].filter(r => r !== 'shine').length, 5)])
+  const mod = T.s || name.split('-').slice(1).flatMap(w => MODS.filter(([re]) => re.test(w)).map(m => m[1])).at(-1) || 'P'
+  return k => {
+    if (k === 'L') return `var(--with-brutal-tint, #BFE6FF)`
+    if (k === 'H') k = 'O'
+    else if (k === 'S') k = mod
+    const r = map.get(k) || (k === 'W' ? 'shine' : ['c4', 'accent', 'tint', 'c3', 'c2'].find(q => ![...map.values()].includes(q)) || 'c4')
+    if (!map.has(k)) map.set(k, r)
+    return `var(--with-brutal-${r}, ${HEX[k]})`
+  }
+}
+
 function draw(icon) {
   if (isPerson(icon)) return drawPerson(icon)
-  const B = build(icon)
-  const OFF = B.off || K.OFF   // the hard shadow scales with the adaptive pen (thin pen, shorter drop)
+  const B = build(icon), col = roles(B.tune, String(icon.name || ''))
   const nodes = []
-  const add = (Fd, fill, tol, minArea, cls, dx = 0, dy = 0) => {
-    if (!Fd) return
-    const d = loopsD(trace(Fd, tol, minArea), 2, dx, dy)
-    if (!d) return
-    const a = { d, fill, 'fill-rule': 'evenodd' }
-    if (cls) a.class = cls
-    nodes.push(['path', a])
+  const path = (d, fill, cls) => { if (d) nodes.push(['path', { d, fill, 'fill-rule': 'evenodd', ...(cls ? { class: cls } : {}) }]) }
+  const add = (Fd, fill, tol, minArea, cls) => path(Fd && loopsD(trace(Fd, tol, minArea)), fill, cls)
+  // one paper keyline round everything, one hard shadow, one ink silhouette, then the flat colours
+  const all = halo(B.sil, B.off)
+  if (B.S) F.union(all, halo(B.S.sil, B.S.off))
+  if (B.text) F.union(all, F.offset(F.copy(B.text), -0.5)) // printed text keeps its paper edge too: readable on dark pages
+  add(all, PAPER, 0.09, 0.3, 'wm-shadow')
+  const loops = trace(B.sil, K.TOL, 0.15)
+  path(loopsD(loops, 2, B.off, B.off), paint('ink'), 'wm-shadow')
+  path(loopsD(loops), paint('ink'))
+  for (const f of B.fields) add(f.f, col(f.c), K.TOL, 0.12)
+  if (B.S) {
+    const sl = trace(B.S.sil, K.TOL, 0.15)
+    path(loopsD(sl, 2, B.S.off, B.S.off), paint('ink'), 'wm-s')
+    path(loopsD(sl), paint('ink'), 'wm-s')
+    for (const f of B.S.fields) add(f.f, col(f.c), K.TOL, 0.1, 'wm-s')
+    add(B.S.ink, paint('ink'), K.TOL, 0.1, 'wm-s')
   }
-  // the ink outline is traced once; the hard shadow reuses the silhouette moved down-right
-  add(halo(B.shadow || B.ink, OFF), PAPER, K.TOL_C, 0.3, 'wm-shadow')
-  if (B.bshadow) add(halo(B.bshadow, K.BOFF), PAPER, K.TOL_C, 0.3, 'wm-s')
-  if (B.echo) add(B.echo, paint('c1'), K.TOL, 0.15, 'wm-shadow', OFF, OFF)
-  if (B.shadow) add(B.shadow, paint('ink'), K.TOL_C, 0.2, 'wm-shadow', OFF, OFF)
-  if (!B.tube) for (const f of B.fields) add(f.f, paint(f.c), K.TOL_C, 0.6)
-  add(B.ink, paint('ink'), K.TOL, 0.15)
-  if (B.tube) for (const f of B.fields) add(f.f, paint(f.c), K.TOL_C, 0.6)
-  if (B.bshadow) add(B.bshadow, paint('ink'), K.TOL_C, 0.2, 'wm-s', K.BOFF, K.BOFF)
-  if (B.badge) add(B.badge, paint('c4'), K.TOL_C, 0.3, 'wm-s')
-  add(B.inkS, paint('ink'), K.TOL, 0.15, 'wm-s')
   // live free text: printed ink, no shadow
   if (B.text) add(B.text, paint('ink'), K.TOL, 0.05, 'wm-a')
   return nodes
