@@ -148,9 +148,9 @@ await renderAsync('battery-level', { level: 0.2 }, 'luxe')
 
 | file | what | size | gzip |
 |---|---|---|---|
-| `index.js` | full runtime, all 34 styles, sync render() | 2095 KB | 761 KB |
+| `index.js` | full runtime, all 34 styles, sync render() | 2238 KB | 814 KB |
 | `lite.js` | core + line; other styles load on first use | 178 KB | 66.5 KB |
-| `element.js` | `<with-live-icon>` on lite | 186 KB | 69.5 KB |
+| `element.js` | `<with-live-icon>` on lite | 186 KB | 69.4 KB |
 | `react.js` | `<LiveIcon>` on lite (react not included) | 180 KB | 67.5 KB |
 | `vue.js` | `<LiveIcon>` on lite (vue not included) | 180 KB | 67.3 KB |
 | `styles/<style>.js` | one style chunk: smallest `duo`, largest `gothic` (225 KB / 74.3 KB gzip) | 4.1 KB | 2.0 KB |
