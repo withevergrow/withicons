@@ -1,20 +1,16 @@
-// forge/hand/coquette/worm.mjs — a curving blush earthworm tapering to its tail, with wine ring lines, a rose saddle band, a rounded raised head with one small eye and a tiny bow tied on the tail; replaces a tilted blob under a bow that read as a sausage.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/worm.mjs — a plump blush earthworm wriggling in an S, with a rose saddle, fine rings and a small red bow at its neck
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
-const SPINE = 'M4.4 18.4 C6.4 20.2 9.4 19.8 11 17.2 C12.6 14.6 15.4 14 17.2 15 C19.6 16.2 20.6 12.4 18.8 9.2'
 export default function render() {
-  const pts = k.along(SPINE, 0.4)
-  const n = pts.length - 1
-  const body = k.union(pts.map(([x, y], i) => k.disc(x, y, 1.45 + 1.05 * Math.pow(i / n, 0.5))))
-  const ringAt = (f, w) => { const i = Math.round(n * f), [x, y] = pts[i], [a, b] = pts[i + 1], dx = a - x, dy = b - y, l = Math.hypot(dx, dy), nx = -dy / l * w, ny = dx / l * w; return 'M' + (x + nx).toFixed(2) + ' ' + (y + ny).toFixed(2) + ' L' + (x - nx).toFixed(2) + ' ' + (y - ny).toFixed(2) }
-  const at = f => pts[Math.round(n * f)]
-  const saddle = k.inter(k.union(k.disc(...at(0.6), 1.3), k.disc(...at(0.66), 1.3)), k.inset(body, 0.55))
-  return paint([[
-    k.body(body),
-    k.fill(saddle, 'c2'),
-    k.ink([ringAt(0.18, 1.8), ringAt(0.3, 2), ringAt(0.42, 2.2), ringAt(0.52, 2.2), ringAt(0.77, 2.4)].join(' '), 0.5),
-    k.fill(k.disc(19.8, 9.4, 0.6), 'ink'),
-    k.bow(4.2, 18.2, 0.42, -20),
-  ]].flat(Infinity).filter(Boolean))
+  const b = k.tube('M3.6 18.2 V12.8 A4 4 0 0 1 11.6 12.8 V14.6 A3.9 3.9 0 0 0 19.4 14.6 V7.6', 4.5)
+  const saddle = k.inter(b, k.poly([[7.6, 12.6], [5.4, 3], [14, 3], [16, 10.4]], 0))
+  const tick = (cx, cy, a, r0, r1) => { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); return [[cx + r0 * c, cy + r0 * s], [cx + r1 * c, cy + r1 * s]] }
+  const rings = [[[1.4, 16.6], [5.8, 16.6]], [[1.4, 14], [5.8, 14]], tick(7.6, 12.8, 205, 1.6, 6.4), tick(15.5, 14.6, 150, 1.6, 6.2), tick(15.5, 14.6, 110, 1.6, 6.2), tick(15.5, 14.6, 70, 1.6, 6.2), tick(15.5, 14.6, 30, 1.6, 6.2)]
+  return paint([
+    k.body(b, { detail: k.inter(k.union(...rings.map(p => k.tube(p, 0.65))), b) }),
+    k.rose(saddle, { plate: 'K' }),
+    k.ink(k.union(k.disc(18.4, 7.4, 0.62), k.disc(20.5, 7.4, 0.62)), 0),
+    k.bow(19.4, 11.4, 0.5, 0),
+  ].flat(Infinity).filter(Boolean))
 }

@@ -1,31 +1,16 @@
-// forge/hand/coquette/pretzel.mjs — a classic pretzel knot in thick blush satin with a fine outline: a round belly, two top
-// lobes, arms that cross over in the middle (the under arm breaks beneath) and pressed-on ends, plus four pearl-white salt grains.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/pretzel.mjs — a soft gold pretzel with a true over-under knot, sprinkled with cream salt
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
-// Catmull-Rom through the points, sampled densely
-function spline(pts, n = 10) {
-  const out = []
-  for (let i = 0; i < pts.length - 1; i++) {
-    const p0 = pts[Math.max(0, i - 1)], p1 = pts[i], p2 = pts[i + 1], p3 = pts[Math.min(pts.length - 1, i + 2)]
-    for (let j = 0; j < n; j++) {
-      const t = j / n, t2 = t * t, t3 = t2 * t
-      out.push([0, 1].map(c => 0.5 * (2 * p1[c] + (-p0[c] + p2[c]) * t + (2 * p0[c] - 5 * p1[c] + 4 * p2[c] - p3[c]) * t2 + (-p0[c] + 3 * p1[c] - 3 * p2[c] + p3[c]) * t3)))
-    }
-  }
-  out.push(pts[pts.length - 1])
-  return out
-}
-
 export default function render() {
-  const W = 2.9
-  const rope = spline([[6.2, 15.6], [9, 12.8], [12, 10.2], [14.8, 7.4], [17, 4.2], [20.2, 5.6], [21, 9.6], [19.4, 15], [15.6, 19.4], [12, 20.4], [8.4, 19.4], [4.6, 15], [3, 9.6], [3.8, 5.6], [7, 4.2], [9.2, 7.4], [12, 10.2], [15, 12.8], [17.8, 15.6]])
-  const over = k.seg(10.2, 12.2, 13.8, 8.2, W)
-  const under = k.seg(10.4, 8.4, 13.6, 12, W + 0.6)
-  const body = k.cut(k.tube(rope, W), k.inter(k.grow(over, 0.7), under))
-  const salt = k.union(k.ellipse(5.3, 4.7, 0.85, 0.6, -20), k.ellipse(18.7, 4.7, 0.85, 0.6, 20), k.ellipse(20.4, 12.4, 0.85, 0.6, 75), k.ellipse(9.4, 19.8, 0.85, 0.6, 15))
+  const loop = k.tube('M12 12.8 C14.2 9.6 14 3.8 17.6 3.8 C20.2 3.8 21.2 6.6 21 9.4 C20.4 15.6 17 19.8 12 19.8 C7 19.8 3.6 15.6 3 9.4 C2.8 6.6 3.8 3.8 6.4 3.8 C10 3.8 9.8 9.6 12 12.8', 3.7)
+  const a = k.tube('M16 6.2 C14.4 9.6 13.4 12.6 7.4 17.6', 3.7), b = k.tube('M8 6.2 C9.6 9.6 10.6 12.6 16.6 17.6', 3.7)
+  const all = k.union(loop, a, b), low = k.tube('M4 13 C5.6 17.4 8.4 19.8 12 19.8 C15.6 19.8 18.4 17.4 20 13', 3.7)
+  const edge = f => k.outline(f, 0.6)
+  const knot = k.inter(k.union(k.inter(edge(a), k.cut(b, k.rect(0, 0, 24, 6.6))), k.inter(k.union(k.cut(edge(a), b), k.cut(edge(b), a)), k.inset(low, 0.3))), all)
+  const salt = [[3, 8.8, 70], [5.4, 4.6, -30], [18.8, 4.8, 30], [21, 9.4, 100], [6, 18, 40], [12, 19.8, 0], [18, 18, -40], [12.2, 12.6, -45]]
   return paint([
-    k.body(body, { ow: 0.5 }),
-    { f: salt, mat: 'pearl', plate: 'K', ow: 0.28, noShadow: true },
+    k.gold(all, { plate: 'K', detail: knot }),
+    k.fill(k.union(...salt.map(([x, y, r]) => k.ellipse(x, y, 0.75, 0.48, r))), 'edge'),
   ].flat(Infinity).filter(Boolean))
 }

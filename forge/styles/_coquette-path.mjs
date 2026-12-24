@@ -79,6 +79,8 @@ function reparam(P, c, u) {
 // fit one smooth run P (>= 2 points) with end tangents t1 (out of P[0]) and t2 (into P[end], pointing back)
 function fitRun(P, t1, t2, tol, out, depth = 0) {
   if (P.length === 2) { out.push(['L', P[1]]); return }
+  // the fit measures its error at the points: put one every 0.4u so a long bare edge cannot bow between them
+  if (!depth) P = P.flatMap((p, i) => { if (!i) return [p]; const q = P[i - 1], n = Math.ceil(len(sub(p, q)) / 0.4); return Array.from({ length: n }, (_, k) => add(q, mul(sub(p, q), (k + 1) / n))) })
   // straight?
   const a = P[0], b = P.at(-1), ab = sub(b, a), L = len(ab) || 1e-9
   // a loop (start and end close together): split at its far point first

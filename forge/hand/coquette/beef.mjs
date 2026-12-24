@@ -1,20 +1,13 @@
-// forge/hand/coquette/beef.mjs — a meat-on-the-bone: a rose steak with a cream fat rim and two marbling streaks on a
-// cream bone whose knobbed ends stick out both sides, a small bow tied on the upper bone; replaces a ham-like blob.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/beef.mjs — a T-bone steak: a cream rim of fat, ruby meat with fine marbling and the cream T of the bone
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
 export default function render() {
-  const meat = k.union(k.ellipse(11.4, 12.6, 7.2, 5.4, -38), k.ellipse(9.4, 11.2, 4.4, 3.8, -20), k.ellipse(13.6, 14.4, 4.2, 3.6, -50))
-  const bone = k.union(
-    k.seg(4.2, 19.8, 19.8, 4.2, 2.3),
-    k.disc(19.6, 2.9, 1.45), k.disc(21.1, 4.4, 1.45),
-    k.disc(2.9, 19.6, 1.45), k.disc(4.4, 21.1, 1.45),
-  )
-  return paint([[
-    k.cream(bone, { plate: 'K', ow: 0.5 }),
-    k.cream(meat),
-    k.rose(k.move(k.inset(meat, 1.3), -0.4, 0.4), { plate: 'K', ow: 0.42 }),
-    k.fill(k.union(k.tube('M7 13 Q8.4 11.6 9.6 12 Q11 12.4 12.4 10.2', 1.1), k.tube('M10.6 16.4 Q11.6 14.6 13.2 15 Q14.6 15.2 15.4 13', 1.1)), 'edge'),
-    k.bow(17.6, 6.4, 0.48, 45),
-  ]].flat(Infinity).filter(Boolean))
+  const o = k.path('M2.4 10.6 C2.4 5.4 7.4 2.8 13 3 C18.8 3.2 22 6.4 21.8 11 C21.6 14.6 18.8 15.4 17 17.6 C15.4 19.6 14.4 21.4 11.8 21.2 C9 21 9 18 6.8 16.6 C4.4 15 2.4 13.8 2.4 10.6 Z')
+  return paint([
+    k.cream(o),
+    k.satin(k.inset(o, 1.9), { plate: 'K', ow: 0.5 }),
+    k.fill(k.union(k.tube('M5.9 12.4 Q7.4 12.4 8.2 14', 0.7), k.tube('M15.4 14.4 Q16.8 14 17.6 12.6', 0.7), k.tube('M16.8 5.9 Q18.6 6.8 18.9 8.4', 0.7)), 'c1'),
+    k.cream(k.tube('M7.2 8.7 Q12 7.1 16.8 8.9 M12.2 8 Q12.8 12 11.7 16.4', 2.2), { ow: 0.5 }),
+  ].flat(Infinity).filter(Boolean))
 }

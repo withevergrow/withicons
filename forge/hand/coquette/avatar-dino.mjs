@@ -1,24 +1,22 @@
-// forge/hand/coquette/avatar-dino.mjs: hand-drawn coquette dino (head, snout, eye, spines, tail) with a bow on its head.
-const INK = 'var(--with-coquette-ink, #7E2443)'
-const C1 = 'var(--with-coquette-c1, #F8BCCB)'
-const C2 = 'var(--with-coquette-c2, #EC8DA6)'
-const C3 = 'var(--with-coquette-c3, #D7385F)'
-const SH = 'var(--with-coquette-shadow, #A8345C)'
-const SHINE = 'var(--with-coquette-shine, #FFFFFF)'
-const BODY = 'M2.2 15.8C4.5 16.6 5.4 13.2 8.5 12.4C10.4 11.9 12 11.6 13 10.6L13.4 9.6C12.3 8.6 12.6 5.4 15.6 4.9C18.6 4.4 21.6 5.6 21.8 8.1C22 9.9 20.3 10.5 18.6 10.6L17 10.8C16.8 12.5 17.6 14.8 16.6 17L16.2 20.2C16.1 21 14.6 21 14.5 20.2L14.3 18.6L10 18.8L9.8 20.2C9.7 21 8.2 21 8.1 20.2L7.9 18.4C5.8 17.8 4 17.4 2.2 15.8Z'
+// forge/hand/coquette/avatar-dino.mjs — a chubby little dinosaur in profile with red back plates and a cream tummy, in the family's fine line; the old one had a line twice as heavy
+import * as k from '../../styles/_coquette-kit.mjs'
+import { paint } from '../../styles/_coquette-paint.mjs'
+
+// round the inner corners where joined shapes meet
+const soft = (f, r = 0.8) => k.inset(k.grow(f, r), r)
+
+const spike = (x, y, a, s) => { const r = a * Math.PI / 180, c = Math.cos(r), n = Math.sin(r); return k.poly([[-1.7, 0.6], [1.7, 0.6], [0, -2.4]].map(([u, v]) => [x + (u * c - v * n) * s, y + (u * n + v * c) * s]), 0.4) }
+const body = k.union(soft(k.union(k.rr(9.4, 3.4, 20.8, 10.6, 3.5), k.seg(12.6, 7, 11, 14.2, 6.6), k.ellipse(11, 14.6, 6, 5), k.path('M7.6 11 C5.4 14.2 3.6 15 1.4 14.2 C2 18.2 5.6 20 9.6 19 Z')), 0.7), k.rr(6.6, 15.4, 10.2, 21.6, 1.3), k.rr(12.2, 15.4, 15.8, 21.6, 1.3))
+
 export default function render() {
-  return [
-    ['ellipse', { cx: 11.5, cy: 21.2, rx: 6.5, ry: 0.9, fill: SH, 'fill-opacity': 0.2, class: 'wm-shadow' }],
-    ['path', { d: 'M5.8 13.6L6.4 11.9L7.6 12.9M8.6 12.3L9.4 10.6L10.4 11.9M11.2 11.4L12.2 9.8L12.8 11', fill: C2, stroke: INK, 'stroke-width': 1, 'stroke-linejoin': 'round', class: 'wm-deco' }],
-    ['path', { d: BODY, fill: C1, stroke: INK, 'stroke-width': 1.3, 'stroke-linejoin': 'round', class: 'wm-k' }],
-    ['path', { d: 'M9.6 15.2C11 16.6 13.4 16.6 14.8 15.2', fill: 'none', stroke: C2, 'stroke-width': 1, 'stroke-linecap': 'round', class: 'wm-k' }],
-    ['path', { d: 'M14.6 6.4C15.4 5.7 16.6 5.6 17.6 5.9', fill: 'none', stroke: SHINE, 'stroke-width': 0.8, 'stroke-linecap': 'round', 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['circle', { cx: 17.6, cy: 7.6, r: 1.05, fill: INK, class: 'wm-k' }],
-    ['circle', { cx: 17.9, cy: 7.3, r: 0.35, fill: SHINE, class: 'wm-shine' }],
-    ['circle', { cx: 20.6, cy: 7.4, r: 0.35, fill: INK, class: 'wm-k' }],
-    ['path', { d: 'M18.6 9.4C19.4 9.8 20.4 9.7 21 9.2', fill: 'none', stroke: INK, 'stroke-width': 0.8, 'stroke-linecap': 'round', class: 'wm-k' }],
-    ['ellipse', { cx: 16.6, cy: 9.2, rx: 0.8, ry: 0.45, fill: C2, 'fill-opacity': 0.8, class: 'wm-k' }],
-    ['path', { d: 'M14.6 4.6L12.2 3C11.4 2.5 10.8 3.4 11 4.1C11.2 5 12.4 5.2 14.6 4.6ZM14.6 4.6L17 2.6C17.8 2 18.5 2.9 18.3 3.6C18.1 4.5 16.8 4.9 14.6 4.6Z', fill: C3, stroke: INK, 'stroke-width': 0.9, 'stroke-linejoin': 'round', class: 'wm-deco' }],
-    ['circle', { cx: 14.6, cy: 4.6, r: 0.8, fill: C3, stroke: INK, 'stroke-width': 0.9, class: 'wm-deco' }],
-  ]
+  return paint([
+    k.satin(k.union(spike(9.4, 6, -62, 1), spike(8, 9.6, -66, 1), spike(5.9, 12.5, -45, 0.95), spike(3.4, 14.5, -22, 0.75)), { plate: 'A', ow: 0.42 }),
+    k.body(body),
+    k.cream(k.inter(k.ellipse(14.6, 15.2, 2.9, 3.4), k.inset(body, 0.55)), { ow: 0.35 }),
+    k.body(k.seg(13.4, 11.7, 17.2, 12.7, 2.1), { ow: 0.45 }),
+    k.fill(k.disc(15.4, 6.4, 1.05), 'ink'), k.fill(k.disc(15.05, 6.05, 0.36), 'edge'),
+    k.fill(k.disc(19, 6.2, 0.38), 'ink'),
+    k.ink('M16 8.7 Q18 9.3 19.4 8.2', 0.75),
+    k.bow(12.2, 3.4, 0.55, -14),
+  ].flat(Infinity).filter(Boolean))
 }
