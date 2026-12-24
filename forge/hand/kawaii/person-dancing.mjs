@@ -1,48 +1,24 @@
-// forge/hand/kawaii/person-dancing.mjs: a chibi dancer mid-twirl: round skin head with a hair bun, dot eyes and blush,
-// a flared pink dress, one arm thrown up and one bent out, one leg kicked; limbs are skin tubes (replaces a stick figure).
-const FACE = 'var(--with-kawaii-face, #34231E)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const r2 = n => Math.round(n * 100) / 100
-const ell = (x, y, rx, ry) => `M${r2(x - rx)} ${r2(y)}a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(2 * rx)} 0a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(-2 * rx)} 0Z`
-const disc = (x, y, r) => ell(x, y, r, r)
-// dot eyes with glints, a small smile and blush; (x, y) = middle of the eye line, s = scale
-function face(x, y, s = 1, blush = true) {
-  const ex = 1.2 * s, er = 0.58 * s, out = []
-  if (blush) out.push(['path', { d: ell(x - 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s) + ell(x + 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s), fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }])
-  out.push(['path', { d: disc(x - ex, y, er) + disc(x + ex, y, er), fill: FACE, stroke: 'none' }])
-  out.push(['path', { d: `M${r2(x - 0.5 * s)} ${r2(y + 0.7 * s)}Q${r2(x)} ${r2(y + 1.3 * s)} ${r2(x + 0.5 * s)} ${r2(y + 0.7 * s)}`, stroke: FACE, 'stroke-width': r2(0.55 * s) }])
-  out.push(['path', { d: disc(x - ex - 0.2 * s, y - 0.22 * s, 0.21 * s) + disc(x + ex - 0.2 * s, y - 0.22 * s, 0.21 * s), fill: SHINE, stroke: 'none', class: 'wm-shine' }])
-  return out
-}
-// a rounded tube: ink rim with a colour core
-const tube = (d, w, paint, cls = 'wm-k', core = 1.1) => [
-  ['path', { d, 'stroke-width': w, class: cls }],
-  ['path', { d, stroke: paint, 'stroke-width': r2(w - 2 * core), class: cls }],
-]
-const SKIN = 'var(--with-kawaii-c1, #F9E2D0)'
-const HAIR = 'var(--with-kawaii-c2, #655046)'
-const DRESS = 'var(--with-kawaii-fill-1, #FF6FA5)'
-const SPARK = 'var(--with-kawaii-sparkle, #FFD23A)'
-
-const HEAD = disc(11.5, 5.6, 3.3)
-const HAIRD = 'M8.25 5.4A3.3 3.3 0 0 1 14.75 5.1C13.6 4.9 12.2 4.2 11.6 3.2C10.8 4.4 9.6 5.1 8.25 5.4Z'
-const BUN = disc(13.9, 2.7, 1.25)
-const DRESSD = 'M10.1 9.6H13.1C13.9 9.6 14.3 10.1 14.5 10.8L16.6 16.1Q12 17.6 7.2 16.1L8.8 10.8C9 10.1 9.4 9.6 10.1 9.6Z'
-
+// forge/hand/kawaii/person-dancing.mjs: a cheerful dancer in a pink dress, arms up, one leg kicked back, hair in a bun.
 export default function render() {
   return [
-    ...tube('M13.6 10.6L16.4 9.2L18.3 5.6', 3.4, SKIN, 'wm-k', 0.85),
-    ...tube('M9.4 10.8L6.6 12.2L5.2 10', 3.4, SKIN, 'wm-k', 0.85),
-    ...tube('M10.4 16L10.1 20.6', 3.4, SKIN, 'wm-k', 0.85),
-    ...tube('M13.4 16L15.9 18.4L18.4 18', 3.4, SKIN, 'wm-k', 0.85),
-    ['path', { d: DRESSD, fill: DRESS, 'fill-opacity': 1, 'stroke-width': 1.6, class: 'wm-k' }],
-    ['path', { d: 'M9.6 14.6Q9.8 12.4 10.8 11.2', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BUN, fill: HAIR, 'fill-opacity': 0.95, 'stroke-width': 1.4, class: 'wm-k' }],
-    ['path', { d: HEAD, fill: SKIN, 'fill-opacity': 0.97, stroke: 'none' }],
-    ['path', { d: HAIRD, fill: HAIR, 'fill-opacity': 0.95, stroke: 'none' }],
-    ['path', { d: HEAD + HAIRD, 'stroke-width': 1.5, class: 'wm-k' }],
-    ...face(11.5, 6.6, 0.72),
-    ['path', { d: 'M4.6 3.2Q4.75 4.75 6.3 4.9Q4.75 5.05 4.6 6.6Q4.45 5.05 2.9 4.9Q4.45 4.75 4.6 3.2Z', fill: SPARK, stroke: 'none', class: 'wm-deco' }],
+    ['path', { d: 'M7.59 11.71l-1.16-.37-.86-.42-.9-.61c-.14-.1-.33-.27-.45-.41l-.79-.9c-.5-.57-1.5-2.27-1.2-3.02 .31-.75 1.28-1.08 1.92-.55 .09 .07 .21 .11 .25 .21l.61 1.25c.52 1.07 1.72 1.97 2.84 2.29 .21 .06 .44 .12 .65 .15 .21 .02 .5-.05 .7 .02 .12 .04 .27 .22 .37 .3l-1.04 2.21-.94-.15z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M19.42 8.26l-.65 .95c-.2 .3-.5 .62-.77 .85l-.81 .65c-.25 .21-.61 .41-.91 .53l-1.02 .42-.89-1.72c.34-.22 .67-.44 .97-.72 .23-.21 .38-.49 .59-.71 .12-.12 .27-.21 .4-.32 .39-.35 1-1.12 1.19-1.61l.38-.95 .39-1.42c.04-.14 .17-.23 .27-.31 .59-.48 1.48-.42 1.9 .26 .14 .23 .2 .51 .19 .78-.02 .62-.41 1.73-.69 2.29l-.54 1.03z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M9.12 18.58l1.31 .15 1.27 .06v3.27c-.02 .15-.19 .37-.27 .48-.47 .63-1.38 .71-1.94 .14-.16-.17-.37-.41-.37-.66v-3.44z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M18.55 20.24l-1.32 .09c-.27 .02-.56-.05-.83-.09-1.09-.19-1.99-.7-2.76-1.49 .57-.05 1.17-.08 1.73-.2l1.63-.35c.11-.02 .21 .03 .32 .03 .53-.02 .59-.13 .76-.57 .14-.02 .28-.02 .41-.05l1.43-.31c.13-.03 .27 .03 .38 .06 .6 .18 1.07 .73 .98 1.39-.1 .72-.67 1.08-1.35 1.22l-1.38 .27z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M15.59 18.51l-1.33 .18-1.14 .09h-1.15l-1.18-.03-1.2-.11-1.22-.17-1.37-.27c-.23-.05-.48-.01-.69-.14-.44-.27-.29-.88-.11-1.26l3.37-7.15c1.31 .81 2.67 1.12 4.16 .58 .22-.08 .43-.19 .64-.29l3.63 7.06c.22 .42 .1 1.09-.41 1.2-.2 .04-.41-.04-.59 0l-1.41 .31z', fill: 'var(--with-kawaii-fill-1, #FF6FA5)', 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M18.2 2.92c-.17 .98-.72 1.56-1.72 1.68-.47-1.1-.85-1.61-1.79-2.35 .14-.3 .26-.58 .52-.8 .87-.77 2.29-.49 2.8 .55 .15 .3 .18 .6 .19 .92z', fill: 'var(--with-kawaii-fill-2, #B86A35)', 'fill-opacity': 0.68, stroke: 'none' }],
+    ['path', { d: 'M16.7 6.12c-.12 .94-.29 1.79-.89 2.56-1.57 2.03-4.59 2.47-6.54 .71-.37-.33-.71-.67-.95-1.11-.45-.81-.59-1.6-.61-2.52v.07c1.52-.26 3.06-.72 4.23-1.81 .32-.3 .59-.66 .86-1.02 .91 1.82 1.97 2.27 3.89 2.66 0 .15 0 .31 .01 .46z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M16.65 5.65c-1.93-.39-2.92-.83-3.85-2.65-.27 .36-.54 .72-.86 1.02-1.18 1.1-2.7 1.52-4.24 1.81 .08-.86 .32-1.7 .82-2.42 1.74-2.47 5.49-2.52 7.29-.09 .52 .7 .76 1.49 .88 2.34h-.04z', fill: 'var(--with-kawaii-fill-2, #B86A35)', 'fill-opacity': 0.8, stroke: 'none' }],
+    ['path', { d: 'M9.08 7.59a.65 .4 0 1 0 1.29 0a.65 .4 0 1 0 -1.29 0ZM14.03 7.59a.65 .4 0 1 0 1.29 0a.65 .4 0 1 0 -1.29 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.6, stroke: 'none' }],
+    ['path', { d: 'M8.53 11.86l-.97-.15-1.13-.37-.86-.42-.87-.59c-.11-.08-.26-.19-.35-.3l-1.05-1.2c-.43-.49-1.03-1.66-1.13-2.31-.04-.23 .02-.46 .13-.67 .33-.68 1.18-.87 1.79-.47 .09 .06 .26 .16 .31 .26l.61 1.25c.46 .93 1.38 1.68 2.3 2.08 .12 .06 .23 .13 .36 .16l.92 .21c.17 .04 .41 .01 .59 .01', 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M15.95 8.5c.53-.45 .96-.91 1.33-1.5 .06-.1 .14-.19 .18-.29l.44-1.08 .38-1.4c.06-.21 .3-.37 .47-.47 .74-.44 1.68-.03 1.88 .82 .13 .6-.25 1.54-.46 2.11-.6 1.63-1.66 3.17-3.14 4.13-.55 .35-1.15 .6-1.76 .83', 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M11.7 18.86v3.09c0 .17-.08 .27-.15 .41-.43 .78-1.46 .97-2.08 .3-.15-.16-.35-.4-.35-.64v-3.36', 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M18.09 17.66c.14-.02 .27-.02 .4-.05l1.4-.31c.16-.03 .4 .05 .54 .11 1.33 .52 1.04 2.24-.34 2.52l-1.54 .31-1.17 .09c-.34 .02-.69-.03-1.03-.1-1.11-.24-1.91-.66-2.71-1.48', 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M14.38 9.96l3.62 7.04c.22 .42 .1 1.09-.41 1.2-.2 .04-.41-.04-.59 0l-1.01 .23-1.1 .19-1.27 .13-1.3 .05-1.33-.03-1.36-.12-1.22-.18-1.97-.35c-.11-.02-.21-.1-.28-.18-.2-.26-.15-.71-.02-.99l3.43-7.28', 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M16.52 4.6c.37-.08 .72-.16 1.01-.42 1.85-1.65-.52-4.2-2.27-2.77-.25 .21-.4 .48-.55 .77', 'stroke-width': 1.3, class: 'wm-k' }],
+    ['path', { d: 'M7.7 6a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0 -9 0Z', 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M11.8 7.44Q12.2 7.92 12.6 7.44', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.42 }],
+    ['path', { d: 'M10.08 7a.57 .57 0 1 0 1.14 0a.57 .57 0 1 0 -1.14 0ZM13.18 7a.57 .57 0 1 0 1.14 0a.57 .57 0 1 0 -1.14 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
+    ['path', { d: 'M9.2 12.4L8 15.2', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
   ]
 }

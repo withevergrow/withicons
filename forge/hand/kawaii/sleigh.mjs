@@ -1,13 +1,11 @@
 // forge/hand/kawaii/sleigh.mjs: Santa's sleigh in side view: a strawberry body with a tall back, a low seat and a scrolled
 // front, a mint gift with a lemon ribbon on the seat, a sweet face on the side and curled runners on two struts.
-import { sparkleD } from '../../styles/_kawaii-face.mjs'
 const BODY_C = 'var(--with-kawaii-fill-1, #FF6FA5)'
 const GIFT = 'var(--with-kawaii-fill-4, #45D99A)'
 const RIBBON = 'var(--with-kawaii-fill-3, #FFD23A)'
 const FACE = 'var(--with-kawaii-face, currentColor)'
 const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
 const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const SPARKLE = 'var(--with-kawaii-sparkle, #FFB627)'
 const disc = (x, y, r) => `M${Math.round((x - r) * 100) / 100} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
 const ell = (x, y, rx, ry) => `M${Math.round((x - rx) * 100) / 100} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
 
@@ -29,6 +27,5 @@ export default function render() {
     ['path', { d: disc(10.8, 13.35, 0.22) + disc(14.2, 13.35, 0.22), fill: SHINE, stroke: 'none' }],
     ['path', { d: 'M11.8 14.3Q12.3 14.85 12.8 14.3', stroke: FACE, 'stroke-width': 0.6 }],
     ['path', { d: ell(9.1, 14.6, 0.6, 0.38) + ell(15.5, 14.6, 0.6, 0.38), fill: BLUSH, 'fill-opacity': 0.75, stroke: 'none' }],
-    ['path', { d: sparkleD(19.6, 4.4, 1.7) + sparkleD(16.6, 2.8, 0.9), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }],
   ]
 }

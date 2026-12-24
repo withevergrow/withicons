@@ -1,28 +1,20 @@
-// forge/hand/kawaii/hotel.mjs: a chubby lavender hotel block with a lemon "H" sign on two posts on the flat roof, a 2x2
-// grid of baby-blue windows and a strawberry arched door on a ground line (replaces a tile that read as a fridge).
-const WALL = 'var(--with-kawaii-fill-6, #A98BFF)'
-const GLASS = 'var(--with-kawaii-fill-5, #5AB4FF)'
-const SIGN = 'var(--with-kawaii-fill-3, #FFD23A)'
-const DOOR = 'var(--with-kawaii-fill-1, #FF6FA5)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const rr = (x, y, w, h, r) => `M${x + r} ${y}H${x + w - r}Q${x + w} ${y} ${x + w} ${y + r}V${y + h - r}Q${x + w} ${y + h} ${x + w - r} ${y + h}H${x + r}Q${x} ${y + h} ${x} ${y + h - r}V${y + r}Q${x} ${y} ${x + r} ${y}Z`
-
-const BODY = 'M5.5 21V9.5Q5.5 7.5 7.5 7.5H16.5Q18.5 7.5 18.5 9.5V21'
-const WINS = rr(7.7, 10, 3, 2.4, 0.6) + rr(13.3, 10, 3, 2.4, 0.6) + rr(7.7, 14, 3, 2.4, 0.6) + rr(13.3, 14, 3, 2.4, 0.6)
-const SIGN_D = rr(8, 1.8, 8, 3.6, 1.2)
-const DOOR_D = 'M10.4 21V19.1A1.6 1.6 0 0 1 13.6 19.1V21Z'
-
+// forge/hand/kawaii/hotel.mjs: a lilac hotel: rooftop H sign, rows of lit windows, striped awning over a pink door
+// Painted back to front; overlaps are already cut away, so the translucent pastels never show a line through.
+const NODES = [
+  ['path', {d: 'M16.78 2.37c-.16-.6-.53-.97-1.18-.97h-7.28c-.65 0-1.12 .58-1.12 1.2v3.2c0 .22 .06 .4 .14 .6h9.32c.07-.2 .14-.39 .14-.6v-3.43z', fill: 'var(--with-kawaii-fill-3, #FFB92E)', 'fill-opacity': 0.8, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M7.32 6.38c-.04-.18-.12-.34-.12-.53v-3.3c0-.1 .04-.2 .06-.3 .08-.39 .36-.69 .75-.78 .09-.02 .19-.07 .29-.07h3.76h3.64c.1 0 .2 .05 .29 .07 .39 .09 .67 .39 .75 .78 .02 .1 .06 .2 .06 .3v3.3c0 .19-.08 .35-.12 .53', 'stroke-width': 1.4, class: 'wm-k'}],
+  ['path', {d: 'M10.6 2.9V5.5M13.4 2.9V5.5M10.6 4.2H13.4', 'stroke-width': 1.05, class: 'wm-k'}],
+  ['path', {d: 'M8.6 9.13c-.11-.2 .01-.19-.18-.33-.1-.07-.21-.1-.32-.1h-1.6c-.23 0-.5 .16-.5 .43v1.47c0 .29 .22 .5 .5 .5h1.67c.26 0 .43-.27 .43-.5v-1.47zM8.6 12.83c-.11-.2 .01-.19-.18-.33-.1-.07-.21-.1-.32-.1h-1.6c-.23 0-.5 .16-.5 .43v1.47c0 .29 .22 .5 .5 .5h1.67c.26 0 .43-.27 .43-.5v-1.47zM13.3 9.13c-.11-.2 .01-.19-.18-.33-.1-.07-.21-.1-.32-.1h-1.6c-.23 0-.5 .16-.5 .43v1.47c0 .29 .22 .5 .5 .5h1.67c.26 0 .43-.27 .43-.5v-1.47zM13.3 12.83c-.11-.2 .01-.19-.18-.33-.1-.07-.21-.1-.32-.1h-1.6c-.23 0-.5 .16-.5 .43v1.47c0 .29 .22 .5 .5 .5h1.67c.26 0 .43-.27 .43-.5v-1.47zM18 9.13c-.11-.2 .01-.19-.18-.33-.1-.07-.21-.1-.32-.1h-1.6c-.23 0-.5 .16-.5 .43v1.47c0 .29 .22 .5 .5 .5h1.67c.26 0 .43-.27 .43-.5v-1.47zM18 12.83c-.11-.2 .01-.19-.18-.33-.1-.07-.21-.1-.32-.1h-1.6c-.23 0-.5 .16-.5 .43v1.47c0 .29 .22 .5 .5 .5h1.67c.26 0 .43-.27 .43-.5v-1.47zM20 7.72c-.1-.72-.51-1.32-1.32-1.32h-13.28c-.74 0-1.4 .54-1.4 1.32v12.88c0 .74 .54 1.4 1.32 1.4h4.38c-.16-.1-.3-.06-.3-.3v-3.8c-.17 .19-.33 .36-.57 .48-.52 .24-1.32 .25-1.68-.26-.12-.16-.11-.34-.15-.52l1.2-2.2h7.6l1.2 2.2c-.04 .18-.03 .36-.15 .52-.36 .51-1.16 .5-1.68 .26-.24-.12-.4-.29-.57-.48v3.8c0 .24-.14 .2-.3 .3h4.3c.81 0 1.4-.6 1.4-1.4v-12.88z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M6 9.2C6 8.9 6.2 8.7 6.5 8.7L8.1 8.7C8.4 8.7 8.6 8.9 8.6 9.2L8.6 10.6C8.6 10.9 8.4 11.1 8.1 11.1L6.5 11.1C6.2 11.1 6 10.9 6 10.6ZM6 12.9C6 12.6 6.2 12.4 6.5 12.4L8.1 12.4C8.4 12.4 8.6 12.6 8.6 12.9L8.6 14.3C8.6 14.6 8.4 14.8 8.1 14.8L6.5 14.8C6.2 14.8 6 14.6 6 14.3ZM10.7 9.2C10.7 8.9 10.9 8.7 11.2 8.7L12.8 8.7C13.1 8.7 13.3 8.9 13.3 9.2L13.3 10.6C13.3 10.9 13.1 11.1 12.8 11.1L11.2 11.1C10.9 11.1 10.7 10.9 10.7 10.6ZM10.7 12.9C10.7 12.6 10.9 12.4 11.2 12.4L12.8 12.4C13.1 12.4 13.3 12.6 13.3 12.9L13.3 14.3C13.3 14.6 13.1 14.8 12.8 14.8L11.2 14.8C10.9 14.8 10.7 14.6 10.7 14.3ZM15.4 9.2C15.4 8.9 15.6 8.7 15.9 8.7L17.5 8.7C17.8 8.7 18 8.9 18 9.2L18 10.6C18 10.9 17.8 11.1 17.5 11.1L15.9 11.1C15.6 11.1 15.4 10.9 15.4 10.6ZM15.4 12.9C15.4 12.6 15.6 12.4 15.9 12.4L17.5 12.4C17.8 12.4 18 12.6 18 12.9L18 14.3C18 14.6 17.8 14.8 17.5 14.8L15.9 14.8C15.6 14.8 15.4 14.6 15.4 14.3Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, stroke: 'none'}],
+  ['path', {d: 'M4 7.8C4 6.96 4.56 6.4 5.4 6.4L18.6 6.4C19.44 6.4 20 6.96 20 7.8L20 20.6C20 21.44 19.44 22 18.6 22L5.4 22C4.56 22 4 21.44 4 20.6Z', 'stroke-width': 1.5, class: 'wm-k'}],
+  ['path', {d: 'M14.6 17.9c-.77 .9-1.83 .91-2.6 0-.09 .1-.17 .22-.28 .31-.5 .44-1.32 .46-1.88 .12-.18-.11-.31-.27-.44-.43v3.8c0 .17 .12 .3 .3 .3h4.6c.18 0 .3-.13 .3-.3v-3.8z', fill: 'var(--with-kawaii-fill-1, #FF6FA5)', 'fill-opacity': 0.55, 'fill-rule': 'evenodd', stroke: 'none', class: 'wm-a'}],
+  ['path', {d: 'M14.6 17.95v3.8l-.1 .18-.2 .07h-4.6l-.2-.07c-.07-.16-.1-.03-.1-.23v-3.75', 'stroke-width': 1.25, class: 'wm-a'}],
+  ['path', {d: 'M13 19.8V19.9', 'stroke-width': 0.95, class: 'wm-a'}],
+  ['path', {d: 'M8.2 15.4l-1.2 2.2c.02 .12 .02 .25 .07 .37 .28 .71 1.32 .66 1.87 .35 .19-.11 .32-.26 .46-.42l.08 .11-.03-.03 .65-2.58h-1.9zM11.42 15.4l.14 2.93c.17-.13 .3-.26 .44-.43 .14 .17 .27 .3 .44 .43l.14-2.93h-1.16zM15.8 15.4h-1.9l.65 2.58-.03 .03 .08-.11c.23 .23 .08 .17 .35 .35 .5 .33 1.4 .46 1.84-.05 .15-.17 .18-.38 .21-.6l-1.2-2.2z', fill: 'var(--with-kawaii-fill-1, #FF4F5E)', 'fill-opacity': 0.72, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M11.42 15.4h-1.32l-.65 2.58c.13 .12 .24 .26 .39 .35 .56 .33 1.17 .29 1.73-.01l-.15-2.92zM13.9 15.4h-1.32l-.15 2.92c.56 .3 1.17 .34 1.73 .01 .15-.09 .26-.23 .39-.35l-.65-2.58z', fill: 'var(--with-kawaii-fill-3, #FFF1D2)', 'fill-opacity': 0.55, 'fill-rule': 'evenodd', stroke: 'none'}],
+  ['path', {d: 'M8.2 15.4H15.8L17 17.6C17 18.8 15.2 18.8 14.6 17.9C14 18.8 12.6 18.8 12 17.9C11.4 18.8 10 18.8 9.4 17.9C8.8 18.8 7 18.8 7 17.6Z', 'stroke-width': 1.15, class: 'wm-k'}],
+  ['path', {d: 'M1.8 22H22.2', 'stroke-width': 1.5, class: 'wm-k'}],
+]
 export default function render() {
-  return [
-    ['path', { d: BODY + 'Z', fill: WALL, 'fill-opacity': 0.72, stroke: 'none' }],
-    ['path', { d: SIGN_D, fill: SIGN, 'fill-opacity': 0.9, stroke: 'none' }],
-    ['path', { d: WINS, fill: GLASS, 'fill-opacity': 0.8, stroke: 'none' }],
-    ['path', { d: DOOR_D, fill: DOOR, 'fill-opacity': 0.85, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: 'M7 11.4V9.8Q7 9 7.8 9', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BODY + 'M3 21H21M10 5.4V7.5M14 5.4V7.5', 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: SIGN_D, 'stroke-width': 1.2, class: 'wm-k' }],
-    ['path', { d: 'M10.6 2.8V4.4M13.4 2.8V4.4M10.6 3.6H13.4', 'stroke-width': 0.85, class: 'wm-k' }],
-    ['path', { d: WINS, 'stroke-width': 1, class: 'wm-k' }],
-    ['path', { d: DOOR_D, 'stroke-width': 1.05, class: 'wm-a' }],
-  ]
+  return NODES.map(([tag, attrs]) => [tag, { ...attrs }])
 }

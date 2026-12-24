@@ -1,10 +1,8 @@
 // forge/hand/kawaii/lasso.mjs: a cowboy rope lasso: a wide peach rope loop with twist ticks, a wrapped honda knot where the
 // loop closes, and a long wavy tail with a frayed end (replaces a thin selection loop with a cursor tail).
-import { heartD } from '../../styles/_kawaii-face.mjs'
 const ROPE = 'var(--with-kawaii-fill-2, #FF9A66)'
 const WRAP = 'var(--with-kawaii-fill-1, #FF6FA5)'
 const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const ACCENT = 'var(--with-kawaii-accent, #FF5C9A)'
 const r2 = v => Math.round(v * 100) / 100
 
 const CX = 12.5, CY = 7.6, RX = 8.3, RY = 5
@@ -29,12 +27,11 @@ function ticks() {
 
 export default function render() {
   return [
-    ['path', { d: LOOP + TAIL, 'stroke-width': 3.6, class: 'wm-k' }],
-    ['path', { d: LOOP + TAIL, stroke: ROPE, 'stroke-width': 1.8 }],
+    ['path', { d: LOOP + TAIL, 'stroke-width': 3.5, class: 'wm-k' }],
+    ['path', { d: LOOP + TAIL, stroke: ROPE, 'stroke-width': 1.9 }],
     ['path', { d: ticks() + 'M8.3 14.6L9.5 15.3M12.4 16.9L13.2 17.9', stroke: 'currentColor', 'stroke-width': 0.6 }],
     ['path', { d: 'M8.3 4.4Q10.2 3.6 12.4 3.5', stroke: SHINE, 'stroke-width': 0.7, 'stroke-opacity': 0.9, class: 'wm-shine' }],
     ['path', { d: 'M8.3 11.1L9.6 10.6Q10.4 10.4 10.7 11.2L11.1 12.4Q11.3 13.2 10.6 13.4L9.3 13.9Q8.5 14.1 8.2 13.3L7.8 12.1Q7.6 11.3 8.3 11.1Z', fill: WRAP, 'stroke-width': 1.2, class: 'wm-k' }],
     ['path', { d: 'M17.3 20.6L17.2 22M17.9 20.3L19 21.3M16.6 20.5L15.7 21.5', 'stroke-width': 0.9, class: 'wm-k' }],
-    ['path', { d: heartD(20.5, 15.2, 1.5), fill: ACCENT, stroke: 'none', class: 'wm-deco' }],
   ]
 }

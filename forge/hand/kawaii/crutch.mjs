@@ -1,43 +1,13 @@
-// forge/hand/kawaii/crutch.mjs: a chunky underarm crutch: a pink padded arm rest with a little face, two lavender side
-// rails joined by a yellow hand grip, a collar, a single shaft and an orange rubber tip (replaces spindly bare strokes).
-const FACE = 'var(--with-kawaii-face, #34231E)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const r2 = n => Math.round(n * 100) / 100
-const ell = (x, y, rx, ry) => `M${r2(x - rx)} ${r2(y)}a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(2 * rx)} 0a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(-2 * rx)} 0Z`
-const disc = (x, y, r) => ell(x, y, r, r)
-// dot eyes with glints, a small smile and blush; (x, y) = middle of the eye line, s = scale
-function face(x, y, s = 1, blush = true) {
-  const ex = 1.2 * s, er = 0.58 * s, out = []
-  if (blush) out.push(['path', { d: ell(x - 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s) + ell(x + 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s), fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }])
-  out.push(['path', { d: disc(x - ex, y, er) + disc(x + ex, y, er), fill: FACE, stroke: 'none' }])
-  out.push(['path', { d: `M${r2(x - 0.5 * s)} ${r2(y + 0.7 * s)}Q${r2(x)} ${r2(y + 1.3 * s)} ${r2(x + 0.5 * s)} ${r2(y + 0.7 * s)}`, stroke: FACE, 'stroke-width': r2(0.55 * s) }])
-  out.push(['path', { d: disc(x - ex - 0.2 * s, y - 0.22 * s, 0.21 * s) + disc(x + ex - 0.2 * s, y - 0.22 * s, 0.21 * s), fill: SHINE, stroke: 'none', class: 'wm-shine' }])
-  return out
-}
-// a rounded tube: ink rim with a colour core
-const tube = (d, w, paint, cls = 'wm-k', core = 1.1) => [
-  ['path', { d, 'stroke-width': w, class: cls }],
-  ['path', { d, stroke: paint, 'stroke-width': r2(w - 2 * core), class: cls }],
-]
-const PAD = 'var(--with-kawaii-fill-1, #FF6FA5)'
-const RAIL = 'var(--with-kawaii-fill-6, #A98BFF)'
-const GRIP = 'var(--with-kawaii-fill-3, #FFD23A)'
-const TIP = 'var(--with-kawaii-fill-2, #FF9A66)'
-
-const PADD = 'M7.6 2.6Q12 1.4 16.4 2.6A1.9 1.9 0 0 1 16.4 6.4Q12 5.6 7.6 6.4A1.9 1.9 0 0 1 7.6 2.6Z'
-const GRIPD = 'M8.2 8.6H15.8A1.2 1.2 0 0 1 15.8 11H8.2A1.2 1.2 0 0 1 8.2 8.6Z'
-const TIPD = 'M10.2 19H13.8V20.4Q13.8 22 12.2 22H11.8Q10.2 22 10.2 20.4Z'
-
+// forge/hand/kawaii/crutch.mjs: a leaning underarm crutch: padded pink rest, twin lilac shafts, a lemon handgrip and a rubber foot.
 export default function render() {
   return [
-    ...tube('M8.9 6L11 13.8M15.1 6L13 13.8', 3.4, RAIL, 'wm-k', 0.65),
-    ...tube('M12 14.4V19.4', 3.6, RAIL, 'wm-k', 0.65),
-    ['path', { d: 'M10.3 13.4H13.7V15.2H10.3Z', fill: 'currentColor', 'stroke-width': 0.9, class: 'wm-k' }],
-    ['path', { d: TIPD, fill: TIP, 'fill-opacity': 0.95, 'stroke-width': 1.15, class: 'wm-k' }],
-    ['path', { d: GRIPD, fill: GRIP, 'fill-opacity': 0.95, 'stroke-width': 1.15, class: 'wm-k' }],
-    ['path', { d: PADD, fill: PAD, 'fill-opacity': 0.85, 'stroke-width': 1.3, class: 'wm-k' }],
-    ['path', { d: 'M7.4 3.9Q8.2 3.3 9.2 3.2', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ...face(12, 3.7, 0.62),
+    ['path', { d: 'M4.88 18.49l-.18-.13 3.33-3.69-.27 1.94 1.94-.48-3.35 3.73-.16-.19-1.31-1.18zM9.09 15.13c.11-.29 .21-.58 .32-.87 .21 .14 .34 .27 .5 .47-.27 .13-.55 .27-.82 .4z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, stroke: 'none' }],
+    ['path', { d: 'M11.45 6.78c-.28-.12-.48-.14-.78-.16l2.62-2.91c.11 .16 .19 .35 .34 .48l1.06 .96-2.25 2.49-.99-.86zM13.86 15.09l-6.1 1.52 .89-6.31c.12-.86 .55-1.69 .98-2.43 .04 .21 .07 .51 .24 .67l1.1 1.02c-.08 .24-.21 .49-.26 .74l-.2 .98-1.42 3.85 3.69-1.81 .94-.32c.25-.08 .48-.22 .72-.33l1.13 .99c.17 .15 .49 .16 .7 .18-.45 .3-.91 .66-1.42 .86l-.99 .39zM16.19 11.02l2.25-2.5 1.06 .95c.14 .13 .33 .2 .5 .29l-2.61 2.91c-.04-.24-.04-.57-.24-.76l-.96-.89z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, stroke: 'none' }],
+    ['path', { d: 'M9.43 14.27c.18 .12 .31 .24 .45 .41M9.68 16.15l-3.29 3.67M4.75 18.31l3.24-3.6', 'stroke-width': 1.25, class: 'wm-k' }],
+    ['path', { d: 'M16.25 13.86c-.45 .3-.9 .65-1.4 .84l-1.06 .41-6.03 1.5 .89-6.31c.12-.84 .53-1.65 .94-2.37M10.69 6.61l2.55-2.84M14.65 5.2l-2.17 2.4M10.97 9.57c-.09 .23-.21 .49-.26 .73l-.2 .98-1.42 3.85 3.69-1.81 .91-.31c.25-.08 .49-.22 .73-.33M16.19 11.02l2.24-2.49M19.96 9.81l-2.54 2.82', 'stroke-width': 1.25, class: 'wm-k' }],
+    ['path', { d: 'M11.64 6.92L16.99 11.74A1.2 1.2 42 0 1 17.08 13.44L17.08 13.44A1.2 1.2 42 0 1 15.38 13.52L10.03 8.71A1.2 1.2 42 0 1 9.94 7.01L9.94 7.01A1.2 1.2 42 0 1 11.64 6.92Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, 'stroke-width': 1.3, class: 'wm-k' }],
+    ['path', { d: 'M16.06 1.65L21.77 6.79A1.76 1.76 42 0 1 21.9 9.28L21.9 9.28A1.76 1.76 42 0 1 19.41 9.4L13.71 4.27A1.76 1.76 42 0 1 13.58 1.78L13.58 1.78A1.76 1.76 42 0 1 16.06 1.65Z', fill: 'var(--with-kawaii-fill-1, #FF6FA5)', 'fill-opacity': 0.55, 'stroke-width': 1.4, class: 'wm-k' }],
+    ['path', { d: 'M4.88 18.49L6.19 19.67A0.96 0.96 42 0 1 6.26 21.03L5.61 21.74A0.96 0.96 42 0 1 4.26 21.81L2.95 20.64A0.96 0.96 42 0 1 2.88 19.28L3.52 18.56A0.96 0.96 42 0 1 4.88 18.49Z', fill: 'var(--with-kawaii-fill-2, #FF8A2B)', 'fill-opacity': 0.75, 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: 'M15.39 2.88L17.17 4.48', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
   ]
 }

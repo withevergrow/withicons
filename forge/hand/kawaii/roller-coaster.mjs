@@ -1,28 +1,18 @@
-// forge/hand/kawaii/roller-coaster.mjs: a thick coaster track over a big hill and a small one, mint fill under the
-// track, four simple supports on the ground line, and a pink smiling cart riding the hilltop (wm-s, it rolls).
-const HILL = 'var(--with-kawaii-fill-4, #45D99A)'
-const CART = 'var(--with-kawaii-fill-1, #FF6FA5)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
-const ell = (x, y, rx, ry) => `M${x - rx} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
-
-const TRACK = 'M1.75 19C4 19 5 9.5 9.5 9.5C14 9.5 14.5 16 17.5 16C20 16 20.8 13 22.25 12.5'
-const CART_D = 'M6.4 1.6H12.6Q14.4 1.6 14.4 3.4V5.6Q14.4 7.1 12.9 7.1H6.1Q4.6 7.1 4.6 5.6V3.4Q4.6 1.6 6.4 1.6Z'
-
+// forge/hand/kawaii/roller-coaster.mjs: a two-seat pink coaster car with happy riders racing over the crest of a sky-blue track.
 export default function render() {
   return [
-    ['path', { d: TRACK + 'V20.5H1.75Z', fill: HILL, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: CART_D, fill: CART, 'fill-opacity': 0.62, stroke: 'none', class: 'wm-s' }],
-    ['path', { d: 'M5.25 14.6V20.5M9.5 11.2V20.5M13.6 13V20.5M20.6 15V20.5', 'stroke-width': 1.05, class: 'wm-k' }],
-    ['path', { d: 'M3.2 15.4Q4.2 12.4 5.6 11', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: TRACK, 'stroke-width': 1.65, class: 'wm-k' }],
-    ['path', { d: 'M1.5 21.1H22.5', 'stroke-width': 1, class: 'wm-k' }],
-    ['path', { d: ell(7, 5.2, 0.7, 0.42) + ell(12, 5.2, 0.7, 0.42), fill: BLUSH, 'fill-opacity': 0.7, stroke: 'none', class: 'wm-s' }],
-    ['path', { d: CART_D, 'stroke-width': 1.35, class: 'wm-s' }],
-    ['path', { d: disc(7.4, 7.6, 0.95) + disc(11.6, 7.6, 0.95), fill: 'currentColor', stroke: 'none', class: 'wm-s' }],
-    ['path', { d: disc(8.2, 4, 0.62) + disc(10.8, 4, 0.62), fill: FACE, stroke: 'none', class: 'wm-s' }],
-    ['path', { d: 'M9 5.1Q9.5 5.6 10 5.1', stroke: FACE, 'stroke-width': 0.6, class: 'wm-s' }],
+    ['path', { d: 'M4.2 19.12v2.88M9.4 14.72v7.28M14.6 14.8v7.2M19.8 19.12v2.88', 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M4.2 21L9.4 17.4M19.8 21L14.6 17.4M9.4 21.6L14.6 16.6', 'stroke-width': 0.95, class: 'wm-k' }],
+    ['path', { d: 'M19.44 18.77c-.25-.17-.55-.33-.77-.53l-.98-.88-1.86-1.91c-1.77-1.81-5.8-1.88-7.59-.06l-2.01 2.05-.96 .84c-.26 .24-.63 .46-.95 .61l-1.06 .48c-.59 .27-1.45 .46-2.01 .01-.78-.62-.6-1.84 .37-2.15l1.18-.37c.49-.16 1.16-.68 1.52-1.05l2.12-2.16 .74-.61c.42-.34 .99-.71 1.51-.87l1.46-.46c.2-.06 .5-.1 .71-.11l1.33-.05 1.29 .1c.21 .01 .49 .06 .69 .13l1.41 .51c.57 .2 1.44 .82 1.87 1.25l2.15 2.19c.39 .4 1.07 .96 1.6 1.13l1.23 .39c1 .32 1.04 1.7 .19 2.22-.56 .35-1.66 .03-2.23-.24l-.95-.46z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M7.85 6.4c-.3-.34-.51-.65-.65-1.08-.14-.42-.13-.94 .03-1.35 .82-2.18 3.81-2.03 4.4 .22 .09 .35 .09 .75-.01 1.1-.11 .43-.37 .79-.67 1.11h-3.1z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none', class: 'wm-s' }],
+    ['path', { d: 'M13.25 6.4c-.3-.34-.51-.65-.65-1.08-.14-.42-.13-.94 .03-1.35 .82-2.18 3.81-2.03 4.4 .22 .09 .35 .09 .75-.01 1.1-.11 .43-.37 .79-.67 1.11h-3.1z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none', class: 'wm-s' }],
+    ['path', { d: 'M4.2 5.6c.07-.31-.06-.13 .1-.46 .12-.23 .47-.3 .7-.24l1.2 .3c.61 .15 .76 .65 .8 1.2h10.8c1.6 0 2.76 .55 3.5 2h-17.01l-.09-2.8zM18.13 10.6c-.13-.23-.24-.45-.46-.6-.49-.32-1.23-.23-1.6 .24-.08 .11-.13 .24-.2 .36h-6.34c-.13-.23-.24-.45-.46-.6-.49-.32-1.23-.23-1.6 .24-.08 .11-.13 .24-.2 .36h-1.38c-.5 0-1.04-.25-1.3-.69-.09-.15-.14-.35-.2-.51h17.18c.02 .4 .05 .8 .03 1.2h-3.47z', fill: 'var(--with-kawaii-fill-1, #FF6FA5)', 'fill-opacity': 0.55, stroke: 'none', class: 'wm-s' }],
+    ['path', { d: 'M21.3 8.4c.11 .33 .2 .65 .27 1h-17.18c-.06-.34-.09-.66-.1-1h17.01z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 1, stroke: 'none', class: 'wm-s' }],
+    ['path', { d: 'M8.89 12.1l1.04-.33c.31-.1 .68-.16 1.01-.17l1.25-.05 1.22 .09c.32 .03 .67 .1 .97 .21l1.34 .5c.24 .09 .56 .29 .77 .44l.79 .6 2.35 2.37c.38 .38 1.05 .94 1.57 1.1l1.16 .37c1.17 .37 1.13 1.94 .03 2.35-.88 .33-3.12-.79-3.78-1.39l-.92-.83-1.86-1.91c-.32-.32-.74-.56-1.14-.77-1.85-.93-4.37-.89-6.04 .4-.13 .1-.29 .2-.41 .31l-2.01 2.05-.86 .77c-.7 .62-2.88 1.73-3.8 1.36-1.08-.43-1.1-1.97 .04-2.33l1.19-.38c.49-.15 1.16-.68 1.52-1.05l1.72-1.77 .75-.69c.55-.5 1.22-.88 1.9-1.18', 'stroke-width': 1.3, class: 'wm-k' }],
+    ['path', { d: 'M10.95 6.39c.3-.3 .52-.62 .64-1.03 .18-.57 .12-1.16-.14-1.69-1.22-2.41-4.93-1.04-4.28 1.58 .11 .46 .36 .8 .68 1.14', 'stroke-width': 1.25, class: 'wm-s' }],
+    ['path', { d: 'M16.35 6.39c.3-.3 .52-.62 .64-1.03 .81-2.66-2.99-4.18-4.24-1.69-.23 .46-.31 .99-.2 1.5 .1 .49 .36 .87 .7 1.22', 'stroke-width': 1.25, class: 'wm-s' }],
+    ['path', { d: 'M7.2 10.6h-1.35c-.94-.01-1.52-.83-1.54-1.72l-.11-3.28c-.01-.45 .33-.82 .8-.7l1.27 .32c.57 .14 .68 .68 .73 1.18h10.97c1.54 0 2.95 .81 3.45 2.31 .2 .61 .2 1.26 .18 1.89h-3.44M15.84 10.6h-6.24', 'stroke-width': 1.35, class: 'wm-s' }],
+    ['path', { d: 'M7.2 11a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0ZM15.8 11a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, 'stroke-width': 1.15, class: 'wm-s' }],
+    ['path', { d: 'M8.32 4.6a0.38 0.38 0 1 0 0.76 0a0.38 0.38 0 1 0 -0.76 0ZM9.92 4.6a0.38 0.38 0 1 0 0.76 0a0.38 0.38 0 1 0 -0.76 0ZM13.72 4.6a0.38 0.38 0 1 0 0.76 0a0.38 0.38 0 1 0 -0.76 0ZM15.32 4.6a0.38 0.38 0 1 0 0.76 0a0.38 0.38 0 1 0 -0.76 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none', class: 'wm-s' }],
   ]
 }

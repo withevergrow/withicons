@@ -1,34 +1,26 @@
-// forge/hand/kawaii/sky-lantern.mjs: a floating paper sky lantern: a tapered peach body with a glowing lemon middle panel
-// between two ribs with a sleepy face, an open base with a short wire holding a little flame, and a sparkle (replaces a dark caged lantern).
-import { sparkleD } from '../../styles/_kawaii-face.mjs'
-const PAPER = 'var(--with-kawaii-fill-2, #FF9A66)'
-const GLOW = 'var(--with-kawaii-fill-3, #FFD23A)'
-const FLAME = 'var(--with-kawaii-fill-3, #FFD23A)'
-const HOT = 'var(--with-kawaii-accent, #FF5C9A)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
+// forge/hand/kawaii/sky-lantern.mjs: a glowing paper sky lantern: panelled peach dome, flame ring below and a sleepy smile.
+const C2 = 'var(--with-kawaii-fill-2, #FF9A66)'
+const C3 = 'var(--with-kawaii-fill-3, #FFD23A)'
+const C1 = 'var(--with-kawaii-fill-1, #FF4F5E)'
+const C3_2 = 'var(--with-kawaii-fill-3, #FFB92E)'
+const C2_2 = 'var(--with-kawaii-fill-2, #E8742E)'
 const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
 const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const SPARKLE = 'var(--with-kawaii-sparkle, #FFB627)'
-const ell = (x, y, rx, ry) => `M${Math.round((x - rx) * 100) / 100} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
-
-const BODY = 'M5 4.4C6.6 2.2 15.4 2.2 17 4.4C17.8 5.6 17.6 7 17.4 8.4L16.3 14.6Q16 16.2 14.4 16.2H7.6Q6 16.2 5.7 14.6L4.6 8.4C4.4 7 4.2 5.6 5 4.4Z'
-const PANEL = 'M8.4 2.9Q11 2.5 13.6 2.9L13 16.2H9Z'
-const RIBS = 'M8.4 2.9L9 16.2M13.6 2.9L13 16.2'
-const FLAME_D = 'M11 17.6C12.4 18.9 12.7 20.1 12.1 21Q11 21.9 9.9 21C9.3 20.1 9.6 18.9 11 17.6Z'
+const FACE = 'var(--with-kawaii-face, currentColor)'
 
 export default function render() {
   return [
-    ['path', { d: BODY, fill: PAPER, 'fill-opacity': 0.72, stroke: 'none' }],
-    ['path', { d: PANEL, fill: GLOW, 'fill-opacity': 0.9, stroke: 'none' }],
-    ['path', { d: 'M6.4 8.4L6.1 6.2Q6.1 5.2 6.9 4.6', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: RIBS, 'stroke-width': 1.1, class: 'wm-k' }],
-    ['path', { d: BODY, 'stroke-width': 2.1, class: 'wm-k' }],
-    ['path', { d: ell(9.9, 11.4, 0.5, 0.32) + ell(12.1, 11.4, 0.5, 0.32), fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }],
-    ['path', { d: 'M9.6 9.6Q10.1 10.2 10.6 9.6M11.4 9.6Q11.9 10.2 12.4 9.6', stroke: FACE, 'stroke-width': 0.6 }],
-    ['path', { d: 'M10.6 11.3Q11 11.8 11.4 11.3', stroke: FACE, 'stroke-width': 0.55 }],
-    ['path', { d: 'M8.4 16.2L11 18.2L13.6 16.2', 'stroke-width': 1.2, class: 'wm-a' }],
-    ['path', { d: FLAME_D, fill: FLAME, 'stroke-width': 1.3, class: 'wm-a' }],
-    ['path', { d: 'M11 19.4C11.6 20 11.6 20.5 11.3 20.8Q11 21 10.7 20.8C10.4 20.5 10.4 20 11 19.4Z', fill: HOT, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: sparkleD(19.8, 17.2, 1.9) + sparkleD(20.6, 10.2, 1.1), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }],
+    ['path', { d: 'M8.62 7.69l.06 1.09 .17 1.63 .48 3.39 .18 1.6h-2.22c-.18 0-.33 .08-.49 .14l-.46-1.77-1.27-3.85-.45-1.71-.17-.97c-.34-1.92 .84-3.72 2.64-4.41l1.05-.4 1.18-.29 1.29-.18 1.39-.06c-.43 .04-.85 .08-1.25 .26-1.61 .74-2.17 2.88-2.15 4.51v1.02zM12 1.9c.4 .04 .79 .07 1.16 .23 1.67 .7 2.26 2.88 2.24 4.54v1.02l-.08 1.09-.17 1.63-.48 3.39-.18 1.6h2.22c.18 0 .33 .08 .49 .14l.5-1.89 1.13-3.41 .37-1.28 .3-1.39 .12-1.14c.04-.35-.07-.79-.19-1.11-.83-2.2-3.72-3.24-5.9-3.35l-1.53-.07z', fill: C2, 'fill-opacity': 0.66, stroke: 'none', 'fill-rule': 'evenodd' }],
+    ['path', { d: 'M8.66 5.75l-.06 1.05 .04 1.38 .11 1.43 .59 4.3 .17 1.49h4.98l.17-1.49 .59-4.3 .11-1.43 .04-1.38c.04-1.47-.36-3.23-1.52-4.23-.36-.32-.81-.49-1.28-.6-1.82-.42-3.44 1.09-3.76 2.83l-.18 .95z', fill: C3, 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M6.4 16.4Q6.4 15.4 7.4 15.4L16.6 15.4Q17.6 15.4 17.6 16.4L17.6 16.8Q17.6 17.8 16.6 17.8L7.4 17.8Q6.4 17.8 6.4 16.8Z', fill: C1, 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M12 18.477999999999998C12.31 19.346 13.24 20.028 13.24 21.081999999999997C13.24 21.887999999999998 12.682 22.322 12 22.322C11.318 22.322 10.76 21.887999999999998 10.76 21.081999999999997C10.76 20.028 11.69 19.346 12 18.477999999999998Z', fill: C3_2, 'fill-opacity': 0.8, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M9.51 15.37l-.18-1.57-.48-3.39-.17-1.63-.06-1.09v-1.03c-.04-1.67 .59-3.49 2.16-4.27 .39-.19 .8-.29 1.22-.39M14.49 15.37l.18-1.57 .48-3.39 .17-1.63 .06-1.09v-1.03c.04-1.67-.59-3.49-2.16-4.27-.39-.19-.8-.29-1.22-.39', stroke: C2_2, 'stroke-width': 0.8 }],
+    ['path', { d: 'M6.4 7.6Q6.2 5.4 7.6 4.3', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
+    ['path', { d: 'M9.13 17.8l1.47 1.6M14.87 17.8l-1.47 1.6', 'stroke-width': 1.1, class: 'wm-k' }],
+    ['path', { d: 'M6.79 15.51l-.44-1.7-1.27-3.87c-.22-.68-.4-1.39-.52-2.09-.3-1.69-.25-2.93 1.14-4.13 .42-.37 .94-.73 1.47-.92l1.06-.4 1.13-.27 1.31-.17 1.33-.06 1.33 .06 1.31 .17 1.13 .27 1.06 .4c.53 .19 1.05 .55 1.47 .92 1.39 1.2 1.44 2.44 1.14 4.13-.12 .7-.3 1.41-.52 2.09l-1.27 3.87-.44 1.7M6.79 15.51l-.44-1.7-1.27-3.87c-.22-.68-.4-1.39-.52-2.09-.3-1.69-.25-2.93 1.14-4.13 .42-.37 .94-.73 1.47-.92l1.06-.4 1.13-.27 1.31-.17 1.33-.06 1.33 .06 1.31 .17 1.13 .27 1.06 .4c.53 .19 1.05 .55 1.47 .92 1.39 1.2 1.44 2.44 1.14 4.13-.12 .7-.3 1.41-.52 2.09l-1.27 3.87-.44 1.7', 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M6.4 16.4Q6.4 15.4 7.4 15.4L16.6 15.4Q17.6 15.4 17.6 16.4L17.6 16.8Q17.6 17.8 16.6 17.8L7.4 17.8Q6.4 17.8 6.4 16.8Z', 'stroke-width': 1.3, class: 'wm-k' }],
+    ['path', { d: 'M12 18.477999999999998C12.31 19.346 13.24 20.028 13.24 21.081999999999997C13.24 21.887999999999998 12.682 22.322 12 22.322C11.318 22.322 10.76 21.887999999999998 10.76 21.081999999999997C10.76 20.028 11.69 19.346 12 18.477999999999998Z', 'stroke-width': 1, class: 'wm-a' }],
+    ['path', { d: 'M7.3 10.45A.95 .58 0 1 1 9.2 10.45A.95 .58 0 1 1 7.3 10.45ZM14.8 10.45A.95 .58 0 1 1 16.7 10.45A.95 .58 0 1 1 14.8 10.45Z', fill: BLUSH, 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M8.95 9.3Q9.7 10.2 10.45 9.3M13.55 9.3Q14.3 10.2 15.05 9.3M11.38 10.25Q12 11.1 12.62 10.25', stroke: FACE, 'stroke-width': 0.62 }],
   ]
 }

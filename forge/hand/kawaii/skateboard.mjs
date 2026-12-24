@@ -1,28 +1,14 @@
-// forge/hand/kawaii/skateboard.mjs: side view of a chunky lavender deck with both kicktails turned up and a smiling
-// face on it, two short trucks and two round lemon wheels with hubs (wm-a, they spin).
-const DECK = 'var(--with-kawaii-fill-6, #A98BFF)'
-const WHEEL = 'var(--with-kawaii-fill-3, #FFD23A)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
-const ell = (x, y, rx, ry) => `M${x - rx} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
-
-const DECK_D = 'M3.4 5.8Q4.6 8.6 7 8.6H17Q19.4 8.6 20.6 5.8Q22.8 6 22.4 8.6Q21.6 14.4 17.4 14.4H6.6Q2.4 14.4 1.6 8.6Q1.2 6 3.4 5.8Z'
-const WHEELS = disc(6.8, 18.2, 2.3) + disc(17.2, 18.2, 2.3)
-
+// forge/hand/kawaii/skateboard.mjs: a lilac skateboard with kicked-up ends, trucks and chunky lemon wheels.
 export default function render() {
   return [
-    ['path', { d: DECK_D, fill: DECK, 'fill-opacity': 0.62, stroke: 'none' }],
-    ['path', { d: WHEELS, fill: WHEEL, 'fill-opacity': 0.8, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: ell(8.6, 12.3, 0.85, 0.48) + ell(15.4, 12.3, 0.85, 0.48), fill: BLUSH, 'fill-opacity': 0.65, stroke: 'none' }],
-    ['path', { d: 'M3.6 9.8Q4.2 11.2 5.4 11.8', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: 'M6.8 14.4V15.4M17.2 14.4V15.4M5.2 15.4H8.4M15.6 15.4H18.8', 'stroke-width': 1.2, class: 'wm-k' }],
-    ['path', { d: DECK_D, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: WHEELS, 'stroke-width': 1.35, class: 'wm-a' }],
-    ['path', { d: disc(6.8, 18.2, 0.6) + disc(17.2, 18.2, 0.6), fill: 'currentColor', stroke: 'none', class: 'wm-a' }],
-    ['path', { d: disc(10.5, 11, 0.72) + disc(13.5, 11, 0.72), fill: FACE, stroke: 'none' }],
-    ['path', { d: 'M11.4 12.3Q12 12.95 12.6 12.3', stroke: FACE, 'stroke-width': 0.6 }],
-    ['path', { d: disc(10.26, 10.74, 0.25) + disc(13.26, 10.74, 0.25), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M7 13.88v.24M17 13.88v.24', 'stroke-width': 2.4, class: 'wm-k' }],
+    ['path', { d: 'M3 6.4C4.8 6.6 5 9 7.4 9H16.6C19 9 19.2 6.6 21 6.4C22.6 6.2 23.2 8 22.2 9.4C20.8 11.8 19.4 13.4 16.8 13.4H7.2C4.6 13.4 3.2 11.8 1.8 9.4C0.8 8 1.4 6.2 3 6.4Z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M4.1 17.6a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: 'M14.1 17.6a2.9 2.9 0 1 0 5.8 0a2.9 2.9 0 1 0 -5.8 0Z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.72, 'stroke-width': 1.4, class: 'wm-a' }],
+    ['path', { d: 'M6.2 17.6a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0ZM16.2 17.6a0.8 0.8 0 1 0 1.6 0a0.8 0.8 0 1 0 -1.6 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M11.57 11.18Q12 11.71 12.43 11.18', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.42 }],
+    ['path', { d: 'M9.69 10.7a.62 .62 0 1 0 1.24 0a.62 .62 0 1 0 -1.24 0ZM13.07 10.7a.62 .62 0 1 0 1.24 0a.62 .62 0 1 0 -1.24 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
+    ['path', { d: 'M9.91 10.49a.21 .21 0 1 0 .42 0a.21 .21 0 1 0 -.42 0ZM13.3 10.49a.21 .21 0 1 0 .42 0a.21 .21 0 1 0 -.42 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M3.8 8.6Q4.8 10.6 6.4 11.1', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
   ]
 }

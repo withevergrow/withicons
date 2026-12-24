@@ -1,40 +1,16 @@
-// forge/hand/kawaii/lamp-ceiling.mjs: a pendant lamp: ceiling cup and short cord, a lavender dome shade with a sleepy-happy
-// face, a yellow bulb peeking below the rim and a soft yellow light cone (replaces a jellyfish read with loose ticks).
-const FACE = 'var(--with-kawaii-face, #34231E)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const r2 = n => Math.round(n * 100) / 100
-const ell = (x, y, rx, ry) => `M${r2(x - rx)} ${r2(y)}a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(2 * rx)} 0a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(-2 * rx)} 0Z`
-const disc = (x, y, r) => ell(x, y, r, r)
-// dot eyes with glints, a small smile and blush; (x, y) = middle of the eye line, s = scale
-function face(x, y, s = 1, blush = true) {
-  const ex = 1.2 * s, er = 0.58 * s, out = []
-  if (blush) out.push(['path', { d: ell(x - 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s) + ell(x + 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s), fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }])
-  out.push(['path', { d: disc(x - ex, y, er) + disc(x + ex, y, er), fill: FACE, stroke: 'none' }])
-  out.push(['path', { d: `M${r2(x - 0.5 * s)} ${r2(y + 0.7 * s)}Q${r2(x)} ${r2(y + 1.3 * s)} ${r2(x + 0.5 * s)} ${r2(y + 0.7 * s)}`, stroke: FACE, 'stroke-width': r2(0.55 * s) }])
-  out.push(['path', { d: disc(x - ex - 0.2 * s, y - 0.22 * s, 0.21 * s) + disc(x + ex - 0.2 * s, y - 0.22 * s, 0.21 * s), fill: SHINE, stroke: 'none', class: 'wm-shine' }])
-  return out
-}
-// a rounded tube: ink rim with a colour core
-const tube = (d, w, paint, cls = 'wm-k', core = 1.1) => [
-  ['path', { d, 'stroke-width': w, class: cls }],
-  ['path', { d, stroke: paint, 'stroke-width': r2(w - 2 * core), class: cls }],
-]
-const SHADE = 'var(--with-kawaii-fill-6, #A98BFF)'
-const BULB = 'var(--with-kawaii-fill-3, #FFD23A)'
-const SPARK = 'var(--with-kawaii-sparkle, #FFD23A)'
-
-const DOME = 'M4.5 12.6C4.5 8.4 7.8 5.6 12 5.6C16.2 5.6 19.5 8.4 19.5 12.6Z'
-const CONE = 'M7.2 13.6H16.8L20 21.6H4Z'
-
+// forge/hand/kawaii/lamp-ceiling.mjs: a pendant lamp with a coral shade, a glowing bulb and a soft cone of light.
 export default function render() {
   return [
-    ['path', { d: CONE, fill: BULB, 'fill-opacity': 0.45, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: 'M9.6 2.4H14.4M12 2.4V5.6', 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: disc(12, 13.4, 2.1), fill: BULB, 'stroke-width': 1.4, class: 'wm-a' }],
-    ['path', { d: DOME, fill: SHADE, 'fill-opacity': 0.8, 'stroke-width': 2, class: 'wm-k' }],
-    ['path', { d: 'M6.6 10.2Q7.2 8 9.2 7.2', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ...face(12, 9.8, 0.72),
-    ['path', { d: 'M19.8 15.4Q19.95 16.95 21.5 17.1Q19.95 17.25 19.8 18.8Q19.65 17.25 18.1 17.1Q19.65 16.95 19.8 15.4Z', fill: SPARK, stroke: 'none', class: 'wm-deco' }],
+    ['path', { d: 'M5.4 13.6h3.81c.09 .54 .22 1.01 .54 1.47 1.24 1.75 3.91 1.35 4.8-.52 .14-.3 .19-.63 .24-.95h3.81l3.4 8.8h-20l3.4-8.8z', fill: 'var(--with-kawaii-fill-3, #FFD23A)', 'fill-opacity': 0.5, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M12 2v2.53', 'stroke-width': 1.6, class: 'wm-k' }],
+    ['path', { d: 'M8.6 1.8H15.4', 'stroke-width': 1.8, class: 'wm-k' }],
+    ['path', { d: 'M14.79 13.6c-.08 .52-.21 1.04-.54 1.47-1.31 1.69-3.88 1.42-4.8-.52-.14-.3-.19-.63-.24-.95h5.58z', fill: 'var(--with-kawaii-fill-3, #FFB92E)', 'fill-opacity': 1, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M9.21 13.64c.1 .54 .24 1.02 .57 1.47 1.23 1.64 3.84 1.34 4.73-.47 .16-.32 .22-.66 .28-1', 'stroke-width': 1.35, class: 'wm-a' }],
+    ['path', { d: 'M10.4 4.6H13.6Q14.4 4.6 14.6 5.4C18.8 6.2 21.4 8.8 21.8 12.2Q22 13.6 20.6 13.6H3.4Q2 13.6 2.2 12.2C2.6 8.8 5.2 6.2 9.4 5.4Q9.6 4.6 10.4 4.6Z', fill: 'var(--with-kawaii-fill-1, #FF6FA5)', 'fill-opacity': 0.55, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M7.51 10.66a.93 .57 0 1 0 1.86 0a.93 .57 0 1 0 -1.86 0ZM14.63 10.66a.93 .57 0 1 0 1.86 0a.93 .57 0 1 0 -1.86 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.6, stroke: 'none' }],
+    ['path', { d: 'M11.43 10.43Q12 11.13 12.57 10.43', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.52 }],
+    ['path', { d: 'M8.95 9.8a.82 .82 0 1 0 1.63 0a.82 .82 0 1 0 -1.63 0ZM13.42 9.8a.82 .82 0 1 0 1.63 0a.82 .82 0 1 0 -1.63 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
+    ['path', { d: 'M9.24 9.52a.28 .28 0 1 0 .56 0a.28 .28 0 1 0 -.56 0ZM13.71 9.52a.28 .28 0 1 0 .56 0a.28 .28 0 1 0 -.56 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M4.8 10.8Q5.6 8.8 7.4 7.9', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
   ]
 }

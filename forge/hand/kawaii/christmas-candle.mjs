@@ -1,6 +1,5 @@
 // forge/hand/kawaii/christmas-candle.mjs: a chunky strawberry candle with a sleepy-happy face and a lemon teardrop flame,
 // a short wick, and a small mint holly sprig with two red berries at its foot; fewer, bolder parts than the generated one.
-import { sparkleD } from '../../styles/_kawaii-face.mjs'
 const WAX = 'var(--with-kawaii-fill-1, #FF6FA5)'
 const FLAME = 'var(--with-kawaii-fill-3, #FFD23A)'
 const CORE = 'var(--with-kawaii-fill-2, #FF9A66)'
@@ -8,7 +7,6 @@ const LEAF = 'var(--with-kawaii-fill-4, #45D99A)'
 const BERRY = 'var(--with-kawaii-accent, #FF5C6C)'
 const FACE = 'var(--with-kawaii-face, currentColor)'
 const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const SPARKLE = 'var(--with-kawaii-sparkle, #FFB627)'
 const r2 = n => Math.round(n * 100) / 100
 // pointed leaf from base (x, y) to tip (tx, ty), half-width w
 const leaf = (x, y, tx, ty, w) => {
@@ -41,6 +39,5 @@ export default function render() {
     ['path', { d: HOLLY, 'stroke-width': 1.05, class: 'wm-k' }],
     ['path', { d: disc(10.85, 18.6, 1.3) + disc(13.15, 18.6, 1.3), fill: BERRY, 'stroke-width': 1, class: 'wm-k' }],
     ['path', { d: disc(10.5, 18.2, 0.35) + disc(12.8, 18.2, 0.35), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
-    ['path', { d: sparkleD(18.25, 5, 1.5), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }],
   ]
 }

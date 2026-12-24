@@ -1,36 +1,14 @@
-// forge/hand/kawaii/hockey.mjs: a chunky peach hockey stick (shaft from the top right down to a wide hooked blade with
-// lavender tape) and a fat lavender puck with a smiling face (wm-a, it slides) on a short ice-shadow line.
-import { parsePath, setD } from '../../kernel/geom.mjs'
-import { roundStrokeSet, unionSets, intersectSets, normalize } from '../../kernel/bool.mjs'
-const STICK = 'var(--with-kawaii-fill-2, #FF9A66)'
-const TAPE = 'var(--with-kawaii-fill-6, #A98BFF)'
-const PUCK = 'var(--with-kawaii-fill-6, #A98BFF)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
-const ell = (x, y, rx, ry) => `M${x - rx} ${y}a${rx} ${ry} 0 1 0 ${2 * rx} 0a${rx} ${ry} 0 1 0 ${-2 * rx} 0Z`
-
-const BLADE = 'M3.6 16.4H9.4L11 19Q11.2 20.6 9.6 20.6H3.6Q1.8 20.6 1.8 18.5Q1.8 16.4 3.6 16.4Z'
-const PUCK_TOP = ell(17.6, 15.6, 3.9, 1.6)
-const PUCK_D = 'M13.7 15.6V18.4A3.9 1.6 0 0 0 21.5 18.4V15.6A3.9 1.6 0 0 1 13.7 15.6Z'
-
+// forge/hand/kawaii/hockey.mjs: a taped hockey stick with a smiling puck.
 export default function render() {
-  const shaft = roundStrokeSet(parsePath('M16.2 3.2L10.4 17.4')[0].pts, 3)
-  const stick = unionSets([shaft, normalize(parsePath(BLADE)[0].pts)])
-  const S = setD(stick, 0.03)
-  const tape = setD(intersectSets(stick, normalize([[1, 16.3], [7.4, 16.3], [7.4, 21], [1, 21]])), 0.03)
   return [
-    ['path', { d: S, fill: STICK, 'fill-opacity': 0.72, stroke: 'none' }],
-    ['path', { d: tape, fill: TAPE, 'fill-opacity': 0.75, stroke: 'none' }],
-    ['path', { d: 'M14.6 5.4L12.4 10.8', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: S, 'stroke-width': 1.5, class: 'wm-k' }],
-    ['path', { d: 'M5 17.2V19.8', 'stroke-width': 0.85, class: 'wm-k' }],
-    ['path', { d: 'M12.6 21.6H22.4', 'stroke-width': 1, 'stroke-opacity': 0.45, class: 'wm-shadow' }],
-    ['path', { d: PUCK_D + PUCK_TOP, fill: PUCK, 'fill-opacity': 0.62, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: ell(15.2, 18.9, 0.6, 0.36) + ell(20, 18.9, 0.6, 0.36), fill: BLUSH, 'fill-opacity': 0.7, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: PUCK_D + PUCK_TOP, 'stroke-width': 1.35, class: 'wm-a' }],
-    ['path', { d: disc(16.4, 18.1, 0.55) + disc(18.8, 18.1, 0.55), fill: FACE, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: 'M17.15 19.1Q17.6 19.55 18.05 19.1', stroke: FACE, 'stroke-width': 0.55, class: 'wm-a' }],
+    ['path', { d: 'M12.8 17.45l-.63 1.21c-.82 1.58-2.46 2.64-4.26 2.64h-2.31v-3.4h2.56c.43-.01 .83-.48 1.01-.83l7.72-14.85-1.31 2.53 3.37 .87 .96-1.84-5.67 10.9c-.02 .04-.38 .2-.44 .24-.42 .27-.99 .77-.99 1.33v1.2z', fill: 'var(--with-kawaii-fill-2, #D9A066)', 'fill-opacity': 0.66, stroke: 'none' }],
+    ['path', { d: 'M5.6 17.9v3.4h-2.35c-.26 0-.5-.14-.72-.26-1.48-.8-.79-3.14 .87-3.14h2.2z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.8, stroke: 'none' }],
+    ['path', { d: 'M18.95 5.62l-3.37-.87 1.43-2.72c.11-.21 .35-.38 .55-.48 .36-.17 .71-.29 1.12-.22 1.01 .17 1.77 1.4 1.28 2.35l-1.01 1.94z', fill: 'var(--with-kawaii-fill-1, #FF4F5E)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M22.2 16.2c0-.66-1.16-1.03-1.66-1.16-1.6-.44-3.68-.49-5.3-.05-.52 .14-1.84 .5-1.84 1.21 0 .71 1.32 1.07 1.84 1.21 1.62 .44 3.7 .39 5.3-.05 .5-.13 1.66-.5 1.66-1.16zM12.8 16.4c.05-.28 .08-.53 .24-.77 .58-.84 1.95-1.37 2.93-1.48l1.24-.13h1.32l1.23 .16c1.07 .13 3.04 .92 3.04 2.22v3.27c0 .99-1.23 1.59-2.01 1.87-1.74 .64-4.6 .66-6.3-.12-.75-.34-1.69-.88-1.69-1.82v-3.2z', fill: 'var(--with-kawaii-fill-6, #6C5FA8)', 'fill-opacity': 0.66, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M22.2 16.24c-.03 .63-1.18 .99-1.66 1.12-1.6 .44-3.68 .49-5.3 .05-.52-.14-1.84-.5-1.84-1.21 0-.66 1.16-1.03 1.66-1.16 1.6-.44 3.68-.49 5.3-.05 .55 .15 1.87 .5 1.84 1.25z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.75, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M15.7 19.3a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0ZM18.9 19.3a0.5 0.5 0 1 0 1 0a0.5 0.5 0 1 0 -1 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', 'fill-opacity': 1, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M12.8 17.46l-.63 1.2c-.83 1.59-2.48 2.65-4.29 2.64h-4.78c-.14-.02-.5-.2-.62-.29-.22-.15-.42-.33-.56-.57-.59-1.04 .17-2.54 1.41-2.54h4.79c.44 0 .86-.47 1.05-.83l7.8-14.98c.1-.21 .33-.39 .52-.51 1.04-.64 2.43 0 2.59 1.22 .03 .24 .03 .56-.08 .79l-5.73 11.03', 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M12.8 16.4C12.8 15 15 14 17.8 14C20.6 14 22.8 15 22.8 16.4V19.6C22.8 21 20.6 22 17.8 22C15 22 12.8 21 12.8 19.6Z', 'stroke-width': 1.5, class: 'wm-a' }],
+    ['path', { d: 'M17.2 19.8Q17.8 20.4 18.4 19.8', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.65, class: 'wm-a' }],
   ]
 }

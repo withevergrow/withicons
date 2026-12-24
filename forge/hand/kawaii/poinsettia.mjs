@@ -1,11 +1,9 @@
 // forge/hand/kawaii/poinsettia.mjs: a poinsettia in colour: three mint leaves behind, five layered strawberry bracts with
-// pointed tips and pale mid-veins, a lemon cluster of three berries in the heart, plus a sparkle.
-import { sparkleD } from '../../styles/_kawaii-face.mjs'
+// pointed tips and pale mid-veins, a lemon cluster of three berries in the heart.
 const BRACT = 'var(--with-kawaii-fill-1, #FF6FA5)'
 const LEAF = 'var(--with-kawaii-fill-4, #45D99A)'
 const CENTRE = 'var(--with-kawaii-fill-3, #FFD23A)'
 const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const SPARKLE = 'var(--with-kawaii-sparkle, #FFB627)'
 
 const CX = 12, CY = 12.2
 const r2 = n => Math.round(n * 100) / 100
@@ -32,6 +30,5 @@ export default function render() {
   out.push(['path', { d: BRACTS.map(a => vein(a, 9.6)).join(''), stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.85, class: 'wm-shine' }])
   out.push(['path', { d: disc(12, 12.2, 2.3), fill: CENTRE, 'stroke-width': 1.1, class: 'wm-s' }])
   out.push(['path', { d: disc(11.2, 11.5, 0.5) + disc(12.9, 11.7, 0.5) + disc(12, 13.1, 0.5), fill: 'var(--with-kawaii-accent, #FF5C9A)', stroke: 'none', class: 'wm-s' }])
-  out.push(['path', { d: sparkleD(20.8, 3.4, 1.6), fill: SPARKLE, stroke: 'none', class: 'wm-deco' }])
   return out
 }
