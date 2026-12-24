@@ -2,9 +2,10 @@
 // (Kindchenschema): every sharp corner is filleted generously so silhouettes go
 // chubby, a soft thick outline in currentColor holds a pastel body from a
 // six-colour candy-box palette, and the largest open area of the body gets a
-// tiny face: low, wide-set dot eyes, a "u" or "w" smile and pink blush. Glyphs
-// that should not wear a face (arrows, chevrons, punctuation, text tools) get a
-// little heart or sparkle beside them instead.
+// tiny face: low, wide-set dot eyes, a "u" or "w" smile and pink blush. Line glyphs
+// (arrows, checks, type, charts) are plump candy tubes in the same recipe: pastel
+// core, ink outline, a short shine. Variants keep their object whole: a slash or a
+// round badge lies over it, with no gaps.
 //
 // Colours (every one a CSS custom property with a literal fallback):
 //   --with-kawaii-fill-1 #FF6FA5 strawberry  --with-kawaii-fill-4 #45D99A mint
@@ -12,10 +13,14 @@
 //   --with-kawaii-fill-3 #FFD23A lemon       --with-kawaii-fill-6 #A98BFF lavender
 //   --with-kawaii-blush #FF6F9C, --with-kawaii-shine #FFFFFF, --with-kawaii-accent #FF5C9A (hearts),
 //   --with-kawaii-sparkle #FFB627, --with-kawaii-face (eyes and mouth, defaults to currentColor).
-// Bodies are laid at 55-72% opacity: soft pastels on white, jewel tones on dark.
-// Per-icon expression / position / colour: ./_kawaii-tune.mjs. The outline is INK (2.2) on simple drawings and
-// thins (to 1.5 at least) on busy ones so gaps stay open and every pastel region shows: ./_kawaii-weight.mjs.
+// The fallback of a fill role is tuned to the subject (red, brown, cream, grey...): ./_kawaii-color.mjs, one line per
+// colour set. Bodies are translucent: soft pastels on white, jewel tones on dark. Static icons are drawn by
+// ./_kawaii-draw.mjs (parts in distance fields), Live icons and people avatars by ./_kawaii-core.mjs. Per-icon
+// expression, face position and redrawn fronts: ./_kawaii-tune.mjs; the outline is about 1.65 on simple drawings and
+// thins to 1.25 on busy ones: ./_kawaii-weight.mjs.
 import { render as renderCore, INK } from './_kawaii-core.mjs'
+import { draw } from './_kawaii-draw.mjs'
+import { isPerson } from './_people.mjs'
 import { kawaiiSnowman } from './_kawaii-snowman.mjs'
 import { kawaiiDragon } from './_kawaii-dragon.mjs'
 
@@ -31,7 +36,7 @@ export default {
     if (icon.name === 'snowman' && !icon.params) { try { return kawaiiSnowman() } catch { /* the generic build below */ } }
     if (icon.name === 'dragon-head' && !icon.params) { try { return kawaiiDragon() } catch { /* the generic build below */ } }
     try {
-      const nodes = renderCore(icon)
+      const nodes = icon.params || isPerson(icon) ? renderCore(icon) : draw(icon)
       if (nodes && nodes.length) return nodes
     } catch { /* degrade below: never throw */ }
     // fallback: the plain skeleton at kawaii weight, so nothing ever renders empty
