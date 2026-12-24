@@ -1,19 +1,19 @@
-// forge/hand/coquette/handshake.mjs — the new handshake skeleton: two rose cuffs left and right, a blush hand from the
-// left with four knuckle bumps front-left, and the right hand clasping over it with its thumb on top; replaces the
-// older generated handshake.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/handshake.mjs: a warm, soft clasp: a blush hand from the left, a rose hand from the right whose four
+// plump fingers wrap round it, the blush thumb resting on top, and two satin cuffs
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
-const RIGHT = 'M18.6 9.6 C16.8 8.5 14.8 7.7 12.6 7.9 C11 8.1 9.8 8.8 8.4 10.5 C7.6 11.5 8.4 12.6 9.6 12 L11.8 10.8 L17 14.8 C17.8 15.4 18.6 15 18.9 14.4 L20 12.4 Z'
+const LEFT = 'M4.6 8.2 C7 6.6 9.6 6 12 6.8 L15.6 9 L13.6 17 L9.4 17.6 C7 16.6 5 15.4 3.2 13.4 Z'
+const RIGHT = 'M19.6 7.6 C17 6.4 14.4 6.2 12.4 7.4 C10.4 8.8 9 10.8 8.4 12.8 L13.4 19 C16 18.6 18.6 16.8 20.8 14 Z'
+const FINGERS = [[7.2, 14.1], [9.1, 15.9], [11.2, 17.3], [13.5, 18.1]]
 
 export default function render() {
-  const knuckles = [[8.6, 13.7], [10.1, 15.1], [11.7, 16.3], [13.3, 17.2]]
-  return paint([[
-    k.body(k.poly([[5.4, 10.4], [8.4, 9.6], [13.6, 12.6], [15.6, 16.2], [13.8, 18.6], [9.8, 18.2], [6.4, 15.6], [4.6, 13.8]], 1)),
-    k.ink('M13.4 13.2 L16.2 15.4 M12.8 15 L14.8 16.6', 0.7, { plate: 'K' }),
-    k.body(k.path(RIGHT), { plate: 'A' }),
-    knuckles.map(([x, y]) => k.body(k.seg(x + 0.75, y - 0.95, x - 0.55, y + 0.65, 2), { plate: 'K', ow: 0.5 })),
-    k.rose(k.poly([[1.1, 13.4], [4.4, 7.5], [6.9, 9], [3.6, 14.9]], 0.5)),
-    k.rose(k.poly([[22.9, 13.4], [19.6, 7.5], [17.1, 9], [20.4, 14.9]], 0.5)),
-  ]].flat(Infinity).filter(Boolean))
+  return paint([
+    k.body(k.path(LEFT)),
+    k.rose(k.path(RIGHT), { plate: 'A' }),
+    FINGERS.map(([x, y]) => k.rose(k.seg(x + 1.6, y - 1.8, x - 0.4, y + 0.5, 3), { plate: 'A', ow: 0.6 })),
+    k.body(k.tube('M8.6 8.4 C10.6 7.6 12.4 8.2 14.6 10.2', 3), { ow: 0.7 }),
+    k.satin(k.poly([[1, 13.2], [4, 5.9], [6.9, 7.1], [4, 14.6]], 0.7)),
+    k.satin(k.poly([[23, 13.2], [20, 5.9], [17.1, 7.1], [20, 14.6]], 0.7), { plate: 'A' }),
+  ].flat(Infinity).filter(Boolean))
 }
