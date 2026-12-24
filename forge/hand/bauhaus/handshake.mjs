@@ -1,6 +1,6 @@
 // forge/hand/bauhaus/handshake.mjs — a handshake in flat fields: blue cuffs slanting in, a yellow hand from the right
-// folding three rounded fingers down over a red hand from the left, whose thumb lies across the clasp and whose fingertips
-// show below. Even page gaps separate cuffs, fingers and hands, no outlines.
+// folding three rounded fingers down over a red hand from the left, whose thumb lies across the clasp.
+// Even page gaps separate cuffs, fingers and hands, no outlines.
 import { seg2, poly, path, stroke, unite } from '../../styles/_bauhaus-prim.mjs'
 import { compose } from '../../styles/_bauhaus-compose.mjs'
 
@@ -11,8 +11,6 @@ export default function render(icon) {
   const near = [15.62, 12.8, 13.5, 18.3], mid = [12.7, 10.8, 10.1, 17.1], far = [9.4, 10.1, 7.1, 15.1]
   const hand = unite(path(RIGHT), seg2(...near, 2.8))
   return compose([
-    ['c1', seg2(18, 14.8, 16.4, 17.4, 3.6)],
-    ['cut', hand, stroke(RIGHT, 1.5), seg2(...near, 4.3)],
     ['c2', hand],
     ['cut', seg2(...mid, 4.2)],
     ['c2', seg2(...mid, 2.7), seg2(...far, 2.7)],
