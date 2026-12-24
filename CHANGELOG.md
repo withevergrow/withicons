@@ -6,6 +6,16 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
+### Changed
+- Coquette, Kawaii and Brutal: every icon in the three styles was reviewed, about 350, 500 and 450 of them are drawn or refined by
+  hand, and the shared renderers improved the rest. Coquette bows no longer cover the object; Kawaii people have real faces and hair,
+  and objects have natural colours; Brutal uses far less solid black, natural colours and one clean hard shadow. Icon names are
+  unchanged; the default values of some `--with-kawaii-*` and `--with-brutal-*` variables changed.
+- `handshake` is redrawn in Coquette, Plush, Retro, Pixel, Bauhaus and Clay, and `heart-handshake` in Coquette and Suite.
+
+### Fixed
+- `heart-handshake`: the hand line no longer pokes out past the edge of the heart.
+
 ## 0.7.3 - 2026-12-23
 
 0.7.0 and 0.7.1 were tagged but never published, and 0.7.2 reached npm in stages: a package you last saw at 0.6.0 also brings the
