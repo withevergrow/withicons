@@ -410,8 +410,11 @@ export function build(icon0, opt = {}) {
   const outline = ink.filter(l => !l.dot && !l.detail && place(mass, l).in < 0.6), detail = ink.filter(l => !l.dot && !outline.includes(l))
   // a single mark on a body (a check in a circle, a clock's hands) is the message: it gets the bold pen
   const free = detail.filter(l => !l.closed && !l.detail), bold = free.length && free.length < 5 && free.reduce((a, l) => a + lenOf(l), 0) < 20 && W > 1.4
-  F.strokes(outline, W, 1.2, I); F.strokes(detail.filter(l => !bold || !free.includes(l)), WD, 1.2, I)
-  if (bold) F.strokes(free, W * 1.12, 1.2, I)
+  F.strokes(outline, W, 1.2, I)
+  // a line that ends on the body's edge stops at the outline: its round, bolder end would poke out as a nub
+  const ends = detail.filter(l => !place(mass, l).out), on = F.field(1.2), pen = l => bold && free.includes(l) ? W * 1.12 : WD
+  for (const l of detail) F.strokes([l], pen(l), 1.2, ends.includes(l) ? on : I)
+  F.union(I, F.intersect(on, F.offset(F.copy(mass), -W / 2)))
   F.strokes(ink.filter(l => l.dot), Math.max(1.7, W * 1.25), 1.2, I)
   F.strokes(cutLine, WD, 1.2, I)
   if (heal && fills.length) for (let k = 0; k < I.length; k++) { const d = Math.abs(mass[k]) - W / 2; if (d < I[k] && Math.abs(mass[k]) < 1.15) I[k] = d }

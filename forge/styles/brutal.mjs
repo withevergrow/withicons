@@ -58,7 +58,7 @@ function drawPerson(icon) {
     if (cls) a.class = cls
     nodes.push(['path', a])
   }
-  add(B.shadow, pp('ink'), K.TOL_C, 0.2, 'wm-shadow', K.OFF, K.OFF)
+  add(F.sweep(B.shadow, K.OFF), pp('ink'), K.TOL_C, 0.2, 'wm-shadow')
   for (const f of B.fields) add(f.f, pp(f.c), K.TOL_C, 0.3)
   add(B.ink, pp('ink'), K.TOL, 0.1)
   // features (eyes, mouth, glasses) in the ink role with a fixed dark default: they stay dark on skin in dark mode
@@ -101,12 +101,12 @@ function draw(icon) {
   if (B.text) F.union(all, F.offset(F.copy(B.text), -0.5)) // printed text keeps its paper edge too: readable on dark pages
   add(all, PAPER, 0.09, 0.3, 'wm-shadow')
   const loops = trace(B.sil, K.TOL, 0.15)
-  path(loopsD(loops, 2, B.off, B.off), paint('ink'), 'wm-shadow')
+  add(F.sweep(B.sil, B.off), paint('ink'), K.TOL, 0.15, 'wm-shadow')
   path(loopsD(loops), paint('ink'))
   for (const f of B.fields) add(f.f, col(f.c), K.TOL, 0.12)
   if (B.S) {
     const sl = trace(B.S.sil, K.TOL, 0.15)
-    path(loopsD(sl, 2, B.S.off, B.S.off), paint('ink'), 'wm-s')
+    add(F.sweep(B.S.sil, B.S.off), paint('ink'), K.TOL, 0.15, 'wm-s')
     path(loopsD(sl), paint('ink'), 'wm-s')
     for (const f of B.S.fields) add(f.f, col(f.c), K.TOL, 0.1, 'wm-s')
     add(B.S.ink, paint('ink'), K.TOL, 0.1, 'wm-s')
