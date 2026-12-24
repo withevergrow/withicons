@@ -50,6 +50,13 @@ jobs:
       - name: npm >= 11.5.1 (required for Trusted Publishing)
         run: npm install -g npm@^11.5.1 && npm --version
 
+      # a wrong Trusted Publishing setting shows up here, in the first minute, not after the build and tests
+      - name: npm accepts this workflow for every package
+        if: (github.event_name == 'push' && vars.NPM_PUBLISH == 'true') || (github.event_name == 'workflow_dispatch' && !inputs.dry_run)
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: node scripts/publish.mjs --check-login
+
       # 1,000 icons x 34 styles outgrew the runner (16 GB RAM, ~14 GB disk): runs were cancelled mid-build.
       # Free preinstalled toolchains, add swap, and log memory/disk every 20 s (printed at the end, even on failure).
       - name: Make room (disk, swap, resource log)

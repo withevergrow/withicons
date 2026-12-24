@@ -6,6 +6,21 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
+## 0.7.3 - 2026-12-23
+
+0.7.0 and 0.7.1 were tagged but never published, and 0.7.2 reached npm in stages: a package you last saw at 0.6.0 also brings the
+0.7.0 to 0.7.2 changes below.
+
+### Changed
+- Soft 3D: the whole set was reviewed and 906 icons are drawn or redrawn by hand. Cutouts are filled, boxy shapes are gone,
+  faces follow the emoticon look, and badges and slashes sit in front of an intact object (`trending-up`, `library`, `gift`,
+  `eraser`, `pin`, `voicemail`, `wallet`, `paint-bucket`, ...). Names and variables are unchanged.
+- Clay: 25 weather icons are drawn by hand.
+
+### Fixed
+- Releases: npm's own error is always shown, a package npm refuses no longer holds back the ones that do not depend on it,
+  and the Trusted Publishing settings are checked before the build.
+
 ## 0.7.2 - 2026-12-12
 
 ### Fixed
