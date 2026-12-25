@@ -9,10 +9,10 @@ import { textInfo, textWeight } from './_live-text.mjs'
 import { inkWeight } from './_kawaii-weight.mjs'
 import { isPerson, tones, adapt, fillParts } from './_people.mjs'
 
-export const INK = 2.2          // outline weight
+export const INK = 1.75         // outline weight of Live icons and people avatars (static icons: _kawaii-draw.mjs)
 const R_INK = 1.75              // fillet radius of sharp corners (centreline)
 const HALF = INK / 2         // fillet guard (the drawn half width can be thinner: see ./_kawaii-weight.mjs)
-const textW = cap => textWeight(cap || 6) // Live-icon text: the font's weight, lighter below the tiny cap (badge digits) (forge/styles/_live-text.mjs)
+const textW = cap => textWeight(cap || 6, { base: INK }) // Live-icon text: the font's weight, lighter below the tiny cap (badge digits) (forge/styles/_live-text.mjs)
 const BAND = 3.6           // fields only need to see this far (largest probe ~2.1u)
 
 const v = ([role, hex], fb) => `var(--with-kawaii-${role}, ${fb || hex})`
@@ -69,6 +69,10 @@ export function render(icon) {
     let subs = []
     try { subs = parseSegs(p.d) } catch { subs = [] }
     const ti = textInfo(p)
+    // clothes: closed along their bottom like their fill
+    if (who && subs.length === 1 && !subs[0].closed && (icon.fills || []).some(f => (f.d || f) === p.d + ' Z')) {
+      const s = subs[0]; s.segs.push({ t: 'L', a: s.segs.at(-1).b, b: s.segs[0].a }); s.closed = true
+    }
     for (const s of subs) { s.plate = p.plate || 'K'; s.text = !!ti; s.cap = ti ? ti.cap : 0; inkSubs.push(s) }
   }
   // Live-icon text keeps the font's crisp corners and a lighter pen: filleted at 2.2 it fills in
@@ -281,7 +285,7 @@ export function render(icon) {
     if (f.fill) out.push(['path', { d: f.fill, fill: ink, stroke: 'none' }])
     if (f.stroke) out.push(['path', { d: f.stroke, stroke: ink, 'stroke-width': Math.round(f.lw * 100) / 100 }])
     if (f.shine) out.push(['path', { d: f.shine, fill: v(SHINE), stroke: 'none', class: 'wm-shine' }])
-  } else if (tune.accent !== false && inkLines.length) {
+  } else if (tune.accent && inkLines.length) {
     try {
       const a = accent(dInk, half, inkLines, main, sBody, detail, tune.accent || (C ? 'heart' : (h & 1 ? 'sparkle' : 'heart')))
       if (a) out.push(a)
@@ -292,7 +296,7 @@ export function render(icon) {
 
 // ---- shine ------------------------------------------------------------------
 const LIGHT = [-0.6, -0.8]   // unit vector toward the light (upper-left)
-function shine(C, face, avoid) {
+export function shine(C, face, avoid) {
   const LV = 0.62
   const rings = contours(C, LV)
   if (!rings.length) return ''

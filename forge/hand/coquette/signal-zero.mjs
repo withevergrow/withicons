@@ -1,11 +1,14 @@
-// forge/hand/coquette/signal-zero.mjs — four ascending empty cream bars (no signal) in the signal family's pill shape, with a small ribbon-red x badge in the free corner; replaces three tiny dots under a bow.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/signal-zero.mjs — four empty cream signal bars on the baseline and a red no-signal cross where the reception would be
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
+import { glyph } from '../../styles/_coquette-family.mjs'
 
 export default function render() {
-  return paint([[
-    k.cream(k.union(k.pill(3.4, 16, 6.2, 20.6), k.pill(8.2, 12.4, 11, 20.6), k.pill(13, 8.8, 15.8, 20.6), k.pill(17.8, 3.4, 20.6, 20.6)), { ow: 0.55 }),
-    k.satin(k.disc(5.6, 6.2, 3), { plate: 'S' }),
-    k.fill(k.tube('M4.3 4.9 L6.9 7.5 M6.9 4.9 L4.3 7.5', 0.8), 'edge', { plate: 'S' }),
-  ]].flat(Infinity).filter(Boolean))
+  return paint([
+    k.cream(k.rr(2.4, 16.4, 6, 21.4, 1.1)),
+    k.cream(k.rr(7.6, 12.6, 11.2, 21.4, 1.1)),
+    k.cream(k.rr(12.8, 8, 16.4, 21.4, 1.1)),
+    k.cream(k.rr(18, 3, 21.6, 21.4, 1.1)),
+    k.satin(glyph(k, 'x', 5.9, 6.5, 3.4, 2.4), { plate: 'S' }),
+  ].flat(Infinity).filter(Boolean))
 }

@@ -1,22 +1,16 @@
-// forge/hand/coquette/jalebi.mjs: the jalebi as a fried coil: one fat rope of blush satin wound in a spiral from the centre out
-// (the gaps between the turns show), a ribbon-red heart at the heart of it and a gold twinkle; it replaces a
-// plain disc with no coil.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/jalebi.mjs — a syrupy golden-orange jalebi: one piped coil whose last strand loops back over the spiral
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
-function spiral(cx, cy, r0, r1, turns, a0) {
-  const pts = [], n = 120
-  for (let i = 0; i <= n; i++) {
-    const t = i / n, a = (a0 + t * turns * 360) * Math.PI / 180, r = r0 + (r1 - r0) * t
-    pts.push([+(cx + r * Math.cos(a)).toFixed(2), +(cy + r * Math.sin(a)).toFixed(2)])
-  }
-  return pts
-}
+// fried-gold and syrup tones in the same roles, so palettes still recolour it
+const TONE = { accent: '#F2A23C', edge: '#FFE9B8', ink: '#8A3412' }
+const COIL = Array.from({ length: 121 }, (_, i) => { const a = (-560 + 810 * i / 120) * Math.PI / 180, r = 0.6 + 7.9 * i / 120; return [11.6 + r * Math.cos(a) * 1.04, 12.4 + r * Math.sin(a) * 0.98] })
+const LOOP = 'M8.6 4.6 C12.6 2.6 16 4.6 14.6 8.6 C13.4 12 9.4 13.4 10 17 C10.6 20.4 15 21.6 20.4 20.2'
 
 export default function render() {
-  return paint([
-    k.body(k.tube(spiral(12, 12.2, 0.4, 8.3, 2.25, -90), 2.5), { plate: 'K', ow: 0.5 }),
-    k.heart(12, 12.4, 3, 0, { plate: 'K' }),
-    k.sparkle(20.4, 3.8, 1.7),
-  ].flat(Infinity))
+  const nodes = paint([
+    k.gold(k.tube(COIL, 2.7), { plate: 'K' }),
+    k.gold(k.tube(LOOP, 2.6), { plate: 'K' }),
+  ])
+  return nodes.map(([t, a]) => [t, { ...a, fill: a.fill.replace(/(coquette-(\w+)), #\w+/, (m, v, r) => TONE[r] ? `${v}, ${TONE[r]}` : m) }])
 }

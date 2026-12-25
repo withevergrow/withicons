@@ -1,19 +1,17 @@
-// forge/hand/coquette/hot-dog.mjs — a hot dog on the diagonal: a ribbon-red sausage poking out past both ends of a split
-// blush bun (back half above, front half below) with a gold mustard squiggle along the sausage.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/hot-dog.mjs — a plump sausage longer than its soft bun, a gold mustard squiggle running along it
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
+import { rotP } from '../../styles/_coquette-family.mjs'
+import { parsePath } from '../../kernel/geom.mjs'
 
-const A = -35 * Math.PI / 180, U = [Math.cos(A), Math.sin(A)], N = [-Math.sin(A), Math.cos(A)]
-const P = (t, o, cx = 12, cy = 12.2) => [+(cx + t * U[0] + o * N[0]).toFixed(2), +(cy + t * U[1] + o * N[1]).toFixed(2)]
-const bar = (t0, t1, o, w) => { const a = P(t0, o), b = P(t1, o); return k.seg(a[0], a[1], b[0], b[1], w) }
+const T = p => rotP(p, -24, 12, 12), S = (d, r = 0) => k.poly(T(parsePath(d)[0].pts), r)
+const wave = Array.from({ length: 49 }, (_, i) => [4 + i / 3, 9.7 + 0.95 * Math.sin(i / 48 * Math.PI * 7)])
 
 export default function render() {
-  const wave = []
-  for (let i = 0; i <= 24; i++) { const t = -5.6 + i * 11.2 / 24; wave.push(P(t, -0.55 + 0.55 * Math.sin(i * Math.PI / 3))) }
   return paint([
-    k.body(bar(-6.2, 6.2, -2.1, 4.6)),
-    k.satin(bar(-8.4, 8.4, 0, 3.8), { plate: 'A' }),
-    k.fill(k.tube(wave, 0.85), 'accent', { plate: 'A' }),
-    k.body(bar(-6.4, 6.4, 2.5, 4.8)),
+    k.body(S('M6 5 H18 A3.6 3.6 0 0 1 21.6 8.6 V11 H2.4 V8.6 A3.6 3.6 0 0 1 6 5 Z')),
+    k.satin(k.seg(...T([[3.6, 10.6], [20.4, 10.6]]).flat(), 6), { plate: 'A' }),
+    k.gold(k.tube(T(wave), 1.5), { plate: 'A', ow: 0.4 }),
+    k.body(S('M4.4 12.6 H19.6 A2 2 0 0 1 21.6 14.6 C21.6 17.8 19.6 19.6 17 19.6 H7 C4.4 19.6 2.4 17.8 2.4 14.6 A2 2 0 0 1 4.4 12.6 Z')),
   ].flat(Infinity).filter(Boolean))
 }

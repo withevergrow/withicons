@@ -1,16 +1,13 @@
-// forge/hand/coquette/dumpling.mjs — a cream half-moon dumpling on a flat bottom with a crimped seam of five pleats
-// along its curved top, short pleat folds under each crimp, on a rose dish; replaces a smooth loaf that read as bread.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/dumpling.mjs — a plump soup dumpling, its pleats twisted up into a little topknot, sitting in a gold bamboo steamer
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
 export default function render() {
-  const bodyF = k.grow(k.inset(k.path('M2.8 18.2 C3 12 6.6 8.4 12 8.4 C17.4 8.4 21 12 21.2 18.2 Z'), 1), 1)
-  // five crimps along the top seam
-  const crimps = [[6.2, 10.6, -38], [9, 8.4, -18], [12, 7.6, 0], [15, 8.4, 18], [17.8, 10.6, 38]]
-  const seam = k.union(crimps.map(([x, y, r]) => k.ellipse(x, y, 1.75, 1.45, r)))
-  return paint([[
-    k.rose(k.ellipse(12, 19.3, 10.4, 2.1), { plate: 'K', ow: 0.5 }),
-    k.cream(k.union(bodyF, seam)),
-    k.ink('M7.6 12 Q8.4 13.2 8.4 14.4 M10.5 10.4 Q10.9 11.6 10.9 12.8 M13.5 10.4 Q13.1 11.6 13.1 12.8 M16.4 12 Q15.6 13.2 15.6 14.4', 0.85),
-  ]].flat(Infinity).filter(Boolean))
+  return paint([
+    k.gold(k.rr(4, 14.6, 20, 21, 1), { plate: 'K' }),
+    k.cream(k.union(k.path('M12 5.4 C14 6.4 16.6 7 18.6 9 C21 11.4 21 14.8 19 17 H5 C3 14.8 3 11.4 5.4 9 C7.4 7 10 6.4 12 5.4 Z'), k.ellipse(12, 5, 2.4, 2))),
+    k.ink('M12 7.6 V12.6 M10.6 7.4 C9.8 9.2 8.8 10.6 7.4 12 M13.4 7.4 C14.2 9.2 15.2 10.6 16.6 12 M10.8 4.8 C11.6 5.6 12.6 5.4 13 4.6', 0.7),
+    k.gold(k.rr(2.4, 15, 21.6, 18.4, 1.2), { plate: 'K' }),
+    k.rose(k.pill(3, 20, 21, 22.2), { plate: 'K' }),
+  ].flat(Infinity).filter(Boolean))
 }

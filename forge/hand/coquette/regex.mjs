@@ -1,15 +1,14 @@
-// forge/hand/coquette/regex.mjs — the regex dot-star as one tight cluster on a blush tile: a red satin asterisk up
-// right and a red dot down left, with a small bow on the tile's corner; replaces loose floating fragments.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/regex.mjs — the pattern itself: a ribbon-red dot and star between two blush slashes, /.*/
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
+import { rotP } from '../../styles/_coquette-family.mjs'
+
+const star = (cx, cy, r) => k.union([0, 60, 120].map(a => k.seg(...rotP([[cx, cy - r], [cx, cy + r]], a, cx, cy).flat(), 2)))
 
 export default function render() {
-  const cx = 14.6, cy = 9.6, L = 3.6
-  const arms = [90, 30, -30].map(d => { const a = d * Math.PI / 180; return k.seg(cx - L * Math.cos(a), cy - L * Math.sin(a), cx + L * Math.cos(a), cy + L * Math.sin(a), 2.1) })
-  return paint([[
-    k.body(k.rr(3, 3, 21, 21, 3.2)),
-    k.satin(k.union(arms), { plate: 'K', ow: 0.4 }),
-    k.satin(k.disc(8.4, 16, 1.9), { plate: 'A', ow: 0.4 }),
-    k.bow(4.4, 4.6, 0.5, -20),
-  ]].flat(Infinity).filter(Boolean))
+  return paint([
+    k.body(k.union(k.seg(2.6, 20.4, 6.2, 3.8, 2.6), k.seg(17.8, 20.4, 21.4, 3.8, 2.6))),
+    k.satin(k.disc(8, 17.6, 1.75), { plate: 'A' }),
+    k.satin(star(13, 9.6, 3.5), { plate: 'S' }),
+  ].flat(Infinity).filter(Boolean))
 }

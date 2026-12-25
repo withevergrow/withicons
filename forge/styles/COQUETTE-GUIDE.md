@@ -143,32 +143,21 @@ They override the same names in the redraw chunks. Copy their construction for y
 | arrows | arrow-right | blush satin ribbon (`tube` 3) with the bow on the tail (s 0.72) |
 | glyphs | check | blush satin ribbon check, a small red heart in the free corner |
 
-## 8. Hand-redraw vs automatic
+## 8. Which path draws an icon
 
-The automatic path (`k.auto(icon, opts)`) already reads the skeleton by plate, makes a blush satin
-body, gold outer A parts, rose A panels, cream cutout panels, red S badges, pearls for dots, and ties
-one bow on the upper corner (or the tail of an arrow; a small heart in a free corner for other line
-glyphs). It is the **baseline**: look at `.preview/coquette-ad-auto-*.png`.
+`_coquette-render.mjs` tries, in order: `forge/hand/coquette/<icon>.mjs` (loader), people, `FAMILY`
+(`_coquette-family.mjs`), `EXEMPLAR` / `REDRAW` (redraw-1..5), then `dress()` for every other static icon
+(Live icons use `auto()`).
 
-Hand-redraw (write an entry) when any of these is true:
-- the bow covers a feature or sits awkwardly (alarm-clock bells, wifi arcs, sunrise, bell-ring)
-- the object deserves its signature dressing (a family move from section 7: heart keyhole, pearl
-  necklace, lace trim, heart clasp, heart seal, cream paper)
-- the object is clutter at 24px (many small parts: atom, qr-code, network, snowflake): simplify
-- the icon already has its own ornament (gift, award, party-popper): no extra bow
-- people, files, folders, calendars, mail, locks, media: use the family build, always
-
-Leave automatic only when the baseline is already good (a plain container with a nicely placed bow).
-Live icons (forge/dynamic) are always automatic: never register a Live icon name.
-
-Cheap redraw: start from the baseline and adjust it.
-
-```js
-// the automatic dressing without its bow, plus a pearl string as the ornament
-'shopping-bag': (icon, k) => [k.auto(icon, { bow: false }), k.pearls('M8 7.5 Q12 4.5 16 7.5', 0.75)],
-// the automatic dressing with the bow moved
-wifi: (icon, k) => k.auto(icon, { bow: { x: 18.5, y: 17.5, s: 0.6, rot: 0 } }),
-```
+- **`_coquette-family.mjs`**: a base plus a modifier. The base is drawn WHOLE (never a moat, bite or cut); the
+  modifier lies on top: `slash(k)` one solid red band, `badge(k, 'plus', cx, cy, R)` a red satin disc with a
+  lace-white glyph, `mark(k, 'x', cx, cy, r, w)` a red glyph on a page or bubble, `lens` `miniClock` `miniLock`
+  `miniKey` `miniPen` `cog` `miniStar` `twinkle` small exemplars. `base.*` holds the exemplar builds.
+- **`dress(icon, opts)`** (`_coquette-dress.mjs`): every fill is its own satin part with its own outline and
+  material; at most one small ornament, placed only where it covers no detail or seam. Tune it with data in
+  `_coquette-dress-data.mjs`: `m: '0s 1,2g L3r C0x Z2,0'` (fills, lines, cutouts, paint order), `orn`, `eyes`.
+- Redraw by hand when the skeleton itself is thin, clumsy or unclear. In a hand file:
+  `paint([...parts])` from `_coquette-paint.mjs` with parts from `_coquette-kit.mjs` and `_coquette-family.mjs`.
 
 `k.auto` options: `bow: false | { x, y, s, rot } | { s }`, `corner: 'tl' | 'tr'`, `scale`, `dx`,
 `dy`, `mat` (body material), `remap: { A: 'K' }`, `wk` `wl` `wa` (widths), `noFills`, `fillPlate`.

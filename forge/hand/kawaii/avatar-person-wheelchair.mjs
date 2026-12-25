@@ -1,38 +1,24 @@
-// forge/hand/kawaii/avatar-person-wheelchair.mjs: a chibi person seated side-on in a wheelchair: big round skin head
-// with hair, dot eyes, smile and blush, sky shirt, lavender trousers, a baby-blue wheel with hub and spokes, push handle
-// and footrest. Filled like the other kawaii avatars instead of a bare ink pictogram.
-const SKIN = 'var(--with-kawaii-c1, #F9E2D0)'
-const HAIR = 'var(--with-kawaii-c2, #655046)'
-const SHIRT = 'var(--with-kawaii-c4, #95B9EE)'
-const PANTS = 'var(--with-kawaii-fill-6, #A98BFF)'
-const WHEEL = 'var(--with-kawaii-fill-5, #5AB4FF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const FACE = 'var(--with-kawaii-face, #34231E)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
-
-const HEAD = disc(9.75, 5, 3.5)
-const HAIRD = 'M6.3 5.5A3.5 3.5 0 0 1 13.25 5C13.1 4.5 12.5 4 11.5 3.9C10.5 4.6 8.75 4.6 7.5 4.2C7 4.5 6.5 5 6.3 5.5Z'
-const TORSO = 'M6.5 14.5V11.75C6.5 10.1 7.75 9.25 9.5 9.25C11.25 9.25 12.5 10.1 12.5 11.75V14.5Z'
-const LEGS = 'M8.5 11.75H16.25C17.25 11.75 18 12.5 18 13.5V17.25H19.25C20 17.25 20.5 17.75 20.5 18.4C20.5 19 20 19.5 19.25 19.5H16.75C16.25 19.5 15.75 19.1 15.75 18.5V15H8.5Z'
-const WC = [9, 16.75], WR = 4.75
-
+// forge/hand/kawaii/avatar-person-wheelchair.mjs: a smiling chibi person rolling along in a wheelchair: big round head, sky top, lavender trousers, large spoked mint wheel, caster and push handle.
 export default function render() {
   return [
-    ['path', { d: 'M4.25 9.5H5.75V15', 'stroke-width': 1.2, class: 'wm-k' }],
-    ['path', { d: disc(WC[0], WC[1], WR), fill: WHEEL, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M9 13.5V20M5.75 16.75H12.25', 'stroke-width': 0.7, class: 'wm-k' }],
-    ['path', { d: disc(WC[0], WC[1], WR) + 'M14.75 20.75H20', 'stroke-width': 1.35, class: 'wm-k' }],
-    ['path', { d: LEGS, fill: PANTS, 'fill-opacity': 0.9, 'stroke-width': 1.15, class: 'wm-k' }],
-    ['path', { d: TORSO, fill: SHIRT, 'fill-opacity': 0.95, 'stroke-width': 1.15, class: 'wm-k' }],
-    ['path', { d: HEAD, fill: SKIN, 'fill-opacity': 0.97, stroke: 'none' }],
-    ['path', { d: HAIRD, fill: HAIR, 'fill-opacity': 0.95, stroke: 'none' }],
-    ['path', { d: HEAD + HAIRD, 'stroke-width': 1.15, class: 'wm-k' }],
-    ['path', { d: disc(WC[0], WC[1], 1), fill: 'currentColor', stroke: 'none', class: 'wm-k' }],
-    ['path', { d: 'M7.2 6.95a.72 .44 0 1 0 1.44 0a.72 .44 0 1 0 -1.44 0ZM10.86 6.95a.72 .44 0 1 0 1.44 0a.72 .44 0 1 0 -1.44 0Z', fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }],
-    ['path', { d: disc(8.5, 5.9, 0.66) + disc(11, 5.9, 0.66), fill: FACE, stroke: 'none' }],
-    ['path', { d: 'M9.2 7.15Q9.75 7.75 10.3 7.15', stroke: FACE, 'stroke-width': 0.55 }],
-    ['path', { d: disc(8.28, 5.68, 0.23) + disc(10.78, 5.68, 0.23), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
-    ['path', { d: 'M7.6 12.25Q7.75 11.2 8.6 10.9', stroke: SHINE, 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
+    ['path', { d: 'M19.05 19.3c.32 .42 .48 .86 .33 1.39-.61 2.17-3.98 .6-2.43-1.39h2.1z', fill: 'var(--with-kawaii-fill-5, #8FA3BF)', 'fill-opacity': 0.5, stroke: 'none' }],
+    ['path', { d: 'M7 14.12c-.54 .31-.99 .67-1.32 1.2-.38 .62-.54 1.35-.45 2.07 .43 3.47 5.42 3.78 6.27 .39 .15-.6 .09-1.19-.06-1.78h1.86c.13 .95 .11 1.84-.22 2.75-.24 .68-.67 1.31-1.18 1.82-3.35 3.28-9.01 .48-8.45-4.16 .12-.97 .51-1.97 1.19-2.68 .68-.73 1.43-1.19 2.36-1.53v1.92z', fill: 'var(--with-kawaii-fill-4, #45D99A)', 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M8 14.6v1.4h3.44c.15 .66 .23 1.31 0 1.97-1.22 3.45-6.23 2.63-6.23-.97 0-.65 .2-1.31 .58-1.85 .32-.45 .74-.76 1.21-1.03 0 .16 0 .32 0 .48h1z', fill: 'var(--with-kawaii-fill-5, #C4D4EC)', 'fill-opacity': 0.32, stroke: 'none' }],
+    ['path', { d: 'M17.8 17v-2.01c-.01-1.08-.9-1.98-1.99-1.98h-2.01v1.59h-5.8v1.4h7.1v2c0 .76 .54 1.3 1.3 1.3h3.8c1.82 0 1.72-2.3-.2-2.3h-2.2z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, stroke: 'none' }],
+    ['path', { d: 'M13.8 12.18c-.16-1.14-.41-1.92-1.44-2.55-1.27 .48-2.49 .45-3.72-.09-1.12 .58-1.64 1.6-1.64 2.86v2.2h6.8v-2.42z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M8.16 6.17l-1.85 .43c.17 .49 .33 .98 .62 1.42 1.65 2.51 5.46 2.6 7.23 .17 .45-.63 .67-1.34 .81-2.08-.02 .1-.05 .19-.07 .29-1.19-.54-2.06-1.25-2.7-2.4-.9 .82-1.95 1.51-3.12 1.89l-.92 .28z', fill: 'var(--with-kawaii-fill-2, #FFC49B)', 'fill-opacity': 0.72, stroke: 'none' }],
+    ['path', { d: 'M6.3 6.6C5.4 3 7.6 .9 10.6 .9S15.8 3 14.9 6.4C13.8 6 12.8 5.2 12.2 4C10.6 5.6 8.4 6.2 6.3 6.6Z', fill: 'var(--with-kawaii-fill-2, #B86A35)', 'fill-opacity': 0.68, stroke: 'none' }],
+    ['path', { d: 'M3.4 10L5.2 10L5.68 12.75', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: 'M16.9 19.35C16.68 19.6 16.55 19.94 16.55 20.3C16.55 21.1 17.2 21.75 18 21.75C18.8 21.75 19.45 21.1 19.45 20.3C19.45 19.94 19.32 19.6 19.1 19.35', 'stroke-width': 1.15, class: 'wm-k' }],
+    ['path', { d: 'M13.12 18.8L15.27 18.8M6.95 12.21C4.9 12.83 3.4 14.74 3.4 17C3.4 19.76 5.64 22 8.4 22C11.16 22 13.4 19.76 13.4 17C13.4 16.68 13.37 16.36 13.31 16.05', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: 'M8.4 16.05L8.4 20M5.4 17L11.4 17M6.3 14.9L10.5 19.1M9.35 16.05L6.3 19.1', 'stroke-width': 0.65, class: 'wm-k' }],
+    ['path', { d: 'M13.85 13L15.6 13C17 13 17.8 13.8 17.8 15.2L17.8 17L20 17C21 17 21.5 17.5 21.5 18.2C21.5 18.9 21 19.3 20.2 19.3L16.4 19.3C15.6 19.3 15.1 18.8 15.1 18L15.1 16L8 16L8 14.65M12.41 9.66C13.28 10.16 13.8 11.05 13.8 12.4L13.8 14.6L7 14.6L7 12.4C7 10.96 7.6 10.03 8.58 9.56', 'stroke-width': 1.25, class: 'wm-k' }],
+    ['path', { d: 'M11.6 11.6L14.4 12.4', 'stroke-width': 1.1, class: 'wm-k' }],
+    ['path', { d: 'M6.33 6.65C6.79 8.57 8.53 10 10.6 10C12.74 10 14.52 8.47 14.92 6.45', 'stroke-width': 1.3, class: 'wm-k' }],
+    ['path', { d: 'M6.3 6.6C5.4 3 7.6 .9 10.6 .9S15.8 3 14.9 6.4C13.8 6 12.8 5.2 12.2 4C10.6 5.6 8.4 6.2 6.3 6.6Z', 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: 'M7.45 17a.95 .95 0 1 0 1.9 0a.95 .95 0 1 0 -1.9 0Z', fill: 'currentColor', stroke: 'none' }],
+    ['path', { d: 'M7.49 7.73a.69 .42 0 1 0 1.37 0a.69 .42 0 1 0 -1.37 0ZM12.74 7.73a.69 .42 0 1 0 1.37 0a.69 .42 0 1 0 -1.37 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M8.55 7.1a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0 -1.2 0ZM11.84 7.1a.6 .6 0 1 0 1.2 0a.6 .6 0 1 0 -1.2 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
+    ['path', { d: 'M10.38 7.56Q10.8 8.08 11.22 7.56', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.42 }],
   ]
 }

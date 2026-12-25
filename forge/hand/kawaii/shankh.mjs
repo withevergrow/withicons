@@ -22,7 +22,7 @@ export default function render() {
     ['path', { d: BODY, fill: SHELL, 'fill-opacity': 0.6, stroke: 'none' }],
     ['path', { d: OPENING, fill: MOUTH, 'fill-opacity': 0.85, stroke: 'none', class: 'wm-a' }],
     ['path', { d: 'M7.2 16Q7 14.2 7.8 13.6', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BODY, 'stroke-width': 2, class: 'wm-k' }],
+    ['path', { d: BODY, 'stroke-width': 1.6, class: 'wm-k' }],
     ['path', { d: BANDS, 'stroke-width': 1.3, class: 'wm-k' }],
     ['path', { d: OPENING, 'stroke-width': 1.4, class: 'wm-a' }],
     ['path', { d: ell(8.4, 17.2, 0.6, 0.38) + ell(13.2, 17.2, 0.6, 0.38), fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }],

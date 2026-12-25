@@ -1,74 +1,12 @@
-// forge/hand/brutal/worm.mjs — a fat pink worm wriggling in an S: a thick ink tube with a pink core cut into segments by
-// ink rings, a round head with an ink eye and a smile; the house ink outline, hard shadow and paper keyline. Replaces the
-// generated thin squiggle. Motion: whole worm jellies (wm-k).
+// forge/hand/brutal/worm.mjs — a plump earthworm arching along, ringed, with a pale saddle
+import { art, ci, P, L, I, F } from '../../styles/_brutal-hand-5.mjs'
 
-const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
-const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
-const f = n => +(+n).toFixed(2)
-// move an absolute M L C Q A H V Z path by (dx, dy)
-function mv(d, dx, dy) {
-  let out = ''
-  for (const [, c, a] of d.matchAll(/([MLCQAHVZ])([^MLCQAHVZ]*)/g)) {
-    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
-    out += c + n.map((v, i) => {
-      if (c === 'H') return f(v + dx)
-      if (c === 'V') return f(v + dy)
-      if (c === 'A') { const j = i % 7; return j === 5 ? f(v + dx) : j === 6 ? f(v + dy) : v }
-      return f(v + (i % 2 ? dy : dx))
-    }).join(' ')
-  }
-  return out
-}
-const LJ = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
-const put = (s, o, a) => s.c ? ['circle', { cx: f(s.c[0] + o), cy: f(s.c[1] + o), r: s.c[2], ...a }]
-  : s.e ? ['ellipse', { cx: f(s.e[0] + o), cy: f(s.e[1] + o), rx: s.e[2], ry: s.e[3], ...a }] : ['path', { d: mv(s.d, o, o), ...a }]
-const weight = s => s.line || (s.w ?? W)
-const under = s => s.cls && s.cls !== 'wm-k' ? s.cls : 'wm-shadow'
-// house recipe, as the generated brutal icons: a paper keyline under object + shadow (keeps the ink edge on dark pages),
-// then per group the hard ink shadows down-right, then the flat fills ringed in ink. A shape is {d | c:[x,y,r] | e:[x,y,rx,ry]}
-// with fill, or line (an open ink stroke of that weight, with an optional colour core of width cw); inner shapes
-// (details on a body) get no halo and no shadow, flat ones no shadow
-function build(groups) {
-  const out = [], all = groups.flat()
-  for (const s of all) if (!s.inner) for (const o of s.flat ? [S] : [S + O, S]) {
-    out.push(put(s, o, { fill: s.line ? 'none' : PAPER, stroke: PAPER, 'stroke-width': f(weight(s) + HALO), ...LJ, class: under(s) }))
-  }
-  for (const g of groups) {
-    for (const s of g) if (!s.inner && !s.flat) out.push(put(s, S + O, { fill: s.line ? 'none' : INK, stroke: INK, 'stroke-width': weight(s), ...LJ, class: under(s) }))
-    for (const s of g) {
-      const a = { fill: s.line ? 'none' : s.fill }
-      if (weight(s) > 0) Object.assign(a, { stroke: s.stroke || INK, 'stroke-width': weight(s), ...LJ })
-      a.class = s.cls || 'wm-k'
-      out.push(put(s, S, a))
-      if (s.core) out.push(put(s, S, { fill: 'none', stroke: s.core, 'stroke-width': s.cw, ...LJ, class: a.class }))
-    }
-  }
-  return out
-}
 
-const P = [[3.2, 15.6], [5.4, 9.8], [9.4, 10], [11.4, 14], [13.4, 18], [17, 17.6], [17.8, 12.2]]
-const D = `M${P[0].join(' ')}C${P.slice(1, 4).map(q => q.join(' ')).join(' ')}C${P.slice(4).map(q => q.join(' ')).join(' ')}`
-function at(seg, t) {
-  const [a, b, c, d] = seg ? [P[3], P[4], P[5], P[6]] : [P[0], P[1], P[2], P[3]], u = 1 - t
-  const x = u * u * u * a[0] + 3 * u * u * t * b[0] + 3 * u * t * t * c[0] + t * t * t * d[0]
-  const y = u * u * u * a[1] + 3 * u * u * t * b[1] + 3 * u * t * t * c[1] + t * t * t * d[1]
-  const dx = 3 * u * u * (b[0] - a[0]) + 6 * u * t * (c[0] - b[0]) + 3 * t * t * (d[0] - c[0])
-  const dy = 3 * u * u * (b[1] - a[1]) + 6 * u * t * (c[1] - b[1]) + 3 * t * t * (d[1] - c[1])
-  const l = Math.hypot(dx, dy), h = 2.2
-  return `M${f(x - dy / l * h)} ${f(y + dx / l * h)}L${f(x + dy / l * h)} ${f(y - dx / l * h)}`
-}
-export default function render() {
-  return build([
-    [
-      { d: D, line: 6.4, core: C2, cw: 4.2 },
-      { d: at(0, 0.3) + at(0, 0.62) + at(1, 0.05) + at(1, 0.4), line: 1.2, inner: true },
-    ],
-    [
-      { c: [18.2, 8.8, 3.2], fill: C2 },
-      { c: [19.1, 8, 0.8], fill: INK, w: 0, inner: true },
-      { d: 'M17.4 10.2C18.2 11 19.4 11 20.2 10.2', line: 1, inner: true },
-    ],
-  ])
-}
+const ring = (x, y, r0, r1, list) => list.map(a => { const t = a * Math.PI / 180, c = Math.cos(t), s = Math.sin(t); return `M${(x + r0 * c).toFixed(2)} ${(y + r0 * s).toFixed(2)} L${(x + r1 * c).toFixed(2)} ${(y + r1 * s).toFixed(2)}` }).join(' ')
+export default () => art(1.4, [
+  P('P', [['M3.2 18.6 C5.8 18.6 5.9 17 5.9 14.6 A3.6 3.6 0 0 1 13.1 14.6 V15.4 A2.9 2.9 0 0 0 18.9 15.4 V8', 4.6], ci(18.9, 7, 3.2)]),
+  F('C', 'M9.5 14.6 L5.5 5 H13.5 Z'),
+  L(ring(9.5, 14.6, 1, 7, [-165, -113, -67, -15]) + ' ' + ring(16, 15.4, 0.6, 6, [118, 62]) + ' M16 13 H22', 0.95, { in: 1 }),
+  I([ci(17.7, 6.7, 0.85), ci(20.5, 6.7, 0.85)]), F('W', [ci(17.95, 6.4, 0.3), ci(20.75, 6.4, 0.3)], { free: 1 }),
+  L('M18 8.8 C18.6 9.6 19.6 9.6 20.2 8.8', 0.8),
+], 'PCW')

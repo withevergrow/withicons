@@ -1,28 +1,23 @@
-// forge/hand/kawaii/avatar-man.mjs: short side-parted hair with a quiff, open dot eyes, small smile,
-// sky shirt. Same construction as avatar-person / avatar-boy (fills first, outlines on top).
-const SKIN = 'var(--with-kawaii-c1, #F9E2D0)'
-const HAIR = 'var(--with-kawaii-c2, #655046)'
-const SHIRT = 'var(--with-kawaii-c4, #95B9EE)'
+// forge/hand/kawaii/avatar-man.mjs: a man with swept brown hair, visible ears, soft brows and a blue shirt with a collar.
+const P4 = 'var(--with-kawaii-c4, #7FB2F0)'
+const P1 = 'var(--with-kawaii-c1, #F9E0CC)'
+const P2 = 'var(--with-kawaii-c2, #7B5240)'
+const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
 const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
 const FACE = 'var(--with-kawaii-face, #34231E)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-
-const HEAD = 'M6.5 10.5A5.5 6 0 1 0 17.5 10.5A5.5 6 0 1 0 6.5 10.5Z'
-const HAIRD = 'M6.5 10.5C5.75 6.25 8 3.25 11.5 3C13.5 2.25 16 2.25 17 3.75C17.75 5.25 18 7.75 17.5 10.5C17.25 9.5 16.75 8.5 16 8C13.5 8 11 7.25 9.5 5.5C8.5 7 7.25 8.5 6.5 10.5Z'
-const BODY = 'M4.5 21.5C4.5 19.25 6.25 18 8.5 18C9.75 18 10.75 18.75 12 18.75C13.25 18.75 14.25 18 15.5 18C17.75 18 19.5 19.25 19.5 21.5'
-const disc = (x, y, r) => `M${x - r} ${y}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`
 
 export default function render() {
   return [
-    ['path', { d: HEAD, fill: SKIN, 'fill-opacity': 0.94, stroke: 'none' }],
-    ['path', { d: HAIRD, fill: HAIR, 'fill-opacity': 0.95, stroke: 'none' }],
-    ['path', { d: BODY + 'Z', fill: SHIRT, 'fill-opacity': 0.82, stroke: 'none' }],
-    ['path', { d: 'M7.03 12.7a1.03 .63 0 1 0 2.06 0a1.03 .63 0 1 0 -2.06 0ZM14.91 12.7a1.03 .63 0 1 0 2.06 0a1.03 .63 0 1 0 -2.06 0Z', fill: BLUSH, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: 'M13 4.45L12 4.5L11.1 4.85', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: 'M6.5 10.5A5.5 6 0 0 0 17.5 10.5', 'stroke-width': 1.4, class: 'wm-k' }],
-    ['path', { d: HAIRD + BODY, 'stroke-width': 1.4, class: 'wm-a' }],
-    ['path', { d: disc(9.54, 11.7, 0.9) + disc(14.46, 11.7, 0.9), fill: FACE, stroke: 'none' }],
-    ['path', { d: 'M11.1 13.3Q12 14.35 12.9 13.3', stroke: FACE, 'stroke-width': 0.6 }],
-    ['path', { d: disc(9.84, 11.4, 0.31) + disc(14.76, 11.4, 0.31), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M3.6 21.6c.17-2.38 1.5-4.06 3.84-4.65 .46-.11 1.09-.32 1.56-.25 .22 .03 .45 .21 .66 .29 .72 .27 1.48 .4 2.25 .4 .75 0 1.52-.08 2.24-.33 .26-.09 .56-.32 .84-.36 .49-.07 1.16 .14 1.64 .27 2.38 .66 3.55 2.21 3.77 4.63h-16.8z', fill: P4, 'fill-opacity': 0.8, stroke: 'none' }],
+    ['path', { d: 'M6 13.03c-.58 .36-1.2 .49-1.84 .2-1.93-.88-1.08-3.79 1.27-3.35 .06 .24 .11 .48 .17 .72l.21-.13c0 .86 .08 1.66 .27 2.49l-.08 .07zM20.9 11.72c-.31 1.52-1.68 2.17-2.98 1.24 .2-.85 .27-1.66 .27-2.53 .07 .05 .14 .11 .21 .17 .03-.23 .05-.46 .08-.69 1.38-.34 2.33 .42 2.42 1.81z', fill: P1, 'fill-opacity': 0.95, stroke: 'none', 'fill-rule': 'evenodd' }],
+    ['path', { d: 'M9.92 7.32l.99 .32 .99 .18 1.06 .08 1.14-.05 1.2-.18 1.1-.27 .33 .95c.28 .81 .88 1.47 1.46 2.08 .03 1.91-.42 3.84-1.81 5.24-2.76 2.79-7.84 2.1-9.74-1.32-.66-1.19-.83-2.54-.83-3.88 1.36-1.03 2.11-2.46 2.59-4.07 .21 .15 .42 .36 .65 .48l.87 .44z', fill: P1, 'fill-opacity': 0.95, stroke: 'none' }],
+    ['path', { d: 'M5.6 10.6C4.2 5.4 7 2.2 11 2.4C14.8 1.4 19.4 3.6 18.4 10.6C17.4 9.8 16.8 8.8 16.4 7.4C13 8.4 10 7.8 8.4 6.4C8 8 7 9.8 5.6 10.6Z', fill: P2, 'fill-opacity': 0.92, stroke: 'none' }],
+    ['path', { d: 'M7.6 5.6Q8.6 4.2 10.4 3.9', stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
+    ['path', { d: 'M15 16.7l1.14 .15c.47 .06 .94 .25 1.37 .43 1.89 .8 2.74 2.34 2.89 4.32h-16.8c.15-1.98 1-3.52 2.89-4.32 .43-.18 .9-.37 1.37-.43l1.14-.15M6.07 12.96c-.26 .17-.5 .34-.82 .4-1.99 .41-3-2.41-1.18-3.36 .44-.22 .89-.2 1.36-.12M17.93 12.96c.31 .21 .61 .4 1 .42 2.35 .11 2.65-3.15 .5-3.55-.33-.06-.63 .01-.94 .08M18.19 10.45c0 2.05-.46 4-2.03 5.43-1.91 1.75-5.06 1.99-7.29 .74-.91-.51-1.66-1.28-2.18-2.18-.7-1.21-.87-2.58-.88-3.95M5.6 10.6C4.2 5.4 7 2.2 11 2.4C14.8 1.4 19.4 3.6 18.4 10.6C17.4 9.8 16.8 8.8 16.4 7.4C13 8.4 10 7.8 8.4 6.4C8 8 7 9.8 5.6 10.6Z', 'stroke-width': 1.45, class: 'wm-k' }],
+    ['path', { d: 'M9 16.8L12 20.2L15 16.8', 'stroke-width': 1.1, class: 'wm-k' }],
+    ['path', { d: 'M6.8 12.35A.95 .58 0 1 1 8.7 12.35A.95 .58 0 1 1 6.8 12.35ZM15.3 12.35A.95 .58 0 1 1 17.2 12.35A.95 .58 0 1 1 15.3 12.35Z', fill: BLUSH, 'fill-opacity': 0.55, stroke: 'none' }],
+    ['path', { d: 'M8.2 11.3A1 1 0 1 1 10.2 11.3A1 1 0 1 1 8.2 11.3ZM13.8 11.3A1 1 0 1 1 15.8 11.3A1 1 0 1 1 13.8 11.3Z', fill: FACE, stroke: 'none' }],
+    ['path', { d: 'M11.38 12.15Q12 13 12.62 12.15', stroke: FACE, 'stroke-width': 0.62 }],
+    ['path', { d: 'M8.58 10.98A.34 .34 0 1 1 9.26 10.98A.34 .34 0 1 1 8.58 10.98ZM14.18 10.98A.34 .34 0 1 1 14.86 10.98A.34 .34 0 1 1 14.18 10.98Z', fill: SHINE, stroke: 'none', class: 'wm-shine' }],
   ]
 }

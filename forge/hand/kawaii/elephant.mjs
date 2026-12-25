@@ -1,40 +1,14 @@
-// forge/hand/kawaii/elephant.mjs: a pink side-view elephant facing right: round head on a chubby body, a big floppy ear
-// over the join, a curled trunk clear of the front leg, a tail, dot eye and blush (replaces a bell-like pink slab).
-const FACE = 'var(--with-kawaii-face, #34231E)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const r2 = n => Math.round(n * 100) / 100
-const ell = (x, y, rx, ry) => `M${r2(x - rx)} ${r2(y)}a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(2 * rx)} 0a${r2(rx)} ${r2(ry)} 0 1 0 ${r2(-2 * rx)} 0Z`
-const disc = (x, y, r) => ell(x, y, r, r)
-// dot eyes with glints, a small smile and blush; (x, y) = middle of the eye line, s = scale
-function face(x, y, s = 1, blush = true) {
-  const ex = 1.2 * s, er = 0.58 * s, out = []
-  if (blush) out.push(['path', { d: ell(x - 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s) + ell(x + 2.15 * s, y + 0.95 * s, 0.72 * s, 0.44 * s), fill: BLUSH, 'fill-opacity': 0.6, stroke: 'none' }])
-  out.push(['path', { d: disc(x - ex, y, er) + disc(x + ex, y, er), fill: FACE, stroke: 'none' }])
-  out.push(['path', { d: `M${r2(x - 0.5 * s)} ${r2(y + 0.7 * s)}Q${r2(x)} ${r2(y + 1.3 * s)} ${r2(x + 0.5 * s)} ${r2(y + 0.7 * s)}`, stroke: FACE, 'stroke-width': r2(0.55 * s) }])
-  out.push(['path', { d: disc(x - ex - 0.2 * s, y - 0.22 * s, 0.21 * s) + disc(x + ex - 0.2 * s, y - 0.22 * s, 0.21 * s), fill: SHINE, stroke: 'none', class: 'wm-shine' }])
-  return out
-}
-// a rounded tube: ink rim with a colour core
-const tube = (d, w, paint, cls = 'wm-k', core = 1.1) => [
-  ['path', { d, 'stroke-width': w, class: cls }],
-  ['path', { d, stroke: paint, 'stroke-width': r2(w - 2 * core), class: cls }],
-]
-const SKIN = 'var(--with-kawaii-fill-1, #FF6FA5)'
-const EAR = 'var(--with-kawaii-blush, #FF6F9C)'
-
-const BODY = 'M5 20.5V17.2C3.8 16.2 3 14.6 3 12.8C3 9.7 5.6 7.6 9 7.6H10.7A5 5 0 0 1 20.42 9.87C22 12 22.4 15.6 21.4 17.9C20.7 19.4 18.5 19.6 17.7 18.4A1 1 0 0 1 18.6 16.9C18.9 15.6 18.7 14.4 17.85 13.41A5 5 0 0 1 14.2 13.83V20.5H11.6V17.8H7.4V20.5Z'
-const EARD = 'M13.2 6.6C15 6.8 15.9 8.4 15.8 10.3C15.7 12.4 14.4 13.9 12.7 13.9C11 13.9 9.8 12.5 9.8 10.4C9.8 8.1 11.3 6.4 13.2 6.6Z'
-
+// forge/hand/kawaii/elephant.mjs: a baby elephant head, big round ears with pink insides, wide eyes and a curling trunk.
 export default function render() {
   return [
-    ['path', { d: 'M3.2 12Q1.8 12.9 2.1 14.5', 'stroke-width': 1.4, class: 'wm-k' }],
-    ['path', { d: BODY, fill: SKIN, 'fill-opacity': 0.78, stroke: 'none' }],
-    ['path', { d: BODY, 'stroke-width': 1.8, class: 'wm-k' }],
-    ['path', { d: EARD, fill: EAR, 'fill-opacity': 0.6, 'stroke-width': 1.4, class: 'wm-k' }],
-    ['path', { d: 'M5.4 11.2Q5.8 9.4 7.6 8.7', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: ell(18.7, 10.4, 0.75, 0.45), fill: BLUSH, 'fill-opacity': 0.7, stroke: 'none' }],
-    ['path', { d: disc(17.7, 8.3, 0.82), fill: FACE, stroke: 'none' }],
-    ['path', { d: disc(17.44, 8.02, 0.28), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M7.5 14.64c-.71 .24-1.43 .41-2.17 .31-5.01-.61-5.35-10.77 .34-10.69 .67 .01 1.23 .2 1.84 .45-.51 .48-.91 .98-1.28 1.59-3.52-.64-3.94 4.8-1.5 6.29 .44 .27 .93 .31 1.43 .33 .4 .65 .85 1.18 1.42 1.69l-.08 .03zM22.5 9.33c-.04 .72-.1 1.44-.3 2.14-.52 1.84-1.94 3.51-3.99 3.51-.61 0-1.19-.17-1.76-.36 .58-.51 1.03-1.04 1.43-1.7 .59-.03 1.13-.12 1.62-.48 1.69-1.26 1.87-5.08-.23-6.03-.48-.22-.99-.18-1.5-.11-.37-.61-.77-1.11-1.28-1.59 .52-.23 1.04-.43 1.62-.46 2.06-.12 3.66 1.27 4.17 3.21 .17 .61 .2 1.24 .22 1.87z', fill: 'var(--with-kawaii-fill-5, #8FA3D0)', 'fill-opacity': 0.6, stroke: 'none' }],
+    ['path', { d: 'M5.42 10.29c.08 .6 .15 1.21 .36 1.79 .1 .29 .25 .56 .38 .84-.59 0-1.19-.11-1.66-.48-.44-.34-.78-.83-.99-1.34-.62-1.48-.39-4.04 1.3-4.72 .46-.19 .94-.16 1.42-.08-.43 .89-.81 1.91-.81 2.93v1.06zM20.8 9.53c-.05 .46-.08 .92-.24 1.37-.31 .93-1.07 1.81-2.07 1.98-.2 .04-.42 .03-.61 .04 .11-.25 .24-.51 .34-.77 .55-1.57 .51-3.48-.08-5.03-.1-.28-.25-.55-.37-.82 .19-.03 .39-.08 .58-.08 1.41 0 2.25 1.23 2.41 2.52 .03 .26 .03 .53 .04 .79z', fill: 'var(--with-kawaii-fill-1, #FF8FB8)', 'fill-opacity': 0.75, stroke: 'none' }],
+    ['path', { d: 'M7.46 4.68c-.58-.24-1.17-.44-1.81-.43-3.9 .06-4.76 4.45-3.76 7.48 .52 1.6 1.76 3.1 3.54 3.23 .74 .05 1.4-.1 2.1-.33M16.54 4.68c.58-.24 1.17-.44 1.81-.43 3.9 .06 4.76 4.45 3.76 7.48-.52 1.6-1.76 3.1-3.54 3.23-.74 .05-1.4-.1-2.1-.33', 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M12 3.2C16.2 3.2 18.6 6 18.6 9.8C18.6 12.6 17.2 14.6 14.9 15.5C14.8 17 15.2 17.9 16.2 17.9C17 17.9 17.3 17.3 17.4 16.8C17.6 16 19.6 16.2 19.5 17.4C19.3 19.7 17.8 21.2 15.6 21.2C12.6 21.2 10.4 18.8 9.6 15.7C7 14.8 5.4 12.7 5.4 9.8C5.4 6 7.8 3.2 12 3.2Z', fill: 'var(--with-kawaii-fill-5, #8FA3D0)', 'fill-opacity': 0.6, 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M7.36 10.88a.96 .59 0 1 0 1.92 0a.96 .59 0 1 0 -1.92 0ZM14.71 10.88a.96 .59 0 1 0 1.92 0a.96 .59 0 1 0 -1.92 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.6, stroke: 'none' }],
+    ['path', { d: 'M11.41 10.65Q12 11.37 12.59 10.65', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.54 }],
+    ['path', { d: 'M8.85 10a.84 .84 0 1 0 1.69 0a.84 .84 0 1 0 -1.69 0ZM13.46 10a.84 .84 0 1 0 1.69 0a.84 .84 0 1 0 -1.69 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
+    ['path', { d: 'M9.16 9.71a.29 .29 0 1 0 .57 0a.29 .29 0 1 0 -.57 0ZM13.76 9.71a.29 .29 0 1 0 .57 0a.29 .29 0 1 0 -.57 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M8 7.2Q8.8 5.6 10.4 5.1', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
   ]
 }

@@ -1,38 +1,17 @@
-// forge/hand/kawaii/avatar-monster-fluffy.mjs: a round lavender fluffball with seven soft fur scallops, two big shiny
-// kawaii eyes, pink blush and a small smile with one white tooth (replaces a lumpy outline that swallowed the face).
-const FUR = 'var(--with-kawaii-fill-6, #A98BFF)'
-const FACE = 'var(--with-kawaii-face, currentColor)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const BLUSH = 'var(--with-kawaii-blush, #FF6F9C)'
-
-const r2 = n => Math.round(n * 100) / 100
-const disc = (x, y, r) => `M${r2(x - r)} ${y}a${r} ${r} 0 1 0 ${r2(2 * r)} 0a${r} ${r} 0 1 0 ${r2(-2 * r)} 0Z`
-const ell = (x, y, rx, ry) => `M${r2(x - rx)} ${y}a${rx} ${ry} 0 1 0 ${r2(2 * rx)} 0a${rx} ${ry} 0 1 0 ${r2(-2 * rx)} 0Z`
-
-// scalloped ring: n outward arcs between points on a circle, starting at angle a0 (deg)
-function scallop(cx, cy, R, n, k, a0) {
-  const pts = []
-  for (let i = 0; i < n; i++) {
-    const t = (a0 + i * 360 / n) * Math.PI / 180
-    pts.push([r2(cx + R * Math.cos(t)), r2(cy + R * Math.sin(t))])
-  }
-  const chord = 2 * R * Math.sin(Math.PI / n), ar = r2(chord * k)
-  let d = `M${pts[0][0]} ${pts[0][1]}`
-  for (let i = 1; i <= n; i++) { const p = pts[i % n]; d += `A${ar} ${ar} 0 0 1 ${p[0]} ${p[1]}` }
-  return d + 'Z'
-}
-
-const BODY = scallop(12, 12.6, 7.6, 8, 0.54, 90)
-
+// forge/hand/kawaii/avatar-monster-fluffy.mjs: a shaggy lavender puff monster: tufted fur, a cowlick, tiny gold horns, feet, wide-set eyes and a snaggle tooth.
 export default function render() {
   return [
-    ['path', { d: BODY, fill: FUR, 'fill-opacity': 0.72, stroke: 'none' }],
-    ['path', { d: 'M6.4 9.6Q7.2 7.4 9.4 6.6', stroke: SHINE, 'stroke-width': 0.9, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: BODY, 'stroke-width': 2.2, class: 'wm-k' }],
-    ['path', { d: ell(7.7, 14.6, 1.05, 0.62) + ell(16.3, 14.6, 1.05, 0.62), fill: BLUSH, 'fill-opacity': 0.55, stroke: 'none' }],
-    ['path', { d: disc(9.4, 11.6, 1.35) + disc(14.6, 11.6, 1.35), fill: FACE, stroke: 'none', class: 'wm-a' }],
-    ['path', { d: disc(9, 11.1, 0.45) + disc(14.2, 11.1, 0.45), fill: SHINE, stroke: 'none', class: 'wm-shine' }],
-    ['path', { d: 'M12.6 15.05L12.15 16.1L11.7 15.05Z', fill: SHINE, stroke: SHINE, 'stroke-width': 0.5 }],
-    ['path', { d: 'M10.3 14.6Q12 16.6 13.7 14.6', stroke: FACE, 'stroke-width': 0.75 }],
+    ['path', { d: 'M10.89 21.01c-.13 .26-.2 .46-.44 .63-.88 .64-2.42 .63-3.29 0-.24-.18-.46-.42-.46-.74 0-.74 .95-1.07 1.54-1.09 .12 0 .24-.05 .36-.01 .15 .05 .32 .24 .46 .32 .55 .33 1.16 .44 1.78 .51 .02 .13 .04 .26 .05 .38zM17.29 21.03c-.1 .19-.13 .33-.28 .47-.65 .64-1.83 .71-2.68 .49-.87-.22-1.6-.82-.94-1.7 1.09 .29 2.04 .15 3.03-.37 .56 .29 .81 .47 .87 1.11z', fill: 'var(--with-kawaii-fill-6, #8A55E8)', 'fill-opacity': 0.66, 'fill-rule': 'evenodd', stroke: 'none' }],
+    ['path', { d: 'M6.6 2.7c.79 .52 1.39 1.09 1.96 1.83-1.02 .26-1.76 .73-2.49 1.49-.88-1.25-.98-2.39-.47-3.82l1 .5zM16.77 3.12c.53-.34 1.06-.64 1.63-.92 .55 1.55 .36 2.67-.61 3.99-.69-.85-1.26-1.35-2.28-1.77 .17-.21 .34-.49 .54-.66l.72-.64z', fill: 'var(--with-kawaii-fill-3, #FFB92E)', 'fill-opacity': 0.8, 'fill-rule': 'evenodd', stroke: 'none' }],
+    ['path', { d: 'M11.4 4.6C11.2 3.4 11.8 2.4 13 2C12.8 3 13.2 3.6 14 4.2C15.6 4.2 16.8 4.8 17.8 6.2C19.4 6.4 20.4 7.4 20.6 9C21.8 10 22.2 11.4 21.6 12.8C22.2 14.4 21.6 15.8 20.3 16.6C19.9 18.2 18.8 19.2 17.2 19.3C16 20.5 14.4 20.8 12.9 20.1C11.6 20.9 9.8 20.8 8.6 19.8C6.8 20 5.4 19.2 4.7 17.6C3 17 2.1 15.6 2.5 14C1.6 12.6 1.8 11 3 10C3 8.2 4 6.9 5.7 6.5C6.8 4.9 8.4 4.2 10 4.6C10.5 4.4 11 4.4 11.4 4.6Z', fill: 'var(--with-kawaii-fill-6, #A98BFF)', 'fill-opacity': 0.58, stroke: 'none' }],
+    ['path', { d: 'M7.73 19.87C7.11 20.08 6.7 20.46 6.7 20.9C6.7 21.56 7.64 22.1 8.8 22.1C9.96 22.1 10.9 21.56 10.9 20.9C10.9 20.83 10.89 20.75 10.87 20.68M16.47 19.95C16.98 20.17 17.3 20.51 17.3 20.9C17.3 21.56 16.36 22.1 15.2 22.1C14.04 22.1 13.1 21.56 13.1 20.9C13.1 20.69 13.19 20.5 13.35 20.33M6.03 5.98C5.17 4.84 5.07 3.44 5.6 2.2C6.71 2.68 7.82 3.41 8.54 4.49M17.83 6.15C18.82 4.99 18.96 3.51 18.4 2.2C17.33 2.66 16.25 3.36 15.54 4.38', 'stroke-width': 1.2, class: 'wm-k' }],
+    ['path', { d: 'M11.4 4.6C11.2 3.4 11.8 2.4 13 2C12.8 3 13.2 3.6 14 4.2C15.6 4.2 16.8 4.8 17.8 6.2C19.4 6.4 20.4 7.4 20.6 9C21.8 10 22.2 11.4 21.6 12.8C22.2 14.4 21.6 15.8 20.3 16.6C19.9 18.2 18.8 19.2 17.2 19.3C16 20.5 14.4 20.8 12.9 20.1C11.6 20.9 9.8 20.8 8.6 19.8C6.8 20 5.4 19.2 4.7 17.6C3 17 2.1 15.6 2.5 14C1.6 12.6 1.8 11 3 10C3 8.2 4 6.9 5.7 6.5C6.8 4.9 8.4 4.2 10 4.6C10.5 4.4 11 4.4 11.4 4.6Z', 'stroke-width': 1.35, class: 'wm-k' }],
+    ['path', { d: 'M10.6 7.2Q11.3 8 12.2 7.4M8.6 17.6Q9.3 18.4 10.2 17.8M13.8 17.8Q14.7 18.4 15.4 17.6', 'stroke-width': 0.8, class: 'wm-k' }],
+    ['path', { d: 'M9.8 14Q12 16.3 14.2 14', 'stroke-width': 0.95, class: 'wm-k' }],
+    ['path', { d: 'M4.8 9.8Q5.6 8.2 7.2 7.8', stroke: 'var(--with-kawaii-shine, #FFFFFF)', 'stroke-width': 0.8, 'stroke-opacity': 0.9, class: 'wm-shine' }],
+    ['path', { d: 'M5 14a1.3 .8 0 1 0 2.6 0a1.3 .8 0 1 0 -2.6 0ZM16.4 14a1.3 .8 0 1 0 2.6 0a1.3 .8 0 1 0 -2.6 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.65, stroke: 'none' }],
+    ['path', { d: 'M7.15 11.9a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0ZM14.35 11.9a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0Z', fill: 'currentColor', stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M7.54 11.45a.46 .46 0 1 0 .92 0a.46 .46 0 1 0 -.92 0ZM14.74 11.45a.46 .46 0 1 0 .92 0a.46 .46 0 1 0 -.92 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', 'fill-opacity': 1, stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M12.5 15.1L13.7 14.6L13.4 16.1Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', 'fill-opacity': 1, stroke: 'none', class: 'wm-shine' }],
   ]
 }

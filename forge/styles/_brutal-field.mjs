@@ -215,6 +215,13 @@ export function shift(F, di, dj, v = 1) {
   return G
 }
 export const copy = F => Float32Array.from(F)
+// the hard shadow: the silhouette swept down-right by `off` (u), one clean edge. A single moved copy left a step at every
+// corner, and since outline and shadow are the same ink those steps read as lumps
+export function sweep(sil, off) {
+  const n = off / H, S = copy(sil)
+  for (let i = 1, k = 4; i <= k; i++) union(S, shift(sil, Math.round(n * i / k), Math.round(n * i / k)))
+  return S
+}
 // intersection (in place on A)
 export const intersect = (A, B) => { for (let i = 0; i < NN; i++) if (B[i] > A[i]) A[i] = B[i]; return A }
 // is there any ink?

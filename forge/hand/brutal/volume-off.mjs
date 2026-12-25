@@ -1,55 +1,6 @@
-// forge/hand/brutal/volume-off.mjs — the brutal speaker of volume / volume-1 (yellow box + cone, 2.2 ink, hard shadow)
-// with a bold ink X where the sound waves would be, each piece on the paper keyline so the X stays visible on dark
-// pages. Replaces the generated drawing, whose bare ink X vanished on dark and left a plain speaker.
-// Roles: speaker c1, ink, paper keyline shine. Motion: the spec pulses parts.S about 18 12; the X is wm-s.
-const INK = 'var(--with-brutal-ink, #16130F)'
-const PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.6
-const f = n => +n.toFixed(2)
-const AR = { M: 2, L: 2, C: 6, Q: 4, H: 1, V: 1, A: 7, Z: 0 }
-// move an absolute path by dx dy
-function sh(d, dx, dy) {
-  let out = ''
-  for (const [, cmd, args] of d.matchAll(/([A-Za-z])([^A-Za-z]*)/g)) {
-    const n = (args.match(/-?\d*\.?\d+/g) || []).map(Number), k = AR[cmd]
-    out += cmd
-    for (let i = 0; i < n.length; i++) {
-      const j = k ? i % k : 0
-      let v = n[i]
-      if (cmd === 'H') v += dx
-      else if (cmd === 'V') v += dy
-      else if (cmd === 'A') { if (j === 5) v += dx; else if (j === 6) v += dy }
-      else v += j % 2 ? dy : dx
-      out += (i ? ' ' : '') + f(v)
-    }
-  }
-  return out
-}
-const disc = (cx, cy, r) => `M${f(cx - r)} ${f(cy)}A${r} ${r} 0 1 1 ${f(cx + r)} ${f(cy)}A${r} ${r} 0 1 1 ${f(cx - r)} ${f(cy)}Z`
-const line = (c, w) => ({ stroke: c, 'stroke-width': f(w), 'stroke-linejoin': 'round', 'stroke-linecap': 'round' })
-// one layer of parts: paper keyline (reads on dark) -> hard ink shadow -> colour + ink outline
-// part: { d, fill = 'none', w = W, shadow = true, off = O, cls = 'wm-k' }
-function layer(parts) {
-  const halo = [], shad = [], main = []
-  for (const { d, fill = 'none', w = W, shadow = true, off = O, cls = 'wm-k', ink = true } of parts) {
-    const base = sh(d, S, S), moved = sh(d, S + off, S + off)
-    const back = cls === 'wm-k' ? 'wm-shadow' : cls
-    const open = fill === 'none'
-    halo.push(['path', { d: base, fill: open ? 'none' : PAPER, ...line(PAPER, (ink ? w : 0) + HALO), class: back }])
-    if (shadow) {
-      halo.push(['path', { d: moved, fill: open ? 'none' : PAPER, ...line(PAPER, (ink ? w : 0) + HALO), class: back }])
-      shad.push(['path', { d: moved, fill: open ? 'none' : INK, ...(ink ? line(INK, w) : {}), class: back }])
-    }
-    main.push(['path', { d: base, fill, ...(ink ? line(INK, w) : {}), class: cls }])
-  }
-  return [...halo, ...shad, ...main]
-}
-const C1 = 'var(--with-brutal-c1, #FFD23F)'
-const SPEAKER = 'M3.5 9.25 H7 L12 5 V19 L7 14.75 H3.5 Z'
-const X = 'M16.25 9.75 L20.5 14 M20.5 9.75 L16.25 14'
+// forge/hand/brutal/volume-off.mjs: the speaker with a bold red cross, no waves behind it
+import { brutal, p, t, l, c, s } from '../../styles/_brutal-hand-1.mjs'
+
 export default function render() {
-  return [
-    ...layer([{ d: SPEAKER, fill: C1 }]),
-    ...layer([{ d: X, cls: 'wm-s' }]),
-  ]
+  return brutal('YOR', [p('M3 9.4Q3 8.2 4.2 8.2L7 8.2L11 4.6Q12.6 3.6 12.6 5.4L12.6 18.6Q12.6 20.4 11 19.4L7 15.8L4.2 15.8Q3 15.8 3 14.6Z', 'Y'), c('M3.75 9.6Q3.75 8.95 4.4 8.95L6.7 8.95L6.7 15.05L4.4 15.05Q3.75 15.05 3.75 14.4Z', 'O'), l('M7.2 8.6V15.4', 1.2), s(t('M16.4 9.6L21 14.4M21 9.6L16.4 14.4', 'R', 1.9, 1.2))])
 }

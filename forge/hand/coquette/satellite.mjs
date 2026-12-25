@@ -1,20 +1,25 @@
-// forge/hand/coquette/satellite.mjs — a symmetric satellite: a blush body with two flat cream solar wings ruled into
-// cells on gold struts and a small rose dish on top; replaces the diagonal tangle of panels and body.
+// forge/hand/coquette/satellite.mjs: a satellite in orbit: blush body, two rose solar wings, a cream dish sending signal
 import { KIT as k } from '../../styles/_coquette-render.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
+// local frame: origin (cx, cy), u along deg, v a quarter turn clockwise from it
+const loc = (cx, cy, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return (u, v) => [cx + u * c - v * s, cy + u * s + v * c] }
+
+const parts = () => {
+  const L = loc(13.2, 10.8, 45)
+  const q = (u0, v0, u1, v1, r) => k.poly([L(u0, v0), L(u1, v0), L(u1, v1), L(u0, v1)], r)
+  const wing = s => {
+    const p = q(s * 4, -2.7, s * 10.6, 2.7, 0.6)
+    return k.rose(p, { detail: k.inter(k.union(k.tube([L(s * 4, 0), L(s * 10.6, 0)], 0.55), k.tube([L(s * 6.2, -3), L(s * 6.2, 3)], 0.55), k.tube([L(s * 8.4, -3), L(s * 8.4, 3)], 0.55)), p) })
+  }
+  const [cx, cy] = L(0, 6.6)
+  return [
+    k.gold(k.seg(...L(-5, 0), ...L(5, 0), 1.7)), wing(-1), wing(1),
+    k.body(q(-2.7, -3.6, 2.7, 3.4, 0.9)), k.heart(...L(0, -0.3), 3, 0, { plate: 'K' }),
+    k.cream(k.poly(k.circlePts(cx, cy, 3.7, -135, 45, 24), 0.35)), k.pearl(cx - 0.9, cy + 0.9, 1.1, { plate: 'K' }),
+    k.satin(k.union(k.tube(k.circlePts(cx - 0.6, cy + 0.6, 3.6, 105, 165), 1.3), k.tube(k.circlePts(cx - 0.6, cy + 0.6, 6, 112, 158), 1.3)), { ow: 0.35 }),
+  ]
+}
 export default function render() {
-  const wing = x0 => k.rr(x0, 8.6, x0 + 6.4, 15.4, 0.8)
-  const grid = x0 => k.ink(`M${x0 + 3.2} 8.9 V15.1 M${x0 + 0.3} 12 H${x0 + 6.1}`, 0.6)
-  return paint([[
-    k.wire('M7.4 12 H16.6', 1.3, { plate: 'K' }),
-    k.cream(wing(1.2), { ow: 0.55 }), grid(1.2),
-    k.cream(wing(16.4), { ow: 0.55 }), grid(16.4),
-    k.ink('M12 9 V6.6', 1.1),
-    k.rose(k.path('M8.8 3.6 H15.2 A3.2 3.2 0 0 1 8.8 3.6 Z'), { plate: 'S', ow: 0.5 }),
-    k.body(k.rr(9, 8.8, 15, 15.2, 1.6)),
-    k.satin(k.disc(12, 12, 1.15), { plate: 'K', ow: 0.4 }),
-    k.wire('M12 15.2 V18.2', 1.1, { plate: 'K' }),
-    k.gold(k.disc(12, 18.8, 1), { plate: 'K' }),
-  ]].flat(Infinity).filter(Boolean))
+  return paint(parts().flat(Infinity).filter(Boolean))
 }

@@ -1,4 +1,4 @@
-// KAWAII adaptive outline weight. The chubby 2.2 outline is the look, but on a busy drawing (a snowflake,
+// KAWAII adaptive outline weight. The soft 1.65 outline is the look, but on a busy drawing (a snowflake,
 // a QR code, a candlestick chart, a fingerprint) it closes every gap and swallows every pastel region:
 // the icon turns into a dark mass. The weight is measured per icon from the drawing itself:
 //   gaps   - the white between two separate strokes facing each other (centreline spacing s): the outline
@@ -11,8 +11,8 @@
 // full INK and stay byte-identical. Pure function of the geometry: deterministic.
 import { N, NN, components } from './_kawaii-field.mjs'
 
-export const W_MAX = 2.2
-export const W_MIN = 1.5
+export const W_MAX = 1.65
+export const W_MIN = 1.25
 const GAP = 1.15          // white kept open between facing strokes (u; 1px at 24px)
 const S_MIN = 2.4         // closer centrelines are meant to touch (a join, a crossing) or are lost at any weight
 const TOL = 3             // this much tight length (u, both sides counted) is tolerated: a pinch, not a gap
@@ -57,7 +57,7 @@ function prep(lines) {
 }
 
 // centreline spacing between facing strokes -> [spacing per sample]
-function spacings(lines) {
+export function spacings(lines) {
   const { samples, segs } = prep(lines)
   const out = []
   for (const sm of samples) {

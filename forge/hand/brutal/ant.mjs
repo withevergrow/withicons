@@ -1,62 +1,12 @@
-// forge/hand/brutal/ant.mjs — an ant in side view walking right: three clearly separate yellow segments (big abdomen,
-// small thorax, round head with an ink eye), three thick bent legs from the thorax and two clean antennae; the house ink
-// outline, hard shadow and paper keyline. Replaces the generated blobs on spindly legs. Motion: antennae parts.A (wm-a).
+// forge/hand/brutal/ant.mjs — an ant from the side: three glossy segments, bent legs, elbowed feelers
+import { art, ci, el, P, I, F } from '../../styles/_brutal-hand-5.mjs'
 
-const INK = 'var(--with-brutal-ink, #16130F)', PAPER = 'var(--with-brutal-shine, #FFFDF5)'
-const pal = (k, hex) => 'var(--with-brutal-' + k + ', ' + hex + ')'
-const C1 = pal('c1', '#FFD23F'), C2 = pal('c2', '#FF6BA8'), C3 = pal('c3', '#4D7CFE'), C4 = pal('c4', '#3DDC97'), ACC = pal('accent', '#FF8A3D')
-const W = 2.2, S = -0.6, O = 1.25, HALO = 1.4
-const f = n => +(+n).toFixed(2)
-// move an absolute M L C Q A H V Z path by (dx, dy)
-function mv(d, dx, dy) {
-  let out = ''
-  for (const [, c, a] of d.matchAll(/([MLCQAHVZ])([^MLCQAHVZ]*)/g)) {
-    const n = (a.match(/-?\d*\.?\d+/g) || []).map(Number)
-    out += c + n.map((v, i) => {
-      if (c === 'H') return f(v + dx)
-      if (c === 'V') return f(v + dy)
-      if (c === 'A') { const j = i % 7; return j === 5 ? f(v + dx) : j === 6 ? f(v + dy) : v }
-      return f(v + (i % 2 ? dy : dx))
-    }).join(' ')
-  }
-  return out
-}
-const LJ = { 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }
-const put = (s, o, a) => s.c ? ['circle', { cx: f(s.c[0] + o), cy: f(s.c[1] + o), r: s.c[2], ...a }]
-  : s.e ? ['ellipse', { cx: f(s.e[0] + o), cy: f(s.e[1] + o), rx: s.e[2], ry: s.e[3], ...a }] : ['path', { d: mv(s.d, o, o), ...a }]
-const weight = s => s.line || (s.w ?? W)
-const under = s => s.cls && s.cls !== 'wm-k' ? s.cls : 'wm-shadow'
-// house recipe, as the generated brutal icons: a paper keyline under object + shadow (keeps the ink edge on dark pages),
-// then per group the hard ink shadows down-right, then the flat fills ringed in ink. A shape is {d | c:[x,y,r] | e:[x,y,rx,ry]}
-// with fill, or line (an open ink stroke of that weight, with an optional colour core of width cw); inner shapes
-// (details on a body) get no halo and no shadow, flat ones no shadow
-function build(groups) {
-  const out = [], all = groups.flat()
-  for (const s of all) if (!s.inner) for (const o of s.flat ? [S] : [S + O, S]) {
-    out.push(put(s, o, { fill: s.line ? 'none' : PAPER, stroke: PAPER, 'stroke-width': f(weight(s) + HALO), ...LJ, class: under(s) }))
-  }
-  for (const g of groups) {
-    for (const s of g) if (!s.inner && !s.flat) out.push(put(s, S + O, { fill: s.line ? 'none' : INK, stroke: INK, 'stroke-width': weight(s), ...LJ, class: under(s) }))
-    for (const s of g) {
-      const a = { fill: s.line ? 'none' : s.fill }
-      if (weight(s) > 0) Object.assign(a, { stroke: s.stroke || INK, 'stroke-width': weight(s), ...LJ })
-      a.class = s.cls || 'wm-k'
-      out.push(put(s, S, a))
-      if (s.core) out.push(put(s, S, { fill: 'none', stroke: s.core, 'stroke-width': s.cw, ...LJ, class: a.class }))
-    }
-  }
-  return out
-}
-
-export default function render() {
-  return build([
-    [{ d: 'M11.8 14.2L9.4 16.6L8.4 19.8M12.8 14.6V20.2M13.8 14.2L16.2 16.4L17.4 19.6', line: 1.9 }],
-    [{ d: 'M17.2 8.2C17 6.2 17.8 4.4 19.4 3.4M19.2 8.4C19.8 7 20.8 6.2 22 6.2', line: 1.6, cls: 'wm-a' }],
-    [
-      { e: [6.4, 13, 4.2, 3.6], fill: C1 },
-      { e: [12.8, 12.6, 2.2, 2], fill: C1 },
-      { c: [17.8, 11, 3], fill: C1 },
-      { c: [18.9, 10.4, 0.85], fill: INK, w: 0, inner: true },
-    ],
-  ])
-}
+export default () => art(1.3, [
+  P('O', [['M10.8 13.4 L7.8 16.4 L7.6 20.4', 2.3], ['M12 13.4 V20.4', 2.3], ['M13.2 13.4 L16.2 16.4 L16.4 20.4', 2.3]], { w: 1.1 }),
+  P('O', [['M16.8 8.4 L15.8 4.8 L17.8 3.2', 2.1], ['M19 8.6 L19.6 5.4 L21.6 4.4', 2.1]], { w: 1.05 }),
+  P('R', el(5.9, 11, 4.1, 3.6), { r: [-14, 5.9, 11] }),
+  P('R', el(11.8, 11.8, 2.9, 2.5)),
+  P('R', el(17.8, 11, 3.8, 3.5)),
+  F('F', [['M3.8 10.4 C4.2 9.4 5 8.8 6 8.7', 1.1]], { free: 1 }),
+  I(ci(19, 10.4, 0.95)),
+], 'ROF')

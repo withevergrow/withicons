@@ -1,17 +1,16 @@
-// forge/hand/coquette/cast.mjs — a blush screen with a cream panel whose lower-left corner is bitten away in a quarter
-// circle, so two rose signal arcs and a red satin corner dot sit in clear open space; it replaces the old outline-only
-// frame whose arcs hugged the corner and read as an RSS feed.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/cast.mjs — a cream screen in a blush frame with three clean cast waves in its corner
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
-const CX = 2.8, CY = 20
+const C = [3.4, 19.4], arc = r => k.inter(k.ring(C[0], C[1], r, 2.3), k.poly([[C[0], C[1]], [C[0], 0], [24, 0], [24, C[1]]], 0))
+const hole = k.disc(C[0], C[1], 11.3), scr = k.rr(2, 3.2, 22, 20.6, 2.6)
 
 export default function render() {
-  return paint([[
-    k.body(k.cut(k.rr(CX, 3.8, 21.4, CY, 2.4), k.disc(CX, CY, 10.7))),
-    k.cream(k.cut(k.rr(4.9, 5.9, 19.3, 17.9, 1.1), k.disc(CX, CY, 12.8)), { ow: 0.5 }),
-    k.rose(k.tube(`M${CX} 15.6 A4.4 4.4 0 0 1 ${CX + 4.4} ${CY} M${CX} 11.9 A8.1 8.1 0 0 1 ${CX + 8.1} ${CY}`, 2), { plate: 'A' }),
-    k.satin(k.inter(k.disc(CX, CY, 2.2), k.rect(CX, CY - 2.2, CX + 2.2, CY)), { plate: 'A', ow: 0.5 }),
-    k.bow(20.4, 4.2, 0.52, 18),
-  ]].flat(Infinity).filter(Boolean))
+  return paint([
+    k.body(k.cut(scr, hole)),
+    k.cream(k.cut(k.rr(4, 5.2, 20, 18.6, 1.1), k.disc(C[0], C[1], 13)), { ow: 0.45 }),
+    k.satin(k.tube(k.circlePts(C[0], C[1], 9.4, -90, 0), 2.3), { plate: 'A' }),
+    k.satin(k.tube(k.circlePts(C[0], C[1], 5.4, -90, 0), 2.3), { plate: 'A' }),
+    k.gold(k.disc(C[0], C[1], 1.7), { plate: 'A' }),
+  ].flat(Infinity).filter(Boolean))
 }

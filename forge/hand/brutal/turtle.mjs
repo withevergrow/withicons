@@ -1,32 +1,12 @@
-const W = 'var(--with-brutal-shine, #FFFDF5)';
-const K = 'var(--with-brutal-ink, #16130F)';
-const Y = 'var(--with-brutal-c1, #FFD23F)';
-const G = 'var(--with-brutal-c3, #3DDC97)';
-const S = { stroke: K, 'stroke-width': '1.6', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' };
-const f = (n) => Number(n.toFixed(2));
-const sh = (d, x, y) => d.replace(/M([\d.]+) ([\d.]+)/, (_, a, b) => `M${f(+a + x)} ${f(+b + y)}`);
-const SHELL = 'M3 14.6c0-4.8 3.6-8.4 8-8.4s8 3.6 8 8.4z';
-const HEAD = 'M17.4 12.2c.4-2.6 1.6-4.2 3.2-4.2 1.3 0 2 1 2 2.2 0 1.8-1.6 3-3.4 3.2l-.6 1.4z';
-const LEGS = [[4.4, 13.6], [7.8, 13.6], [12, 13.6], [15.4, 13.6]];
-const TAIL = 'M3.4 14.4l-2.2 1.4 2.4 .4z';
+// forge/hand/brutal/turtle.mjs — a tortoise walking right: domed patterned shell, green head, feet and tail
+import { P, C, I, draw, box, ell } from '../../styles/_brutal-hand-2.mjs'
 export default function render() {
-  const o = 0.95; // short shadow so the legs and shell keep their colour
-  const out = [];
-  const HW = { fill: W, stroke: W, 'stroke-width': '3', 'stroke-linejoin': 'round', class: 'wm-shadow' };
-  for (const d of [0, o]) {
-    out.push(['path', { d: sh(TAIL, d, d), ...HW }], ['path', { d: sh(HEAD, d, d), ...HW }], ['path', { d: sh(SHELL, d, d), ...HW }]);
-    for (const [x, y] of LEGS) out.push(['rect', { x: f(x + d), y: f(y + d), width: '2.6', height: '5.2', rx: '.8', ...HW }]);
-  }
-  out.push(['path', { d: sh(TAIL, o, o), fill: K, class: 'wm-shadow' }]);
-  out.push(['path', { d: sh(HEAD, o, o), fill: K, class: 'wm-shadow' }]);
-  for (const [x, y] of LEGS) out.push(['rect', { x: f(x + o), y: f(y + o), width: '2.6', height: '5.2', rx: '.8', fill: K, class: 'wm-shadow' }]);
-  out.push(['path', { d: sh(SHELL, o, o), fill: K, class: 'wm-shadow' }]);
-  out.push(['path', { d: TAIL, fill: G, ...S, class: 'wm-k' }]);
-  for (const [x, y] of LEGS) out.push(['rect', { x, y: f(y), width: '2.6', height: '5.2', rx: '.8', fill: G, ...S, class: 'wm-k' }]);
-  out.push(['path', { d: HEAD, fill: G, ...S, class: 'wm-k' }]);
-  out.push(['path', { d: SHELL, fill: Y, ...S, class: 'wm-k' }]);
-  // hex pattern
-  out.push(['path', { d: 'M9.6 9.2h2.8l1.4 2.4-1.4 2.4h-2.8l-1.4-2.4zM8.2 11.6h-2.6M13.8 11.6h2.8M9.6 9.2l-1-2M12.4 9.2l1-2M9.6 14v.6M12.4 14v.6', fill: 'none', stroke: K, 'stroke-width': '0.9', 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }]);
-  out.push(['circle', { cx: '20.5', cy: '10', r: '.75', fill: K }]);
-  return out;
+  return draw([
+    P('G', 'M4.2 15.6L1.9 17.4C2.8 18.6 4.8 18.4 6 17.2Z', { w: 1.2 }),
+    P('G', 'M12.8 16.4C15.4 16 16.2 13.6 16.2 10.6A3 3 0 0 1 22.2 10.2C22.2 13 20.6 13 19.6 15C18.6 17 16.4 18 13.6 18Z'),
+    P('G', box(3.8, 15, 4.2, 6.2, 1.2)), P('G', box(11, 15, 4.2, 6.2, 1.2)),
+    P('N', 'M2.2 15C2.2 9 5.2 4.6 9.4 4.6C13.6 4.6 16.6 9 16.6 15Z', { w: 1.5, in: [C('O', 'M9.4 7L12 8.6V11.8L9.4 13.2L6.8 11.8V8.6Z'), I('M9.4 7L12 8.6V11.8L9.4 13.2L6.8 11.8V8.6ZM9.4 4.6V7M6.8 8.6L4.4 7.4M12 8.6L14.4 7.4M6.8 11.8L4.8 14.6M12 11.8L14 14.6', { w: 1.05 })] }),
+    P('O', box(1.9, 13.8, 15.4, 3, 1.4), { w: 1.3 }),
+    I(ell(19.8, 10, 0.9), { f: 1 }),
+  ], { order: 'GNO' })
 }

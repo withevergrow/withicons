@@ -1,30 +1,13 @@
-// forge/hand/kawaii/surfboard.mjs: a wide peach surfboard at 45 degrees (pointed nose up-right, round tail down-left)
-// with a pink nose band, a centre stringer (wm-a), a little fin at the tail and a white shine; fill is ~5u wide.
-import { intersectSets, normalize } from '../../kernel/bool.mjs'
-import { parsePath, setD } from '../../kernel/geom.mjs'
-const BOARD = 'var(--with-kawaii-fill-2, #FF9A66)'
-const BAND = 'var(--with-kawaii-fill-1, #FF6FA5)'
-const FIN = 'var(--with-kawaii-fill-5, #5AB4FF)'
-const SHINE = 'var(--with-kawaii-shine, #FFFFFF)'
-const WAVE = 'var(--with-kawaii-fill-5, #5AB4FF)'
-const r2 = n => Math.round(n * 100) / 100
-// local (u along the board, v across) -> grid, board axis pointing up-right
-const P = (u, v) => `${r2(12 + (u + v) * 0.7071)} ${r2(12 + (v - u) * 0.7071)}`
-const BOARD_D = `M${P(-10.6, 0)}C${P(-10.6, -4.3)} ${P(-6, -4.5)} ${P(-0.5, -4.5)}C${P(5, -4.5)} ${P(9.4, -2.6)} ${P(11.6, 0)}C${P(9.4, 2.6)} ${P(5, 4.5)} ${P(-0.5, 4.5)}C${P(-6, 4.5)} ${P(-10.6, 4.3)} ${P(-10.6, 0)}Z`
-const FIN_D = `M${P(-9.2, 3.6)}Q${P(-8.6, 6.6)} ${P(-6.6, 6.8)}L${P(-6, 4.3)}`
-const STRINGER = `M${P(-9.2, 0)}L${P(9.6, 0)}`
-
+// forge/hand/kawaii/surfboard.mjs: a peach surfboard with a pink stripe and stringer riding a curling wave.
 export default function render() {
-  const board = normalize(parsePath(BOARD_D)[0].pts)
-  const band = intersectSets(board, normalize([[3.6, -5], [5.6, -5], [5.6, 5], [3.6, 5]].map(([u, v]) => [12 + (u + v) * 0.7071, 12 + (v - u) * 0.7071])))
   return [
-    ['path', { d: FIN_D + 'Z', fill: FIN, 'fill-opacity': 0.7, stroke: 'none' }],
-    ['path', { d: BOARD_D, fill: BOARD, 'fill-opacity': 0.7, stroke: 'none' }],
-    ['path', { d: setD(band, 0.03), fill: BAND, 'fill-opacity': 0.75, stroke: 'none' }],
-    ['path', { d: `M${P(-7, -2.6)}Q${P(-3, -3.3)} ${P(1, -3.2)}`, stroke: SHINE, 'stroke-width': 0.85, 'stroke-opacity': 0.9, class: 'wm-shine' }],
-    ['path', { d: FIN_D, 'stroke-width': 1.6, class: 'wm-k' }],
-    ['path', { d: BOARD_D, 'stroke-width': 2, class: 'wm-k' }],
-    ['path', { d: STRINGER, 'stroke-width': 1.1, class: 'wm-a' }],
-    ['path', { d: 'M15.4 21.2Q16.6 19.8 17.8 21.2T20.2 21.2T22.6 21.2', stroke: WAVE, 'stroke-width': 1.3, class: 'wm-deco' }],
+    ['path', { d: 'M15.69 14.07l-.67 .73-.78 .78-.79 .73-.8 .67-.9 .7-.8 .56-.92 .57-.86-.82c-1.17-1.11-2.96-.48-4.05 .4l-1.34 1.09c-.06-.2-.16-.44-.18-.65-.01-.16 .03-.36 .05-.52 .06-.69 .18-1.39 .37-2.06l.27-.92 .33-.95c.09-.29 .21-.59 .34-.86l.8-1.67 .98-1.7 1.09-1.58 .61-.79 .66-.78 7.34 6.16 .05-.05-.09 .1-.71 .86zM17.28 12.05l-7.22-6.07 .88-.83 7.01 5.88 .03-.05-.07 .1-.63 .97zM12.69 3.75l-.07 .05 .79-.54c1.37-.92 2.97-1.58 4.57-1.99 .37-.09 .77-.2 1.16-.24l1.34-.14c.27 3.02-.24 5.4-1.46 8.17l-6.33-5.31z', fill: 'var(--with-kawaii-fill-2, #FF9A66)', 'fill-opacity': 0.66, stroke: 'none' }],
+    ['path', { d: 'M16.44 13.16l-7.34-6.16 .96-1.02 7.22 6.07-.84 1.11zM18.48 10.11l-.53 .92-7.01-5.88 .81-.69 .94-.71 6.33 5.31-.04 .08-.5 .97z', fill: 'var(--with-kawaii-shine, #FFFFFF)', 'fill-opacity': 0.95, stroke: 'none', class: 'wm-a' }],
+    ['path', { d: 'M6.94 13.01a.88 .54 0 1 0 1.76 0a.88 .54 0 1 0 -1.76 0ZM13.69 13.01a.88 .54 0 1 0 1.76 0a.88 .54 0 1 0 -1.76 0Z', fill: 'var(--with-kawaii-blush, #FF6F9C)', 'fill-opacity': 0.6, stroke: 'none' }],
+    ['path', { d: 'M3.77 19.46c-.05-.2-.15-.43-.17-.63-.01-.16 .03-.36 .05-.52 .1-1.03 .32-2.1 .67-3.08l.32-.92 .39-.94 .82-1.71 .98-1.66 .56-.83 .61-.83 1.24-1.5 1.27-1.31 1.33-1.14 1.36-.99 1.4-.83 1.42-.66c1.36-.64 2.98-.9 4.46-1.02l.09 1.17v1.19l-.14 1.21-.23 1.22-.33 1.23-.45 1.23-.55 1.23-.62 1.15-.76 1.21-.87 1.2-.93 1.14-1.03 1.09-1.04 1-1.14 .96-1.2 .89-1.2 .77', 'stroke-width': 1.5, class: 'wm-k' }],
+    ['path', { d: 'M10.66 12.79Q11.2 13.46 11.74 12.79', stroke: 'var(--with-kawaii-face, currentColor)', 'stroke-width': 0.5 }],
+    ['path', { d: 'M8.31 12.2a.77 .77 0 1 0 1.55 0a.77 .77 0 1 0 -1.55 0ZM12.54 12.2a.77 .77 0 1 0 1.55 0a.77 .77 0 1 0 -1.55 0Z', fill: 'var(--with-kawaii-face, currentColor)', stroke: 'none' }],
+    ['path', { d: 'M8.59 11.94a.26 .26 0 1 0 .53 0a.26 .26 0 1 0 -.53 0ZM12.82 11.94a.26 .26 0 1 0 .53 0a.26 .26 0 1 0 -.53 0Z', fill: 'var(--with-kawaii-shine, #FFFFFF)', stroke: 'none', class: 'wm-shine' }],
+    ['path', { d: 'M1.4 20.4C4 20.4 5 17.4 7.6 17.4C9.6 17.4 9.6 19.4 11.6 19.4C13.8 19.4 14 17.4 16.2 17.4C18.4 17.4 19.2 20.4 22.6 20.4Q22.6 22.6 20.6 22.6H3.4Q1.4 22.6 1.4 20.4Z', fill: 'var(--with-kawaii-fill-5, #5AB4FF)', 'fill-opacity': 0.55, 'stroke-width': 1.4, class: 'wm-k' }],
   ]
 }

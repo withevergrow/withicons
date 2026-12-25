@@ -8,8 +8,10 @@
 // Architecture (forge/styles/COQUETTE-GUIDE.md):
 //   _coquette-paint.mjs    materials + the painter (parts -> layered nodes)
 //   _coquette-kit.mjs      shapes and ornaments (bow, pearls, lace, hearts, sparkles)
-//   _coquette-auto.mjs     dresses any skeleton (all icons, Live icons, future icons); Live text is a
-//                          fine wine line, free text sits on a cream label plate
+//   _coquette-family.mjs   base + modifier icons (calendar-off, folder-lock) and whole redraws; wins over redraw-1..5
+//   _coquette-dress.mjs    dresses any other static skeleton (and loader parts): every fill its own satin part, one small
+//                          measured ornament; per-icon materials in _coquette-dress-data.mjs
+//   _coquette-auto.mjs     dresses the Live icons; Live text is a fine wine line, free text sits on a cream label plate
 //   _coquette-exemplars.mjs + _coquette-redraw-1..5.mjs   hand-composed icons
 //   _coquette-tune.mjs     per-icon nudges for the automatic path (and each Live icon's ornament)
 //

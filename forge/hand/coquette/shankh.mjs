@@ -1,15 +1,23 @@
-// forge/hand/coquette/shankh.mjs — a lying conch: a rose spiral cap at the left, a blush body with ridge lines tapering
-// to a pointed tip at the right and a cream flared lip below; replaces the smooth pink blob with no spiral.
+// forge/hand/coquette/shankh.mjs: a conch: stacked cream whorls, a long blush-lipped mouth, gold bands with a pearl
 import { KIT as k } from '../../styles/_coquette-render.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
+// local frame: origin (cx, cy), u along deg, v a quarter turn clockwise from it
+const loc = (cx, cy, deg) => { const c = Math.cos(deg * Math.PI / 180), s = Math.sin(deg * Math.PI / 180); return (u, v) => [cx + u * c - v * s, cy + u * s + v * c] }
+
+const parts = () => {
+  const L = loc(12.4, 11, 24)
+  const P = pts => k.poly(pts.map(p => L(...p)), 0.5)
+  const bez = (a, b, c, d) => Array.from({ length: 13 }, (_, i) => { const t = i / 12, m = 1 - t; return [0, 1].map(j => m * m * m * a[j] + 3 * m * m * t * b[j] + 3 * m * t * t * c[j] + t * t * t * d[j]) })
+  const e = (u, v, a, b) => k.ellipse(...L(u, v), a, b, 24)
+  return [
+    k.cream(e(0, -9, 1.5, 1.7)), k.cream(e(0, -7.4, 2.9, 2)), k.gold(e(0, -5.8, 4.3, 2.2), { plate: 'K' }), k.cream(e(0, -4.8, 5.4, 2.6)),
+    k.cream(P([...bez([-7, -1.6], [-7.6, 4], [-3.4, 7.6], [-0.8, 12]), ...bez([0.8, 12], [3, 8.6], [7.6, 4.4], [7, -1.6]), ...bez([7, -1.6], [5.4, -5], [-5.4, -5], [-7, -1.6])])),
+    k.rose(P([...bez([5.4, -0.6], [6.2, 3.6], [3, 7.2], [0.7, 10.4]), ...bez([0.7, 10.4], [0, 6.4], [1.6, 1.6], [5.4, -0.6])])),
+    k.fill(P([...bez([4.5, 1.6], [4.4, 4], [2.6, 6.2], [1.4, 8]), ...bez([1.4, 8], [1.4, 5.4], [2.4, 3], [4.5, 1.6])]), 'c3', { plate: 'A' }),
+    k.ink(k.union(k.tube(bez([-6, 0.8], [-4.4, -0.8], [-1.4, -1.4], [1.6, -1.2]).map(p => L(...p)), 0.7), k.tube(bez([-5, 4], [-3.6, 2.6], [-2, 2], [0, 1.9]).map(p => L(...p)), 0.7)), 0),
+  ]
+}
 export default function render() {
-  const body = k.path('M5 11.6 C5 7.8 8.6 5.6 12.2 6.2 C15.8 6.8 19 9.4 22 13.2 C18.6 15.6 15 17.6 11.6 17.6 C8 17.6 5 15.4 5 11.6 Z')
-  return paint([[
-    k.cream(k.path('M8.4 15 C10.6 20.6 16.8 20.4 21.8 13.4 C17.6 18 12.8 19.4 8.4 15 Z'), { ow: 0.45 }),
-    k.body(body),
-    k.ink('M13.4 6.7 Q12.2 12 13.4 17.3 M16.8 8.4 Q15.9 12.2 16.9 15.9', 0.75),
-    k.rose(k.disc(6.8, 11.4, 4.2), { plate: 'A' }),
-    k.ink('M6.8 11.4 m0.9 0 a0.9 0.9 0 1 0 -1.8 0 a1.6 1.6 0 0 0 3.2 0 a2.4 2.4 0 0 0 -4.8 0 a3 3 0 0 0 2.6 3', 0.8, { plate: 'A' }),
-  ]].flat(Infinity).filter(Boolean))
+  return paint(parts().flat(Infinity).filter(Boolean))
 }

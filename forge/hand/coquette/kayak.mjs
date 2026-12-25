@@ -1,17 +1,18 @@
-// forge/hand/coquette/kayak.mjs — a long blush kayak lying level with a wine deck seam and a rose cockpit ring, a gold double-bladed paddle crossing it on the diagonal with rose blades, and rose water lines beneath; replaces a leaf-shaped hull with gold blades that read as a leaf or scissors.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/kayak.mjs — a red kayak seen from above on the diagonal, cream cockpit rim and deck lines, crossed by a gold double-bladed paddle
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
-
-const HULL = 'M1.6 12.6 C6 10 18 10 22.4 12.6 C18 15.6 6 15.6 1.6 12.6 Z'
+import { rotP } from '../../styles/_coquette-family.mjs'
 
 export default function render() {
-  return paint([[
-    k.fill(k.tube('M10.4 18.8 Q12 17.6 13.6 18.8 T16.8 18.8 T20 18.8 M14.6 21.2 Q16.2 20 17.8 21.2 T21 21.2', 0.9), 'c2'),
-    k.body(k.path(HULL)),
-    k.ink('M3.6 12.6 H8.6 M15.4 12.6 H20.4', 0.5),
-    k.rose(k.ellipse(12, 12.4, 3, 1.5), { plate: 'K' }),
-    k.fill(k.ellipse(12, 12.5, 1.8, 0.7), 'ink'),
-    k.wire('M6.8 19.4 L17.2 4.6', 1.4),
-    k.rose(k.union(k.ellipse(18.2, 3.2, 1.3, 2.6, 35), k.ellipse(5.8, 20.8, 1.3, 2.6, 35)), { plate: 'A' }),
-  ]].flat(Infinity).filter(Boolean))
+  const R = p => rotP(p, 45), T = (d, w) => k.tube(R(k.along(d, 0.5)), w)
+  const hull = R([...k.along('M12 -1.6 C15 3 16 7.6 16 12 C16 16.4 15 21 12 25.6', 0.5), ...k.along('M12 25.6 C9 21 8 16.4 8 12 C8 7.6 9 3 12 -1.6', 0.5)])
+  const oval = (a, b) => k.poly(R(Array.from({ length: 40 }, (_, i) => [12 + a * Math.cos(i * Math.PI / 20), 12 + b * Math.sin(i * Math.PI / 20)])), 0)
+  return paint([
+    k.satin(k.poly(hull, 0.3), { plate: 'K' }),
+    k.fill(k.union(T('M12 1.8 V5.2', 0.9), T('M12 18.8 V22.2', 0.9)), 'c1'),
+    k.cream(oval(2.9, 4.7), { ow: 0.45 }),
+    k.ink(oval(1.8, 3.5), 0),
+    k.gold(k.tube('M5.4 5.4 L18.6 18.6', 1.7)),
+    k.rose(k.union(k.ellipse(4.4, 4.4, 3.4, 1.9, 45), k.ellipse(19.6, 19.6, 3.4, 1.9, 45))),
+  ].flat(Infinity).filter(Boolean))
 }

@@ -1,14 +1,12 @@
-// forge/hand/coquette/thumbs-up.mjs — the common upright thumb over a rounded fist with finger grooves and a rose cuff
-// on the left; a pearl row trims the cuff and one small satin bow sits in the free top-left corner.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/thumbs-up.mjs: a plump satin hand, thumb up, three rounded fingers folded over the palm, a rose cuff with a pearl button
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
 export default function render() {
-  return paint([[
-    k.body(k.path('M7 10 L9.97 3.78 A2.25 2.25 0 0 1 14.25 4.88 L14 9 H18.5 C19.9 9 20.9 10.3 20.6 11.7 L19.2 19.1 C19 20.2 18.1 21 17 21 H7 Z')),
-    k.ink('M11.2 13.4 H19.7 M10.8 16.9 H18.9', 0.8),
-    k.rose(k.path('M7 10 H4.5 A1.5 1.5 0 0 0 3 11.5 V19.5 A1.5 1.5 0 0 0 4.5 21 H7 Z'), { plate: 'A' }),
-    k.pearls('M5 12.7 V18.8', 0.62),
-    k.bow(5.6, 5.4, 0.56, -14),
-  ]].flat(Infinity).filter(Boolean))
+  const F = [[10.4, 13.1], [14, 16.6], [17.5, 19.9]]
+  return paint([
+    k.body(k.union(k.path('M7.6 10.4 L10.6 3.6 C11 2.4 12 1.8 13 2 C14.6 2.3 15.4 3.7 15 5.4 L14 9.6 H16 V21 H9.6 C8.6 21 7.6 20.4 7.6 19.6 Z'), k.rr(12, 9.4, 21.6, 13.4, 2), k.rr(12, 12.9, 21.2, 16.6, 1.9), k.rr(12, 16.1, 20.2, 21, 2.2)), { detail: k.tube('M20.4 13.1 H15.4 M20 16.4 H15.2', 0.85) }),
+    k.rose(k.rr(2.4, 9.6, 7.9, 21.6, 1.6), { plate: 'A' }),
+    k.pearl(5.15, 18.4, 1.05, { plate: 'A' }),
+  ].flat(Infinity).filter(Boolean))
 }

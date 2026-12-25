@@ -1,22 +1,14 @@
-// forge/hand/coquette/taco.mjs — a taco tipped to the right: a gold folded half-moon shell with a fold crease and toasted
-// specks, a ruffled blush lettuce frill spilling over its rim and a ribbon-red filling stripe, so it reads as a taco, not a bowl.
-import { KIT as k } from '../../styles/_coquette-render.mjs'
+// forge/hand/coquette/taco.mjs — a crisp gold taco shell bursting with blush lettuce, tomato and cream cheese
+import * as k from '../../styles/_coquette-kit.mjs'
 import { paint } from '../../styles/_coquette-paint.mjs'
 
-const T = -16 * Math.PI / 180, OX = 12, OY = 12
-const r = ([x, y]) => [+(OX + (x - OX) * Math.cos(T) - (y - OY) * Math.sin(T)).toFixed(2), +(OY + (x - OX) * Math.sin(T) + (y - OY) * Math.cos(T)).toFixed(2)]
-const arc = (cx, cy, rx, ry, a0, a1, n = 36) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return r([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]) })
-
 export default function render() {
-  const shell = k.poly(arc(12, 11.4, 9.6, 8.8, 0, 180), 0.6)
-  const frill = k.union(k.poly([r([3, 9]), r([21, 9]), r([21, 12]), r([3, 12])], 0.8), ...[3.8, 6.4, 9, 11.6, 14.2, 16.8, 19.4].map((x, i) => { const [a, b] = r([x + 0.6, i % 2 ? 8.4 : 9]); return k.disc(a, b, 1.6) }))
-  const stripe = k.tube([r([4, 10.6]), r([20, 10.6])], 2)
-  const specks = k.union(...[[8, 14.6], [12.6, 16.4], [15.8, 13.8]].map(p => { const [a, b] = r(p); return k.disc(a, b, 0.5) }))
+  const arc = (r, a0, a1, n) => k.circlePts(12, 19.4, r, a0, a1, n)
   return paint([
-    k.body(frill, { plate: 'A', ow: 0.5 }),
-    k.satin(stripe, { plate: 'A', ow: 0.45 }),
-    k.gold(shell, { plate: 'K' }),
-    k.ink(arc(12, 11.6, 7.2, 6.6, 20, 160), 0.8),
-    k.fill(specks, 'c2'),
+    k.body(k.union(k.path('M3 19 A9.4 11.6 0 0 1 21 19 Z'), ...k.circlePts(12, 18.6, 9.4, 180, 360, 9).slice(0, 10).map(([x, y]) => k.disc(x, y - 2, 2.1))), { plate: 'A' }),
+    k.satin(k.union(k.disc(6.6, 10.2, 1.9), k.disc(12, 7.8, 1.9), k.disc(17.4, 10.2, 1.9)), { plate: 'A' }),
+    k.cream(k.union(k.disc(9.2, 9.4, 1.5), k.disc(14.8, 9.4, 1.5)), { plate: 'A' }),
+    k.gold(k.path('M3.4 21.6 C2.2 21.6 1.4 20.8 1.5 19.6 C1.9 13.6 6.2 9.6 12 9.6 C17.8 9.6 22.1 13.6 22.5 19.6 C22.6 20.8 21.8 21.6 20.6 21.6 Z'), { plate: 'K' }),
+    k.fill(k.union(k.disc(7, 16, 0.55), k.disc(10.4, 13.6, 0.55), k.disc(14.6, 14.6, 0.55), k.disc(18.2, 17.4, 0.55), k.disc(11.6, 18, 0.55), k.disc(5.6, 19, 0.5), k.disc(15.6, 18.9, 0.5)), 'ink', { op: 0.55 }),
   ].flat(Infinity).filter(Boolean))
 }
