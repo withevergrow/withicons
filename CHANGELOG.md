@@ -6,6 +6,8 @@ in [docs/LAUNCH.md](docs/LAUNCH.md#3-versioning-and-changelog).
 
 ## Unreleased
 
+## 0.7.4 - 2026-12-25
+
 ### Changed
 - Coquette, Kawaii and Brutal: every icon in the three styles was reviewed, about 350, 500 and 450 of them are drawn or refined by
   hand, and the shared renderers improved the rest. Coquette bows no longer cover the object; Kawaii people have real faces and hair,

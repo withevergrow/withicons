@@ -31,11 +31,13 @@ For slides, Canva, Figma, websites, apps and AI agents.
 > **Now on Iconify:** with icons is on [Iconify](https://icon-sets.iconify.design/?query=withicons) as 11 icon sets, so it works
 > in every Iconify tool (`<iconify-icon>`, unplugin-icons, UnoCSS, Tailwind, Figma). [How to use them](#iconify).
 >
-> **New in v0.7.3:** 200 new icons (1,200 in all), the most-requested ones still missing, among them `plumbob` (a faceted
-> floating crystal), `chart-radar`, `folder-git`, `message-circle-reply`, `person-walking`, `castle`, `avocado` and `whale`.
-> Every style was re-reviewed icon by icon and about 2,800 drawings were drawn or redrawn by hand; Soft 3D got a renderer
-> upgrade, slashes and badges in 3D styles no longer cut the object apart, and brutal and kawaii outlines thin out on dense
-> icons. [Full changelog](CHANGELOG.md)
+> **New in v0.7.4:** Coquette, Kawaii and Brutal were reviewed icon by icon and about 1,300 drawings were drawn or refined by hand:
+> bows that no longer cover the object, kawaii people with real faces, and brutal icons with natural colours and far less solid
+> black. The handshakes are redrawn too. [Full changelog](CHANGELOG.md)
+>
+> **v0.7.3:** 200 new icons (1,200 in all), among them `plumbob` (a faceted floating crystal), `chart-radar`, `folder-git`,
+> `person-walking`, `castle`, `avocado` and `whale`. Every style was re-reviewed and about 2,800 drawings were drawn or redrawn
+> by hand, and Soft 3D got a renderer upgrade.
 >
 > **v0.6.0:** 250 new icons (1,000 in all), 50 animated loaders in every style (`@withicons/loaders`), and about 3,300
 > hand-drawn touch-ups where a generated drawing read badly.
