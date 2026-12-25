@@ -117,7 +117,7 @@ Use the JS runtime for live CSS variables and stroke width.
 | `with-plush.css` | 6.3 MB | 1.5 MB |
 | `with-clay.css` | 9.1 MB | 1.5 MB |
 | `with-bento.css` | 4.7 MB | 366 KB |
-| `with-suite.css` | 3.4 MB | 528 KB |
+| `with-suite.css` | 3.3 MB | 528 KB |
 | `with-dock.css` | 7.4 MB | 906 KB |
 | `with-liquid.css` | 17.7 MB | 2.4 MB |
 | `with-chrome.css` | 8.1 MB | 2.0 MB |

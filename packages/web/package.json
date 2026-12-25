@@ -1,6 +1,6 @@
 {
   "name": "@withicons/web",
-  "version": "0.7.3",
+  "version": "0.7.4",
   "description": "<with-icon> custom element: 1200 icons x 34 styles, zero dependencies, lazy per-style data.",
   "license": "MIT",
   "author": {
@@ -116,7 +116,7 @@
     "test": "node --test test/*.test.mjs"
   },
   "dependencies": {
-    "@withicons/soft3d": "0.7.3",
-    "@withicons/web-plus": "0.7.3"
+    "@withicons/soft3d": "0.7.4",
+    "@withicons/web-plus": "0.7.4"
   }
 }
